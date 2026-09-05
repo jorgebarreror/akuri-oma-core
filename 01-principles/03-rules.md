@@ -50,6 +50,19 @@ A single rule proposes during build and guarantees during audit — the material
 
 Its `canonical-files.md` whitelist — the files/folders the tech owns, never renamed, never reported as naming violations. Renaming a technology-native or corpus file is a violation of the whitelist, not a naming rule.
 
+## 5. Agent Operating Boundaries — the agent builds, the human runs
+
+> Formal rule artifact (co-located proposer + deterministic gate):
+> [`../04-rules/l1/transversal/agent-builds-human-runs/`](../04-rules/l1/transversal/agent-builds-human-runs/).
+
+Rules governing how an AI agent interacts with the machine it changes. They are transversal (L1): they apply to every technology and every instance (Nest, Angular, Flutter, …) because they protect the boundary between the agent and the operator.
+
+- The agent MUST NOT attempt to run or start the application on the predefined dev port (e.g. `3000`, `4200`, `8080`) — the operator is ALWAYS running the app on that port, so the attempt fails with `EADDRINUSE` or, worse, fights the operator's process. — MUST (do not bind/start on the predefined port)
+- The agent MUST NOT verify behavior at runtime by booting or live-probing the application (start, HTTP `curl`, watchers). Runtime verification is the operator's job, in a separate terminal; even on a free port it is not needed for the agent's duty. — MUST NOT
+- The agent's verification duty ends at **compile + build**: run the tech's declared gate (`tsc --noEmit`, `nest build`, `ng build`, `flutter analyze`/`flutter build`) and confirm exit 0. — MUST
+- If a change's gate is not a compile/build-able artifact (docs, specs), the agent's duty is the co-located deterministic checker of that artifact; still no runtime probing. — MUST
+- The agent MUST clean up any temporary module/artifact it used for verification (sandbox modules, wiring edits) before finishing, leaving the workspace as found except the intended change. — MUST
+
 ## References
 
 - Heart: `00-akuri-oma-system.md` (rules 8, 9) · Metamodel: `01-metamodel.md` §2–3
