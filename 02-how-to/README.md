@@ -33,16 +33,17 @@ of stack. They are the how-tos in the global barrel:
 | [`how-to-write-a-deployment/`](how-to-write-a-deployment/) | `03-deployment/<env>/<env>.md` | 4. Deployment |
 | [`how-to-write-a-rule/`](how-to-write-a-rule/) | `04-rules/<level>/<layer>/<tech>/<rule>/<rule>.md` | 5. Rules |
 | [`how-to-write-a-operational-area/`](how-to-write-a-operational-area/) | the Operational-Area declaration (which arena A1/A2/A3 an artifact lives in) | axis (levels vs areas) |
+| [`how-to-write-a-engineering-tool/`](how-to-write-a-engineering-tool/) | `04-engineering-tools/<tool-id>.md` — a cross-project engineering tool (MCP server, memory, code-intelligence, CLI, agent) declared per project | 2. Tech-stack (tooling, not product) |
 | [`how-to-write-a-specification/`](how-to-write-a-specification/) | `03-specifications/<layer>/<tech>/` — the construction machine (rules + how-tos + orchestrators) of one technology | authoring construction specs (A2, before deployment) |
 
 ## How-To by Level / Per-Technology (NOT in the global barrel)
 
-The feature-artifact how-tos (feature penta, functionalities, architecture, engineering,
-build, audit) and the **role how-tos** go **by level, per technology** — they are not
-global support docs. In particular, role how-tos such as how-to-make-a-module,
-how-to-make-a-page, how-to-write-a-test are authored **inside each selected technology**,
-following the SAME form-mechanism (template + deterministic + probabilistic) but carrying
-that technology's own conventions (naming, test framework, layout, maybe its connection-checkers).
+The feature-artifact how-tos (feature folder, functionalities) and the **role how-tos** go
+**by level, per technology** — they are not global support docs. In particular, role how-tos
+such as how-to-make-a-module, how-to-make-a-page, how-to-write-a-test are authored **inside
+each selected technology**, following the SAME form-mechanism (template + deterministic +
+probabilistic) but carrying that technology's own conventions (naming, test framework, layout,
+maybe its connection-checkers).
 
 At the instance level (L4, per-technology) there are **three citizens** — Rule, How-To,
 Orchestrator (see `01-principles/02-methodology.md` §3bis):
@@ -55,12 +56,12 @@ Orchestrator (see `01-principles/02-methodology.md` §3bis):
   rules per step**. They are authored with [`how-to-write-a-orchestrator/`](how-to-write-a-orchestrator/)
   (kind=orchestrator).
 
-- The **feature penta** (conceptual / architecture / engineering / build / audit) is described by
-  L1 `01-principles/04-features.md`; each per-feature document is produced at its level, guided
+- The **feature folder** (README = requirement, vertical = trace) is described by
+  L1 `01-principles/04-features.md`; each feature folder is produced at its level, guided
   by the per-technology how-tos, not by a generic global how-to.
 - A global prose how-to for these is over-engineered and redundant — that is why it is not kept here.
-- The L1..L5 rules that produce them already declare their gate (rule 9): architecture by
-  structure-checkers, engineering by connection-checkers, behavior by tests.
+- The build/audit ladders of a feature are NOT documents: they are the per-technology
+  orchestrator and its deterministic checkers (rule 9).
 
 ## Using It
 

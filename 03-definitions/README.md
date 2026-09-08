@@ -22,6 +22,7 @@ The lexicon is kept minimal: only the terms that carry weight in the core princi
 | [`strict-by-default.md`](strict-by-default.md) | rules strict unless a valid override |
 | [`manifest.md`](manifest.md) | the project's purpose + scope (source of truth) |
 | [`instance-pool.md`](instance-pool.md) | ONE declared instance of a technology (L4) |
+| [`engineering-tool.md`](engineering-tool.md) | a capability the system uses to build/verify (MCP server, memory, code-intelligence, CLI, agent); declared per project, distinct from product technologies |
 | [`test.md`](test.md) | deterministic behavior-gate: verifies predictable results for given inputs |
 
 Add a term here only when it carries real weight across the corpus; otherwise fold it into a principle or a how-to. One term, one file, one unambiguous sense (L1 rule 3).

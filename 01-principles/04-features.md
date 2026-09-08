@@ -8,20 +8,28 @@
 - **Feature** — the WHAT: a capability the system must do. Realized by workflows, decomposed into functionalities. Not a page, service, table or workflow.
 - **Functionality** — a **totally vertical unit** of a feature: it traverses the ENTIRE cycle `persistence → backend → frontend → back`, in both directions. Never a single-layer piece; belongs to exactly one feature.
 
-## 2. The Five Documents (the penta) — same feature, five scopes, never mixed
+## 2. The Feature Folder (one folder, two documents)
 
-| # | Document | Domain | Content |
-|---|----------|--------|---------|
-| 1 | `<feature>.md` | Conceptual | **WHAT**, "we are at zero": purpose, capabilities, boundaries, functionalities table. No technology. | 
-| 2 | `<feature>.architecture.md` | Architecture | **WHERE + HOW**: placement per layer, structure, data model, top-down vertical trace. Structure-checker is the gate; never judges "works". |
-| 3 | `<feature>.engineering.md` | Engineering | **does-it-work**: every placed element wired to its declared dependencies; connection-checker is the gate; bottom-up, never contradicts. |
-| 4 | `<feature>.build.md` | Build | the ordered ladder of rule-bricks that ASSEMBLE the feature. |
-| 5 | `<feature>.audit.md` | Audit | the ordered ladder of deterministic gates (structure + connection + test suite) that VERIFY the feature. |
+A feature is a **folder** — not five prose documents. The folder captures the ONE thing the
+construction machinery (how-tos + orchestrator) cannot derive: the requirement and its
+vertical trace. It does NOT describe HOW to build — that is the per-technology orchestrator's
+job (see `02-methodology.md` §3bis). It describes WHAT and WHERE.
 
-- All five MUST use the **SAME set of functionalities**. A functionality missing from any document is a **model bug**; one crossing into another feature's placement is a **boundary violation**.
+| Folder file | Domain | Content |
+|-------------|--------|---------|
+| `<feature>/README.md` | Conceptual (the WHAT, "we are at zero") | purpose, capabilities, boundaries, functionalities table. No technology. |
+| `<feature>/vertical.md` | Trace (the construction guide) | per functionality, the bidirectional vertical chain: top-down `table(s) → use-case(s) → endpoint(s) → api-sdk → page(s)` and bottom-up `element → functionality`; plus the completeness check. |
+
+- Both files MUST use the **SAME set of functionalities**. A functionality missing from either
+  file is a **model bug**; one crossing into another feature's placement is a **boundary violation**.
 - Every functionality carries the **bidirectional vertical element chain**:
-  - **Top-down** (functionality → layers): at least one element per layer — `table(s) → records → use-case(s) → endpoint(s) → api-sdk contact(s) → state-service method(s) → page + section(s) → back`. — MUST
+  - **Top-down** (functionality → layers): at least one element per layer — `table(s) → use-case(s) → endpoint(s) → api-sdk contact(s) → page + section(s)`. — MUST
   - **Bottom-up** (layers → functionality): every placed element traces back to its owning functionality; an element owned by no functionality is an **orphan** (model bug). — MUST
+- A cell still **"pending"** while declared in `vertical.md` is the documented partial state
+  (e.g. frontend not built yet); a cell missing WITHOUT declaration is a **vertical gap**.
+- Completeness of a feature = every non-"pending" cell has its real artifact in A3 (the
+  orchestrator's gates verify it). The build/audit ladders are NOT documents: they are the
+  per-technology orchestrator and its deterministic checkers.
 
 ## 3. Refactoring a Non-Conforming Artifact
 
@@ -34,5 +42,6 @@ Each feature MUST declare what it covers and what it does NOT cover, citing the 
 ## References
 
 - Methodology (pipeline): `02-methodology.md` §1 · Rules: `03-rules.md` · Overrides: `05-overrides.md`
-- Authoring: the per-feature documents are produced at their level via per-technology how-tos — see `../02-how-to/README.md` § "How-To by Level / Per-Technology" (there is no global feature how-to; the penta mechanism is §2 above).
+- Authoring: a feature enters as a folder under the project's `05-features/`; the per-technology
+  how-tos and orchestrators execute it (there is no global feature how-to).
 - Glossary: `../03-definitions/feature.md`, `../03-definitions/functionality.md`

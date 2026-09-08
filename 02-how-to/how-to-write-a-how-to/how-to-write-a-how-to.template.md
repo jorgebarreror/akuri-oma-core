@@ -17,7 +17,7 @@ how-tos in order and bundles governing rules per step — use the sibling form
 
 1. **topic-name** — the kebab-case topic slug, stated as `how-to-write-a-<topic>`.
    - _fill here_
-2. **produced-artifact** — the canonical artifact path this how-to teaches producing (e.g. `05-features/<feature>.md`, or a module's use case).
+2. **produced-artifact** — the canonical artifact path this how-to teaches producing (e.g. `05-features/<feature>/vertical.md`, or a module's use case).
    - _fill here_
 3. **producing-level** — the level of authority that owns the artifact (L1..L5); a how-to for a technology lives at L4 (per-technology).
    - _fill here_

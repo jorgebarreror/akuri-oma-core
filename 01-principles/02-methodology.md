@@ -14,7 +14,7 @@ Follow this order. Each step produces a fixed artifact at its level. Nothing is 
 | 3 | **Instances** | the concrete deployment of each technology in the repo | L4 `02-instance-pool/<layer>/<tech>.md` |
 | 4 | **Deployment** | per-environment docs | L2 `03-deployment/<env>/<env>.md` |
 | 5 | **Rules** | the bricks that determine how things are done | L1–L5 `04-rules/<level>/<layer>/<tech>/<rule>/` |
-| 6 | **Features** | the mechanism that describes features + their functionalities | L2 `05-features/<feature>.{md,architecture.md,engineering.md,build.md,audit.md}` |
+| 6 | **Features** | the mechanism that describes WHAT is built (requirement + vertical trace) | L2 `05-features/<feature>/{README.md,vertical.md}` |
 
 A project that already exists is **reverse-engineered**: build these docs bottom-up from the real code, so declarations match reality. The real application is the source of truth; a stale declaration is corrected to match it.
 
@@ -31,7 +31,11 @@ A project that already exists is **reverse-engineered**: build these docs bottom
 ## 3. The Rules vs The Features (the two halves of the system)
 
 - **Rules** (step 5) are the **most important construct**: the bricks that determine, probabilistically and deterministically, HOW things are done. Probabilistic proposes (`propose-<rule>.md`); deterministic guarantees at the concern's own gate (rule 9): structure-checkers for architecture, connection-checkers for engineering, and the test suite for behavior. Each rule declares its gate. Rules compose into two pipelines using the same bricks: **build** (assemble) and **audit** (verify).
-- **Features** (step 6) are the mechanism that describes WHAT is built. Every feature carries FIVE documents (see `04-features.md`), all using the SAME set of functionalities.
+- **Features** (step 6) are the mechanism that describes WHAT is built. Every feature is a
+  **folder** with TWO documents (`README.md` = requirement, `vertical.md` = the persistence →
+  backend → frontend trace), all using the SAME set of functionalities (see `04-features.md`).
+  The build/audit ladders are NOT feature documents — they are the per-technology orchestrators
+  and their deterministic checkers.
 
 ## 3bis. At the instance level, three citizens — Rule, How-To, Orchestrator
 
