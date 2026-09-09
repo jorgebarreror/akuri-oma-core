@@ -132,12 +132,22 @@ def check_cross_module_ports(module_dir):
     
     errors = []
     for port in outbound_ports:
-        # Search in domain/ports/
+        # Search in domain/ports/ — the symbol may live in a file whose NAME differs
+        # (e.g. MATERIAL_ALLOCATION_REPOSITORY in project-allocation.repository.port.ts).
+        # Accept two signals: symbol in file CONTENT, or normalized symbol in file NAME.
         port_normalized = port.lower().replace('_', '-')
         port_parts = port.lower().split('_')
         found = False
         for root, dirs, files in os.walk(os.path.join(module_dir, 'domain', 'ports')):
             for f in files:
+                if not f.endswith('.ts'):
+                    continue
+                # Signal 1: the exact symbol appears in the file content
+                txt = read_file(os.path.join(root, f)) or ''
+                if port in txt:
+                    found = True
+                    break
+                # Signal 2: normalized symbol in the file name
                 f_lower = f.lower()
                 if (port_normalized in f_lower or
                     '-'.join(port_parts) in f_lower or
