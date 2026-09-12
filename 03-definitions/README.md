@@ -16,6 +16,8 @@ The lexicon is kept minimal: only the terms that carry weight in the core princi
 | [`audit-pipeline.md`](audit-pipeline.md) | ladder of deterministic rules that VERIFY |
 | [`workflow.md`](workflow.md) | the state of data and its transformations (a dimension, not a layer) |
 | [`rule.md`](rule.md) | normative statement; MUST wherever it applies |
+| [`how-to.md`](how-to.md) | the L4 citizen that CONSTRUCTS ONE artifact, atomically; runs within the rules that govern it |
+| [`orchestrator.md`](orchestrator.md) | the L4 citizen that ASSEMBLES: verifies preconditions, invokes how-tos in order, bundles governing rules per step; NEVER uses a rule directly |
 | [`override.md`](override.md) | scoped, audited direction of a strict rule |
 | [`level-of-authority.md`](level-of-authority.md) | the decision scope of a rule (L1..L5) |
 | [`operational-area.md`](operational-area.md) | the physical arena of work (A1 Methodology · A2 Specification · A3 Execution) |

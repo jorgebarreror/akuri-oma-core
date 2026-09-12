@@ -14,6 +14,11 @@ prose or a reference to a deterministic tool.
   **how-to**; assembling complex construction is the office of the **orchestrator**. A rule,
   a how-to, and an orchestrator live at the SAME level (L4 per-technology) as citizens with
   distinct offices.
+- **The frontier of offices**: a rule is NEVER used directly by an orchestrator. The flow is
+  strictly `orchestrator → invokes → how-to → runs-within → rule`. An orchestrator bundles
+  the governing rules per step (the step RUNS WITHIN them); it never calls a rule's gate as
+  a step of its own. The only checker an orchestrator owns is its own `deterministic/check.py`.
+  See `02-methodology.md` §3bis and the glossary terms `how-to` / `orchestrator`.
 - Each rule declares its **level of authority** (L1..L5) and its **scope**.
 - State it as **one line**; mark it `MUST / MUST NOT / MAY / ONLY-FOR`.
 - **Prefer the tool-reference for standard work**: a template/script guarantees and spares words; use prose only for the exceptional.
@@ -45,6 +50,16 @@ A rule lives in its own folder `04-rules/<level>/<layer>/<tech>/<rule>/`, groupe
 - **Fix pipeline**: build-then-reverify over the same bricks, applied when an audit step fails.
 
 A single rule proposes during build and guarantees during audit — the materialization of L1 rule 9.
+
+### Two moments of guarantee (the rule's report happens in the audit, not in the orchestrator)
+
+A rule is NEVER executed by an orchestrator or by a how-to. During the build, the how-to
+CONSTRUCTS the artifact within the rule's invariant, and the how-to's OWN gate verifies the
+individual artifact. The rule's own `check-<rule>.py` runs later, in the audit pipeline, as
+an auditor over the whole built tree, and reports exit 0/1 per rule. The orchestrator
+reports steps; the audit reports rules. A step that only verifies without constructing is
+not a how-to — it is the orchestrator's own gate or an audit-pipeline step (auditing IS
+verifying rules; a verification with no rule has no criterion). See `02-methodology.md` §3bis.
 
 ## 4. The First Rule of a Technology
 
