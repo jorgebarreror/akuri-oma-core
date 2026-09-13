@@ -1,0 +1,300 @@
+"""Akuri-OMA MCP server — exposes the REAL Akuri-OMA deterministic machinery as MCP tools.
+
+Transport: stdio (JSON-RPC over stdin/stdout), so ANY MCP-capable host can mount it by command
++args: Hermes, kilocode, opencode, mimo-code, Claude Code, cursor, etc. It is not tied to any one
+agent harness.
+
+Single source of truth (the Akuri-OMA trilogy):
+  A1 = methodology root  -> /media/alfred/PROJECTS1/AKURI/AKURI-OMA/akuri-oma-system  (governs)
+  A2 = specs root        -> /media/alfred/PROJECTS1/AKURI/AKURI-OMA/akuri-projects    (declares)
+  A3 = code roots        -> /media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo (is-the-truth)
+Roots are declared at startup (env or CLI), never invented by the model. The rules:
+  cadena A1 gobierna -> A2 declara -> A3 construye/verifica; desync -> fix A2, never bend A3.
+
+Rule 9 mapping: the MODEL proposes (chooses checker/artifact/operation); these MCP tools
+GUARANTEE by running the real deterministic scripts (check.py / build.py) and returning the
+authoritative PASS/FAIL. Nothing is reimplemented — the harness just executes what already exists.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Annotated, Literal
+
+from mcp.server.mcpserver import MCPServer
+from pydantic import Field
+
+server = MCPServer("akuri-oma")
+
+RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket"]
+Kind = Literal["check", "build"]
+
+# --------------------------------------------------------------------------- roots
+A1_DEFAULT = "/media/alfred/PROJECTS1/AKURI/AKURI-OMA/akuri-oma-system"
+A2_DEFAULT = "/media/alfred/PROJECTS1/AKURI/AKURI-OMA/akuri-projects"
+A3_INVESNETWORK_DEFAULT = (
+    "/media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo"
+)
+A3_AKURIMARKET_DEFAULT = (
+    "/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo"
+)
+
+
+@dataclass(frozen=True)
+class Roots:
+    a1: Path
+    a2: Path
+    a3_invesnetwork: Path
+    a3_akurimarket: Path
+
+    def resolve(self, root: str, rel: str) -> Path:
+        """Resolve a path against a named root; absolute paths pass through. Fails loud."""
+        p = Path(rel)
+        if p.is_absolute():
+            base = p
+        else:
+            bases = {
+                "a1": self.a1,
+                "a2": self.a2,
+                "a3-invesnetwork": self.a3_invesnetwork,
+                "a3-akurimarket": self.a3_akurimarket,
+            }
+            if root not in bases:
+                raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
+            base = bases[root] / rel
+        if not base.exists():
+            raise FileNotFoundError(f"resolved path does not exist: {base}")
+        return base
+
+
+def make_roots() -> Roots:
+    return Roots(
+        a1=Path(os.environ.get("AKURI_OMA_A1_ROOT", A1_DEFAULT)),
+        a2=Path(os.environ.get("AKURI_OMA_A2_ROOT", A2_DEFAULT)),
+        a3_invesnetwork=Path(os.environ.get("AKURI_OMA_A3_INVESNETWORK", A3_INVESNETWORK_DEFAULT)),
+        a3_akurimarket=Path(os.environ.get("AKURI_OMA_A3_AKURIMARKET", A3_AKURIMARKET_DEFAULT)),
+    )
+
+
+_ROOTS = make_roots()
+
+
+# --------------------------------------------------------------------------- runner
+def _run(py_path: Path, *args: str) -> dict:
+    """Run a deterministic Python script (check.py/build.py) and return a faithful result."""
+    if not py_path.exists():
+        raise FileNotFoundError(f"deterministic script not found: {py_path}")
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(py_path), *args],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        stdout = (proc.stdout or "").strip()
+        stderr = (proc.stderr or "").strip()
+        output = stdout or stderr
+        passed = proc.returncode == 0 and ("PASS" in stdout.upper() or stdout == "")
+        return {
+            "kind": "pass" if passed else "fail",
+            "pass": passed,
+            "exit_code": proc.returncode,
+            "output": output,
+            "script": str(py_path),
+            "args": list(args),
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "kind": "timeout",
+            "pass": False,
+            "exit_code": -1,
+            "output": f"timed out after 120s: {py_path}",
+            "script": str(py_path),
+            "args": list(args),
+        }
+
+
+# --------------------------------------------------------------------------- tools
+def _oma_roots() -> dict:
+    """Return the declared Akuri-OMA roots (the single source of truth)."""
+    return {
+        "a1": str(_ROOTS.a1),
+        "a2": str(_ROOTS.a2),
+        "a3-invesnetwork": str(_ROOTS.a3_invesnetwork),
+        "a3-akurimarket": str(_ROOTS.a3_akurimarket),
+        "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3.",
+    }
+
+
+def _oma_discover(
+    root: Annotated[
+        RootName,
+        Field(
+            description="Which declared root to scan. Values: a1 (methodology), a2 "
+            "(per-project specs), a3-invesnetwork / a3-akurimarket (real codebases). "
+            "Use oma_roots to see the paths."
+        ),
+    ],
+    kind: Annotated[
+        Kind,
+        Field(description="""
+            'check' to list deterministic check*.py gates (structure/connection/form checkers);
+            'build' to list build*.py idempotent builders.
+        """),
+    ] = "check",
+) -> list[dict]:
+    """List every deterministic script of a kind under a root — the exact paths oma_check/oma_build can run."""
+    base = _ROOTS.resolve(root, ".")
+    pattern = "check*.py" if kind == "check" else "build*.py"
+    scripts = []
+    for p in sorted(base.rglob(pattern)):
+        if ".git" in p.parts:
+            continue
+        rel = p.relative_to(base)
+        scripts.append({"path": str(p), "relative": str(rel), "root": root, "deterministic": True})
+    return scripts
+
+
+def _oma_orchestrators(
+    root: Annotated[
+        RootName,
+        Field(
+            description="Root to scan for orchestrators. Values: a2 (per-project specs) or an "
+            "a3 code root. Use oma_roots to see the paths."
+        ),
+    ],
+) -> list[dict]:
+    """List the declared Socratic orchestrators under a project spec (folders named 'orchestrate-*')."""
+    base = _ROOTS.resolve(root, ".")
+    found = []
+    for d in sorted(base.rglob("orchestrate-*")):
+        if not d.is_dir() or ".git" in d.parts:
+            continue
+        check = d / "deterministic" / "check.py"
+        found.append(
+            {
+                "orchestrator": d.name,
+                "folder": str(d),
+                "deterministic_check": str(check) if check.exists() else None,
+            }
+        )
+    return found
+
+
+def _oma_check(
+    root: Annotated[
+        RootName,
+        Field(
+            description="Root to resolve checker/artifact against. Values: a1 (methodology), a2 "
+            "(specs), a3-invesnetwork / a3-akurimarket (code). Use oma_roots to see the paths."
+        ),
+    ],
+    checker: Annotated[
+        str,
+        Field(
+            description="Path to the deterministic checker script (a check.py). Absolute, or "
+            "relative to root. Use oma_discover to list valid checkers."
+        ),
+    ],
+    artifact: Annotated[
+        str,
+        Field(
+            description="Path to the artifact being audited (rule doc, module page, source file). "
+            "Absolute, or relative to root."
+        ),
+    ],
+) -> dict:
+    """Run an Akuri-OMA deterministic checker (check.py) against an artifact. The model proposes
+    checker+artifact; this tool guarantees by running the real script. Returns {kind, pass,
+    exit_code, output}."""
+    ch = _ROOTS.resolve(root, checker)
+    art = _ROOTS.resolve(root, artifact)
+    return {"message": _run(ch, str(art)), "checker": str(ch), "artifact": str(art)}
+
+
+def _oma_build(
+    root: Annotated[
+        RootName,
+        Field(
+            description="Root to resolve builder against. Values: a2 (spec how-tos) or an a3 code "
+            "root. Use oma_roots to see the paths."
+        ),
+    ],
+    builder: Annotated[
+        str,
+        Field(
+            description="Path to the deterministic builder script (a build.py). Absolute, or "
+            "relative to root. Use oma_discover (kind='build') to list builders."
+        ),
+    ],
+    *cli: Annotated[
+        str,
+        Field(
+            description="CLI flags to pass through to build.py, e.g. --instance invesback "
+            "--module-name x --supradomain core-services"
+        ),
+    ],
+) -> dict:
+    """Run an Akuri-OMA deterministic builder (build.py) — an idempotent constructor. Pass through
+    --instance/--module-name/--supradomain and any other flags the builder declares."""
+    b = _ROOTS.resolve(root, builder)
+    return {"message": _run(b, *cli), "builder": str(b), "cli": list(cli)}
+
+
+# --------------------------------------------------------------------------- registers
+server.add_tool(
+    _oma_roots,
+    name="oma_roots",
+    description=(
+        "Return the declared Akuri-OMA roots: A1 methodology, A2 per-project specs, A3 real "
+        "codebases. The single source of truth for every other oma_* tool. Chain: A1 governs -> "
+        "A2 declares -> A3 builds/verifies; on mismatch fix A2, never bend A3."
+    ),
+)
+server.add_tool(
+    _oma_discover,
+    name="oma_discover",
+    description=(
+        "List every deterministic script under a root: kind='check' -> check*.py gates, "
+        "kind='build' -> build*.py builders. Returns the exact absolute paths that oma_check / "
+        "oma_build can run."
+    ),
+)
+server.add_tool(
+    _oma_orchestrators,
+    name="oma_orchestrators",
+    description=(
+        "List the declared Socratic Akuri-OMA orchestrators (folders named 'orchestrate-*') "
+        "under a project spec root, each with its deterministic check.py (null when missing)."
+    ),
+)
+server.add_tool(
+    _oma_check,
+    name="oma_check",
+    description=(
+        "Run an Akuri-OMA deterministic checker (check.py) against an artifact. The model "
+        "proposes checker + artifact; this tool guarantees by running the real script. Returns "
+        "the authoritative {kind, pass, exit_code, output}."
+    ),
+)
+server.add_tool(
+    _oma_build,
+    name="oma_build",
+    description=(
+        "Run an Akuri-OMA deterministic builder (build.py), an idempotent constructor. Pass "
+        "through CLI flags like --instance, --module-name, --supradomain. Returns the builder's "
+        "exit, pass, output."
+    ),
+)
+
+
+def main() -> None:
+    server.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()
