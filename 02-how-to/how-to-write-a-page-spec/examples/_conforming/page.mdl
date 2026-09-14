@@ -1,0 +1,64 @@
+# Example — Conforming page-spec (page.mdl)
+
+> File: examples/_conforming/page.mdl
+> Produced by: how-to-write-a-page-spec.template.md
+> Level: L2
+> This example passes `deterministic/check.py` — it is the reference of a conforming page-spec.
+
+> File: page.mdl
+
+schema_version: 1
+
+page:
+  module: auth
+  slug: login
+  stem: auth-login
+  instance: invesnetwork-platform
+  tier: real
+  template: only-body.dtm
+  namespace: PASSPORT_LOGIN
+  route: /auth/auth/login
+  layout: auth-layout
+  access: public
+
+architecture:
+  pageContainer:
+    root: "ds-container role=\"page\""
+    surface: ds-surface
+  containers: [page-container, body-row]
+  sections:
+    - login-form:
+        type: form
+        variant: standard
+  components: [ds-container, ds-row, ds-surface, ds-section, ds-form-input]
+  forbidden: ["HttpClient", "ds-toast"]
+
+engineering:
+  state:
+    class: LoginStateService
+    signals: [email, password, authStatus]
+    computed: [formValid]
+    methods: [setEmail, setPassword, validateAll, submitLogin]
+  dataService:
+    class: LoginDataService
+    methods: [login]
+    mock: true
+
+design:
+  family: components/form/
+  spacing: {fieldsGap: --ds-space-4, tokenDriven: true}
+  components: [ds-form-input, ds-form-actions]
+
+i18n:
+  namespace: PASSPORT_LOGIN
+  langs: [en, es]
+  keys:
+    PAGE_TITLE: {en: "Sign in", es: "Inicia sesión"}
+
+tests:
+  unit:
+    - {target: state-service, file: auth-login.state.service.spec.ts, must: [initial, submit-success]}
+  e2e: {file: e2e/auth/auth/login.spec.ts, covers: [render, client-validation], mockMode: true}
+
+references:
+  - {page: register, route: /auth/auth/register, owner: "auth (InvesPassport)", when: "no account yet"}

@@ -35,6 +35,7 @@ of stack. They are the how-tos in the global barrel:
 | [`how-to-write-a-operational-area/`](how-to-write-a-operational-area/) | the Operational-Area declaration (which arena A1/A2/A3 an artifact lives in) | axis (levels vs areas) |
 | [`how-to-write-a-engineering-tool/`](how-to-write-a-engineering-tool/) | `04-engineering-tools/<tool-id>.md` — a cross-project engineering tool (MCP server, memory, code-intelligence, CLI, agent) declared per project | 2. Tech-stack (tooling, not product) |
 | [`how-to-write-a-specification/`](how-to-write-a-specification/) | `03-specifications/<layer>/<tech>/` — the construction machine (rules + how-tos + orchestrators) of one technology | authoring construction specs (A2, before deployment) |
+| [`how-to-write-a-page-spec/`](how-to-write-a-page-spec/) | `05-features/<feature>/pages/<page>/page.mdl` — the page-spec schema (akuri-dal): template + setup/enhancements deltas + four-phase contract | 6. Features (per page, declared in the owning project) |
 
 ## How-To by Level / Per-Technology (NOT in the global barrel)
 
