@@ -12,8 +12,8 @@ guarantees).
 
 | Root | Meaning | Default |
 |---|---|---|
-| `a1` | methodology (governs, immutable L1) | `/media/alfred/PROJECTS1/AKURI/AKURI-OMA/akuri-oma-system` |
-| `a2` | per-project specs (declares) | `/media/alfred/PROJECTS1/AKURI/AKURI-OMA/akuri-projects` |
+| `a1` | methodology (governs, immutable L1) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system` |
+| `a2` | per-project specs (declares) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-projects` |
 | `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
 | `a3-akurimarket` | real akuri-market code (is-the-truth) | `/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
 
@@ -34,7 +34,7 @@ Override a root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A
 ## Run / install
 
 ```bash
-cd /media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp
+cd /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp
 uv sync                 # create .venv from uv.lock
 uv run python server.py # stdio, blocks (no help; JSON-RPC over stdin/stdout)
 ```
@@ -53,8 +53,8 @@ All hosts call the server via `command` + `args`. Use the venv python and the se
 (portable across every client):
 
 ```
-command: /media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/.venv/bin/python
-args:    [ "/media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/server.py" ]
+command: /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
+args:    [ "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py" ]
 ```
 
 ### Hermes — `~/.hermes/config.yaml`
@@ -62,8 +62,8 @@ args:    [ "/media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/server.py" ]
 ```yaml
 mcp_servers:
   akuri-oma:
-    command: /media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/.venv/bin/python
-    args: [ /media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/server.py ]
+    command: /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
+    args: [ /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py ]
     enabled: true
 ```
 
@@ -74,8 +74,8 @@ via their `mcp.json` / settings / `claude mcp add`:
 
 ```bash
 # Claude Code
-claude mcp add akuri-oma -- /media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/.venv/bin/python \
-  /media/alfred/PROJECTS1/_AGENT/akuri-oma-mcp/server.py
+claude mcp add akuri-oma -- /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python \
+  /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py
 
 # opencode / kilocode / mimo — paste into their MCP servers config:
 #   "akuri-oma": { "command": ".../.venv/bin/python", "args": [".../server.py"], "type": "stdio" }
