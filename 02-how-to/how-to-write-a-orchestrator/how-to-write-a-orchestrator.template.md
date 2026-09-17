@@ -13,6 +13,18 @@ the Rule (invariant) and the How-To (atomic construction). Both orchestrators an
 to L1 rule 9 (probabilistic proposes, deterministic guarantees). The authored orchestrator is
 registered as a row in the instance's `orchestrators/` barrel, not in the global `02-how-to/`.
 
+**Two conforming variants** (both fill this same form):
+- **BUILD orchestrator** — invokes the atomic construction how-tos in canonical order and assembles
+  a composite artifact (e.g. a complete principal entity). Conforming example:
+  `examples/_conforming/orchestrate-create-catalog-entity.md`.
+- **AUDIT orchestrator** — invokes SINGLE-PURPOSE deterministic audit TOOLS per step (one tool per
+  specific check, `USE TOOL <path> ARGS <…>`) and closes with a deterministic gate; it audits an
+  existing module artifact-by-artifact, it does NOT construct code. Its steps speak the formal
+  mini-language (`STEP <NN> <VERB> <TARGET>` / `DESCRIPCION` / `FOLDER` / `ARGS` / `LOCATE` /
+  `CONFIRM` / `SET` / `EXECUTE` / `READ` / `USE TOOL` / `FOR EACH … DO … END` /
+  `IF OK → CONTINUE` / `IF NOT → <SEVERITY>` / `FEEDBACK` / `REPORT STEP <NN>: PASS` / `END STEP`).
+  Conforming example: `examples/_conforming/orchestrate-audit-module.md`.
+
 ## Fields
 
 1. **topic-name** — the kebab-case topic slug, stated as `orchestrate-<topic>` or `create-<principal-entity>`.
@@ -69,3 +81,6 @@ To add an orchestrator: name it `orchestrate-<topic>` (or `create-<principal-ent
 target-technology + composite-artifact + preconditions + ordered-invocation + governing-rules-per-step,
 make it a Socratic agent that aborts on invalid/missing conditions, co-locate the deterministic
 checker and the probabilistic proposer, and register it in the instance's `orchestrators/README.md`.
+For the AUDIT variant, add a `deterministic/check.py` for the orchestrator doc itself and declare in
+`ordered-invocation` the tool folder per step (`tools/<NN>-<verb>-<target>/`), one SINGLE-PURPOSE
+tool per action via `USE TOOL <path> ARGS <…>`, closing with the deterministic gate.

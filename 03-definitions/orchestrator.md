@@ -27,5 +27,19 @@
   `probabilistic/propose.md`) and is gated by its co-located deterministic checker.
   Every orchestrator is a Socratic agent: it solicits its conditions of entry, accepts
   ONLY valid options, and ABORTS if any condition is not correctly given (the golden rule).
+- **Audit variant (how we use it today):** an orchestrator may be a BUILD orchestrator
+  (invokes the construction how-tos in canonical order) or an AUDIT orchestrator
+  (invokes SINGLE-PURPOSE deterministic audit TOOLS per step and closes with a deterministic
+  gate). The audit variant does not construct code — it audits an existing module
+  artifact-by-artifact. Its steps speak a formal mini-language: `STEP <NN> <VERB> <TARGET>` /
+  `DESCRIPCION` / `FOLDER` / `ARGS` / `LOCATE` / `CONFIRM EXISTENCE` / `CONFIRM NOT EMPTY` /
+  `CONFIRM <condition>` / `SET` / `EXECUTE` / `READ` / `USE TOOL <path> ARGS <…>` /
+  `FOR EACH … DO … END` / `IF OK → CONTINUE` / `IF NOT → <SEVERITY>` / `FEEDBACK` /
+  `REPORT STEP <NN>: PASS` / `END STEP`. The FIRST action of every step is a `CONFIRM
+  EXISTENCE` entry gate (`IF OK → CONTINUE` / `IF NOT → ABORT`); every punctual action calls
+  its SINGLE-PURPOSE tool via `USE TOOL`; severity is `ABORT` (stops the run) · `CRITICAL`
+  (gate FAIL) · `WARNING` (finding) · `INFO` (advisory). Reference artifact:
+  `examples/_conforming/orchestrate-audit-module.md` and the live orchestrator
+  `src/modules/00-audit/audit.module.orchestrator.md` (invesnetwork-backend).
 - Companion terms: `how-to`, `rule`, `build-pipeline`, `audit-pipeline`. See
   `01-principles/02-methodology.md` §3bis (the three citizens) and `01-principles/03-rules.md` §1.
