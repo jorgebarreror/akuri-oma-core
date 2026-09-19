@@ -27,21 +27,17 @@ prose or a reference to a deterministic tool.
 - **When invoked within a how-to/orchestrator, the governing rules are BUNDLED with the step**
   (rule 9 / methodology §3bis): a construction step runs inside the module/instance invariants.
 
-## 2. Storage — one rule per folder, with its compliance modes co-located
+## 2. Storage — one rule, one document
 
-A rule lives in its own folder `04-rules/<level>/<layer>/<tech>/<rule>/`, grouped by level (technology → instance → module), mirroring the tech-stack. Each folder carries the rule and BOTH compliance modes together:
+A rule is a single compact document `04-rules/<rule>.md`: a conceptual description
+of the invariant it governs — level, category, scope, and its normative statements
+(MUST / MUST NOT / MAY). A1 defines the rule; it does NOT carry the mechanical
+guarantee.
 
-```md
-<rule>/
-├── <rule>.md              the rule: one normative statement
-├── probabilistic/         how the AI PROPOSES compliance
-│   └── propose-<rule>.md    (the proposer prompt)
-└── deterministic/         how the script GUARANTEES compliance
-    └── check-<rule>.py       (validator: exit 0 PASS / 1 FAIL)
-```
-
-- **Proximity**: the guarantee sits next to what it guarantees. A rule folder missing either mode is a **visible gap**. — MUST
-- The `## Deterministic Guarantee` / `## Probabilistic Proposer` prose sections are optional elaboration; the mechanical guarantee is the co-located checker.
+- The mechanical guarantee — the proposer and the deterministic checker — is
+  implemented in A2, per project, at the place where the rule is applied.
+- **Proximity**: the guarantee sits next to what it guarantees — in A2, next to the
+  artifact it verifies. — MUST
 
 ## 3. Rules Compose Into Two Pipelines (the same bricks)
 
@@ -67,8 +63,7 @@ Its `canonical-files.md` whitelist — the files/folders the tech owns, never re
 
 ## 5. Agent Operating Boundaries — the agent builds, the human runs
 
-> Formal rule artifact (co-located proposer + deterministic gate):
-> [`../04-rules/l1/transversal/agent-builds-human-runs/`](../04-rules/l1/transversal/agent-builds-human-runs/).
+> Formal rule artifact: [`../04-rules/agent-builds-human-runs.md`](../04-rules/agent-builds-human-runs.md).
 
 Rules governing how an AI agent interacts with the machine it changes. They are transversal (L1): they apply to every technology and every instance (Nest, Angular, Flutter, …) because they protect the boundary between the agent and the operator.
 

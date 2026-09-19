@@ -17,7 +17,7 @@ It operates on **two axes**: the five **authority levels** (L1..L5, the conceptu
 4. **Small, domain-pure files.** One topic per file; split when it grows. — MUST
 5. **Technology vs methodology.** Technology-native canonical files are whitelisted (never renamed, never reported as violations); our files follow the naming convention. — MUST
 6. **Document always.** We document code always. — MUST
-7. **English to code.** Code in English; comments may be in other languages. — MUST
+7. **Everything in English.** Code, comments, and docs in English; bilingual text only as `en: <text> | es: <text>` where explicitly needed. See the rule [`04-rules/language.md`](../04-rules/language.md). — MUST
 8. **Consistency by deterministic means.** Consistency is only achieved with deterministic methods. — MUST
 9. **Probabilistic proposes; deterministic guarantees — each at the concern's own gate.** AI/templates propose; a deterministic gate guarantees. Every probabilistic result is submitted, before acceptance, to the gate that guarantees the concern it touches, so consistency is reached in fewer attempts. There are four guarantees, each with its own gate; they are distinct and not interchangeable (misplaced, unwired, and misbehaving each fail at their own gate):
    - **Rules are obeyed by level.** A rule binds only within its declared level (L1..L5); no level skips the rule it governs, and no lower level contradicts a higher one. Guaranteed by the level discipline of rule authoring (each rule lives at the exact level it governs).

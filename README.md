@@ -27,7 +27,9 @@ Chain and coherence: **A1 governs → A2 declares → A3 builds/verifies**. A2 M
 akuri-oma-system/
 ├── 01-principles/     L1 — the immutable core (the 11 rules, metamodel, methodology, rules, features, overrides)
 ├── 02-how-to/         support — form-mechanisms to produce each artifact (template + deterministic + probabilistic)
-└── 03-definitions/    support — the reduced lexicon (one term per file)
+├── 03-definitions/    support — the reduced lexicon (one term per file)
+├── 04-rules/          L1 — the conceptual rules, one compact document per rule
+└── 05-pseudocode/     support — the pseudocode mini-language
 ```
 
 ## The Idea in One Paragraph

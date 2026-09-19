@@ -13,7 +13,7 @@ Follow this order. Each step produces a fixed artifact at its level. Nothing is 
 | 2 | **Tech-stack** | declared elements (element-ids) + versions, per layer | L3 `01-tech-stack/<layer>/<tech>/<tech>-<major>.md` |
 | 3 | **Instances** | the concrete deployment of each technology in the repo | L4 `02-instance-pool/<layer>/<tech>.md` |
 | 4 | **Deployment** | per-environment docs | L2 `03-deployment/<env>/<env>.md` |
-| 5 | **Rules** | the bricks that determine how things are done | L1–L5 `04-rules/<level>/<layer>/<tech>/<rule>/` |
+| 5 | **Rules** | the bricks that determine how things are done | L1–L5 `04-rules/<rule>.md` |
 | 6 | **Features** | the mechanism that describes WHAT is built (requirement + vertical trace) | L2 `05-features/<feature>/{README.md,vertical.md}` |
 
 A project that already exists is **reverse-engineered**: build these docs bottom-up from the real code, so declarations match reality. The real application is the source of truth; a stale declaration is corrected to match it.
@@ -30,7 +30,7 @@ A project that already exists is **reverse-engineered**: build these docs bottom
 
 ## 3. The Rules vs The Features (the two halves of the system)
 
-- **Rules** (step 5) are the **most important construct**: the bricks that determine, probabilistically and deterministically, HOW things are done. Probabilistic proposes (`propose-<rule>.md`); deterministic guarantees at the concern's own gate (rule 9): structure-checkers for architecture, connection-checkers for engineering, and the test suite for behavior. Each rule declares its gate. Rules compose into two pipelines using the same bricks: **build** (assemble) and **audit** (verify).
+- **Rules** (step 5) are the **most important construct**: the bricks that determine, probabilistically and deterministically, HOW things are done. A1 holds the rule as a conceptual document (`04-rules/<rule>.md`); its mechanical guarantee is implemented in A2, per project: probabilistic proposes (`propose-<rule>.md`); deterministic guarantees at the concern's own gate (rule 9): structure-checkers for architecture, connection-checkers for engineering, and the test suite for behavior. Each rule declares its gate. Rules compose into two pipelines using the same bricks: **build** (assemble) and **audit** (verify).
 - **Features** (step 6) are the mechanism that describes WHAT is built. Every feature is a
   **folder** with TWO documents (`README.md` = requirement, `vertical.md` = the persistence →
   backend → frontend trace), all using the SAME set of functionalities (see `04-features.md`).
@@ -110,7 +110,8 @@ does not act as a rule-auditor: it ASSEMBLES, the rules AUDIT what was assembled
 ## 4. Documentation Is Living
 
 - A design change is documented before touching DB/code (document-first). — MUST
-- Code, docs, comments in English; Spanish only in conversation / `//es:` JSDoc. — MUST
+- Everything in English: code, comments, and docs; bilingual text only as `en: | es:`
+  where explicitly needed. See the rule [`../04-rules/language.md`](../04-rules/language.md). — MUST
 - Duplicated or contradictory docs are invalid; one source of truth per topic. — MUST
 - Declared reality must match built reality; a mismatch is a model bug, fixed in the docs — unless genuinely exceptional, then via an override.
 
