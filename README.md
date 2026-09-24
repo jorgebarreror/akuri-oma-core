@@ -29,7 +29,37 @@ Override a root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A
 | `oma_discover` | lists every `check*.py`/`build*.py` under a root (the exact paths to run) |
 | `oma_orchestrators` | lists the declared Socratic `orchestrate-*` folders + their `check.py` |
 | `oma_check` | runs a deterministic `check.py` against an artifact → `{kind, pass, exit_code, output}` |
-| `oma_build` | runs a deterministic `build.py` with `--instance/--module-name/--supradomain` pass-through |
+| `oma_build` | runs a deterministic `build.py` with its declared flags → `{kind, pass, exit_code, output}` |
+
+## The invocation contract (declared, never guessed)
+
+Checkers do not share one entry-argument shape, so `oma_check` never infers it: the caller states the
+checker's own arguments in `cli`, and the tool substitutes two placeholders so no machine path is ever
+written by hand.
+
+| Placeholder | Becomes |
+|---|---|
+| `{artifact}` | the resolved artifact path (its presence also means it is NOT appended positionally) |
+| `{root}` | the resolved root base, beside the checker |
+
+```jsonc
+// A1 how-to gate: declares --path
+{"root":"a1","checker":"02-how-to/how-to-write-an-akuri-oma-document/tools/check-frontmatter.py",
+ "artifact":"99-AGREEMENTS/00-AGREEMENTS.md","cli":"--path {artifact}"}
+// -> {"kind":"pass","pass":true,"exit_code":0,"output":"PASS: FRONTMATTER present and complete."}
+
+// check-syntax needs a second flag that lives beside the checker
+{"root":"a1","checker":"05-pseudocode/tools/check-syntax.py",
+ "artifact":"05-pseudocode/pseudocode-language.md",
+ "cli":"--path {artifact} --vocab {root}/05-pseudocode/vocab.base.yaml"}
+// -> {"kind":"pass","pass":true,"exit_code":0,"output":"PASS: all pseudocode lines follow the akuri-oma GRAMMAR."}
+
+// An empty cli keeps the positional contract for check.py scripts reading sys.argv[1]
+```
+
+Every call returns the exact `args`/`cli` array it executed, so a verdict is always traceable to the
+command that produced it — a FAIL from the artifact and a failure of the invocation can no longer look
+alike.
 
 ## Run / install
 

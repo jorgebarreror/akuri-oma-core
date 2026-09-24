@@ -1,6 +1,6 @@
 [project]
 name = "akuri-oma-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Akuri-OMA MCP server — exposes the real deterministic OMA machinery (check.py/build.py) as portable stdio MCP tools"
 readme = "README.md"
 requires-python = ">=3.11"

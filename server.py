@@ -19,6 +19,7 @@ authoritative PASS/FAIL. Nothing is reimplemented — the harness just executes 
 from __future__ import annotations
 
 import os
+import shlex
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -58,21 +59,25 @@ class Roots:
     a3_invesnetwork: Path
     a3_akurimarket: Path
 
+    def base(self, root: str) -> Path:
+        """The declared base directory for a root name. Fails loud on an unknown root."""
+        bases = {
+            "a1": self.a1,
+            "a2": self.a2,
+            "a3-invesnetwork": self.a3_invesnetwork,
+            "a3-akurimarket": self.a3_akurimarket,
+        }
+        if root not in bases:
+            raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
+        return bases[root]
+
     def resolve(self, root: str, rel: str) -> Path:
         """Resolve a path against a named root; absolute paths pass through. Fails loud."""
         p = Path(rel)
         if p.is_absolute():
             base = p
         else:
-            bases = {
-                "a1": self.a1,
-                "a2": self.a2,
-                "a3-invesnetwork": self.a3_invesnetwork,
-                "a3-akurimarket": self.a3_akurimarket,
-            }
-            if root not in bases:
-                raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
-            base = bases[root] / rel
+            base = self.base(root) / rel
         if not base.exists():
             raise FileNotFoundError(f"resolved path does not exist: {base}")
         return base
@@ -91,6 +96,26 @@ _ROOTS = make_roots()
 
 
 # --------------------------------------------------------------------------- runner
+def _split_cli(cli: str) -> list[str]:
+    """Split a declared CLI string into argv items. Explicit, never inferred."""
+    return shlex.split(cli) if cli and cli.strip() else []
+
+
+def _substitute(argv: list[str], root_path: Path, artifact: Path | None) -> list[str]:
+    """Replace the declared placeholders so the caller never has to know machine paths.
+
+    `{root}`  -> the resolved root base (for flags like --vocab that live beside the checker)
+    `{artifact}` -> the resolved artifact, also marking that it must NOT be appended positionally
+    """
+    def one(item: str) -> str:
+        item = item.replace("{root}", str(root_path))
+        if artifact is not None:
+            item = item.replace("{artifact}", str(artifact))
+        return item
+
+    return [one(item) for item in argv]
+
+
 def _run(py_path: Path, *args: str) -> dict:
     """Run a deterministic Python script (check.py/build.py) and return a faithful result."""
     if not py_path.exists():
@@ -214,13 +239,32 @@ def _oma_check(
             "Absolute, or relative to root."
         ),
     ],
+    cli: Annotated[
+        str,
+        Field(
+            description="The checker's OWN entry arguments, stated explicitly, as one string. "
+            "Two placeholders are substituted for you: {artifact} = the resolved artifact, and "
+            "{root} = the resolved root base. Examples: '--path {artifact}' for the A1 how-to "
+            "gates; '--path {artifact} --vocab {root}/05-pseudocode/vocab.base.yaml' for "
+            "check-syntax.py. Leave empty only when the checker reads the artifact positionally "
+            "(sys.argv[1])."
+        ),
+    ] = "",
 ) -> dict:
     """Run an Akuri-OMA deterministic checker (check.py) against an artifact. The model proposes
-    checker+artifact; this tool guarantees by running the real script. Returns {kind, pass,
-    exit_code, output}."""
+    checker+artifact; this tool guarantees by running the real script. The invocation is declared,
+    never guessed: `cli` carries the checker's own flags and `{artifact}` marks where the resolved
+    artifact goes (appended positionally when `cli` is empty). Returns {kind, pass, exit_code,
+    output} plus the exact argv used."""
     ch = _ROOTS.resolve(root, checker)
     art = _ROOTS.resolve(root, artifact)
-    return {"message": _run(ch, str(art)), "checker": str(ch), "artifact": str(art)}
+    base = _ROOTS.base(root)
+    flags = _split_cli(cli)
+    if any("{artifact}" in flag for flag in flags):
+        argv = _substitute(flags, base, art)
+    else:
+        argv = [*_substitute(flags, base, None), str(art)]
+    return {"message": _run(ch, *argv), "checker": str(ch), "artifact": str(art), "cli": argv}
 
 
 def _oma_build(
@@ -238,18 +282,20 @@ def _oma_build(
             "relative to root. Use oma_discover (kind='build') to list builders."
         ),
     ],
-    *cli: Annotated[
+    cli: Annotated[
         str,
         Field(
-            description="CLI flags to pass through to build.py, e.g. --instance invesback "
-            "--module-name x --supradomain core-services"
+            description="The builder's OWN flags as one string, e.g. '--instance invesback "
+            "--module-name x --supradomain core-services'. Split into argv server-side. Leave "
+            "empty when the builder takes no arguments or reads them positionally."
         ),
-    ],
+    ] = "",
 ) -> dict:
-    """Run an Akuri-OMA deterministic builder (build.py) — an idempotent constructor. Pass through
-    --instance/--module-name/--supradomain and any other flags the builder declares."""
+    """Run an Akuri-OMA deterministic builder (build.py) — an idempotent constructor. The flags are
+    passed through exactly as declared; nothing is inferred from the artifact."""
     b = _ROOTS.resolve(root, builder)
-    return {"message": _run(b, *cli), "builder": str(b), "cli": list(cli)}
+    argv = _substitute(_split_cli(cli), _ROOTS.base(root), None)
+    return {"message": _run(b, *argv), "builder": str(b), "cli": argv}
 
 
 # --------------------------------------------------------------------------- registers
@@ -284,17 +330,18 @@ server.add_tool(
     name="oma_check",
     description=(
         "Run an Akuri-OMA deterministic checker (check.py) against an artifact. The model "
-        "proposes checker + artifact; this tool guarantees by running the real script. Returns "
-        "the authoritative {kind, pass, exit_code, output}."
+        "proposes checker + artifact + the checker's own entry arguments (cli); this tool "
+        "guarantees by running the real script. Returns the authoritative {kind, pass, "
+        "exit_code, output} plus the exact argv used."
     ),
 )
 server.add_tool(
     _oma_build,
     name="oma_build",
     description=(
-        "Run an Akuri-OMA deterministic builder (build.py), an idempotent constructor. Pass "
-        "through CLI flags like --instance, --module-name, --supradomain. Returns the builder's "
-        "exit, pass, output."
+        "Run an Akuri-OMA deterministic builder (build.py), an idempotent constructor. State the "
+        "builder's own flags in cli (--instance, --module-name, --supradomain, ...). Returns the "
+        "builder's exit, pass, output and the exact argv used."
     ),
 )
 
