@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akuri.dev/schemas/ir.schema.json",
+  "title": "akuri pseudocode IR",
+  "type": "object",
+  "required": ["schemaVersion", "body"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "source": { "type": "string" },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "label"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["chapter", "section"] },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "body": { "type": "array", "items": { "$ref": "#/$defs/statement" } }
+  },
+  "$defs": {
+    "statement": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["write", "invoke", "read", "if", "loop", "stop", "continue", "end"] },
+        "type": { "type": "string" },
+        "content": { "type": "array", "items": { "type": "string" } },
+        "target": { "type": "string" },
+        "tool": { "type": "string" },
+        "args": { "type": "object", "additionalProperties": { "type": "string" } },
+        "condition": { "type": "string" },
+        "then": { "type": "array", "items": { "$ref": "#/$defs/statement" } },
+        "else": { "type": "array", "items": { "$ref": "#/$defs/statement" } },
+        "over": { "type": "string" },
+        "body": { "type": "array", "items": { "$ref": "#/$defs/statement" } },
+        "verdict": { "type": "string", "enum": ["PASS", "FAIL"] }
+      }
+    }
+  }
+}
