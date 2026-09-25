@@ -1,0 +1,8 @@
+# akuri-oma pseudocode vocabulary — standalone convenience copy.
+# Normative source of truth: akuri-oma-system/05-pseudocode/vocab.base.yaml
+schemaVersion: 1
+barrel: pseudocode-language
+verbs: WRITE INVOKE READ IF ELSE LOOP STOP CONTINUE
+types: INFO RULE AGREEMENT DEF EXAMPLE
+markers: CHAPTER SECTION
+flow: END
