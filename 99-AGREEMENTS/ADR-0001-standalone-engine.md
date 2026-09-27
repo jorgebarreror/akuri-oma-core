@@ -7,7 +7,7 @@
 ## Context
 
 The pseudocode language is normative in A1 (`akuri-oma-system/05-pseudocode`).
-The mechanisms that use it live in A2 (`akuri-projects`), and the applications
+The mechanisms that use it live in A2 (`akuri-oma-specifications`), and the applications
 are A3. Until now each mechanism carried its own ad-hoc runners, and the only
 generic executor was a dispatcher that ran a single check/build script.
 

@@ -15,7 +15,7 @@ summary: Standalone deterministic engine that parses, validates and executes the
 
 `akuri-pseudocode` is the **runtime** of the akuri-oma pseudocode language. It is
 independent of any application: it can be used by `akuri-oma-system` (A1),
-`akuri-projects` (A2), a real codebase (A3), the `akuri-design` fork, or any
+`akuri-oma-specifications` (A2), a real codebase (A3), the `akuri-design` fork, or any
 external project that needs deterministic, reproducible pipelines.
 
 It does three things, and only three:
