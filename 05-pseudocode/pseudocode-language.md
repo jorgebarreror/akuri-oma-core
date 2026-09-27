@@ -82,10 +82,17 @@ There is no need for a second word: INFO absorbs what other systems call
 
 ### SECTION 02-FIX-EACH-WORD
 
-WRITE RULE: WRITE — produce a line of content of a given TYPE.
+WRITE RULE: WRITE — produce a line of content of a given TYPE, or write a file.
   ARGUMENT| --as=<TYPE>
+  ARGUMENT| --target=<path> (writes the content block to that path)
+  ARGUMENT| --template=<path> (renders an external template file into the target)
   RANGE|     INFO | RULE | AGREEMENT | DEF | EXAMPLE
-  OUTPUT|    one recorded line.
+  OUTPUT|    one recorded line, or one written file.
+
+WRITE RULE: the content block of a `WRITE --target` interpolates `${name}` at
+execution time, both in the inline body and in its optional `--template` file.
+Undefined variables fail the step. Inline and external templates are both valid;
+no new vocabulary word is added.
 
 WRITE RULE: INFO — informational content that enriches context. The system
 does nothing else with it. It never obliges.
@@ -103,10 +110,15 @@ WRITE RULE: DEF — definiton of a vocabulary word or term.
 WRITE RULE: EXAMPLE — a concrete case of adoption inside a real application.
   ARGUMENT| --as=EXAMPLE
 
-WRITE RULE: INVOKE — call a deterministic TOOL through the BARREL, pass
-ARGUMENTS, wait for its RESULT before continuing.
+WRITE RULE: INVOKE — call a deterministic TOOL through the BARREL, or apply a
+RULE through its GATE, pass ARGUMENTS, wait for the RESULT before continuing.
   ARGUMENT| --tool=<TOOL_ID>
+  ARGUMENT| --rule=<RULE_ID> (applies a RULE by invoking its GATE via the BARREL)
   ARGUMENT| --<arg>=<value> (passed to the tool)
+
+WRITE RULE: an INVOKE targets exactly one of `--tool=<TOOL_ID>` or
+`--rule=<RULE_ID>`. A RULE resolves to its declared GATE tool (e.g.
+`--action=create|audit|fix`); a rule with no GATE fails the step.
 
 WRITE RULE: READ — select and read a SECTION or the FRONTMATTER (SUMMARY).
   ARGUMENT| --target=<path or SECTION id>
@@ -148,8 +160,8 @@ WRITE RULE: the complete official list, with FORM and MEANING:
 
 | FAMILY | WORD | FORM | MEANING |
 |---|---|---|---|
-| A-VERB | WRITE | WRITE <TYPE>: <content> | produce a line of content of a given TYPE |
-| A-VERB | INVOKE | INVOKE --tool=<TOOL_ID> --<arg>=<value> | call a TOOL through the BARREL and wait for its RESULT |
+| A-VERB | WRITE | WRITE <TYPE>: <content> \| WRITE --target=<path> [--template=<path>] | produce a line of content of a given TYPE, or write a file |
+| A-VERB | INVOKE | INVOKE --tool=<TOOL_ID> \| --rule=<RULE_ID> --<arg>=<value> | call a TOOL, or apply a RULE through its GATE, via the BARREL and wait for its RESULT |
 | A-VERB | READ | READ --target=<path or SECTION id> | select and read a SECTION or the FRONTMATTER SUMMARY |
 | A-VERB | IF | IF <condition> THEN <action> | open a conditional branch |
 | A-VERB | ELSE | ELSE <action> | the alternative branch of an IF |
