@@ -1,0 +1,12 @@
+---
+schemaVersion: 1
+barrel: angular
+tools:
+  component-filename-kebab-case:
+    path: rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py
+    runtime: python3
+rules:
+  component-filename-kebab-case:
+    gate: component-filename-kebab-case
+    actions: [create, audit, fix]
+---
