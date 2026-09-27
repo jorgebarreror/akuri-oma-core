@@ -1,102 +1,166 @@
+---
+file: 01-metamodel.md
+doc-type: METAMODEL
+level: L1
+area: A1
+position: 1
+title: AKURI_OMA_METAMODEL
+summary: The five levels of authority (L1..L5) and the three operational areas
+  (A1..A3) — the two orthogonal axes — plus the core concepts and the five
+  no-competition rules A-E.
+---
+
 # Metamodel — Levels of Authority and Core Concepts
 
-> File: 01-principles/01-metamodel.md
-> Position: the second document. Fixes the five levels and the concepts that belong to each.
+## CHAPTER 1: PURPOSE & USE MODES
 
-## 1. The Five Levels of Authority (L1..L5)
+### SECTION 01-PURPOSE
 
-Every rule, document, and decision belongs to exactly one level — its decision scope. Levels never compete; a lower level **refines**, never contradicts, a higher one. A contradiction between levels is a **model bug**. Precedence: L1 > L2 > L3 > L4 > L5.
+WRITE INFO: This document fixes the five levels of authority and the concepts that
+belong to each. It refines the heart (`00-akuri-oma-system.md`) and is refined only
+by lower levels, never contradicted.
 
-> Levels (L1..L5) are the **conceptual axis**: the *decision scope* of a rule. They are
-> distinct from the **operational areas** (A1..A3), the *physical arena* where the system
-> operates — see §5. Never conflate the two axes.
+### SECTION 02-USE-MODES
 
-| Level | Name | Owns | Does NOT touch |
-|-------|------|------|----------------|
-| L1 | Principles | universal, tech-neutral rules; the lexicon | any project / technology / instance decision |
-| L2 | Project | what THIS project builds; manifest; rules by layer | concrete technology / instance specifics |
-| L3 | Tech-stack | how to write with a technology; version; canonical inventory | a concrete instance's specifics |
-| L4 | Instance | how ONE declared instance does things | universal / transverse concerns |
-| L5 | Internal environment | one inner folder of an instance | everything outside that folder |
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
-## 2. The Rules (each MUST)
+WRITE INFO: Read in USE_MODE=INFORM to place any rule, document, or decision at its
+exact level and area. Applied in USE_MODE=AUDIT to detect a level or area violation.
 
-- Strict by default; a genuine exception needs a first-class **override** within a declared scope.
-- A rule that is not `MUST` is not a rule. Mark every rule `MUST / MUST NOT / MAY / ONLY-FOR`.
-- The more specific rule prevails within its declared scope; it never rescinds a more general rule globally (that is an override).
-- Every rule lives at exactly the level it governs — never hoisted up or buried down, so a rule is obeyed by level.
-- **Every rule declares its gate** (rule 9): architecture (structure-checker), engineering (connection-checker), test (behavior-gate), or a combination. The gate is the deterministic guarantee of that rule.
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
-## 3. The Five No-Competition Rules (A–E)
+### SECTION 01-TECHNOLOGIES
 
-- **A** Unique owner — every topic has exactly one owning level.
-- **B** No vertical contradiction — lower specializes, never contradicts higher.
-- **C** No down-delegation — higher does NOT touch topics better handled at lower.
-- **D** No leakage from above — level N writes level-N decisions, not how they are implemented.
-- **E** Traceability — each rule declares its level.
+WRITE INFO: TECH-NEUTRAL (L1). No technology is owned at this level.
 
-## 4. The Core Concepts (each at its level)
+### SECTION 02-ARCHITECTURE-PATTERNS
 
-| Concept | Definition | Level |
-|---------|-----------|-------|
-| feature | WHAT the system must do; realized by workflows, decomposed into functionalities | L2 |
-| functionality | totally vertical unit of a feature: persistence → backend → frontend → back | L2 |
-| architecture | WHERE + HOW: placement per layer + structure | L2 |
-| engineering | does-it-work: concrete logic and wiring that connects placed elements; the connections gate | L2 |
-| test | deterministic behavior-gate: the suite that verifies the system produces predictable results for given inputs | L2 |
-| build | ordered ladder of rule-bricks that ASSEMBLE a feature | L2 |
-| audit | ordered ladder of deterministic rules that VERIFY a feature | L2 |
-| workflow | the state of data and every transformation of it over time (a dimension, not a layer) | L2 |
-| rule | normative statement (prose or tool-reference) at exactly one level | level-specific |
-| how-to | atomic, predictable procedure that constructs ONE artifact (proposer + deterministic checkpoint) | level-specific |
-| orchestrator | verifies preconditions, invokes how-tos in canonical order, assembles the composite action, bundles governing rules per step; a ROLE in L4, not a level | L4 |
-| override | first-class artifact that directs a strict rule within a declared scope | any level |
-| stack | declared engineering elements (element-ids) + their technologies/versions | L3 |
-| instance | one concrete deployment of a technology in a project | L4 |
+WRITE INFO: ARCH_PATTERN=TWO_AXES (authority levels L1..L5 + operational areas A1..A3).
 
-## 5. The Three Operational Areas (A1..A3) — the physical axis
+### SECTION 03-DESIGN-PATTERNS
 
-While levels L1..L5 fix the **decision scope** of every rule, the operational areas fix the
-**physical arena** where the system operates — a second, orthogonal axis. Everything in the
-system lives in exactly one arena. Keeping the arenas distinct is what keeps the work focused:
+WRITE INFO: DESIGN_PATTERN=STRICT_BY_DEFAULT; DESIGN_PATTERN=NO_COMPETITION.
 
-| Area | Name | Office | May Contain | Example (real) |
-|------|------|--------|-------------|----------------|
-| **A1** | Methodology | governs | the immutable L1 principles + support (how-tos, definitions) | `akuri-oma-system/` |
-| **A2** | Specification | declares | the planning artifacts per project (manifest, tech-stack, instance-pool, deployment, rules, features) | `akuri-projects/invesnetwork/` |
-| **A3** | Execution | builds / is-the-truth | the real code, its L5 internal rules, and the built reality | `invesnetwork-monorepo/` |
+### SECTION 04-VISUAL-DESIGN-PATTERNS
 
-- **A1 Methodology** = the system itself: how we do things. It holds the principles and the
-  support corpus. It **governs**; it never declares a concrete project or builds code.
-- **A2 Specification** = one area **per project**: the declared model of what that project is.
-  It **declares** (manifest, tech-stack, instance-pool, deployment, rules, features); it never
-  builds code and never invents methodology.
-- **A3 Execution** = one area **per real codebase**: the built reality. It **builds and is the
-  source of truth** for what actually exists. It hosts the instance's L5 rules and the code;
-  it never re-declares planning (that belongs to A2).
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
-**The focus rule (the point of the axis).** Every artifact belongs to exactly one arena and is
-authored/verified there:
+## CHAPTER 3: STEPS
 
-- A1 ends at the methodology — it does not decide a project's concrete facts (A2's office) nor
-  write the code (A3's office).
-- A2 declares, it does not build. If a declared artifact starts describing concrete code files,
-  it is leaking into A3.
-- A3 is the real code; it does not re-declare the planning that A2 owns.
+### SECTION 01-THE-FIVE-LEVELS
 
-**Coherence A2 ↔ A3.** The concise expression of "declared = built" (rule 9 and methodology §4) is
-an **Arena-2 ↔ Arena-3 coherence**: A2's declarations MUST match A3's reality — versions, instance
-locations, module organization. The real application (A3) is the source of truth; a stale A2
-declaration is corrected to match it, never "adjusted" by bending A3. A persistent mismatch is a
-model bug (fixed in A2) or, only if genuinely exceptional, a scoped override.
+WRITE RULE: every rule, document, and decision belongs to exactly one level — its
+decision scope. Levels never compete; a lower level refines, never contradicts, a
+higher one. A contradiction between levels is a model bug. Precedence: L1 > L2 > L3 > L4 > L5. — MUST
 
-> The three arenas are NOT three "L2/L3/L4" — they are the physical homes of those levels. A1
-> hosts L1 (and the tech-neutral support); A2 hosts the L2..L4 planning artifacts of a specific
-> project; A3 hosts L5 and the code. The arena is the folder boundary; the level is the authority
-> of what lives inside it. Both axes always apply: every artifact belongs to one arena AND carries
-> exactly one level.
+WRITE INFO: levels (L1..L5) are the conceptual axis (the decision scope of a rule).
+They are distinct from the operational areas (A1..A3), the physical arena — see
+SECTION 05. Never conflate the two axes.
 
-## References
+WRITE INFO: the five levels are:
+  | Level | Name | Owns | Does NOT touch |
+  |-------|------|------|----------------|
+  | L1 | Principles | universal, tech-neutral rules; the lexicon | any project / technology / instance decision |
+  | L2 | Project | what THIS project builds; manifest; rules by layer | concrete technology / instance specifics |
+  | L3 | Tech-stack | how to write with a technology; version; canonical inventory | a concrete instance's specifics |
+  | L4 | Instance | how ONE declared instance does things | universal / transverse concerns |
+  | L5 | Internal environment | one inner folder of an instance | everything outside that folder |
 
-- Heart: `00-akuri-oma-system.md` · Rules authoring: `03-rules.md` · Methodology: `02-methodology.md`
-- Glossary: `../03-definitions/level-of-authority.md`, `../03-definitions/strict-by-default.md`, `../03-definitions/override.md`
+### SECTION 02-THE-RULES
+
+WRITE RULE: strict by default; a genuine exception needs a first-class override within a declared scope. — MUST
+
+WRITE RULE: a rule that is not MUST is not a rule; mark every rule MUST / MUST NOT / MAY / ONLY-FOR. — MUST
+
+WRITE RULE: the more specific rule prevails within its declared scope; it never rescinds a more general rule globally (that is an override). — MUST
+
+WRITE RULE: every rule lives at exactly the level it governs — never hoisted up or buried down, so a rule is obeyed by level. — MUST
+
+WRITE RULE: every rule declares its gate (rule 9): architecture (structure-checker), engineering (connection-checker), test (behavior-gate), or a combination; the gate is the deterministic guarantee of that rule. — MUST
+
+### SECTION 03-THE-NO-COMPETITION-RULES
+
+WRITE RULE: A — Unique owner — every topic has exactly one owning level. — MUST
+
+WRITE RULE: B — No vertical contradiction — lower specializes, never contradicts higher. — MUST
+
+WRITE RULE: C — No down-delegation — higher does NOT touch topics better handled at lower. — MUST
+
+WRITE RULE: D — No leakage from above — level N writes level-N decisions, not how they are implemented. — MUST
+
+WRITE RULE: E — Traceability — each rule declares its level. — MUST
+
+### SECTION 04-THE-CORE-CONCEPTS
+
+WRITE INFO: each concept lives at a level:
+  | Concept | Definition | Level |
+  |---------|-----------|-------|
+  | feature | WHAT the system must do; realized by workflows, decomposed into functionalities | L2 |
+  | functionality | totally vertical unit of a feature: persistence → backend → frontend → back | L2 |
+  | architecture | WHERE + HOW: placement per layer + structure | L2 |
+  | engineering | does-it-work: concrete logic and wiring that connects placed elements; the connections gate | L2 |
+  | test | deterministic behavior-gate: the suite that verifies the system produces predictable results for given inputs | L2 |
+  | build | ordered ladder of rule-bricks that ASSEMBLE a feature | L2 |
+  | audit | ordered ladder of deterministic rules that VERIFY a feature | L2 |
+  | workflow | the state of data and every transformation of it over time (a dimension, not a layer) | L2 |
+  | directive | a conceptual normative statement at one level (A1); no gate; enforced by rules in A2 | level-specific |
+  | rule | an atomic invariant WITH a deterministic gate; lives where it is applied (A2) | level-specific |
+  | ruleset | a named selection of rules: the gates that must be satisfied for an artifact to be valid in a context; NOT a procedure | level-specific |
+  | how-to | atomic, predictable procedure that constructs ONE artifact (proposer + deterministic checkpoint) | level-specific |
+  | orchestrator | verifies preconditions, invokes how-tos in canonical order, assembles the composite action, bundles governing rules per step; a ROLE in L4, not a level | L4 |
+  | override | first-class artifact that directs a strict rule within a declared scope | any level |
+  | stack | declared engineering elements (element-ids) + their technologies/versions | L3 |
+  | instance | one concrete deployment of a technology in a project | L4 |
+
+### SECTION 05-THE-OPERATIONAL-AREAS
+
+WRITE INFO: while levels L1..L5 fix the decision scope of every rule, the operational
+areas fix the physical arena where the system operates — a second, orthogonal axis.
+Everything in the system lives in exactly one arena.
+
+WRITE INFO: the three operational areas are:
+  | Area | Name | Office | May Contain | Example (real) |
+  |------|------|--------|-------------|----------------|
+  | A1 | Methodology | governs | the immutable L1 principles + support (how-tos, definitions) | `akuri-oma-system/` |
+  | A2 | Specification | declares | the planning artifacts per project (manifest, tech-stack, instance-pool, deployment, rules, features) | `akuri-projects/invesnetwork/` |
+  | A3 | Execution | builds / is-the-truth | the real code, its L5 internal rules, and the built reality | `invesnetwork-monorepo/` |
+
+WRITE INFO: A1 Methodology is the system itself: how we do things. It holds the
+principles and the support corpus. It governs; it never declares a concrete project
+or builds code.
+
+WRITE INFO: A2 Specification is one area per project: the declared model of what that
+project is. It declares (manifest, tech-stack, instance-pool, deployment, rules,
+features); it never builds code and never invents methodology.
+
+WRITE INFO: A3 Execution is one area per real codebase: the built reality. It builds
+and is the source of truth for what actually exists. It hosts the instance's L5 rules
+and the code; it never re-declares planning (that belongs to A2).
+
+WRITE RULE: the focus rule — every artifact belongs to exactly one arena and is
+authored/verified there: A1 ends at the methodology; A2 declares, it does not build;
+A3 is the real code and does not re-declare planning. — MUST
+
+WRITE RULE: coherence A2 ↔ A3 — A2's declarations MUST match A3's reality (versions,
+instance locations, module organization). The real application (A3) is the source of
+truth; a stale A2 declaration is corrected to match it, never adjusted by bending A3.
+A persistent mismatch is a model bug (fixed in A2) or, only if genuinely exceptional,
+a scoped override. — MUST
+
+WRITE INFO: the three arenas are NOT three levels — they are the physical homes of
+those levels. A1 hosts L1 (and the tech-neutral support); A2 hosts the L2..L4
+planning artifacts of a specific project; A3 hosts L5 and the code. The arena is the
+folder boundary; the level is the authority of what lives inside it. Both axes always
+apply.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: every rule above is MUST. A lower-vs-higher contradiction, a topic with
+two owning levels, or an artifact that carries two arenas is a model bug.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS when every rule, document and decision sits at one
+level and one arena with no competition; FAIL otherwise, naming the offending rule.
