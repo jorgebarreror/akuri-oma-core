@@ -116,7 +116,9 @@ WRITE INFO: the deterministic gates are:
 
 WRITE INFO: each rule is a `check-<rule>.py` (deterministic gate) in the per-project
 `03-project-specs/` (or the shared gate root); the rule reports in the audit pipeline
-(exit 0 PASS / 1 FAIL).
+(exit 0 PASS / 1 FAIL). The `no-secrets-in-repo` rule is materialized as a RULE with
+its gate at `rules/secrets/no-secrets-in-repo/` and selected by the ruleset
+`rulesets/cybersecurity-baseline.ruleset.md`.
 
 ### SECTION 04-INVESTIGATIONS
 
