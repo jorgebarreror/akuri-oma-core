@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 """Context resolver (A2).
 
-Composes the applicable RULES by reference and emits the pseudocode that applies
-them — the context the engine runs.
+Composes the applicable RULES by reference and emits a SELF-CONTAINED context:
+  - <out>.pseudo       the pseudocode (INVOKE --rule=...) the engine runs
+  - <out>.barrel.yaml  the barrel mapping each rule to its gate (built from each
+                       rule document's declared `gate`)
 
 Sources (union, de-duplicated, no repetition):
   1. methodology rulesets  01-methodologies/**/rulesets/*.ruleset.md  (technology-agnostic)
   2. technology ruleset    02-technologies/<tech>/rulesets/*.ruleset.md
   3. project ruleset       03-projects/<project>/rulesets/*.ruleset.md  (optional, extra rules)
 
-A RULESET only DECLARES which rules apply; this tool resolves the selection and
-expands it into `INVOKE --rule=<RULE_ID>` lines.
-
 Usage:
     python3 tools/resolve-context.py --technology angular --applies-to page \\
-        [--project invesnetwork] [--action audit|create|fix] [--target-var target] [--out ctx.pseudo]
+        [--project invesnetwork] [--action audit|create|fix] --out ctx
 
-Exit: 0 emitted; 1 no matching ruleset; 2 invalid entry condition.
+Exit: 0 emitted; 1 no matching ruleset or unresolved rule; 2 invalid entry condition.
 """
 
 import argparse
@@ -45,14 +44,16 @@ def parse_list(raw):
     raw = raw.strip()
     if raw.startswith("[") and raw.endswith("]"):
         raw = raw[1:-1]
-    return [x.strip() for x in re.split(r"[,\s]+", raw) if x.strip()]
+    return [x.strip().strip('"') for x in re.split(r"[,\s]+", raw) if x.strip()]
 
 
 def gather(pattern, tech, applies):
     rules = []
     for path in sorted(REPO.glob(pattern)):
+        if "node_modules" in path.parts:
+            continue
         f = frontmatter(path.read_text(encoding="utf-8"))
-        if f.get("technology", "") not in ("", tech):
+        if f.get("technology", "") not in ("", "any", tech):
             continue
         if f.get("applies-to", "") != applies:
             continue
@@ -60,14 +61,24 @@ def gather(pattern, tech, applies):
     return rules
 
 
+def find_rule(rule):
+    for p in REPO.glob(f"**/{rule}.md"):
+        if "node_modules" in p.parts:
+            continue
+        f = frontmatter(p.read_text(encoding="utf-8"))
+        if f.get("doc-type") == "RULE":
+            return p, f
+    return None, {}
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Compose the RULESET for a context and emit the applying pseudocode.")
+    ap = argparse.ArgumentParser(description="Compose the RULESET for a context and emit a self-contained context.")
     ap.add_argument("--technology", required=True)
     ap.add_argument("--applies-to", required=True)
     ap.add_argument("--project")
     ap.add_argument("--action", default="audit", choices=["create", "audit", "fix"])
     ap.add_argument("--target-var", default="target")
-    ap.add_argument("--out")
+    ap.add_argument("--out", required=True, help="Base path; writes <out>.pseudo and <out>.barrel.yaml")
     args = ap.parse_args()
 
     rules = []
@@ -87,13 +98,36 @@ def main() -> int:
               + (f" project='{args.project}'" if args.project else ""))
         return 1
 
+    tools, rrules = [], []
+    for r in ordered:
+        path, f = find_rule(r)
+        gate = f.get("gate", "")
+        if not path or not gate:
+            print(f"FAIL: rule not found or has no gate: {r}")
+            return 1
+        gate_abs = (path.parent / gate).resolve()
+        if not gate_abs.exists():
+            print(f"FAIL: gate does not exist for {r}: {gate_abs}")
+            return 1
+        tools.append((r, gate_abs))
+
+    base = Path(args.out)
+    pseudo = base.with_suffix(".pseudo")
+    barrel = base.with_suffix(".barrel.yaml")
+
     lines = [f"INVOKE --rule={r} --action={args.action} --path=${{{args.target_var}}}" for r in ordered]
-    out = "\n".join(lines) + "\n"
-    if args.out:
-        Path(args.out).write_text(out, encoding="utf-8")
-        print(f"PASS: wrote {args.out} ({len(ordered)} rules)")
-    else:
-        sys.stdout.write(out)
+    pseudo.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    b = ["---", "schemaVersion: 1", "barrel: context", "tools:"]
+    for r, gate_abs in tools:
+        b += [f"  {r}:", f"    path: {gate_abs}", "    runtime: python3"]
+    b.append("rules:")
+    for r, _ in tools:
+        b += [f"  {r}:", f"    gate: {r}", "    actions: [create, audit, fix]"]
+    b.append("---")
+    barrel.write_text("\n".join(b) + "\n", encoding="utf-8")
+
+    print(f"PASS: wrote {pseudo.name} + {barrel.name} ({len(ordered)} rules)")
     return 0
 
 
