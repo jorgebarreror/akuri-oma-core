@@ -13,7 +13,7 @@ repo-location: invesnetwork-monorepo/invesnetwork-capacitor/, apps under
 path: invesnetwork-mobile/
 entry-point: each app's capacitor.config.{ts,json}; native platform sources under
 status: production
-ruleset: []
+ruleset: [invesnetwork-angular-page]
 ---
 
 # Instance Pool — invesnetwork-capacitor (frontend, mobile wrapper — REAL)

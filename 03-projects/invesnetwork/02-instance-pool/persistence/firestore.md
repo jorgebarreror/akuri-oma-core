@@ -13,7 +13,7 @@ repo-location: invesnetwork-monorepo/invesnetwork-backend/ (config firebase.json
 path: firestore.indexes.json
 entry-point: invesnetwork-backend/firebase.json (the firestore service block pointing to
 status: declared
-ruleset: []
+ruleset: [invesnetwork-angular-page]
 ---
 
 # Instance Pool — Firestore (persistence, cache/logs/telemetry)

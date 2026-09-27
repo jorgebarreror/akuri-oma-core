@@ -13,7 +13,7 @@ repo-location: lives inside the Capacitor/Angular surfaces (no standalone folder
 path: invesnetwork-platform/projects/invesnetwork-shared/
 entry-point: device APIs localStorage/sessionStorage invoked by the shared services at
 status: declared
-ruleset: []
+ruleset: [invesnetwork-angular-page]
 ---
 
 # Instance Pool — Capacitor Storage (persistence, device-local)

@@ -1,17 +1,6 @@
 #!/usr/bin/env python3
-"""Select, from all the corpus, the RULES and DOCUMENTS that affect an action.
-
-Given an action context (an instance + an artifact kind), it returns the selected set:
-the RULESET (rules that must hold), the CONSTRUCTOR (the how-to that builds it), the
-PATTERNS (implementation/architecture patterns), the module's TOOLS, and the governing
-specs — everything that affects this action, and nothing that does not.
-
-Usage:
-    python3 tools/select-context.py --instance invesnetwork/frontend/invesnetwork-platform \\
-        --target-kind page [--technology angular] [--json]
-
-Exit: 0 selected; 1 unresolved.
-"""
+"""Select, from all the corpus (A2 + technology PACKS), the RULES and DOCUMENTS that
+affect an action: RULESET, CONSTRUCTOR (how-to), PATTERNS, module TOOLS."""
 
 import argparse
 import json
@@ -19,21 +8,17 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _packs import REPO, pack_dir, search_dirs  # noqa: E402
 
 
 def frontmatter(text):
     if not text.startswith("---\n"):
         return {}
     end = text.find("\n---", 4)
-    if end == -1:
-        return {}
-    out = {}
-    for line in text[4:end].splitlines():
-        m = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
-        if m:
-            out[m.group(1)] = m.group(2).strip()
-    return out
+    return {} if end == -1 else {m.group(1): m.group(2).strip()
+                                 for m in (re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", ln)
+                                           for ln in text[4:end].splitlines()) if m}
 
 
 def parse_list(raw):
@@ -52,35 +37,36 @@ def instance_row(instance_id):
     if not path.exists():
         return None
     f = frontmatter(path.read_text(encoding="utf-8"))
-    return {"id": instance_id, "project": project, "layer": layer,
-            "technology": f.get("technology"), "target": f.get("path"),
-            "repo_location": f.get("repo-location"), "file": str(path.relative_to(REPO)),
-            "ruleset": parse_list(f.get("ruleset", ""))}
+    return {"id": instance_id, "project": project, "layer": layer, "technology": f.get("technology"),
+            "target": f.get("path"), "repo_location": f.get("repo-location"),
+            "file": str(path.relative_to(REPO)), "ruleset": parse_list(f.get("ruleset", ""))}
 
 
 def rules_of_ruleset(rid):
-    for p in REPO.glob(f"**/rulesets/{rid}.ruleset.md"):
-        if "node_modules" in p.parts:
-            continue
-        return parse_list(frontmatter(p.read_text(encoding="utf-8")).get("rules", ""))
+    for base in search_dirs():
+        for p in base.glob(f"**/rulesets/{rid}.ruleset.md"):
+            if "node_modules" in p.parts:
+                continue
+            return parse_list(frontmatter(p.read_text(encoding="utf-8")).get("rules", ""))
     return []
 
 
 def rule_doc(rule):
-    for p in REPO.glob(f"**/{rule}.md"):
-        if "node_modules" in p.parts:
-            continue
-        f = frontmatter(p.read_text(encoding="utf-8"))
-        if f.get("doc-type") == "RULE":
-            gate = f.get("gate")
-            return {"id": rule, "doc": str(p.relative_to(REPO)),
-                    "gate": str((p.parent / gate).relative_to(REPO)) if gate else None}
+    for base in search_dirs():
+        for p in base.glob(f"**/{rule}.md"):
+            if "node_modules" in p.parts:
+                continue
+            f = frontmatter(p.read_text(encoding="utf-8"))
+            if f.get("doc-type") == "RULE":
+                gate = f.get("gate")
+                return {"id": rule, "doc": str(p),
+                        "gate": str((p.parent / gate).resolve()) if gate else None}
     return {"id": rule, "doc": None, "gate": None}
 
 
 def find_constructor(technology, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted((REPO / "02-technologies" / technology).glob("*/how-to/barrel.yaml")):
+    for barrel in sorted(pack_dir(technology).glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -88,21 +74,21 @@ def find_constructor(technology, target_kind):
                 for l2 in lines[i + 1:i + 4]:
                     m = re.match(r"\s+doc:\s*(\S+)", l2)
                     if m:
-                        doc = str((barrel.parent / m.group(1)).resolve().relative_to(REPO))
+                        doc = str((barrel.parent / m.group(1)).resolve())
                     m = re.match(r"\s+build:\s*(\S+)", l2)
                     if m:
-                        build = str((barrel.parent / m.group(1)).resolve().relative_to(REPO))
-                return {"howto": doc, "build": build, "module": str(barrel.parent.parent.relative_to(REPO))}
+                        build = str((barrel.parent / m.group(1)).resolve())
+                return {"howto": doc, "build": build, "module": str(barrel.parent.parent)}
     return None
 
 
 def find_patterns(technology):
     out = []
-    for d in sorted((REPO / "02-technologies" / technology).glob("*pattern*")):
+    for d in sorted(pack_dir(technology).glob("*pattern*")):
         if d.is_dir():
             for p in sorted(d.rglob("*.md")):
                 if p.name != "README.md":
-                    out.append(str(p.relative_to(REPO)))
+                    out.append(str(p))
     return out
 
 
@@ -127,24 +113,18 @@ def main() -> int:
                 seen.add(r)
                 rules.append(r)
 
-    selection = {
-        "action": f"create {args.target_kind}",
-        "instance": row,
-        "rules": [rule_doc(r) for r in rules],
-        "constructor": find_constructor(tech, args.target_kind),
-        "patterns": find_patterns(tech),
-    }
-
+    selection = {"action": f"create {args.target_kind}", "instance": row,
+                 "rules": [rule_doc(r) for r in rules],
+                 "constructor": find_constructor(tech, args.target_kind),
+                 "patterns": find_patterns(tech),
+                 "pack": str(pack_dir(tech))}
     if args.json:
         print(json.dumps(selection, indent=2))
     else:
         print(f"action: create {args.target_kind}   instance: {row['id']} ({tech})")
-        print("rules:")
-        for r in selection["rules"]:
-            print(f"  - {r['id']}  ({r['doc']})")
-        c = selection["constructor"]
-        print(f"constructor: {c['howto'] if c else '(none)'}")
-        print(f"patterns: {len(selection['patterns'])}")
+        print("rules:", [r["id"] for r in selection["rules"]])
+        print("constructor:", selection["constructor"]["howto"] if selection["constructor"] else "(none)")
+        print(f"patterns: {len(selection['patterns'])}   pack: {selection['pack']}")
     return 0
 
 

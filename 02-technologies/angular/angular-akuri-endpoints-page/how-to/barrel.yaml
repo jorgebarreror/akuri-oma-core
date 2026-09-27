@@ -1,7 +1,0 @@
----
-barrel: angular-akuri-endpoints-page.how-to
-how-to:
-  docs/how-to-report:
-    doc: docs/how-to-report/how-to-report.md
-    build: docs/how-to-report/tools/build-endpoint-summary.ts
----

@@ -13,7 +13,7 @@ repo-location: invesnetwork-monorepo/invesnetwork-platform/ (standalone Angular 
 path: projects/
 entry-point: invesnetwork-platform/angular.json (workspace config); bootstrap
 status: production
-ruleset: [angular-page]
+ruleset: [angular-page, invesnetwork-angular-page]
 ---
 
 # Instance Pool — invesnetwork-platform (frontend, Angular web — REAL)

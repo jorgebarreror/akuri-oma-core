@@ -1,1 +1,0 @@
-export { UxUniversalIntegrator } from './ux-universal.integrator';

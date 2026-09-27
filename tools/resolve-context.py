@@ -1,24 +1,10 @@
 #!/usr/bin/env python3
-"""Context resolver (A2).
+"""Context resolver (A2). Composes rules by reference (via technology PACKS) and emits a
+self-contained context: <out>.pseudo + <out>.barrel.yaml.
 
-Composes the applicable RULES by reference and emits a SELF-CONTAINED context:
-  - <out>.pseudo       the pseudocode (INVOKE --rule=...) the engine runs
-  - <out>.barrel.yaml  the barrel mapping each rule to its gate (from each rule doc)
-
-Two ways to select the rules:
-
-1. By CONTEXT (technology + applies-to + optional project):
-   methodology rulesets + technology ruleset + project ruleset (union, de-duplicated).
-
-2. By INSTANCE (an A2 instance-pool doc id `<project>/<layer>/<stem>`):
-   the union of the rules of the RULESETs that the instance DECLARES in its `ruleset`
-   field — i.e., the rules that govern that concrete A3 implementation.
-
-Usage:
-    python3 tools/resolve-context.py --technology angular --applies-to page [--project p] --out ctx
-    python3 tools/resolve-context.py --instance invesnetwork/frontend/invesnetwork-platform --out ctx
-
-Exit: 0 emitted; 1 no ruleset / unresolved; 2 invalid entry condition.
+Selection:
+  --technology/--applies-to/--project : methodology + technology pack + project rulesets
+  --instance <project>/<layer>/<stem>  : the rules the instance declares in its `ruleset`
 """
 
 import argparse
@@ -26,21 +12,17 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _packs import REPO, pack_dir, search_dirs  # noqa: E402
 
 
 def frontmatter(text):
     if not text.startswith("---\n"):
         return {}
     end = text.find("\n---", 4)
-    if end == -1:
-        return {}
-    out = {}
-    for line in text[4:end].splitlines():
-        m = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
-        if m:
-            out[m.group(1)] = m.group(2).strip()
-    return out
+    return {} if end == -1 else {m.group(1): m.group(2).strip()
+                                 for m in (re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", ln)
+                                           for ln in text[4:end].splitlines()) if m}
 
 
 def parse_list(raw):
@@ -50,11 +32,11 @@ def parse_list(raw):
     return [x.strip().strip('"') for x in re.split(r"[,\s]+", raw) if x.strip()]
 
 
-def gather(pattern, tech, applies):
+def gather_rulesets(dirpath, tech, applies):
     rules = []
-    for path in sorted(REPO.glob(pattern)):
-        if "node_modules" in path.parts:
-            continue
+    if not dirpath.is_dir():
+        return rules
+    for path in sorted(dirpath.glob("*.ruleset.md")):
         f = frontmatter(path.read_text(encoding="utf-8"))
         if f.get("technology", "") not in ("", "any", tech):
             continue
@@ -65,23 +47,20 @@ def gather(pattern, tech, applies):
 
 
 def rules_of_ruleset(rid):
-    for p in REPO.glob(f"**/rulesets/{rid}.ruleset.md"):
-        if "node_modules" in p.parts:
-            continue
-        return parse_list(frontmatter(p.read_text(encoding="utf-8")).get("rules", ""))
+    for base in search_dirs():
+        for p in base.glob(f"**/rulesets/{rid}.ruleset.md"):
+            if "node_modules" in p.parts:
+                continue
+            return parse_list(frontmatter(p.read_text(encoding="utf-8")).get("rules", ""))
     return []
 
 
 def instance_rules(instance_id):
     parts = instance_id.split("/")
     if len(parts) != 3:
-        return None  # need <project>/<layer>/<stem>
+        return None
     project, layer, stem = parts
     path = REPO / "03-projects" / project / "02-instance-pool" / layer / f"{stem}.md"
-    if not path.exists():
-        # accept an explicit doc path too
-        alt = REPO / instance_id if not instance_id.endswith(".md") else REPO / instance_id
-        path = alt if alt.exists() else path
     if not path.exists():
         return None
     rulesets = parse_list(frontmatter(path.read_text(encoding="utf-8")).get("ruleset", ""))
@@ -92,16 +71,17 @@ def instance_rules(instance_id):
 
 
 def find_rule(rule):
-    for p in REPO.glob(f"**/{rule}.md"):
-        if "node_modules" in p.parts:
-            continue
-        f = frontmatter(p.read_text(encoding="utf-8"))
-        if f.get("doc-type") == "RULE":
-            return p, f
+    for base in search_dirs():
+        for p in base.glob(f"**/{rule}.md"):
+            if "node_modules" in p.parts:
+                continue
+            f = frontmatter(p.read_text(encoding="utf-8"))
+            if f.get("doc-type") == "RULE":
+                return p, f
     return None, {}
 
 
-def emit(rules, out, action, target_var):
+def emit(rules, out, action):
     seen, ordered = set(), []
     for r in rules:
         if r not in seen:
@@ -121,33 +101,29 @@ def emit(rules, out, action, target_var):
             print(f"FAIL: gate does not exist for {r}: {gate_abs}")
             return False
         tools.append((r, gate_abs))
-
     base = Path(out)
-    pseudo = base.with_suffix(".pseudo")
-    barrel = base.with_suffix(".barrel.yaml")
-    pseudo.write_text("\n".join(
-        f"INVOKE --rule={r} --action={action} --path=${{{target_var}}}" for r in ordered) + "\n",
+    base.with_suffix(".pseudo").write_text(
+        "\n".join(f"INVOKE --rule={r} --action={action} --path=${{target}}" for r in ordered) + "\n",
         encoding="utf-8")
     b = ["---", "schemaVersion: 1", "barrel: context", "tools:"]
-    for r, gate_abs in tools:
-        b += [f"  {r}:", f"    path: {gate_abs}", "    runtime: python3"]
+    for r, gate in tools:
+        b += [f"  {r}:", f"    path: {gate}", "    runtime: python3"]
     b.append("rules:")
     for r, _ in tools:
         b += [f"  {r}:", f"    gate: {r}", "    actions: [create, audit, fix]"]
     b.append("---")
-    barrel.write_text("\n".join(b) + "\n", encoding="utf-8")
-    print(f"PASS: wrote {pseudo.name} + {barrel.name} ({len(ordered)} rules)")
+    base.with_suffix(".barrel.yaml").write_text("\n".join(b) + "\n", encoding="utf-8")
+    print(f"PASS: wrote {base.with_suffix('.pseudo').name} ({len(ordered)} rules)")
     return True
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Compose the RULESET for a context/instance and emit a self-contained context.")
+    ap = argparse.ArgumentParser()
     ap.add_argument("--technology")
     ap.add_argument("--applies-to")
     ap.add_argument("--project")
-    ap.add_argument("--instance", help="An instance id <project>/<layer>/<stem> (or a doc path).")
+    ap.add_argument("--instance")
     ap.add_argument("--action", default="audit", choices=["create", "audit", "fix"])
-    ap.add_argument("--target-var", default="target")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -157,16 +133,16 @@ def main() -> int:
             print(f"FAIL: instance not found: {args.instance}")
             return 1
     elif args.technology and args.applies_to:
+        tech = args.technology
         rules = []
-        rules += gather("01-methodologies/**/rulesets/*.ruleset.md", args.technology, args.applies_to)
-        rules += gather(f"02-technologies/{args.technology}/rulesets/*.ruleset.md", args.technology, args.applies_to)
+        rules += gather_rulesets(REPO / "01-methodologies", tech, args.applies_to)
+        rules += gather_rulesets(pack_dir(tech) / "rulesets", tech, args.applies_to)
         if args.project:
-            rules += gather(f"03-projects/{args.project}/rulesets/*.ruleset.md", args.technology, args.applies_to)
+            rules += gather_rulesets(REPO / "03-projects" / args.project / "rulesets", tech, args.applies_to)
     else:
         print("FAIL: provide --instance, or --technology + --applies-to")
         return 2
-
-    return 0 if emit(rules, args.out, args.action, args.target_var) else 1
+    return 0 if emit(rules, args.out, args.action) else 1
 
 
 if __name__ == "__main__":

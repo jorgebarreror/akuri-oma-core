@@ -1,1 +1,0 @@
-export { IconsUniversalIntegrator } from './icons-universal.integrator';

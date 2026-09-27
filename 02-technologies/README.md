@@ -27,7 +27,13 @@ WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
 ### SECTION 01-TECHNOLOGIES
 
-WRITE INFO: one folder per technology (e.g. `angular/`, `nestjs/`, `git/`).
+WRITE INFO: each technology is a **PACK** — a self-contained artifact
+(`akuri-oma-angular`, `akuri-oma-nest`, `akuri-oma-dataconnect`, …) holding the
+technology's rules, rulesets, constructors (how-to), patterns and design system, with
+their deterministic gates. This section DECLARES which pack + version a technology
+uses (`<tech>/pack.yaml`), it does not contain the rules.
+
+WRITE INFO: the packs are located via their declared `path` (see `<tech>/pack.yaml`).
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 

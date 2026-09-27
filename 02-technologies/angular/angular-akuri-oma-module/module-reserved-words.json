@@ -1,6 +1,0 @@
-{
-  "_comment": "Reserved module names — grows append-only as modules are CREATED (build-module adds the name, idempotent). check-module-authorized FAILs a name already on this list. NOTE: the uniqueness rule (existing folders/routes) already covers structural names like main/sandbox/shared — this catalog only records the history of created modules so a deleted module's name stays reserved. Keep alphabetized.",
-  "modules": [
-    "vehicle"
-  ]
-}

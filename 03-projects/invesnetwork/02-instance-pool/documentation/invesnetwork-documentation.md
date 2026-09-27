@@ -13,7 +13,7 @@ repo-location: invesnetwork-monorepo/invesnetwork-documentation/.
 path: invesnetwork-documentation/astro.config.mjs
 entry-point: invesnetwork-documentation/astro.config.mjs (Astro config); content under
 status: production
-ruleset: []
+ruleset: [invesnetwork-angular-page]
 ---
 
 # Instance Pool — invesnetwork-documentation (documentation — REAL)

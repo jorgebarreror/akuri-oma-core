@@ -13,7 +13,7 @@ repo-location: akuri-market-backend/ in akuri-market-monorepo/.
 path: akuri-market-backend/
 entry-point: akuri-market-backend/src/main.ts.
 status: declared
-ruleset: [nestjs-module]
+ruleset: []
 ---
 
 # Instance Pool — NestJS backend (integrated)

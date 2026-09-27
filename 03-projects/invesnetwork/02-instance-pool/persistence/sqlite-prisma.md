@@ -13,7 +13,7 @@ repo-location: invesnetwork-monorepo/invesback/prisma/ (schema.prisma, migration
 path: dev.db
 entry-point: invesback/prisma/schema.prisma (datasource provider = "sqlite",
 status: declared
-ruleset: []
+ruleset: [invesnetwork-angular-page]
 ---
 
 # Instance Pool — SQLite + Prisma (persistence, invesback sandbox)

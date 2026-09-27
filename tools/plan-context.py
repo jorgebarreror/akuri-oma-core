@@ -23,7 +23,8 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _packs import REPO, pack_dir, search_dirs  # noqa: E402
 
 QUESTIONS = {
     "where": "¿Dónde va? (proyecto/instancia, p. ej. invesnetwork/frontend/invesnetwork-platform)",
@@ -87,7 +88,8 @@ def instance_row(instance_id):
 
 
 def rules_of_ruleset(rid):
-    for p in REPO.glob(f"**/rulesets/{rid}.ruleset.md"):
+    for base in search_dirs():
+      for p in base.glob(f"**/rulesets/{rid}.ruleset.md"):
         if "node_modules" in p.parts:
             continue
         return parse_list(frontmatter(p.read_text(encoding="utf-8")).get("rules", ""))
@@ -96,7 +98,7 @@ def rules_of_ruleset(rid):
 
 def find_constructor(technology, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted((REPO / "02-technologies" / technology).glob("*/how-to/barrel.yaml")):
+    for barrel in sorted(pack_dir(technology).glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -114,7 +116,7 @@ def find_constructor(technology, target_kind):
 
 def find_patterns(technology):
     out = []
-    for d in sorted((REPO / "02-technologies" / technology).glob("*pattern*")):
+    for d in sorted(pack_dir(technology).glob("*pattern*")):
         if d.is_dir():
             for p in sorted(d.rglob("*.md")):
                 if p.name != "README.md":

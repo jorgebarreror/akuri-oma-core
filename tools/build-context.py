@@ -19,7 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _packs import REPO, pack_dir  # noqa: E402
 
 QUESTIONS = {
     "where": "¿Dónde va? (proyecto/instancia)",
@@ -76,9 +77,9 @@ def instance_row(instance_id):
     return {"technology": f.get("technology"), "target": f.get("path")}
 
 
-def find_constructor(module_glob, target_kind):
+def find_constructor(technology, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted(module_glob):
+    for barrel in sorted(pack_dir(technology).glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -115,8 +116,7 @@ def main() -> int:
         return 3
     tech = args.technology or row["technology"]
 
-    module, build = find_constructor((REPO / "02-technologies" / tech).glob("*/how-to/barrel.yaml"),
-                                     args.target_kind)
+    module, build = find_constructor(tech, args.target_kind)
     if not build or not build.exists():
         print(f"FAIL: no create-{args.target_kind} constructor found for {tech}")
         return 3

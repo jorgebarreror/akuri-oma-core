@@ -1,8 +1,0 @@
-import { Injectable } from '@angular/core';
-
-/**
- * LayoutDataService — OMA business/data.
- * Showcase is the static surface: returns mock/static data.
- */
-@Injectable()
-export class LayoutDataService {}
