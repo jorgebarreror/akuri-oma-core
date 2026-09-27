@@ -78,6 +78,7 @@ def main() -> int:
     failures = []
     in_pseudocode = False
     open_write = False
+    in_fence = False
     skip_until_second_close = 0
 
     frontmatter_open = lines[0].strip() == "---"
@@ -90,6 +91,13 @@ def main() -> int:
         if frontmatter_open:
             if stripped == "---":
                 frontmatter_open = False
+            continue
+
+        # Fenced code blocks are LITERAL content: exempt from the GRAMMAR.
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
             continue
 
         if stripped.startswith("#"):

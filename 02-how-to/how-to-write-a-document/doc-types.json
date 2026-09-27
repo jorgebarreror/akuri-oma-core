@@ -29,6 +29,11 @@
       "checker": null,
       "note": "a design pattern (A2 methodology): architecture, design or ux/ui"
     },
+    "ORCHESTRATOR": {
+      "extra": ["scope"],
+      "checker": null,
+      "note": "an orchestrator (Socratic, verifies preconditions and invokes how-tos/tools)"
+    },
     "RULE": {
       "extra": ["category", "scope", "gate", "actions"],
       "checker": "check-rule",
