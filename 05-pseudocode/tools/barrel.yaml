@@ -2,6 +2,4 @@
 barrel: pseudocode-language
 tools:
   check-syntax: tools/check-syntax.py
-catalog:
-  patterns: ../../04-catalog/README.md
 ---
