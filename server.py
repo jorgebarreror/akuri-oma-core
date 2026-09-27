@@ -304,42 +304,54 @@ def _oma_build(
 def _oma_context(
     technology: Annotated[
         str,
-        Field(description="Technology of the context, e.g. 'angular', 'nestjs', or 'any' for methodology-only rules."),
-    ],
+        Field(description="Technology of the context, e.g. 'angular', 'nestjs', or 'any'. Empty when using 'instance'."),
+    ] = "",
     applies_to: Annotated[
         str,
-        Field(description="Artifact kind the context targets, e.g. 'page', 'module', 'repo'."),
-    ],
+        Field(description="Artifact kind the context targets, e.g. 'page', 'module', 'repo'. Empty when using 'instance'."),
+    ] = "",
     target: Annotated[
         str,
         Field(description="Absolute path the gates run against (the artifact/repo under audit)."),
-    ],
+    ] = "",
     project: Annotated[
         str,
         Field(description="Optional project (A2 03-projects folder) whose extra rules join the composition. Empty = none."),
+    ] = "",
+    instance: Annotated[
+        str,
+        Field(description="Optional instance id '<project>/<layer>/<stem>' (from oma_instances): composes the rules the instance declares, instead of technology+applies-to."),
     ] = "",
     action: Annotated[
         str,
         Field(description="'audit' (default), 'create' or 'fix'. Same context, same gates, three flavors."),
     ] = "audit",
 ) -> dict:
-    """Resolve the context and RUN it: compose the applicable RULESET (methodologies +
-    technologies + project) and apply its rule gates through the engine. This is the new
-    headline: one call = the precise context + its deterministic PASS/FAIL a host would get."""
+    """Resolve the context and RUN it: compose the applicable RULES (by technology+applies-to+
+    project, or from a declared instance) and apply its rule gates through the engine. One call =
+    the precise context + its deterministic PASS/FAIL."""
     runner = _ROOTS.a2 / "tools" / "run-context.py"
     if not runner.exists():
         raise FileNotFoundError(f"context runner not found: {runner} (is A2 the specifications repo?)")
-    argv = [sys.executable, str(runner), "--technology", technology, "--applies-to", applies_to,
-            "--target", target, "--action", action]
-    if project:
-        argv += ["--project", project]
+    if not target:
+        raise ValueError("target is required (the path the gates run against)")
+    argv = [sys.executable, str(runner), "--target", target, "--action", action]
+    if instance:
+        argv += ["--instance", instance]
+    else:
+        if not (technology and applies_to):
+            raise ValueError("provide 'instance', or 'technology' + 'applies_to'")
+        argv += ["--technology", technology, "--applies-to", applies_to]
+        if project:
+            argv += ["--project", project]
     proc = subprocess.run(argv, capture_output=True, text=True, timeout=180)
     return {
         "pass": proc.returncode == 0,
         "exit_code": proc.returncode,
-        "technology": technology,
-        "applies_to": applies_to,
+        "technology": technology or None,
+        "applies_to": applies_to or None,
         "project": project or None,
+        "instance": instance or None,
         "output": (proc.stdout + proc.stderr).strip(),
         "argv": argv,
     }
