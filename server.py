@@ -40,7 +40,7 @@ except Exception:
 
 server = MCPServer("akuri-oma")
 
-RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket"]
+RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow"]
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
@@ -52,6 +52,7 @@ A3_INVESNETWORK_DEFAULT = (
 A3_AKURIMARKET_DEFAULT = (
     "/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo"
 )
+A3_CIFRAFLOW_DEFAULT = "/mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo"
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,7 @@ class Roots:
     a2: Path
     a3_invesnetwork: Path
     a3_akurimarket: Path
+    a3_cifraflow: Path
 
     def base(self, root: str) -> Path:
         """The declared base directory for a root name. Fails loud on an unknown root."""
@@ -68,6 +70,7 @@ class Roots:
             "a2": self.a2,
             "a3-invesnetwork": self.a3_invesnetwork,
             "a3-akurimarket": self.a3_akurimarket,
+            "a3-cifraflow": self.a3_cifraflow,
         }
         if root not in bases:
             raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
@@ -91,6 +94,7 @@ def make_roots() -> Roots:
         a2=Path(os.environ.get("AKURI_OMA_A2_ROOT", A2_DEFAULT)),
         a3_invesnetwork=Path(os.environ.get("AKURI_OMA_A3_INVESNETWORK", A3_INVESNETWORK_DEFAULT)),
         a3_akurimarket=Path(os.environ.get("AKURI_OMA_A3_AKURIMARKET", A3_AKURIMARKET_DEFAULT)),
+        a3_cifraflow=Path(os.environ.get("AKURI_OMA_A3_CIFRAFLOW", A3_CIFRAFLOW_DEFAULT)),
     )
 
 
@@ -100,6 +104,7 @@ _ROOTS = make_roots()
 A3_FOR_PROJECT = {
     "invesnetwork": "a3-invesnetwork",
     "akuri-market": "a3-akurimarket",
+    "cifraflow": "a3-cifraflow",
 }
 
 
@@ -166,6 +171,7 @@ def _oma_roots() -> dict:
         "a2": str(_ROOTS.a2),
         "a3-invesnetwork": str(_ROOTS.a3_invesnetwork),
         "a3-akurimarket": str(_ROOTS.a3_akurimarket),
+        "a3-cifraflow": str(_ROOTS.a3_cifraflow),
         "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3.",
     }
 
