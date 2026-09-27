@@ -1,8 +1,8 @@
 # akuri-oma-mcp
 
-MCP server that exposes the **real** Akuri-OMA deterministic machinery (`check.py` / `build.py`)
-as portable stdio MCP tools. It is **not** tied to any agent harness — any MCP-capable host
-(Hermes, kilocode, opencode, mimo-code, Claude Code, cursor, ...) mounts it by `command` + `args`.
+MCP server that exposes the **real** Akuri-OMA deterministic machinery as portable stdio MCP
+tools. It is **not** tied to any agent harness — any MCP-capable host (Hermes, kilocode, opencode,
+mimo-code, Claude Code, cursor, ...) mounts it by `command` + `args`.
 
 It does NOT reimplement the methodology. It executes what already exists in the Akuri-OMA sources
 of truth and returns the authoritative PASS/FAIL — the L1 rule 9 mapping (model proposes, tool
@@ -12,14 +12,30 @@ guarantees).
 
 | Root | Meaning | Default |
 |---|---|---|
-| `a1` | methodology (governs, immutable L1) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system` |
-| `a2` | per-project specs (declares) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications` |
-| `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
-| `a3-akurimarket` | real akuri-market code (is-the-truth) | `/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
+| `a1` | methodology (governs: directives, how-tos, pseudocode) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-system` |
+| `a2` | specifications (declares: `01-methodologies`, `02-technologies`, `03-projects` — RULES/RULESETs + gates) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications` |
+| `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
+| `a3-akurimarket` | real akuri-market code (is-the-truth) | `/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
 
 Chain: **A1 governs → A2 declares → A3 builds/verifies.** On mismatch fix A2, never bend A3.
-Override a root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A3_INVESNETWORK`,
-`AKURI_OMA_A3_AKURIMARKET`.
+Override any root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A3_INVESNETWORK`,
+`AKURI_OMA_A3_AKURIMARKET` (loaded from `.env` beside `server.py`).
+
+## The new A2 structure (what changed)
+
+A2 is now **`akuri-oma-specifications`**, split into three sections:
+
+- **`01-methodologies/`** — general, technology-agnostic specifications (cybersecurity, risk,
+  architecture-patterns, design-patterns, ux-ui-patterns), each conformed as validatable
+  **RULES/RULESETs** with gates.
+- **`02-technologies/`** — how we use a specific technology (Angular, NestJS, git). Each technology
+  owns its RULES (atomic + gate) and RULESETs (named selections); technologies never mix.
+- **`03-projects/`** — per-project specifications: which instances exist in A3 and the project's
+  extra rules/overrides, **composed by reference** (never repeated).
+
+A **RULE** is the pair `declaration + gate` (`check-<rule>.py`, three flavors `--action=create|audit|fix`).
+A **RULESET** is a named selection of rules (not a procedure). The **resolver** composes a context
+and the **engine** (`akuri-pseudocode`) applies it via `INVOKE --rule=…`.
 
 ## Tools
 
@@ -28,8 +44,20 @@ Override a root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A
 | `oma_roots` | returns the declared roots (the source of truth) |
 | `oma_discover` | lists every `check*.py`/`build*.py` under a root (the exact paths to run) |
 | `oma_orchestrators` | lists the declared Socratic `orchestrate-*` folders + their `check.py` |
-| `oma_check` | runs a deterministic `check.py` against an artifact → `{kind, pass, exit_code, output}` |
+| `oma_check` | runs a deterministic `check.py` (a how-to gate, `check-document`, a rule `check-<rule>.py`, …) against an artifact → `{kind, pass, exit_code, output}` |
 | `oma_build` | runs a deterministic `build.py` with its declared flags → `{kind, pass, exit_code, output}` |
+| `oma_context` | **resolves a task context** (technology + applies-to + optional project) and RUNS it: composes the RULESET and applies its rule gates through the engine → the deterministic PASS/FAIL |
+
+### `oma_context` — the headline
+
+```jsonc
+// compose 02-technologies/angular rulesets + 03-projects/invesnetwork extra rules, run them
+{"technology":"angular","applies_to":"page","project":"invesnetwork","target":"/path/to/page","action":"audit"}
+// -> {"pass":false,"exit_code":1,"output":"… rule no-http-client-in-page FAIL (exit=1) …"}
+```
+
+It drives `A2/tools/run-context.py` (resolve → emit self-contained `ctx.pseudo` + `ctx.barrel.yaml`
+→ engine). Engine root via `AKURI_OMA_ENGINE` (default the sibling `akuri-pseudocode`).
 
 ## The invocation contract (declared, never guessed)
 
@@ -43,18 +71,21 @@ written by hand.
 | `{root}` | the resolved root base, beside the checker |
 
 ```jsonc
-// A1 how-to gate: declares --path
-{"root":"a1","checker":"02-how-to/how-to-write-an-akuri-oma-document/tools/check-frontmatter.py",
+// A1 document gate: declares --path
+{"root":"a1","checker":"02-how-to/how-to-write-a-document/tools/check-frontmatter.py",
  "artifact":"99-AGREEMENTS/00-AGREEMENTS.md","cli":"--path {artifact}"}
-// -> {"kind":"pass","pass":true,"exit_code":0,"output":"PASS: FRONTMATTER present and complete."}
+// -> {"pass":true,"exit_code":0,"output":"PASS: FRONTMATTER present and complete."}
 
-// check-syntax needs a second flag that lives beside the checker
+// grammar check needs a second flag that lives beside the checker
 {"root":"a1","checker":"05-pseudocode/tools/check-syntax.py",
  "artifact":"05-pseudocode/pseudocode-language.md",
  "cli":"--path {artifact} --vocab {root}/05-pseudocode/vocab.base.yaml"}
-// -> {"kind":"pass","pass":true,"exit_code":0,"output":"PASS: all pseudocode lines follow the akuri-oma GRAMMAR."}
+// -> {"pass":true,"exit_code":0,"output":"PASS: all pseudocode lines follow the akuri-oma GRAMMAR."}
 
-// An empty cli keeps the positional contract for check.py scripts reading sys.argv[1]
+// an A2 rule gate (three flavors)
+{"root":"a2",
+ "checker":"02-technologies/angular/rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py",
+ "artifact":"02-technologies/angular", "cli":"--action=audit --path {artifact}"}
 ```
 
 Every call returns the exact `args`/`cli` array it executed, so a verdict is always traceable to the
@@ -64,7 +95,7 @@ alike.
 ## Run / install
 
 ```bash
-cd /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp
+cd /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp
 uv sync                 # create .venv from uv.lock
 uv run python server.py # stdio, blocks (no help; JSON-RPC over stdin/stdout)
 ```
@@ -79,12 +110,11 @@ uv run python probe.py
 
 ## Connect from each host
 
-All hosts call the server via `command` + `args`. Use the venv python and the server script
-(portable across every client):
+All hosts call the server via `command` + `args`. Use the venv python and the server script:
 
 ```
-command: /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
-args:    [ "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py" ]
+command: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
+args:    [ "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py" ]
 ```
 
 ### Hermes — `~/.hermes/config.yaml`
@@ -92,22 +122,21 @@ args:    [ "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py" ]
 ```yaml
 mcp_servers:
   akuri-oma:
-    command: /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
-    args: [ /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py ]
+    command: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
+    args: [ /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py ]
     enabled: true
 ```
 
 ### kilocode / opencode / mimo-code / Claude Code / cursor
 
-Add an MCP server entry named `akuri-oma` with the same `command`/`args`. These clients accept it
-via their `mcp.json` / settings / `claude mcp add`:
+Add an MCP server entry named `akuri-oma` with the same `command`/`args`:
 
 ```bash
 # Claude Code
-claude mcp add akuri-oma -- /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python \
-  /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-mcp/server.py
+claude mcp add akuri-oma -- /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python \
+  /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py
 
-# opencode / kilocode / mimo — paste into their MCP servers config:
+# opencode / kilocode / mimo — MCP servers config:
 #   "akuri-oma": { "command": ".../.venv/bin/python", "args": [".../server.py"], "type": "stdio" }
 ```
 

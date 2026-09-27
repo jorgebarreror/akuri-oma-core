@@ -5,15 +5,16 @@ Transport: stdio (JSON-RPC over stdin/stdout), so ANY MCP-capable host can mount
 agent harness.
 
 Single source of truth (the Akuri-OMA trilogy):
-  A1 = methodology root  -> /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system  (governs)
-  A2 = specs root        -> /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications    (declares)
-  A3 = code roots        -> /media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo (is-the-truth)
+  A1 = methodology root   -> .../akuri-oma-system          (governs: directives, how-tos, pseudocode)
+  A2 = specifications root -> .../akuri-oma-specifications (declares: 01-methodologies,
+                             02-technologies, 03-projects — RULES/RULESETs + gates)
+  A3 = code roots         -> .../invesnetwork-monorepo     (is-the-truth)
 Roots are declared at startup (env or CLI), never invented by the model. The rules:
   cadena A1 gobierna -> A2 declara -> A3 construye/verifica; desync -> fix A2, never bend A3.
 
-Rule 9 mapping: the MODEL proposes (chooses checker/artifact/operation); these MCP tools
-GUARANTEE by running the real deterministic scripts (check.py / build.py) and returning the
-authoritative PASS/FAIL. Nothing is reimplemented — the harness just executes what already exists.
+Rule 9 mapping: the MODEL proposes (chooses checker/artifact/operation or a context); these MCP
+tools GUARANTEE by running the real deterministic scripts (check.py / build.py / rule gates /
+resolve-context) and returning the authoritative PASS/FAIL. Nothing is reimplemented.
 """
 
 from __future__ import annotations
@@ -299,6 +300,50 @@ def _oma_build(
 
 
 # --------------------------------------------------------------------------- registers
+def _oma_context(
+    technology: Annotated[
+        str,
+        Field(description="Technology of the context, e.g. 'angular', 'nestjs', or 'any' for methodology-only rules."),
+    ],
+    applies_to: Annotated[
+        str,
+        Field(description="Artifact kind the context targets, e.g. 'page', 'module', 'repo'."),
+    ],
+    target: Annotated[
+        str,
+        Field(description="Absolute path the gates run against (the artifact/repo under audit)."),
+    ],
+    project: Annotated[
+        str,
+        Field(description="Optional project (A2 03-projects folder) whose extra rules join the composition. Empty = none."),
+    ] = "",
+    action: Annotated[
+        str,
+        Field(description="'audit' (default), 'create' or 'fix'. Same context, same gates, three flavors."),
+    ] = "audit",
+) -> dict:
+    """Resolve the context and RUN it: compose the applicable RULESET (methodologies +
+    technologies + project) and apply its rule gates through the engine. This is the new
+    headline: one call = the precise context + its deterministic PASS/FAIL a host would get."""
+    runner = _ROOTS.a2 / "tools" / "run-context.py"
+    if not runner.exists():
+        raise FileNotFoundError(f"context runner not found: {runner} (is A2 the specifications repo?)")
+    argv = [sys.executable, str(runner), "--technology", technology, "--applies-to", applies_to,
+            "--target", target, "--action", action]
+    if project:
+        argv += ["--project", project]
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=180)
+    return {
+        "pass": proc.returncode == 0,
+        "exit_code": proc.returncode,
+        "technology": technology,
+        "applies_to": applies_to,
+        "project": project or None,
+        "output": (proc.stdout + proc.stderr).strip(),
+        "argv": argv,
+    }
+
+
 server.add_tool(
     _oma_roots,
     name="oma_roots",
@@ -342,6 +387,18 @@ server.add_tool(
         "Run an Akuri-OMA deterministic builder (build.py), an idempotent constructor. State the "
         "builder's own flags in cli (--instance, --module-name, --supradomain, ...). Returns the "
         "builder's exit, pass, output and the exact argv used."
+    ),
+)
+
+
+server.add_tool(
+    _oma_context,
+    name="oma_context",
+    description=(
+        "Resolve a task context (technology + applies-to + optional project) and RUN it: compose "
+        "the applicable RULESET (methodologies + technologies + project) and apply its rule gates "
+        "through the engine. The headline tool: one call = the precise context + its deterministic "
+        "PASS/FAIL, without repeating configuration and without mixing technologies."
     ),
 )
 
