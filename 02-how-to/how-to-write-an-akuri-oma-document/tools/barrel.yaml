@@ -1,9 +1,0 @@
----
-barrel: how-to-write-an-akuri-oma-document
-tools:
-  check-frontmatter: tools/check-frontmatter.py
-  check-steps: tools/check-steps.py
-  make-dir: tools/make-dir.py
-catalog:
-  patterns: ../../04-catalog/README.md
----

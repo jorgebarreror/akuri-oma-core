@@ -1,0 +1,14 @@
+---
+barrel: how-to-write-a-document
+tools:
+  check-frontmatter: tools/check-frontmatter.py
+  check-steps: tools/check-steps.py
+  check-document: tools/check-document.py
+  check-corpus: tools/check-corpus.py
+  check-directive: tools/check-directive.py
+  check-rule: tools/check-rule.py
+  check-ruleset: tools/check-ruleset.py
+  make-dir: tools/make-dir.py
+catalog:
+  patterns: ../../04-catalog/README.md
+---

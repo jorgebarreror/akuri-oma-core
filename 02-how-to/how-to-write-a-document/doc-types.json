@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "note": "DOC-TYPE CONTRACT REGISTRY. The generic how-to-write-a-document consumes this: a variant is a new entry here, never a new how-to. `base` is required by every document; `extra` adds the type-specific fields; `checker` names the type's deterministic gate (tools/<checker>.py).",
+  "base": ["file", "doc-type", "level", "area", "position", "title", "summary"],
+  "types": {
+    "README": { "extra": [], "checker": null, "note": "an index document" },
+    "PRINCIPLES": { "extra": [], "checker": null, "note": "axiomatic core" },
+    "METAMODEL": { "extra": [], "checker": null, "note": "levels + areas model" },
+    "METHODOLOGY": { "extra": [], "checker": null, "note": "authoring pipeline" },
+    "RULES": { "extra": [], "checker": null, "note": "conceptual rules document set" },
+    "FEATURES": { "extra": [], "checker": null, "note": "feature mechanism" },
+    "OVERRIDES": { "extra": [], "checker": null, "note": "escape hatch" },
+    "DEFINITIONS": { "extra": [], "checker": null, "note": "the lexicon" },
+    "LANGFORM": { "extra": [], "checker": null, "note": "language grammar reference" },
+    "AGREEMENTS": { "extra": [], "checker": null, "note": "closed decisions log" },
+    "HOW_TO": { "extra": [], "checker": null, "note": "a form-mechanism" },
+    "DIRECTIVE": {
+      "extra": ["category", "scope"],
+      "checker": "check-directive",
+      "note": "conceptual normative statement (A1); no gate"
+    },
+    "RULE": {
+      "extra": ["category", "scope", "gate", "actions"],
+      "checker": "check-rule",
+      "note": "atomic invariant + deterministic gate (A2)"
+    },
+    "RULESET": {
+      "extra": ["technology", "applies-to", "rules"],
+      "checker": "check-ruleset",
+      "note": "named selection of rules; not a procedure"
+    }
+  }
+}
