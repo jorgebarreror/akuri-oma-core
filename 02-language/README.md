@@ -5,9 +5,9 @@ level: A1
 area: pseudocode-engine
 position: 1
 title: LANGUAGE_REFERENCE_AND_VOCABULARY
-summary: How this engine loads and uses the akuri-oma vocabulary. Points at the
-  normative spec in A1 and ships a standalone vocab.base.yaml. Fixes the four
-  families, the line form, and the engine-level condition dialect.
+summary: How this engine loads and uses the akuri-oma vocabulary. The grammar and
+  the families are normative in A1; this document does NOT restate them. It fixes
+  only the engine-level agreements (the condition dialect and interpolation).
 ---
 
 # LANGUAGE REFERENCE & VOCABULARY
@@ -16,33 +16,13 @@ summary: How this engine loads and uses the akuri-oma vocabulary. Points at the
 
 ### SECTION 01-NORMATIVE-SPEC
 
-WRITE INFO: the normative language is
-`akuri-oma-system/05-pseudocode/pseudocode-language.md`. This repository does not
-re-define it.
+WRITE INFO: the normative language — words, families and line form — is
+`akuri-oma-system/05-pseudocode/pseudocode-language.md` and its `vocab.base.yaml`.
+This repository does NOT restate it; it implements it.
 
 WRITE RULE: the engine loads the vocabulary from `--vocab <file>`; the bundled
-`02-language/vocab.base.yaml` is a convenience copy for standalone use.
-
-### SECTION 02-VOCABULARY-FAMILIES
-
-WRITE INFO: FAMILY A — VERBS (10): WRITE INVOKE READ IF ELSE LOOP STOP CONTINUE.
-
-WRITE INFO: FAMILY B — TYPES (5): INFO RULE AGREEMENT DEF EXAMPLE.
-
-WRITE INFO: FAMILY C — FLOW TOKEN (1): END.
-
-WRITE INFO: FAMILY D — MARKERS (2): CHAPTER SECTION.
-
-### SECTION 03-LINE-FORM
-
-WRITE RULE: a line has the form `VERB[ ARGUMENT| ...]`. An ARGUMENT starts with
-`|` and follows `key=value`.
-
-WRITE RULE: `WRITE <TYPE>: <content>` opens a content block; following lines are
-continuation until the next VERB or FLOW token.
-
-WRITE INFO: `CHAPTER` and `SECTION` open structural blocks; numbered SECTION uses
-two digits from 01.
+`02-language/vocab.base.yaml` is a PINNED snapshot of A1 for standalone use,
+sync-proven by `tests/a1-conformance.test.mjs`.
 
 ## CHAPTER 2: ENGINE-LEVEL AGREEMENTS
 
