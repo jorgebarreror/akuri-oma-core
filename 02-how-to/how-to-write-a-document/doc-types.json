@@ -24,6 +24,11 @@
       "checker": null,
       "note": "a specification (A2): methodology, technology or project"
     },
+    "PATTERN": {
+      "extra": ["category"],
+      "checker": null,
+      "note": "a design pattern (A2 methodology): architecture, design or ux/ui"
+    },
     "RULE": {
       "extra": ["category", "scope", "gate", "actions"],
       "checker": "check-rule",
