@@ -52,7 +52,7 @@ def main() -> int:
         print("FAIL: check-syntax or vocab.base.yaml not found beside the root")
         return 2
 
-    docs = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts)
+    docs = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts and "node_modules" not in p.parts)
     failures = 0
     for doc in docs:
         c_fm = run(CHECK_DOCUMENT, "--path", str(doc))
