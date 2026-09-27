@@ -575,6 +575,56 @@ server.add_tool(
 )
 
 
+def _oma_plan(
+    instance: Annotated[
+        str,
+        Field(description="Instance id '<project>/<layer>/<stem>' (from oma_instances)."),
+    ],
+    brief: Annotated[
+        str,
+        Field(description="Path to the intake brief (YAML). If incomplete, returns the Socratic questions."),
+    ],
+    target_kind: Annotated[
+        str,
+        Field(description="Artifact kind, e.g. 'page', 'layout'."),
+    ] = "page",
+    action: Annotated[
+        str,
+        Field(description="'create' (default) | 'audit' | 'fix'."),
+    ] = "create",
+) -> dict:
+    """Resolve the PANORAMA that heads the construction: the scoped BRIEF plus the GOVERNING SET
+    (norms, rules, procedure/how-to, patterns, design system, containers, reusable, tests, tools).
+    Returns the panorama text; the Socratic questions when the brief is incomplete."""
+    runner = _ROOTS.a2 / "tools" / "plan-context.py"
+    if not runner.exists():
+        raise FileNotFoundError(f"planner not found: {runner} (is A2 the specifications repo?)")
+    out = "/tmp/oma-plan-context"
+    argv = [sys.executable, str(runner), "--instance", instance, "--target-kind", target_kind,
+            "--brief", brief, "--out", out, "--action", action]
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=120)
+    md = Path(f"{out}.md")
+    return {
+        "pass": proc.returncode == 0,
+        "exit_code": proc.returncode,
+        "instance": instance,
+        "panorama": md.read_text(encoding="utf-8") if md.exists() else "",
+        "output": (proc.stdout + proc.stderr).strip(),
+        "argv": argv,
+    }
+
+
+server.add_tool(
+    _oma_plan,
+    name="oma_plan",
+    description=(
+        "Resolve the PANORAMA that heads a construction: the scoped BRIEF + the GOVERNING SET "
+        "(norms + rules + procedure/how-to + patterns + design system + containers + reusable + "
+        "tests + tools). Ask the Socratic questions when the brief is incomplete."
+    ),
+)
+
+
 def main() -> None:
     server.run(transport="stdio")
 
