@@ -9,7 +9,7 @@ summary: The named selection of gates an Angular page must satisfy to be valid.
   It is NOT a procedure: it only declares which rules (gates) apply.
 technology: angular
 applies-to: page
-rules: [component-filename-kebab-case, no-http-client-in-page]
+rules: [component-filename-kebab-case, no-http-client-in-page, component-file-suffix]
 ---
 
 # RULESET — angular-page

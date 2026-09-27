@@ -5,12 +5,18 @@ tools:
   component-filename-kebab-case:
     path: rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py
     runtime: python3
+  component-file-suffix:
+    path: rules/naming/component-file-suffix/deterministic/check-component-file-suffix.py
+    runtime: python3
   no-http-client-in-page:
     path: rules/architecture/no-http-client-in-page/deterministic/check-no-http-client-in-page.py
     runtime: python3
 rules:
   component-filename-kebab-case:
     gate: component-filename-kebab-case
+    actions: [create, audit, fix]
+  component-file-suffix:
+    gate: component-file-suffix
     actions: [create, audit, fix]
   no-http-client-in-page:
     gate: no-http-client-in-page

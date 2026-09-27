@@ -9,7 +9,7 @@ summary: The named selection of gates a NestJS module must satisfy to be valid. 
   NOT a procedure: it only declares which rules (gates) apply.
 technology: nestjs
 applies-to: module
-rules: [one-class-per-file, domain-pure]
+rules: [one-class-per-file, domain-pure, controller-file-suffix]
 ---
 
 # RULESET — nestjs-module
