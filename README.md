@@ -62,7 +62,7 @@ WRITE INFO: the three operational areas are:
   | Area | Office | Is | Example |
   |------|--------|-----|---------|
   | A1 Methodology | governs | the system itself (this repo): principles + support corpus | `akuri-oma-system/` |
-  | A2 Specification | declares | one model area per project: manifest, tech-stack, instance-pool, deployment, rules, features | `akuri-projects/invesnetwork/` |
+  | A2 Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (instances) | `akuri-oma-specifications/` |
   | A3 Execution | builds / is-the-truth | one area per real codebase: the code + its L5 rules | `invesnetwork-monorepo/` |
 
 WRITE RULE: chain and coherence — A1 governs → A2 declares → A3 builds/verifies. A2

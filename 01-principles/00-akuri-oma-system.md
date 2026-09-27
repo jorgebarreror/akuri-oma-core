@@ -22,7 +22,7 @@ by level. It governs client–server web applications and the vertical chain
 
 WRITE INFO: It operates on two axes: the five authority levels (L1..L5, the
 conceptual decision scope of a rule) and the three operational areas (A1 Methodology
-→ A2 Specification → A3 Execution, the physical arena where the system works). The
+→ A2 Specifications → A3 Execution, the physical arena where the system works). The
 levels keep ideas ordered; the areas keep the work focused. Both always apply. See
 `01-metamodel.md` SECTION 05.
 

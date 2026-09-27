@@ -122,16 +122,18 @@ WRITE INFO: the three operational areas are:
   | Area | Name | Office | May Contain | Example (real) |
   |------|------|--------|-------------|----------------|
   | A1 | Methodology | governs | the immutable L1 principles + support (how-tos, definitions) | `akuri-oma-system/` |
-  | A2 | Specification | declares | the planning artifacts per project (manifest, tech-stack, instance-pool, deployment, rules, features) | `akuri-projects/invesnetwork/` |
+  | A2 | Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (instances) | `akuri-oma-specifications/` |
   | A3 | Execution | builds / is-the-truth | the real code, its L5 internal rules, and the built reality | `invesnetwork-monorepo/` |
 
 WRITE INFO: A1 Methodology is the system itself: how we do things. It holds the
 principles and the support corpus. It governs; it never declares a concrete project
 or builds code.
 
-WRITE INFO: A2 Specification is one area per project: the declared model of what that
-project is. It declares (manifest, tech-stack, instance-pool, deployment, rules,
-features); it never builds code and never invents methodology.
+WRITE INFO: A2 Specifications declares the specifications: the guide of how to do
+things and how to ensure building/auditing/fixing satisfies the rules. Three sections:
+`01-methodologies` (general, technology-agnostic), `02-technologies` (how we use a
+technology), `03-projects` (per-project instance specs). It declares; it never builds
+code and never invents methodology.
 
 WRITE INFO: A3 Execution is one area per real codebase: the built reality. It builds
 and is the source of truth for what actually exists. It hosts the instance's L5 rules
@@ -149,9 +151,9 @@ a scoped override. — MUST
 
 WRITE INFO: the three arenas are NOT three levels — they are the physical homes of
 those levels. A1 hosts L1 (and the tech-neutral support); A2 hosts the L2..L4
-planning artifacts of a specific project; A3 hosts L5 and the code. The arena is the
-folder boundary; the level is the authority of what lives inside it. Both axes always
-apply.
+specifications (methodologies, technologies, projects); A3 hosts L5 and the code. The
+arena is the folder boundary; the level is the authority of what lives inside it. Both
+axes always apply.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
