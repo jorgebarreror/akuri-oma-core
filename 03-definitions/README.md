@@ -1,137 +1,330 @@
+---
+file: README.md
+doc-type: DEFINITIONS
+level: L1
+area: A1
+position: 7
+title: AKURI_OMA_LEXICON
+summary: The reduced lexicon — single source of truth for the language of the
+  system. One term, one sense, unambiguous; quick reference plus full definitions,
+  in alphabetical order.
+---
+
 # Akuri-OMA — The Reduced Lexicon
 
-> File: 03-definitions/README.md
-> Tier: tech-neutral. Single source of truth for the language of the system. All definitions in one document (formerly one term per file).
+## CHAPTER 1: PURPOSE & USE MODES
 
-The lexicon is kept minimal: only the terms that carry weight in the core principles and the it-forms (`feature`, `functionality`, `architecture`, `engineering`, `build`/`audit` pipelines, `workflow`, `rule`, `override`, `level-of-authority`, `strict-by-default`, `manifest`, `instance-pool`, `test`, `akuri-oma`). Terms that were pruned (environments, naming-convention, layer, element-id, boilerplate, etc.) were moved to the legacy corpus; their meaning lives in the principles, not in separate files.
+### SECTION 01-PURPOSE
 
-Add a term here only when it carries real weight across the corpus; otherwise fold it into a principle or a how-to. One term, one sense, unambiguous (L1 rule 3).
+WRITE INFO: this is the single source of truth for the language of the system, tier
+tech-neutral. All definitions live in one document. One term, one sense, unambiguous
+(L1 rule 3).
 
-## Quick reference
+### SECTION 02-USE-MODES
 
-| Term | Quick meaning |
-|------|---------------|
-| `akuri-oma` | the methodology: generate software from rules applied hierarchically |
-| `feature` | WHAT the system must do (a capability) |
-| `functionality` | totally vertical unit: persistence → backend → frontend → back |
-| `architecture` | WHERE + HOW (placement + structure); never judges "works" |
-| `engineering` | whether it works and how pieces glue |
-| `build-pipeline` | ladder of rule-bricks that ASSEMBLE |
-| `audit-pipeline` | ladder of deterministic rules that VERIFY |
-| `workflow` | the state of data and its transformations (a dimension, not a layer) |
-| `rule` | normative statement; MUST wherever it applies |
-| `how-to` | the L4 citizen that CONSTRUCTS ONE artifact, atomically; runs within the rules that govern it |
-| `orchestrator` | the L4 citizen that ASSEMBLES: verifies preconditions, invokes how-tos in order, bundles governing rules per step; NEVER uses a rule directly |
-| `override` | scoped, audited direction of a strict rule |
-| `level-of-authority` | the decision scope of a rule (L1..L5) |
-| `operational-area` | the physical arena of work (A1 Methodology · A2 Specification · A3 Execution) |
-| `strict-by-default` | rules strict unless a valid override |
-| `manifest` | the project's purpose + scope (source of truth) |
-| `instance-pool` | ONE declared instance of a technology (L4) |
-| `engineering-tool` | a capability the system uses to build/verify (MCP server, memory, code-intelligence, CLI, agent); declared per project, distinct from product technologies |
-| `test` | deterministic behavior-gate: verifies predictable results for given inputs |
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
----
+WRITE INFO: Read in USE_MODE=INFORM to resolve a term; applied in USE_MODE=AUDIT to
+detect a term used with a sense other than its definition.
 
-## Definitions
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
-### akuri-oma
+### SECTION 01-TECHNOLOGIES
 
-- **akuri-oma** — the methodology: generate software from rules applied hierarchically by level.
+WRITE INFO: TECH-NEUTRAL (L1). No technology is owned at this level.
 
-### architecture
+### SECTION 02-ARCHITECTURE-PATTERNS
 
-- **architecture** — WHERE each thing lives, and HOW it is structured; it never judges "does it work". Its deterministic gate is a structure-checker: predicts where each thing belongs, so location is foretellable without reading everything. See `../01-principles/00-akuri-oma-system.md` rule 9.
+WRITE INFO: ARCH_PATTERN=REDUCED_LEXICON (only the terms that carry weight).
 
-### audit-pipeline
+### SECTION 03-DESIGN-PATTERNS
 
-- **audit pipeline** — the ordered ladder of deterministic rules that VERIFY a feature (and a prototype) across the whole tree: run each `check-<rule>.py` / `*_auditor.py` over the feature's slices, and report per-functionality compliance. It mirrors the build ladder (the same rule-bricks, now as auditors). When an audited artifact does not comply (in particular an externally-built prototype), the strategy is to build a NEW correct version inspired by the legacy, never to patch it. Its materialization lives per technology (the technology's own audit-pipeline ladder). Companion terms: `build-pipeline`, `fix-pipeline`, `rule`, `feature`.
-- **THE REPORT HOME OF RULES**: the audit pipeline is where a rule's own `check-<rule>.py` runs and reports (exit 0/1). Rules are NEVER executed inside an orchestrator or a how-to — the how-to constructs the artifact within the invariant and its own gate verifies the individual artifact; the rule reports in the audit. Orchestrators report steps, the audit reports rules. A step that only verifies without constructing is not a how-to: it is the orchestrator's own gate or an audit-pipeline step. See `01-principles/02-methodology.md` §3bis (mechanism of guarantee) and `01-principles/03-rules.md` §3.
-- **audit snapshot** — a point-in-time, immutable record of an audit run. It is created once at the moment of the run and NEVER edited afterwards; each run lands in a NEW timestamped folder (`audit-<ts>/`), and a timestamp collision is ABORT, never an overwrite.
-- **remediation report** — the SEPARATE record of what was fixed between two audits (`remediation-<ts>/` or `fix-<ts>/`): what was fixed, builder vs hand-fix, files touched, verification. It may evolve while the remediation is in flight; the audit snapshot it refers to never does.
-- **audit cycle** — the inter-run sequence `audit → remediation → re-audit → …` until a re-audit passes: a failing `audit-<ts>/` snapshot is followed by a separate remediation report, then by a FRESH `audit-<ts>/` that re-audits the module AND verifies the previous remediation is still in place. A snapshot never documents completed remediation; completed remediation lives in the new remediation report, never by editing the snapshot.
+WRITE INFO: DESIGN_PATTERN=ONE_TERM_ONE_SENSE; DESIGN_PATTERN=DEF_AS_SOURCE_OF_TRUTH.
 
-### build-pipeline
+### SECTION 04-VISUAL-DESIGN-PATTERNS
 
-- **build pipeline** — the ordered ladder of rule-bricks (assembly) that turn a feature's WHAT into a conforming artifact: analyze domain, scaffold, generate ports/use-cases/controllers/adapters, connect, test. Each step proposes (probabilistically) and is gated by its deterministic checker. Its materialization lives per technology (the technology's own build-pipeline ladder). It is the construction face of the same bricks that the audit pipeline verifies. Companion terms: `audit-pipeline`, `fix-pipeline`, `rule`.
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
-### engineering
+## CHAPTER 3: STEPS
 
-- **engineering** — does-it-work: the concrete logic and wiring that connect placed elements to their declared dependencies. Its deterministic gate is a connection-checker: no dangling reference. Behavior is separate — guaranteed by tests (see `test`). See `../01-principles/00-akuri-oma-system.md` rule 9.
+### SECTION 01-QUICK-REFERENCE
 
-### engineering-tool
+WRITE INFO: the lexicon is kept minimal: only the terms that carry weight in the core
+principles and the it-forms (`akuri-oma`, `architecture`, `audit-pipeline`,
+`build-pipeline`, `directive`, `engineering`, `engineering-tool`, `feature`,
+`fix-pipeline`, `functionality`, `gate`, `how-to`, `instance-pool`,
+`level-of-authority`, `manifest`, `operational-area`, `orchestrator`, `override`,
+`rule`, `ruleset`, `strict-by-default`, `test`, `workflow`). Terms that were pruned
+(environments, naming-convention, layer, element-id, boilerplate, etc.) were moved to
+the legacy corpus; their meaning lives in the principles, not in separate files.
 
-- **engineering-tool** — a capability the system itself uses to build or verify, distinct from the product technologies declared in the tech-stack: an MCP server, a memory system, a code-intelligence engine, a CLI, or an agent surface. It is cross-project engineering infrastructure, not a product element.
-- Each engineering tool is declared per project under `04-engineering-tools/` (A2) with its interface and config location, and its declaration MUST match the real environment ("declared = built", L1 rule 9): the interface binary exists and the config location actually declares the tool.
-- Engineering tools are the arena where engineering happens (memory, code intelligence, agent surfaces); they are NOT the product's persistence/backend/frontend technologies (those belong to the tech-stack, L3).
-- See `02-how-to/how-to-write-a-engineering-tool/` (the form-mechanism that produces the declaration) and `01-principles/01-metamodel.md` §5 (the A1..A3 arenas).
+WRITE RULE: add a term here only when it carries real weight across the corpus;
+otherwise fold it into a principle or a how-to. One term, one sense, unambiguous. — MUST
 
-### feature
+WRITE INFO: quick reference (alphabetical):
+  | Term | Quick meaning |
+  |------|---------------|
+  | `akuri-oma` | the methodology: generate software from rules applied hierarchically |
+  | `architecture` | WHERE + HOW (placement + structure); never judges "works" |
+  | `audit-pipeline` | ladder of deterministic rules that VERIFY |
+  | `build-pipeline` | ladder of rule-bricks that ASSEMBLE |
+  | `directive` | a conceptual normative statement (A1); no gate; enforced by rules in A2 |
+  | `engineering` | whether it works and how pieces glue |
+  | `engineering-tool` | a capability the system uses to build/verify (MCP server, memory, code-intelligence, CLI, agent); declared per project, distinct from product technologies |
+  | `feature` | WHAT the system must do (a capability) |
+  | `fix-pipeline` | ladder that remediates a failing audit step (build-then-reverify) |
+  | `functionality` | totally vertical unit: persistence → backend → frontend → back |
+  | `gate` | the deterministic verifier of a rule (create/audit/fix); a directive has none |
+  | `how-to` | the L4 citizen that CONSTRUCTS ONE artifact, atomically; runs within the directives and rules that govern it |
+  | `instance-pool` | ONE declared instance of a technology (L4) |
+  | `level-of-authority` | the decision scope of a rule (L1..L5) |
+  | `manifest` | the project's purpose + scope (source of truth) |
+  | `operational-area` | the physical arena of work (A1 Methodology · A2 Specification · A3 Execution) |
+  | `orchestrator` | the L4 citizen that ASSEMBLES: verifies preconditions, invokes how-tos in order, bundles governing directives/rules per step; NEVER uses a rule directly |
+  | `override` | scoped, audited direction of a strict rule |
+  | `rule` | atomic invariant with a deterministic gate (create/audit/fix); MUST wherever it applies |
+  | `ruleset` | a named selection of rules: the gates for validity; not a procedure |
+  | `strict-by-default` | rules strict unless a valid override |
+  | `test` | deterministic behavior-gate: verifies predictable results for given inputs |
+  | `workflow` | the state of data and its transformations (a dimension, not a layer) |
 
-- **feature** — an engineering statement of WHAT the system must do: a capability the user or system acquires; realized by workflows, and decomposed into functionalities.
-- In Akuri-OMA a feature is materialized as a **folder** under `05-features/<feature>/` with TWO documents: `README.md` (the requirement: purpose, capabilities, boundaries, functionalities) and `vertical.md` (the construction guide: the persistence → backend → frontend trace per functionality). It is the requirement the per-technology orchestrator executes; it is NOT a build/audit document (those are the orchestrator's gates).
+### SECTION 02-DEFINITIONS
 
-### functionality
+WRITE DEF: akuri-oma — the methodology: generate software from rules applied
+hierarchically by level.
 
-- **functionality** — a totally vertical functional unit of a feature: traverses persistence → backend → frontend → back; belongs to exactly one feature; never a standalone layer piece.
-- In Akuri-OMA each functionality is one row of the feature's `vertical.md` — with its top-down chain (table → use-case → endpoint → api-sdk → page) and bottom-up trace (every placed element → its functionality).
+WRITE DEF: architecture — WHERE each thing lives, and HOW it is structured; it never
+judges "does it work". Its deterministic gate is a structure-checker: predicts where
+each thing belongs, so location is foretellable without reading everything. See
+`../01-principles/00-akuri-oma-system.md` rule 9.
 
-### how-to
+WRITE DEF: audit-pipeline — the ordered ladder of deterministic rules that VERIFY a
+feature (and a prototype) across the whole tree: run each `check-<rule>.py` (the gate
+of the RULE that enforces a DIRECTIVE) over the feature's slices, and report
+per-functionality compliance. It mirrors the build ladder (the same rule-bricks, now
+as auditors). When an audited artifact does not comply (in particular an
+externally-built prototype), the strategy is to build a NEW correct version inspired
+by the legacy, never to patch it. Its materialization lives per technology. Companion
+terms: `build-pipeline`, `fix-pipeline`, `directive`, `rule`, `feature`.
+  - THE REPORT HOME OF RULES — the audit pipeline is where a rule's own
+    `check-<rule>.py` runs and reports (exit 0/1). Rules are NEVER executed inside an
+    orchestrator or a how-to — the how-to constructs the artifact within the invariant
+    and its own gate verifies the individual artifact; the rule reports in the audit.
+    Orchestrators report steps, the audit reports rules. A step that only verifies
+    without constructing is not a how-to: it is the orchestrator's own gate or an
+    audit-pipeline step. See `01-principles/02-methodology.md` SECTION 04 and
+    `01-principles/03-rules.md` SECTION 03.
+  - audit snapshot — a point-in-time, immutable record of an audit run. It is created
+    once at the moment of the run and NEVER edited afterwards; each run lands in a NEW
+    timestamped folder (`audit-<ts>/`), and a timestamp collision is ABORT, never an
+    overwrite.
+  - remediation report — the SEPARATE record of what was fixed between two audits
+    (`remediation-<ts>/` or `fix-<ts>/`): what was fixed, builder vs hand-fix, files
+    touched, verification. It may evolve while the remediation is in flight; the audit
+    snapshot it refers to never does.
+  - audit cycle — the inter-run sequence `audit → remediation → re-audit → …` until a
+    re-audit passes. A snapshot never documents completed remediation; completed
+    remediation lives in the new remediation report, never by editing the snapshot.
 
-- **how-to** — the L4 citizen with the "construct" office: an atomic, predictable procedure that constructs ONE artifact (a single step, a single output), sibling of the Rule (invariant) and the Orchestrator (assemble). It carries its form-fields + a probabilistic proposer (`probabilistic/propose.md`) + a deterministic checkpoint (`deterministic/check.py`), and conforms to L1 rule 9 (probabilistic proposes, deterministic guarantees).
-- **The frontier of offices (this is the invariant):** a how-to is the UNIT OF CONSTRUCTION — the ONLY citizen that actually builds an artifact. A rule never constructs; an orchestrator never constructs directly; construction happens in the how-to. Whatever the how-to builds, it builds WITHIN the rules that govern it — the governing rules are BUNDLED with the step when the how-to is invoked by an orchestrator, and the how-to RUNS INSIDE those invariants (it does not re-author them, it does not check them as its own gate; its own gate is the artifact it produces).
-- Consequence of the frontier: the dependency flow is strictly one-directional and acyclic — `orchestrator → invokes → how-to → runs-within → rule`. A how-to is invoked by an orchestrator; it never invokes another orchestrator, never re-states a rule, and never checks a rule's gate as a substitute for its own checkpoint. Its checkpoint verifies the ONE artifact it constructs.
-- A how-to can be a pure construction (per-technology, e.g. build a form section) or a corpus form-mechanism that author other artifacts (e.g. `how-to-write-a-rule`, `how-to-write-a-orchestrator`, `how-to-write-a-specification`). Either way, ONE how-to produces ONE artifact, atomically and predictably.
-- Companion terms: `rule`, `orchestrator`, `build-pipeline`, `audit-pipeline`. See `01-principles/02-methodology.md` §3bis (the three citizens) and `01-principles/03-rules.md` §1.
+WRITE DEF: build-pipeline — the ordered ladder of rule-bricks (assembly) that turn a
+feature's WHAT into a conforming artifact: analyze domain, scaffold, generate
+ports/use-cases/controllers/adapters, connect, test. Each step proposes
+(probabilistically) and is gated by its deterministic checker. Its materialization
+lives per technology. It is the construction face of the same bricks that the audit
+pipeline verifies. Companion terms: `audit-pipeline`, `fix-pipeline`, `rule`.
 
-### instance-pool
+WRITE DEF: directive — a conceptual normative statement at exactly one level: it
+states what must (or must not) happen and obliges, but it is conceptual and carries
+NO deterministic gate. It lives in A1 (`04-directives/<directive>.md`). Its
+enforcement — the RULE with its gate — lives in A2, where the directive is applied;
+a directive may be enforced by one or more rules.
 
-- **instance pool** — the L4 collection of ONE declared instance of a technology: where it lives in the repo, its entry point, its naming in code/scripts/config; two instances of the same technology are independent cores.
+WRITE DEF: engineering — does-it-work: the concrete logic and wiring that connect
+placed elements to their declared dependencies. Its deterministic gate is a
+connection-checker: no dangling reference. Behavior is separate — guaranteed by tests
+(see `test`). See `../01-principles/00-akuri-oma-system.md` rule 9.
 
-### level-of-authority
+WRITE DEF: engineering-tool — a capability the system itself uses to build or verify,
+distinct from the product technologies declared in the tech-stack: an MCP server, a
+memory system, a code-intelligence engine, a CLI, or an agent surface. It is
+cross-project engineering infrastructure, not a product element.
+  - Each engineering tool is declared per project under `04-engineering-tools/` (A2)
+    with its interface and config location, and its declaration MUST match the real
+    environment ("declared = built", L1 rule 9): the interface binary exists and the
+    config location actually declares the tool.
+  - Engineering tools are the arena where engineering happens (memory, code
+    intelligence, agent surfaces); they are NOT the product's
+    persistence/backend/frontend technologies (those belong to the tech-stack, L3).
+  - See `02-how-to/how-to-write-a-document/` (generic form-mechanism; doc-type not yet
+    registered) and `01-principles/01-metamodel.md` SECTION 05.
 
-- **level of authority** — the decision scope of a rule, materialized as a physical place; a rule lives at the exact level it governs.
+WRITE DEF: feature — an engineering statement of WHAT the system must do: a capability
+the user or system acquires; realized by workflows, and decomposed into
+functionalities.
+  - In Akuri-OMA a feature is materialized as a folder under `05-features/<feature>/`
+    with TWO documents: `README.md` (the requirement: purpose, capabilities,
+    boundaries, functionalities) and `vertical.md` (the construction guide: the
+    persistence → backend → frontend trace per functionality). It is the requirement
+    the per-technology orchestrator executes; it is NOT a build/audit document (those
+    are the orchestrator's gates).
 
-### manifest
+WRITE DEF: fix-pipeline — the ordered ladder that REMEDIATES a failing audit step:
+build-then-reverify over the same bricks (the build pipeline applied to a violation,
+followed by a re-audit). A fix is a build applied to something that failed its audit;
+it never rewrites an audit snapshot. Companion terms: `build-pipeline`,
+`audit-pipeline`, `remediation report`.
 
-- **manifest (project manifest)** — the starting artifact of a project: its purpose + scope; the source of truth for everything built.
+WRITE DEF: functionality — a totally vertical functional unit of a feature: traverses
+persistence → backend → frontend → back; belongs to exactly one feature; never a
+standalone layer piece.
+  - In Akuri-OMA each functionality is one row of the feature's `vertical.md` — with
+    its top-down chain (table → use-case → endpoint → api-sdk → page) and bottom-up
+    trace (every placed element → its functionality).
 
-### operational-area
+WRITE DEF: gate — the deterministic verifier of a rule: the tool that does ONE thing
+in three flavors (`--action=create|audit|fix`) and either passes or fails the same way
+every time. A RULE is the pair (invariant + gate): a rule that has no gate is not a
+rule. A DIRECTIVE has NO gate; it is enforced by the rules (gates) that implement it.
+  - The gate lives by proximity, next to the artifact it verifies (A2, per project and
+    per technology). Its rule is applied by reference: `INVOKE --rule=<RULE_ID>
+    --action=<create|audit|fix>`.
 
-- **operational-area** — the **physical arena** where the system operates — the second axis (A1..A3), orthogonal to the authority levels (L1..L5 decision scope). Exactly three: **A1 Methodology** (governs), **A2 Specification** (declares, per project), **A3 Execution** (builds / is-the-truth, per codebase). Every artifact lives in exactly one arena AND carries exactly one level.
-- Coherence: A2 MUST match A3's reality ("declared = built"). Do not confuse with the levels — an arena is a folder boundary; a level is the authority of what lives inside it.
-- See `01-principles/01-metamodel.md` §5 · `02-how-to/how-to-write-a-operational-area/`.
+WRITE DEF: how-to — the L4 citizen with the "construct" office: an atomic, predictable
+procedure that constructs ONE artifact (a single step, a single output), sibling of
+the Rule (invariant) and the Orchestrator (assemble). It carries its form-fields + a
+probabilistic proposer (`probabilistic/propose.md`) + a deterministic checkpoint
+(`deterministic/check.py`), and conforms to L1 rule 9.
+  - The frontier of offices (this is the invariant): a how-to is the UNIT OF
+    CONSTRUCTION — the ONLY citizen that actually builds an artifact. A rule never
+    constructs; an orchestrator never constructs directly; construction happens in the
+    how-to. Whatever the how-to builds, it builds WITHIN the DIRECTIVES that govern it
+    and the RULES that enforce them — the governing directives/rules are BUNDLED with
+    the step when the how-to is invoked by an orchestrator, and the how-to RUNS INSIDE
+    those invariants (it does not re-author them, it does not check them as its own
+    gate; its own gate is the artifact it produces).
+  - Consequence of the frontier: the dependency flow is strictly one-directional and
+    acyclic — `orchestrator → invokes → how-to → runs-within → directive/rule`. A
+    how-to is invoked by an orchestrator; it never invokes another orchestrator, never
+    re-states a rule, and never checks a rule's gate as a substitute for its own
+    checkpoint. Its checkpoint verifies the ONE artifact it constructs.
+  - A how-to can be a pure construction (per-technology, e.g. build a form section) or
+    a corpus form-mechanism that authors artifacts. The corpus has ONE generic
+    form-mechanism, `how-to-write-a-document`, which consumes the DOC-TYPE CONTRACT
+    REGISTRY (`02-how-to/how-to-write-a-document/doc-types.json`): a new artifact kind
+    is a new registry entry (fields + checker), never a new how-to. Either way, ONE
+    how-to produces ONE artifact, atomically and predictably.
+  - Companion terms: `rule`, `ruleset`, `orchestrator`, `build-pipeline`,
+    `audit-pipeline`. See `01-principles/02-methodology.md` SECTION 04 and
+    `01-principles/03-rules.md` SECTION 01.
 
-### orchestrator
+WRITE DEF: instance-pool — the L4 collection of ONE declared instance of a technology:
+where it lives in the repo, its entry point, its naming in code/scripts/config; two
+instances of the same technology are independent cores.
 
-- **orchestrator** — the L4 citizen with the "assemble" office, sibling of the Rule (invariant) and the How-To (atomic construction). It verifies preconditions, then **invokes the how-tos in canonical order** and assembles the composite action, while **bundling the governing rules per step**. It is a ROLE inside L4, not a level (it does not add to L1..L5).
-- **The frontier of offices (this is the invariant):** an orchestrator NEVER uses a rule directly. It does not invoke a rule's gate, does not call `check-<rule>.py` as a step of its own, and does not re-state an invariant as if it were the rule's author. The rule GOVERNS; the how-to CONSTRUCTS; the orchestrator INVOKES how-tos and BUNDLES rules with each step. The rule is not "called" — it is BUNDLED: the invoked step RUNS WITHIN the invariants that govern it. The only checker an orchestrator owns is its OWN `deterministic/check.py` (precondition + Socratic sufficiency + artefact conformance of the orchestrator doc itself) — that is the orchestrator's gate, not a rule.
-- Consequence of the frontier: the dependency flow is strictly one-directional and acyclic — `orchestrator → invokes → how-to → runs-within → rule`. A rule never invokes an orchestrator; a how-to never invokes an orchestrator; an orchestrator never constructs directly (it delegates construction to the how-tos) and never enforces an invariant directly (it delegates that to the bundled rules through the invoked steps).
-- Each orchestrator conforms to L1 rule 9: it proposes (probabilistically, via its `probabilistic/propose.md`) and is gated by its co-located deterministic checker. Every orchestrator is a Socratic agent: it solicits its conditions of entry, accepts ONLY valid options, and ABORTS if any condition is not correctly given (the golden rule).
-- **Audit variant (how we use it today):** an orchestrator may be a BUILD orchestrator (invokes the construction how-tos in canonical order) or an AUDIT orchestrator (invokes SINGLE-PURPOSE deterministic audit TOOLS per step and closes with a deterministic gate). The audit variant does not construct code — it audits an existing module artifact-by-artifact. Its steps speak a formal mini-language: `STEP <NN> <VERB> <TARGET>` / `DESCRIPCION` / `FOLDER` / `ARGS` / `LOCATE` / `CONFIRM EXISTENCE` / `CONFIRM NOT EMPTY` / `CONFIRM <condition>` / `SET` / `EXECUTE` / `READ` / `USE TOOL <path> ARGS <…>` / `FOR EACH … DO … END` / `IF OK → CONTINUE` / `IF NOT → <SEVERITY>` / `FEEDBACK` / `REPORT STEP <NN>: PASS` / `END STEP`. The FIRST action of every step is a `CONFIRM EXISTENCE` entry gate (`IF OK → CONTINUE` / `IF NOT → ABORT`); every punctual action calls its SINGLE-PURPOSE tool via `USE TOOL`; severity is `ABORT` (stops the run) · `CRITICAL` (gate FAIL) · `WARNING` (finding) · `INFO` (advisory). Reference artifact: `examples/_conforming/orchestrate-audit-module.md` and the live orchestrator `src/modules/00-audit/audit.module.orchestrator.md` (invesnetwork-backend).
-- Companion terms: `how-to`, `rule`, `build-pipeline`, `audit-pipeline`. See `01-principles/02-methodology.md` §3bis (the three citizens) and `01-principles/03-rules.md` §1.
+WRITE DEF: level-of-authority — the decision scope of a rule, materialized as a
+physical place; a rule lives at the exact level it governs.
 
-### override
+WRITE DEF: manifest — the starting artifact of a project: its purpose + scope; the
+source of truth for everything built.
 
-- **override** — a first-class artifact that directs a strict rule: names the base rule, declares its scope, cites its reason, never rescinds the rule globally; the more specific rule prevails within its declared scope.
+WRITE DEF: operational-area — the physical arena where the system operates — the
+second axis (A1..A3), orthogonal to the authority levels (L1..L5 decision scope).
+Exactly three: A1 Methodology (governs), A2 Specification (declares, per project), A3
+Execution (builds / is-the-truth, per codebase). Every artifact lives in exactly one
+arena AND carries exactly one level.
+  - Coherence: A2 MUST match A3's reality ("declared = built"). Do not confuse with
+    the levels — an arena is a folder boundary; a level is the authority of what lives
+    inside it.
+  - See `01-principles/01-metamodel.md` SECTION 05.
 
-### rule
+WRITE DEF: orchestrator — the L4 citizen with the "assemble" office, sibling of the
+Rule (invariant) and the How-To (atomic construction). It verifies preconditions,
+then invokes the how-tos in canonical order and assembles the composite action, while
+bundling the governing DIRECTIVES (and the RULES that enforce them) per step. It is a
+ROLE inside L4, not a level.
+  - The frontier of offices (this is the invariant): an orchestrator NEVER uses a rule
+    directly. It does not invoke a rule's gate, does not call `check-<rule>.py` as a
+    step of its own, and does not re-state an invariant as if it were the rule's
+    author. The rule GOVERNS; the how-to CONSTRUCTS; the orchestrator INVOKES how-tos
+    and BUNDLES directives/rules with each step. The rule is not called — it is
+    BUNDLED: the invoked step RUNS WITHIN the invariants that govern it. The only
+    checker an orchestrator owns is its OWN `deterministic/check.py` (precondition +
+    Socratic sufficiency + artefact conformance of the orchestrator doc itself).
+  - Consequence of the frontier: the dependency flow is strictly one-directional and
+    acyclic — `orchestrator → invokes → how-to → runs-within → directive/rule`. A rule
+    never invokes an orchestrator; a how-to never invokes an orchestrator; an
+    orchestrator never constructs directly and never enforces an invariant directly.
+  - Each orchestrator conforms to L1 rule 9: it proposes (probabilistically, via its
+    `probabilistic/propose.md`) and is gated by its co-located deterministic checker.
+    Every orchestrator is a Socratic agent: it solicits its conditions of entry,
+    accepts ONLY valid options, and ABORTS if any condition is not correctly given
+    (the golden rule).
+  - Audit variant: an orchestrator may be a BUILD orchestrator (invokes the
+    construction how-tos in canonical order) or an AUDIT orchestrator (invokes
+    SINGLE-PURPOSE deterministic audit TOOLS per step and closes with a deterministic
+    gate). The audit variant does not construct code — it audits an existing module
+    artifact-by-artifact. Its steps speak a formal mini-language: `STEP <NN> <VERB>
+    <TARGET>` / `DESCRIPCION` / `FOLDER` / `ARGS` / `LOCATE` / `CONFIRM EXISTENCE` /
+    `CONFIRM NOT EMPTY` / `CONFIRM <condition>` / `SET` / `EXECUTE` / `READ` / `USE
+    TOOL <path> ARGS <…>` / `FOR EACH … DO … END` / `IF OK → CONTINUE` / `IF NOT →
+    <SEVERITY>` / `FEEDBACK` / `REPORT STEP <NN>: PASS` / `END STEP`. The FIRST action
+    of every step is a `CONFIRM EXISTENCE` entry gate (`IF OK → CONTINUE` / `IF NOT →
+    ABORT`); every punctual action calls its SINGLE-PURPOSE tool via `USE TOOL`;
+    severity is `ABORT` (stops the run) · `CRITICAL` (gate FAIL) · `WARNING` (finding)
+    · `INFO` (advisory). Reference artifact: `examples/_conforming/orchestrate-audit-module.md`
+    and the live orchestrator `src/modules/00-audit/audit.module.orchestrator.md`
+    (invesnetwork-backend).
+  - Companion terms: `how-to`, `rule`, `build-pipeline`, `audit-pipeline`. See
+    `01-principles/02-methodology.md` SECTION 04 and `01-principles/03-rules.md`
+    SECTION 01.
 
-- **rule** — a normative statement of what must (or must not) happen; MUST wherever it applies; a rule that is not MUST is not a rule.
-- **The frontier of offices**: a rule GOVERNS, it does not construct and does not assemble. It is never used directly by an orchestrator: the orchestrator BUNDLES the rule with the invoked how-to, and the step RUNS WITHIN the invariant. Companion terms: `how-to` and `orchestrator`, and `01-principles/02-methodology.md` §3bis.
+WRITE DEF: override — a first-class artifact that directs a strict rule: names the
+base rule, declares its scope, cites its reason, never rescinds the rule globally;
+the more specific rule prevails within its declared scope.
 
-### strict-by-default
+WRITE DEF: rule — an atomic, deterministic invariant: the enforcement of a directive
+(or of a technology requirement), with its gate (create/audit/fix) and MUST wherever
+it applies. A rule that is not MUST, or that has no gate, is not a rule. It lives
+where it is applied (A2, per technology), by proximity.
+  - The frontier of offices: a rule GOVERNS, it does not construct and does not
+    assemble. It is never used directly by an orchestrator: the orchestrator BUNDLES
+    the rule with the invoked how-to, and the step RUNS WITHIN the invariant.
+    Companion terms: `directive`, `gate`, `ruleset`, `how-to`, `orchestrator`, and
+    `01-principles/02-methodology.md` SECTION 04.
 
-- **strict-by-default** — every rule defaults to strict; relaxed only by a valid, scoped override.
+WRITE DEF: ruleset — a NAMED selection of rules: the body of gates that an artifact
+of a given kind must satisfy to be valid. It is NOT a procedure: it only declares
+which rules (gates) apply in a context (a technology, an artifact kind, an instance).
+It is composed by reference (RULE_IDs), never by repeating rule text; and it never
+mixes technologies: an Angular ruleset and a React ruleset are separate and disjoint.
+  - Applying a ruleset is the job of a procedure: iterate its rules and invoke each
+    gate, `INVOKE --rule=<RULE_ID> --action=<create|audit|fix>`.
 
-### test
+WRITE DEF: strict-by-default — every rule defaults to strict; relaxed only by a valid,
+scoped override.
 
-- **test** — a deterministic behavior-gate: the suite that verifies the system produces predictable results for given inputs. It is the guarantee of BEHAVIOR, distinct from architecture (structure-checkers) and engineering (connection-checkers). See `../01-principles/00-akuri-oma-system.md` rule 9.
+WRITE DEF: test — a deterministic behavior-gate: the suite that verifies the system
+produces predictable results for given inputs. It is the guarantee of BEHAVIOR,
+distinct from architecture (structure-checkers) and engineering
+(connection-checkers). See `../01-principles/00-akuri-oma-system.md` rule 9.
 
-### workflow
+WRITE DEF: workflow — the state of data, and every transformation of it, over time; a
+state/dimension, not a layer.
 
-- **workflow** — the state of data, and every transformation of it, over time; a state/dimension, not a layer.
+## CHAPTER 4: EVALUATION & CLOSING
 
----
+### SECTION 01-EVALUATION
 
-*Definitions unified from `03-definitions/*.md` (one term per file) into this single document. The individual files were removed; this document is the sole source of truth for the lexicon.*
+WRITE INFO: the lexicon is consistent when every term has exactly one sense, no term
+duplicates another, and every term used across the corpus resolves here.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS when the lexicon is unambiguous and complete for
+the corpus; FAIL otherwise, naming the ambiguous or missing term.
+
+### SECTION 03-REFERENCES
+
+WRITE INFO: Definitions unified from `03-definitions/*.md` (one term per file) into
+this single document. The individual files were removed; this document is the sole
+source of truth for the lexicon.
