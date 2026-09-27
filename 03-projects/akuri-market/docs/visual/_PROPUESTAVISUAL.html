@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Compra Inteligente — Propuesta Visual (Akuri-OMA)</title>
+<!-- Tailwind 4 CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<!-- Montserrat -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ak-teal: #084C61;
+    --ak-teal-deep: #06343F;
+    --ak-teal-soft: #E6F3F6;
+    --ak-gold: #C9A050;
+    --ak-gold-deep: #A8843A;
+    --ak-gold-soft: #F5EDDC;
+    --ak-surface: #F4F4F4;
+    --ak-card: #FFFFFF;
+    --ak-body: #0F2A43;
+    --ak-muted: #64748B;
+    --ak-border: #E2E8F0;
+    --ak-danger: #DC2626;
+    --ak-success: #0E9F6E;
+    --ak-warning: #D97706;
+  }
+  [data-theme="dark"] {
+    --ak-teal: #63B4C4;
+    --ak-teal-deep: #0B1120;
+    --ak-teal-soft: #123A45;
+    --ak-gold: #D9B26B;
+    --ak-gold-deep: #C9A050;
+    --ak-gold-soft: rgba(217,178,107,.12);
+    --ak-surface: #0B1120;
+    --ak-card: #152030;
+    --ak-body: #E8EFF3;
+    --ak-muted: #94A3B8;
+    --ak-border: #243448;
+    --ak-danger: #EF4444;
+    --ak-muted: #F5C77E;
+    --ak-warning: #F59E0B;
+  }
+  body { font-family: 'Montserrat', system-ui, sans-serif; background: var(--ak-surface); color: var(--ak-body); transition: background .3s, color .3s; }
+  .tk-surface{background:var(--ak-surface)} .tk-card{background:var(--ak-card)}
+  .tk-text{color:var(--ak-body)} .tk-muted{color:var(--ak-muted)}
+  .tk-border{border-color:var(--ak-border)}
+  .tk-teal{color:var(--ak-teal)} .tk-gold{color:var(--ak-gold)}
+  .bg-teal-brand{background:var(--ak-teal)} .bg-gold-brand{background:var(--ak-gold-deep)}
+  .bg-teal-soft{background:var(--ak-teal-soft)} .bg-gold-soft{background:var(--ak-gold-soft)}
+  .grad-brand{background:radial-gradient(120% 160% at 0% 0%, var(--ak-teal) 0%, var(--ak-teal-deep) 78%)}
+  .grad-gold{background:radial-gradient(120% 160% at 100% 0%, #D9B26B 0%, var(--ak-gold-deep) 82%)}
+  .btn-pri{background:var(--ak-teal); color:#fff}
+  .btn-pri:hover{filter:brightness(1.08)}
+  .btn-gold{background:var(--ak-gold-deep); color:#fff}
+  .btn-soft{background:var(--ak-teal-soft); color:var(--ak-teal)}
+  .touch{min-height:48px; min-width:48px}
+  .navbt{transition:all .15s}
+  .navbt.active{color:var(--ak-teal); font-weight:700}
+  .navbt.active::after{content:''; display:block; width:5px; height:5px; border-radius:99px; background:var(--ak-teal); margin:2px auto 0}
+  .fade{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+  .bar-fill{transition:width .6s ease}
+  .scroll::-webkit-scrollbar{width:4px} .scroll::-webkit-scrollbar-thumb{background:var(--ak-border);border-radius:99px}
+  .toggle-io{position:relative; width:52px; height:30px; border-radius:99px; background:#E2E8F0; transition:.2s; flex:none}
+  .toggle-io::after{content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:99px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:.2s}
+  .toggle-io.on{background:var(--ak-teal)} .toggle-io.on::after{transform:translateX(22px)}
+</style>
+</head>
+<body class="antialiased">
+<div class="h-screen flex items-center justify-center sm:py-4 overflow-hidden">
+
+  <!-- PHONE CHASSIS -->
+  <div id="phone" class="relative w-full max-w-[420px] h-screen sm:h-[860px] sm:max-h-[900px] bg-black sm:rounded-[3rem] sm:border-[10px] sm:border-[#1a1a1a] shadow-2xl flex flex-col overflow-hidden">
+
+    <!-- STATUS BAR -->
+    <div class="bg-white/95 dark:bg-slate-900/95 px-5 pt-2.5 pb-1.5 flex justify-between items-center text-[11px] text-slate-700 dark:text-slate-200 shrink-0 z-20">
+      <span class="font-bold">09:41</span>
+      <div class="flex gap-1.5" id="statusIcons"></div>
+    </div>
+
+    <!-- APP HEADER -->
+    <header class="grad-brand text-white px-4 py-2.5 flex items-center justify-between shrink-0 z-10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center shadow-sm">
+          <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold leading-tight">Compra Inteligente</h1>
+          <span class="text-[10px] text-white/80 block">Asistente de Compra</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button class="p-2 rounded-lg hover:bg-white/15 transition touch" title="Analíticas" onclick="go('analytics')"><i data-lucide="bar-chart-3" class="w-5 h-5"></i></button>
+        <button class="p-2 rounded-lg hover:bg-white/15 transition touch" title="Escáner" onclick="go('scanner')"><i data-lucide="scan-line" class="w-5 h-5"></i></button>
+        <button class="p-2 rounded-lg hover:bg-white/15 transition touch" title="Tasas y ajustes" onclick="go('settings')"><i data-lucide="settings" class="w-5 h-5"></i></button>
+        <button class="p-2 rounded-lg hover:bg-white/15 transition touch" id="themeBtn" onclick="toggleTheme()" title="Tema"><i data-lucide="moon" class="w-5 h-5" id="themeIcon"></i></button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="flex-1 overflow-y-auto scroll px-4 pt-4 pb-24 bg-surface tk-surface" id="content">
+      <!-- ▼▼▼ TAB: DASHBOARD ▼▼▼ -->
+      <section id="tab-dashboard" class="panel flex flex-col gap-4" data-section="content-dashboard">
+        <!-- El Hábito -->
+        <div data-section="content-summary-habit" class="tk-card rounded-2xl p-5 shadow-sm tk-border border">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs font-bold tk-muted uppercase tracking-widest">Dashboard · El Hábito</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-gold-soft tk-gold">Hogar García-López</span>
+          </div>
+          <div class="flex justify-between items-end">
+            <div>
+              <p class="text-3xl font-extrabold tk-text" data-field="stock-health">78%</p>
+              <p class="text-xs tk-muted italic">Stock habitacional estimado</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-bold text-emerald-600">Muy Saludable</p>
+              <p class="text-[10px] tk-muted">Actualizado hoy, 06 Sep</p>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-3">
+            <div class="bar-fill h-full grad-gold rounded-full" style="width:78%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <div class="bg-teal-soft rounded-lg p-2.5 tk-border border">
+              <p class="text-[10px] tk-muted uppercase font-semibold">Última compra</p>
+              <p class="text-sm font-bold tk-text">03 Sep 2026</p>
+            </div>
+            <div class="bg-gold-soft rounded-lg p-2.5 tk-border border">
+              <p class="text-[10px] tk-muted uppercase font-semibold">Próx. revisión</p>
+              <p class="text-sm font-bold tk-gold">21 Oct</p>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t tk-border flex items-center gap-2 text-xs text-amber-700 dark:text-amber-300">
+            <i data-lucide="triangle-alert" class="w-4 h-4 text-amber-500"></i>
+            Básicos a reponer: <b>Harina PAN, Leche en Polvo</b>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div data-section="content-kpi-overview" class="grid grid-cols-2 gap-3">
+          <div class="tk-card rounded-xl p-4 shadow-sm tk-border border flex flex-col gap-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-semibold tk-muted">Últ. inspección</span>
+              <i data-lucide="clipboard-check" class="w-5 h-5 tk-teal"></i>
+            </div>
+            <span class="text-lg font-extrabold tk-text">06 Sep</span>
+            <span class="text-[11px] text-teal-600 font-medium flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3 h-3"></i>Al día</span>
+          </div>
+          <div class="tk-card rounded-xl p-4 shadow-sm tk-border border flex flex-col gap-1" onclick="go('shopping')">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-semibold tk-muted">Propuesta activa</span>
+              <i data-lucide="shopping-cart" class="w-5 h-5 tk-gold"></i>
+            </div>
+            <span class="text-lg font-extrabold tk-text">6 art.</span>
+            <span class="text-[11px] tk-muted">Est. $23,15</span>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div data-section="content-quick-actions" class="flex flex-col gap-3">
+          <h3 class="text-xs font-bold tk-muted uppercase tracking-widest px-1">Acciones rápidas</h3>
+          <button class="w-full tk-card border tk-border hover:shadow-md transition rounded-2xl p-4 touch flex items-center justify-between text-left group" onclick="go('inspection')">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-teal-soft tk-teal flex items-center justify-center shrink-0">
+                <i data-lucide="list-checks" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold tk-text group-hover:tk-teal">Inspección rápida</h4>
+                <p class="text-xs tk-muted mt-0.5">Marca qué tienes con 1 toque</p>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center tk-muted group-hover:bg-teal-brand group-hover:text-white transition">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </button>
+          <button class="w-full touch border tk-border rounded-2xl p-4 text-left flex items-center gap-3.5 grad-gold group" onclick="go('scanner')">
+            <div class="w-11 h-11 rounded-xl bg-white/25 flex items-center justify-center shrink-0 text-white">
+              <i data-lucide="scan-text" class="w-6 h-6"></i>
+            </div>
+            <div class="text-white">
+              <h4 class="text-sm font-bold">Escanear ticket con IA</h4>
+              <p class="text-xs text-white/80 mt-0.5">Compara con propuesta y actualiza stock</p>
+            </div>
+          </button>
+          <button class="w-full touch border tk-border rounded-2xl p-4 text-left flex items-center gap-3.5 bg-teal-soft group" onclick="go('settings')">
+            <div class="w-11 h-11 rounded-xl bg-teal-brand tk-teal-soft dark:bg-white/20 flex items-center justify-center shrink-0 text-white">
+              <i data-lucide="coins" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold tk-text">Tasas BCV / Libre</h4>
+              <p class="text-xs tk-muted mt-0.5">Spread 21,9% · actualiza precios</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Preview Master List -->
+        <div data-section="content-master-list-preview" class="tk-card rounded-xl p-4 shadow-sm tk-border border">
+          <div class="flex justify-between items-center mb-2">
+            <div>
+              <h3 class="text-xs font-bold tk-muted uppercase tracking-widest">Lista maestra</h3>
+              <p class="text-sm font-bold tk-text mt-0.5">Catálogo habitual (14)</p>
+            </div>
+            <button class="text-xs font-bold tk-teal hover:underline" onclick="go('master-list')">Gestionar</button>
+          </div>
+          <div class="divide-y tk-border">
+            <div class="py-2.5 flex justify-between items-center"><div class="flex items-center gap-2.5"><i data-lucide="wheat" class="w-4 h-4 tk-muted"></i><span class="text-xs font-medium tk-text">Harina PAN</span></div><span class="text-xs text-amber-600 font-bold px-2 py-0.5 bg-amber-50 rounded border border-amber-100">Falta</span></div>
+            <div class="py-2.5 flex justify-between items-center"><div class="flex items-center gap-2.5"><i data-lucide="milk" class="w-4 h-4 tk-muted"></i><span class="text-xs font-medium tk-text">Leche en Polvo La Campiña</span></div><span class="text-xs text-amber-600 font-bold px-2 py-0.5 bg-amber-50 rounded border border-amber-100">Falta</span></div>
+            <div class="py-2.5 flex justify-between items-center"><div class="flex items-center gap-2.5"><i data-lucide="egg" class="w-4 h-4 tk-muted"></i><span class="text-xs font-medium tk-text">Huevos Frescos</span></div><span class="text-xs text-emerald-600 font-bold px-2 py-0.5 bg-emerald-50 rounded border border-emerald-100">Hay · 1/2</span></div>
+            <div class="py-2.5 flex justify-between items-center"><div class="flex items-center gap-2.5"><i data-lucide="coffee" class="w-4 h-4 tk-muted"></i><span class="text-xs font-medium tk-text">Café Fama de América</span></div><span class="text-xs text-emerald-600 font-bold px-2 py-0.5 bg-emerald-50 rounded border border-emerald-100">Hay · 1/2</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ▼ TAB: MASTER LIST ▼ -->
+      <section id="tab-master-list" class="panel hidden flex-col gap-4" data-section="content-master-list">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold tk-text">Lista Maestra</h2>
+            <p class="text-xs tk-muted mt-0.5">Catálogo habitual · 14 artículos</p>
+          </div>
+          <button class="btn-pri px-3.5 py-2 rounded-xl text-xs font-bold touch" onclick="addItem()"><i data-lucide="plus" class="w-4 h-4"></i> Nuevo</button>
+        </div>
+        <!-- Filtro especificidad -->
+        <div data-section="content-filter-specificity" class="flex gap-2 overflow-x-auto pb-1">
+          <button class="btn-soft px-3 py-1.5 rounded-lg text-xs font-bold touch">Todos</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold tk-muted border tk-border touch">Genérico</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold tk-muted border tk-border touch">Marca</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold tk-muted border tk-border touch">Tienda Esp.</button>
+        </div>
+        <div data-section="content-general-list-products" class="flex flex-col gap-2">
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-teal-soft tk-teal flex items-center justify-center shrink-0"><i data-lucide="wheat" class="w-5 h-5"></i></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold tk-text truncate">Harina de Maíz Blanco PAN</p>
+              <p class="text-[11px] tk-muted">Paq 1kg · Automercados Plaza's</p>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold tk-text">$1,35</span>
+              <span class="px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] rounded border border-amber-100">Marca</span>
+            </div>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-teal-soft tk-teal flex items-center justify-center shrink-0"><i data-lucide="milk" class="w-5 h-5"></i></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold tk-text truncate">Leche en Polvo La Campiña</p>
+              <p class="text-[11px] tk-muted">Lata 900g · Central Madeirense</p>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold tk-text">$8,90</span>
+              <span class="px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] rounded border border-amber-100">Marca</span>
+            </div>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/10 tk-muted flex items-center justify-center shrink-0"><i data-lucide="egg" class="w-5 h-5"></i></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold tk-text truncate">Huevos Frescos Tipo A</p>
+              <p class="text-[11px] tk-muted">Medio cartón (15)</p>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold tk-text">$2,80</span>
+              <span class="px-2 py-0.5 bg-blue-50 text-blue-600 text-[10px] rounded border border-blue-100">Genérico</span>
+            </div>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/10 tk-muted flex items-center justify-center shrink-0"><i data-lucide="droplet" class="w-5 h-5"></i></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold tk-text truncate">Aceite Vegetal Mazeite</p>
+              <p class="text-[11px] tk-muted">Botella 1L · Excelsior Gama</p>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold tk-text">$3,40</span>
+              <span class="px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] rounded border border-amber-100">Marca</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ▼ TAB: INSPECTION ▼ -->
+      <section id="tab-inspection" class="panel hidden flex-col gap-4" data-section="content-inspection">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold tk-text">Inspección del hogar</h2>
+            <p class="text-xs tk-muted mt-0.5" id="inspectCount">6 faltan · 8 en casa</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="btn-soft px-3 py-2 rounded-xl text-xs font-bold touch" onclick="setInspect('in')"><i data-lucide="check" class="w-4 h-4"></i> Todo en casa</button>
+            <button class="px-3 py-2 rounded-xl text-xs font-semibold border tk-border tk-muted touch" onclick="setInspect('out')">Todo falta</button>
+          </div>
+        </div>
+        <!-- In present: batch count card -->
+        <div class="tk-card border tk-border rounded-xl p-3 flex justify-between items-center bg-teal-soft">
+          <span class="text-xs font-semibold tk-teal"><i data-lucide="smartphone" class="w-4 h-4 inline mr-1"></i>Modo Ingesta IA</span>
+          <button class="text-xs font-bold btn-pri px-3 py-1.5 rounded-lg" onclick="go('scanner')">Pegar texto de otro agente</button>
+        </div>
+
+        <!-- Staples alert -->
+        <div class="border border-amber-200 bg-amber-50 dark:bg-amber-500/10 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-800 dark:text-amber-300">
+          <i data-lucide="triangle-alert" class="w-5 h-5 shrink-0 text-amber-500"></i>
+          <div><b>3 básicos urgentes</b> a reponer: Harina PAN, Leche, Aceite</div>
+        </div>
+
+        <div data-section="content-inspection-toggle-list" class="flex flex-col gap-2">
+          <!-- row -->
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm">
+            <i data-lucide="wheat" class="w-5 h-5 tk-muted"></i>
+            <div class="flex-1">
+              <p class="text-sm font-bold tk-text">Harina PAN</p>
+              <p class="text-[11px] tk-muted">Objetivo 4 · paq 1 kg</p>
+            </div>
+            <div class="toggle-io" id="t1"></div>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm touch">
+            <i data-lucide="milk" class="w-5 h-5 tk-muted"></i>
+            <div class="flex-1"><p class="text-sm font-bold tk-text">Leche en Polvo La Campiña</p><p class="text-[11px] tk-muted">Objetivo 1</p></div>
+            <div class="toggle-io" id="t2"></div>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm touch">
+            <i data-lucide="egg" class="w-5 h-5 tk-muted"></i>
+            <div class="flex-1"><p class="text-sm font-bold tk-text">Huevos Frescos</p><p class="text-[11px] tk-muted">Objetivo 2 · hay 1</p></div>
+            <div class="toggle-io" id="t3"></div>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 shadow-sm touch">
+            <i data-lucide="droplet" class="w-5 h-5 tk-muted"></i>
+            <div class="flex-1"><p class="text-sm font-bold tk-text">Aceite Vegetal</p><p class="text-[11px] tk-muted">Objetivo 1</p></div>
+            <div class="toggle-io" id="t4"></div>
+          </div>
+        </div>
+
+        <button class="btn-gold w-full py-3.5 rounded-xl text-sm font-extrabold touch shadow-md" onclick="go('shopping')">
+          <i data-lucide="wand-2" class="w-5 h-5 inline mr-1"></i> Generar propuesta de compra
+        </button>
+      </section>
+
+      <!-- ▼ TAB: SHOPPING ▼ -->
+      <section id="tab-shopping" class="panel hidden flex-col gap-4" data-section="content-shopping">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold tk-text">Propuesta & Compra</h2>
+            <p class="text-xs tk-muted mt-0.5">6 artículos · est. <b class="tk-text">$23,15</b></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-gold-soft tk-gold border tk-border">Preparado</span>
+        </div>
+
+        <!-- Store breakdown -->
+        <div data-section="content-store-breakdown" class="flex flex-col gap-2">
+          <div class="tk-card border tk-border rounded-xl p-3 flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-2.5"><i data-lucide="store" class="w-5 h-5 tk-teal"></i><span class="text-sm font-bold tk-text">Automercados Plaza's</span></div>
+            <span class="text-sm font-bold tk-text">$10,25 · 2</span>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-2.5"><i data-lucide="store" class="w-5 h-5 tk-teal"></i><span class="text-sm font-bold tk-text">Central Madeirense</span></div>
+            <span class="text-sm font-bold tk-text">$8,90 · 1</span>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-2.5"><i data-lucide="store" class="w-5 h-5 tk-gold"></i><span class="text-sm font-bold tk-text">Mercado Municipal</span></div>
+            <span class="text-sm font-bold tk-text">$3,50 · 1</span>
+          </div>
+        </div>
+
+        <button class="btn-pri w-full py-3.5 rounded-xl text-sm font-extrabold touch shadow-md" id="startShopping" onclick="startShopping()">
+          <i data-lucide="shopping-bag" class="w-5 h-5 inline mr-1"></i> Iniciar compra en tienda
+        </button>
+
+        <!-- Active session (merged after start) -->
+        <div id="activeSession" class="hidden flex-col gap-4">
+          <div class="grad-brand text-white rounded-2xl p-4 flex justify-between items-center">
+            <div>
+              <p class="text-xs text-white/80">Modo compra activa</p>
+              <p class="text-sm font-bold">Automercados Plaza's</p>
+            </div>
+            <div class="text-right"><p class="text-xs text-white/80">Total gastado</p><p class="text-lg font-extrabold" id="spent">$0,00</p></div>
+          </div>
+          <div data-section="content-purchase-item-list" class="flex flex-col gap-2">
+            <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 touch">
+              <i data-lucide="wheat" class="w-5 h-5 tk-muted"></i>
+              <div class="flex-1"><p class="text-sm font-bold tk-text">Harina PAN ×4</p><p class="text-[11px] tk-muted">$1,35 · $5,40</p></div>
+              <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 text-xs font-bold tk-muted" onclick="mark(this)">Toque</span>
+            </div>
+            <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 touch">
+              <i data-lucide="milk" class="w-5 h-5 tk-muted"></i>
+              <div class="flex-1"><p class="text-sm font-bold tk-text">Leche en Polvo ×1</p><p class="text-[11px] tk-muted">$8,90</p></div>
+              <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 text-xs font-bold tk-muted" onclick="purchase(this)">Toque</span>
+            </div>
+            <div class="tk-card border tk-border rounded-xl p-3 flex items-center gap-3 touch">
+              <i data-lucide="wine" class="w-5 h-5 tk-muted"></i>
+              <div class="flex-1"><p class="text-sm font-bold tk-text">Pechuga de Pollo ×1</p><p class="text-[11px] tk-muted">$4,90</p></div>
+              <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 text-xs font-bold tk-muted" onclick="purchase(this)">Toque</span>
+            </div>
+          </div>
+          <button class="btn-gold w-full py-3.5 rounded-xl text-sm font-extrabold" onclick="finish()">Finalizar e ir al ticket</button>
+        </div>
+      </section>
+
+      <!-- ▼ TAB: SCANNER ▼ -->
+      <section id="tab-scanner" class="panel hidden flex-col gap-4" data-section="content-scanner">
+        <div class="text-center pt-4">
+          <h2 class="text-lg font-extrabold tk-text">Escanear ticket</h2>
+          <p class="text-xs tk-muted mt-0.5">La IA extrae y compara con la propuesta</p>
+        </div>
+        <!-- Camera area -->
+        <div class="rounded-3xl overflow-hidden grad-brand relative h-48 flex items-center justify-center text-white">
+          <div class="absolute inset-16 border-2 border-white/50 rounded-2xl flex items-center justify-center">
+            <i data-lucide="scan-line" class="w-10 h-10 text-white/90"></i>
+          </div>
+          <span class="absolute bottom-2 text-[10px] text-white/70 font-semibold uppercase tracking-wider">Solapa el ticket</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="p-3 rounded-xl border tk-border tk-card text-xs font-bold touch" onclick="simulateScan()">Simular Mercadona</button>
+          <button class="p-3 rounded-xl border tk-border tk-card text-xs font-bold touch" onclick="simulate()">Simular Carrefour</button>
+        </div>
+
+        <!-- Analysis state (AI) -->
+        <div id="aiState" class="hidden flex-col items-center gap-3 py-6 text-center">
+          <div class="w-14 h-14 rounded-full grad-brand flex items-center justify-center animate-pulse">
+            <i data-lucide="brain" class="w-7 h-7 text-white"></i>
+          </div>
+          <p class="text-sm font-bold tk-text">Analizando ticket con IA…</p>
+          <p class="text-xs tk-muted">Extrayendo artículos, precios y comparando con tu propuesta</p>
+          <div class="w-full max-w-xs h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="w-2/3 h-full grad-gold bar-fill"></div></div>
+        </div>
+        <!-- Result -->
+        <div id="aiResult" class="hidden flex-col gap-3">
+          <div class="tk-card border tk-border rounded-xl p-4 shadow-sm">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="text-sm font-bold tk-text">Mercadona S.A.</p>
+                <p class="text-[11px] tk-muted">T-2026/09-4412 · 07/09/2026 11:24</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border">97,4% conf</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="tk-muted">Total ticket</span>
+              <span class="font-extrabold tk-text">$19,45</span>
+            </div>
+            <div class="flex justify-between text-xs mt-1">
+              <span class="tk-muted">vs propuesta $18,80</span>
+              <span class="text-amber-600 font-bold">+$0,65</span>
+            </div>
+          </div>
+          <div data-section="content-receipt-matched" class="flex flex-col gap-2">
+            <div class="tk-card border tk-border rounded-xl p-2.5 flex items-center justify-between text-xs">
+              <span class="font-medium tk-text">Arroz SOS 1 kg</span>
+              <span class="text-emerald-600 font-bold">+$0,10</span>
+            </div>
+            <div class="tk-card border tk-border rounded-xl p-2.5 flex items-center justify-between text-xs">
+              <span class="font-medium tk-text">Leche Hacendado ×2</span>
+              <span class="text-emerald-600 font-bold">$0,00</span>
+            </div>
+            <div class="tk-card border tk-border rounded-xl p-2.5 flex items-center justify-between text-xs">
+              <span class="font-medium tk-text">Huevos L (12)</span>
+              <span class="text-emerald-600 font-bold">−$0,15</span>
+            </div>
+            <div class="tk-card border tk-border rounded-xl p-2.5 flex items-center justify-between text-xs bg-amber-50 dark:bg-amber-500/10">
+              <span class="font-medium tk-text">Chocolate 85% <span class="tk-muted">(no planif.)</span></span>
+              <span class="text-amber-600 font-bold">+$1,65</span>
+            </div>
+          </div>
+          <button class="btn-pri w-full py-3 rounded-xl text-sm font-extrabold" onclick="go('master-list')">Actualizar despensa</button>
+        </div>
+      </section>
+
+      <!-- ▼ TAB: ANALYTICS ▼ -->
+      <section id="tab-analytics" class="panel hidden flex-col gap-4" data-section="content-analytics">
+        <div>
+          <h2 class="text-lg font-extrabold tk-text">Analíticas</h2>
+          <p class="text-xs tk-muted mt-0.5">Consumo, marcas y spread del hogar</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="tk-card border tk-border rounded-xl p-3 shadow-sm">
+            <span class="text-xs font-semibold tk-muted">Gasto promedio</span>
+            <p class="text-lg font-extrabold tk-text mt-1">$348,50<span class="text-[11px] tk-muted"> / mes</span></p>
+            <span class="text-[11px] text-emerald-600 font-medium">↑ 5% vs jul</span>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 shadow-sm">
+            <span class="text-xs font-semibold tk-muted">Salud de stock</span>
+            <p class="text-lg font-extrabold tk-play mt-1">78%</p>
+            <span class="text-[11px] tk-muted">8/14 en casa</span>
+          </div>
+        </div>
+        <!-- Consumption bar chart (SVG) -->
+        <div data-section="content-chart-rice" class="tk-card border tk-border rounded-xl p-4 shadow-sm">
+          <h3 class="text-xs font-bold tk-muted uppercase tracking-widest mb-3">Consumo de arroz (kg/sem)</h3>
+          <svg viewBox="0 0 320 120" class="w-full">
+            <line x1="0" y1="110" x2="320" y2="110" stroke="var(--ak-border)" />
+            <rect x="20" y="70" width="34" height="40" rx="4" fill="var(--ak-teal)" opacity=".85"/>
+            <rect x="66" y="40" width="34" height="70" rx="4" fill="var(--ak-teal)" opacity=".6"/>
+            <rect x="112" y="82" width="34" height="28" rx="4" fill="var(--ak-gold-deep)"/>
+            <rect x="158" y="55" width="34" height="55" rx="4" fill="var(--ak-teal)" opacity=".75"/>
+            <rect x="204" y="40" width="34" height="70" rx="4" fill="var(--ak-teal)" opacity=".6"/>
+            <rect x="250" y="70" width="34" height="40" rx="4" fill="var(--ak-gold-deep)"/>
+          </svg>
+          <div class="flex justify-between text-[9px] tk-muted mt-1">
+            <span>S31</span><span>S32</span><span>S33</span><span>S34</span><span>S35</span><span>S36</span>
+          </div>
+        </div>
+        <!-- Brand distribution -->
+        <div data-section="content-chart-brand-distribution" class="tk-card border tk-border rounded-xl p-4 shadow-sm">
+          <h3 class="text-xs font-bold tk-muted uppercase tracking-widest mb-3">Distribución por marca</h3>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-xs"><span class="w-10 tk-muted">Primor</span><div class="flex-1 bg-slate-100 dark:bg-white/10 rounded-full h-2"><div class="h-full grad-brand rounded-full" style="width:45%"></div></div><b class="tk-text">45%</b></div>
+            <div class="flex items-center gap-2 text-xs"><span class="w-10 tk-muted">La Campiña</span><div class="flex-1 bg-slate-100 dark:bg-white/10 rounded-full h-2"><div class="h-full grad-gold rounded-full" style="width:30%"></div></div><b class="tk-text">30%</b></div>
+            <div class="flex items-center gap-2 text-xs"><span class="w-10 tk-muted">Otros</span><div class="flex-1 bg-slate-100 dark:bg-white/10 rounded-full h-2"><div class="h-full bg-slate-400" style="width:25%"></div></div><b class="tk-text">25%</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ▼ TAB: SETTINGS / RATES ▼ -->
+      <section id="tab-settings" class="panel hidden flex-col gap-4" data-section="content-settings">
+        <div>
+          <h2 class="text-lg font-extrabold tk-text">Tasas y ajustes</h2>
+          <p class="text-xs tk-muted mt-0.5">Spread cambiario y norma de precios</p>
+        </div>
+        <!-- Spread hero -->
+        <div class="grad-brand text-white rounded-2xl p-4 flex flex-col gap-1">
+          <span class="text-xs text-white/80">Spread dólar (Libre − BCV)</span>
+          <span class="text-3xl font-extrabold">21,9%</span>
+          <div class="flex gap-1.5 mt-1 text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white/15">BCV $68,45</span>
+            <span class="px-2 py-0.5 rounded bg-white/15">Libre $83,50</span>
+          </div>
+        </div>
+        <!-- Rate inputs -->
+        <div data-section="content-rate-editing" class="tk-card border tk-border rounded-xl p-4 shadow-sm flex flex-col gap-3">
+          <label class="text-xs font-semibold tk-muted uppercase tracking-wider">Dólar BCV</label>
+          <div class="flex items-center gap-2"><i data-lucide="dollar-sign" class="w-4 h-4 tk-muted"></i><input value="68,45" class="flex-1 bg-slate-50 dark:bg-white/10 border tk-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" /></div>
+          <label class="text-xs font-semibold tk-muted uppercase tracking-wider">Tasa libre (paralelo)</label>
+          <div class="flex items-center gap-2"><i data-lucide="banknote" class="w-4 h-4 tk-muted"></i><input value="83,50" class="flex-1 bg-slate-50 dark:bg-white/10 border tk-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" /></div>
+          <button class="btn-pri w-full py-2.5 rounded-lg text-sm font-bold mt-2">Guardar tasas</button>
+        </div>
+        <!-- Store pricing rule per store -->
+        <div data-section="content-store-rules" class="flex flex-col gap-2">
+          <h3 class="text-xs font-bold tk-muted uppercase tracking-widest px-0.5">Norma de precios por tienda</h3>
+          <div class="tk-card border tk-border rounded-xl p-3 flex justify-between items-center shadow-sm">
+            <span class="text-sm font-bold tk-text">Automercados Plaza's</span>
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-teal-soft tk-teal">Dólar BCV</span>
+          </div>
+          <div class="tk-card border tk-border rounded-xl p-3 flex justify-between items-center shadow-sm">
+            <span class="text-sm font-bold tk-text">Mercado Municipal Chacao</span>
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-amber-50 text-amber-600">Tasa Libre</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="absolute bottom-0 inset-x-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t tk-border px-1 py-1.5 flex justify-around z-30 select-none">
+      <button class="navbt active flex flex-col items-center gap-0.5 touch flex-1" data-tab="dashboard" onclick="go('dashboard')"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[9px]">Inicio</span></button>
+      <button class="navbt flex flex-col items-center gap-0.5 touch flex-1" data-tab="master-list" onclick="go('master-list')"><i data-lucide="list" class="w-5 h-5"></i><span class="text-[9px]">Lista</span></button>
+      <button class="navbt flex flex-col items-center gap-0.5 touch flex-1 relative" data-tab="inspection" onclick="go('inspection')"><i data-lucide="clipboard-check" class="w-5 h-5"></i><span class="text-[9px]">Inspección</span><span class="absolute -top-0.5 -right-4 w-4 h-4 bg-orange-500 text-white text-[8px] font-bold rounded-full flex items-center justify-center">6</span></button>
+      <button class="navbt flex flex-col items-center gap-0.5 touch flex-1" data-tab="shopping" onclick="go('shopping')"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="text-[9px]">Compra</span></button>
+      <button class="navbt flex flex-col items-center gap-0.5 touch flex-1" data-tab="settings" onclick="go('settings')"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i><span class="text-[9px]">Tasas</span></button>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const tabs=['dashboard','master-list','inspection','shopping','scanner','analytics','settings'];
+  function go(tab){
+    tabs.forEach(t=>{
+      const el=document.getElementById('tab-'+t);
+      if(el){ if(t===tab) el.classList.remove('hidden'); else el.classList.add('hidden'); }
+    });
+    document.querySelectorAll('.navbt').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+    document.getElementById('content').scrollTop=0;
+  }
+  // Toggles inspection
+  document.querySelectorAll('.toggle-io').forEach(t=>t.addEventListener('click',()=>{
+    t.classList.toggle('on'); let n=document.querySelectorAll('.toggle-io.on').length;
+    const tot=document.querySelectorAll('.toggle-io').length;
+    document.getElementById('inspectCount').textContent=(tot-n)+' faltan · '+n+' en casa';
+  }));
+  // AI scan simulation
+  function simulate(card){
+    document.getElementById('aiState').classList.remove('hidden'); document.getElementById('aiResult').classList.add('hidden');
+    setTimeout(()=>{ document.getElementById('aiState').classList.add('hidden'); document.getElementById('aiResult').classList.remove('hidden'); document.getElementById('aiResult').classList.add('flex'); },1600);
+  }
+  // Purchase session
+  function startShopping(){
+    document.getElementById('activeSession').classList.remove('hidden'); document.getElementById('activeSession').classList.add('flex');
+    document.getElementById('startShopping').disabled=true; document.getElementById('startShopping').classList.add('opacity-40');
+  }
+  function purchase(el){ el.classList.add('bg-emerald-500'); el.classList.remove('bg-slate-100'); el.style.color='#fff'; el.textContent='✓ En carrito'; }
+  function finish(){ go('scanner'); }
+  // Theme
+  function toggleTheme(){ const h=document.documentElement; const dark=h.getAttribute('data-theme')==='dark'; h.setAttribute('data-theme', dark?'light':'dark'); const i=document.getElementById('themeIcon'); i.setAttribute('data-lucide', dark?'moon':'sun'); lucide.createIcons(); }
+  // icons
+  document.getElementById('statusIcons').innerHTML='<i data-lucide="signal" class="w-3 h-3"></i><i data-lucide="wifi" class="w-3 h-3"></i><i data-lucide="battery-full" class="w-3 h-3" style="color:#16a34a"></i>';
+  lucide.createIcons();
+</script>
+</body>
+</html>

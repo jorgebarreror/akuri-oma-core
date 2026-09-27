@@ -1,0 +1,14 @@
+{
+  "RESUMEN": {
+    "BARRA_TITLE": "Resumen analítico",
+    "KPIS_TITLE": "Indicadores de hoy",
+    "CLIENTES_TITLE": "Top clientes",
+    "ACCIONES_TITLE": "Acciones",
+    "ACCIONES_BODY": "Exporta el informe o programa una alerta.",
+    "ACCIONES_ACTION": "Exportar informe",
+    "PIE_TITLE": "Pie",
+    "PIE_BODY": "Akuri Analytics",
+    "LOADING": "Loading…"
+  },
+  "RESUMEN_TITLE": "Analytics · Resumen"
+}

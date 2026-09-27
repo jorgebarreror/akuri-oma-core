@@ -1,0 +1,38 @@
+# Audit Fields (Golden Rule)
+
+## What it is
+
+Every record in the system **automatically tracks its own history** — who created it, who last modified it, when it was created, when it was updated, and if applicable, who deleted it and when. This is a non-negotiable rule applied to every single database record.
+
+## What it does
+
+- **createdAt**: Timestamp when the record was first created
+- **updatedAt**: Timestamp when the record was last modified
+- **createdBy**: The user ID (Firebase UID) of whoever created the record
+- **updatedBy**: The user ID of whoever last modified the record
+- **deletedAt**: Timestamp when the record was soft-deleted (null while active)
+- **deletedBy**: The user ID of whoever soft-deleted the record
+
+## How it's implemented
+
+1. **AuditFields utility** (`audit-fields.ts`) is called on every create and update operation
+2. On **create**: sets `createdAt`, `updatedAt` to now; sets `createdBy`, `updatedBy` from the authenticated user context
+3. On **update**: sets `updatedAt` to now; sets `updatedBy` from the authenticated user context
+4. On **soft-delete**: sets `deletedAt` and `deletedBy`; the record is NOT removed from the database
+5. System-initiated writes use `SYSTEM_ACTOR = 'system'` as the actor ID
+6. The repository layer fills these fields automatically — business code never manually sets them
+
+## Why it matters
+
+- **Accountability**: Every change has an author — no anonymous modifications
+- **Compliance**: Legal and regulatory requirements often mandate audit trails
+- **Debugging**: When something goes wrong, you can trace exactly who changed what and when
+- **Recovery**: Soft-delete with audit fields allows restoring accidentally deleted records
+- **Legal evidence**: Audit trails can serve as evidence in disputes
+
+## Technical reasons
+
+- Filling fields at the repository level (not controller level) ensures they're set consistently regardless of how the mutation happens (API, webhook, automation, seed)
+- The authenticated user context is extracted from the Firebase token, never from client-supplied data
+- Soft-delete preserves the record for audit purposes while hiding it from normal queries
+- The `SYSTEM_ACTOR` sentinel distinguishes automated changes from human changes

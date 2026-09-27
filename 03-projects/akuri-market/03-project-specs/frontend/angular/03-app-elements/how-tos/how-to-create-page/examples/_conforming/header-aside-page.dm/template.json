@@ -1,0 +1,13 @@
+{
+  "name": "header-aside-page",
+  "device": "dm",
+  "regions": {
+    "header": "primitives/header/nav.d",
+    "header_mobile": "primitives/header/nav.m",
+    "aside": "primitives/aside/nav.d",
+    "body": "primitives/body/scroll.dtm",
+    "footer_mobile": "primitives/footer/bottom-nav.m",
+    "footer": "primitives/footer/info.d"
+  },
+  "sections": ["title", "actions", "menu", "nav", "rail", "body", "footer"]
+}

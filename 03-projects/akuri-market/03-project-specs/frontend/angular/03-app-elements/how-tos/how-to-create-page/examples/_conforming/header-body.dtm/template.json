@@ -1,0 +1,10 @@
+{
+  "name": "header-body",
+  "device": "dtm",
+  "regions": {
+    "header": "primitives/header/brand.d",
+    "header_mobile": "primitives/header/brand.m",
+    "body": "primitives/body/scroll.dtm"
+  },
+  "sections": ["title", "actions", "menu", "body"]
+}

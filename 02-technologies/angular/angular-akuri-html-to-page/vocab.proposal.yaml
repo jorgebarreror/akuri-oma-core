@@ -1,0 +1,25 @@
+vocab:
+  verbs:
+    ing: ingerir la página HTML/CSS/JS y anclar módulo, design system y api-sdk
+    ana: analizar el HTML y mapear a la ontología OMA (secciones, DS, datos)
+    prop: emitir la propuesta/plan de integración (contrato)
+    build: construir la página Angular OMA desde el plan
+    gate: delegar el veredicto al gate angular-akuri-oma-page (A+B)
+    report: snapshot fechado del run
+  markers:
+    tipo: html-page
+    zona: ingest|analyze|proposal|build|gate|report
+    severidad: ABORT|CRITICAL|WARNING|INFO
+  flow:
+    - ingerir (html + module-root + design-system + api-sdk)
+    - analizar (secciones, ds-*, modelos, i18n)
+    - proponer (integration.plan.json)
+    - construir (orquestador + integrator + sections + business)
+    - gate (angular-akuri-oma-page A+B)
+    - report
+  types:
+    plan: contrato determinista HTML→OMA (docs/proposal/integration.plan.json)
+    orchestrator: page.ts standalone OnPush con providers y pageMetadata
+    integrator: composición raíz dueña de la cadena ds-container
+    section: componente presentacional tonto sobre el state de la página
+    business: state (signals) + data (mock ⇄ api-sdk) + models

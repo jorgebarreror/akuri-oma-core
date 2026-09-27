@@ -1,0 +1,43 @@
+# Tech-Stack — Firebase Firestore (persistence)
+
+> File: 01-tech-stack/persistence/firestore/firestore.md
+> Produced by: how-to-write-a-tech-stack.template.md
+> Level: L3
+
+## Fields
+
+1. **technology** — the implementation actually used
+   - `persistence.firestore` — Firebase Firestore (NoSQL document store), used via `firebase-admin` in the backend.
+
+2.. **major-version** — real version read from the repo
+   - **No explicit version** per the versioning policy (case 1): Firestore is a managed cloud doc store without a file-named major band; the SDK versions are recorded in the stack manifest, not as a file major. File named `firestore.md`.
+
+3.. **layer** — persistence | backend | frontend
+   - persistence.
+
+
+4.. **scope-role** — what this technology is FOR
+   - Cache, logs, telemetry, non-relational reads alongside the operational Data Connect DB. NOT the primary relational store.
+
+
+5.. **capabilities** — what features may rely on it providing
+   - Doc storage, realtime / subscription, offline-tolerant reads, cache/log/telemetry collections.
+
+
+6.. **depends-on** — dependency registry
+   - `persistence.dataconnect` (operational relational DB — sibling, not primary).
+
+
+
+7.. **canonical-files** — the technology-native file inventory (whitelist)
+   - `firestore.rules`, `firestore.indexes.json`, Firebase config `firebase.json` entries.
+
+
+
+8.. **compliance** — the rule bricks that govern this tech, grouped per layer
+   - persistence: firestore-rules (security), canonical-files, field-naming, no-primary-relational-use.
+
+
+
+## Deterministic gate
+- run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9.

@@ -1,0 +1,15 @@
+{
+  "name": "@akuri-oma/angular-akuri-endpoints-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "deterministic two-stage ENDPOINT-LEVEL evaluation mechanism for Akuri-OMA Angular pages: static endpoint-contract audit + live backend functional run (Stage 1, no UI)",
+  "scripts": {
+    "build": "tsc -p tools/tsconfig.json",
+    "prebuild": null
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}

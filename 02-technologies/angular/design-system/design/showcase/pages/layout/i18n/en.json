@@ -1,0 +1,29 @@
+{
+  "SHOWCASE_LAYOUT": {
+    "TITLE": "Layout primitives",
+    "SUBTITLE": "Outside-in: container → row → section → subsection",
+    "ROWS_TITLE": "Rows",
+    "ROWS_HINT": "ds-row wraps multiple ds-section side by side (flex, gap token).",
+    "COL_LEFT": "Section · left",
+    "COL_MID": "Section · middle",
+    "COL_RIGHT": "Section · right",
+    "LEFT_BODY": "Each column is a ds-section inside a shared ds-row.",
+    "MID_BODY": "Sections keep the same vertical rhythm via the gap token.",
+    "RIGHT_BODY": "Rows are strips — cards/pages compose them, never re-style them.",
+    "SUBS_TITLE": "Subsections",
+    "SUBS_HINT": "ds-subsection splits a ds-section into optional leaf groups.",
+    "SUBS_PROFILE": "Profile",
+    "SUBS_IDENTITY": "Identity",
+    "IDENTITY_BODY": "A subsection is only used when the section has distinct groups.",
+    "SUBS_CONTACT": "Contact",
+    "CONTACT_BODY": "Sections with few elements do NOT split into subsections.",
+    "SUBS_ACTIVITY": "Activity",
+    "SUBS_RECENT": "Recent",
+    "RECENT_BODY": "Leaf groups render content only — no layout logic.",
+    "HIER_TITLE": "Full hierarchy",
+    "HIER_HINT": "ds-container (role=body) → ds-row → ds-section → ds-subsection.",
+    "CANVAS_SECTION": "Canvas section",
+    "CANVAS_SUB": "Canvas subsection",
+    "CANVAS_BODY": "The four primitives compose the whole page — inspect it with Design Tools."
+  }
+}

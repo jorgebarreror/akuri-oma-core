@@ -1,0 +1,107 @@
+---
+file: how-to-create-listener.md
+doc-type: HOW_TO
+level: A2
+area: A2
+position: 7
+title: CREATE_LISTENER
+summary: Constructs the outbox message listener of a module that routes each
+  domain event to its application command. One listener per module, events
+  mapped by name to use cases. Use modes: INFORM, CONSTRUCT, AUDIT.
+entry:
+  required: [module-dir, entity]
+---
+
+# CREATE_LISTENER
+
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: CONSTRUCTS `application/listeners/<entity>.listener.ts` that reads
+the outbox and dispatches each event to the matching lifecycle use case.
+
+WRITE RULE: the listener never implements business logic; the mapping is
+event-name to use-case; unknown events are logged and skipped, never crash the
+consumer.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+WRITE INFO: FIX runs the same tool with --action=fix to remediate an artifact that drifted from canonical content.
+
+WRITE INFO: INFORM reads to understand the listener construction. CONSTRUCT
+executes CHAPTER 3 to build the listener. AUDIT verifies a module or this
+document against this how-to.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: TECH=TYPESCRIPT, TECH=NODE (ts-node), TECH=YAML (BARREL).
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: ARCH_PATTERN=SINGLE_TOOL_THREE_FLAVORS, ARCH_PATTERN=BARREL_RESOLUTION.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: DESIGN_PATTERN=COMMAND (each VERB is a command), DESIGN_PATTERN=REGISTRY (BARREL resolves TOOL_ID).
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH (frontmatter is the only header), VISUAL_PATTERN=NUMBERED_SECTIONS.
+
+## CHAPTER 3: STEPS
+
+### SECTION 01-PRECONDITIONS
+
+WRITE INFO: the events and the lifecycle use cases exist.
+
+IF module-dir is empty THEN STOP_PIPELINE with REPORT=FAIL
+ELSE IF entity is empty THEN STOP_PIPELINE with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-RUN-BUILDER
+
+WRITE INFO: the same tool runs three flavors: --action=create (write if absent), --action=audit (verify, exit 0=PASS), --action=fix (remediate to canonical content).
+INVOKE --tool=build-listener --action=create --module-dir=<abs> --entity=<kebab> --event=<Action>
+WAIT for RESULT
+IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 03-VERIFY-ARTIFACT
+
+INVOKE --tool=check-listener-no-logic --path=<application/listeners/<entity>.listener.ts>
+WAIT for RESULT
+IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
+ELSE
+  INVOKE --tool=check-event-to-use-case-mapping --path=<application/listeners/<entity>.listener.ts>
+  WAIT for RESULT
+  IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
+  ELSE CONTINUE
+END
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+INVOKE --tool=check-frontmatter --path=<this document>
+IF RESULT != PASS THEN VERDICT=FAIL
+ELSE
+  INVOKE --tool=check-steps --path=<this document>
+  IF RESULT != PASS THEN VERDICT=FAIL
+  ELSE VERDICT=PASS
+END
+
+The document is CLOSED only if VERDICT=PASS.
+
+### SECTION 02-REPORT
+
+WRITE report with format:
+  WRITE document = <path of this how-to>
+  WRITE use_mode = <USE_MODE>
+  WRITE verdict = <VERDICT>
+  WRITE result = <PASS | FAIL>
+  WRITE details = <for FAIL: the TOOL_ID and its output>

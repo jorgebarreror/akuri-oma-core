@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>CRM · Panel de clientes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="top">
+    <h1>Panel de clientes</h1>
+    <nav>
+      <a href="/crm/clientes">Clientes</a>
+      <a href="/crm/oportunidades">Oportunidades</a>
+      <a href="/crm/ajustes">Ajustes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+      <h2>Todo tu pipeline en un panel</h2>
+      <p>Visualiza clientes, oportunidades y actividad reciente sin salir del CRM.</p>
+      <button class="btn primary">Crear oportunidad</button>
+      <a class="btn secondary" href="/crm/clientes">Ver clientes</a>
+    </section>
+
+    <section id="features">
+      <h2>Capacidades</h2>
+      <ul>
+        <li>Seguimiento de clientes en tiempo real</li>
+        <li>Alertas de oportunidades estancadas</li>
+        <li>Informes exportables por comercial</li>
+      </ul>
+    </section>
+
+    <section id="plans">
+      <h2>Planes</h2>
+      <table>
+        <thead>
+          <tr><th>Plan</th><th>Precio</th><th>Usuarios</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Starter</td><td>0 €</td><td>3</td></tr>
+          <tr><td>Pro</td><td>49 €</td><td>25</td></tr>
+          <tr><td>Enterprise</td><td>A medida</td><td>Ilimitados</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>Habla con ventas</h2>
+      <p>Déjanos tus datos y te contactamos en 24 h.</p>
+      <form>
+        <input type="text" name="fullName" placeholder="Nombre completo" />
+        <input type="email" name="email" placeholder="Correo electrónico" />
+        <textarea name="message" placeholder="Cuéntanos tu caso"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>© 2026 Akuri CRM</p>
+  </footer>
+</body>
+</html>
