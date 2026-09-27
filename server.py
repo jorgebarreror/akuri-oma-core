@@ -19,6 +19,7 @@ resolve-context) and returning the authoritative PASS/FAIL. Nothing is reimpleme
 
 from __future__ import annotations
 
+import json
 import os
 import shlex
 import subprocess
@@ -399,6 +400,50 @@ server.add_tool(
         "the applicable RULESET (methodologies + technologies + project) and apply its rule gates "
         "through the engine. The headline tool: one call = the precise context + its deterministic "
         "PASS/FAIL, without repeating configuration and without mixing technologies."
+    ),
+)
+
+
+def _oma_instances(
+    project: Annotated[
+        str,
+        Field(description="Project (A2 03-projects folder), e.g. 'invesnetwork'. Empty = all projects."),
+    ] = "",
+    technology: Annotated[
+        str,
+        Field(description="Filter by technology, e.g. 'nestjs', 'angular'. Empty = all."),
+    ] = "",
+    layer: Annotated[
+        str,
+        Field(description="Filter by layer: backend | frontend | persistence | documentation. Empty = all."),
+    ] = "",
+) -> list[dict]:
+    """List the declared A3 INSTANCES (A2 `03-projects/<p>/02-instance-pool`): which instance
+    exists (layer + technology), where it lives in A3 (repo-location, entry-point), its status and
+    the RULESETs that govern it. A3 is thus addressed per instance, not as one opaque root."""
+    lister = _ROOTS.a2 / "tools" / "list-instances.py"
+    if not lister.exists():
+        raise FileNotFoundError(f"instance lister not found: {lister} (is A2 the specifications repo?)")
+    argv = [sys.executable, str(lister), "--json"]
+    if project:
+        argv += ["--project", project]
+    if technology:
+        argv += ["--technology", technology]
+    if layer:
+        argv += ["--layer", layer]
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip() or "list-instances failed")
+    return json.loads(proc.stdout)
+
+
+server.add_tool(
+    _oma_instances,
+    name="oma_instances",
+    description=(
+        "List the declared A3 instances (which instance exists per layer/technology, its A3 "
+        "location and the RULESETs that govern it) from A2's `03-projects/<p>/02-instance-pool`. "
+        "Use it to learn what exists in A3 and what rules apply, per instance."
     ),
 )
 
