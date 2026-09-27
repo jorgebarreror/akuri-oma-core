@@ -63,6 +63,14 @@ WRITE INFO: the intake answers the following, and each MUST be scoped:
   | `reusable` | ¿Hay elementos reutilizables, o hay que hacer componentes específicos? |
   | `testing` | ¿Cómo se hacen los tests unitarios e integrales? |
 
+WRITE INFO: and the CONSTRUCTION parameters the builder needs:
+  | Key | Question |
+  |-----|----------|
+  | `page` | ¿Nombre del artefacto (kebab-case)? |
+  | `layout` | ¿En qué layout se embebe? |
+  | `route` | ¿Cuál es su ruta? |
+  | `page_dir` | ¿En qué carpeta se construye (absoluta o relativa al target de la instancia)? |
+
 WRITE RULE: construction MUST NOT start until every question above is answered and
 scoped. — MUST
 
