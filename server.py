@@ -526,6 +526,55 @@ server.add_tool(
 )
 
 
+def _oma_construct(
+    instance: Annotated[
+        str,
+        Field(description="Instance id '<project>/<layer>/<stem>' (from oma_instances)."),
+    ],
+    brief: Annotated[
+        str,
+        Field(description="Path to the completed intake brief (YAML) with the answers and the construction params (page, layout, route, page_dir)."),
+    ],
+    target_kind: Annotated[
+        str,
+        Field(description="Artifact kind to build, e.g. 'page', 'layout'."),
+    ] = "page",
+    action: Annotated[
+        str,
+        Field(description="'create' (default), 'audit' or 'fix'."),
+    ] = "create",
+) -> dict:
+    """Resolve the CONSTRUCTOR for the artifact and INVOKE it to build it (SELECT -> PLAN ->
+    BUILD). If the brief is incomplete, returns the Socratic questions still unanswered. Returns
+    the constructor's exit and output; the engine/gates then guarantee the form."""
+    runner = _ROOTS.a2 / "tools" / "build-context.py"
+    if not runner.exists():
+        raise FileNotFoundError(f"builder not found: {runner} (is A2 the specifications repo?)")
+    argv = [sys.executable, str(runner), "--instance", instance, "--target-kind", target_kind,
+            "--brief", brief, "--action", action]
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=180)
+    return {
+        "pass": proc.returncode == 0,
+        "exit_code": proc.returncode,
+        "instance": instance,
+        "target_kind": target_kind,
+        "action": action,
+        "output": (proc.stdout + proc.stderr).strip(),
+        "argv": argv,
+    }
+
+
+server.add_tool(
+    _oma_construct,
+    name="oma_construct",
+    description=(
+        "Build an artifact: resolve the CONSTRUCTOR (the how-to that builds it) for an instance "
+        "+ artifact kind and INVOKE it, given a completed intake brief. The final link: select -> "
+        "plan -> build. Returns the Socratic questions when the brief is incomplete."
+    ),
+)
+
+
 def main() -> None:
     server.run(transport="stdio")
 
