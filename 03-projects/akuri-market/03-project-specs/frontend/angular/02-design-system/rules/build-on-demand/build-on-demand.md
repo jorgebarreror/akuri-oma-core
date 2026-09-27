@@ -1,6 +1,50 @@
+---
+file: build-on-demand.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: BUILD_ON_DEMAND
+summary: Design-system elements are built ONLY when a real consumer exists; nothing is
+category: build-on-demand
+scope: the build-on-demand specification
+---
+
 # Rule — build-on-demand (no build "just in case")
 
-> File: 03-project-specs/frontend/angular/02-design-system/rules/build-on-demand/build-on-demand.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Design-system elements are built ONLY when a real consumer exists; nothing is
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/rules/build-on-demand/build-on-demand.md
 > Level: L4 (per-technology) · Gate: connection-checker (usage audit) · Kind: rule (boundary)
 
 Design-system elements are built ONLY when a real consumer exists; nothing is
@@ -37,5 +81,15 @@ Exceptions are a methodology decision, not a per-author freedom. — MUST
   (instance directory under the root), `--design-root` (relative path from the instance to its
   design-system, e.g. where `components/index.ts` lives), and `--consumers` (relative paths to
   the showcase pages and feature modules). It resolves `<root>/<instance>` and audits only there.
-  If any of these arguments is missing, the engineering audit does NOT run (format check only)
+WRITE INFO:   If any of these arguments is missing, the engineering audit does NOT run (format check only)
   and the absence is reported — the check never guesses where an instance lives.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

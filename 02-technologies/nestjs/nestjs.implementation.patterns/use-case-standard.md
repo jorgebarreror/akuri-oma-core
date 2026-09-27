@@ -1,6 +1,49 @@
+---
+file: use-case-standard.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: USE_CASE_STANDARD
+summary: Without a canonical use-case layout, every developer invents a different split:
+category: nestjs.implementation.patterns
+---
+
 # Use-Case Standard (core / lifecycle / operation) — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `src/modules/*/application/use-cases/` ·
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Without a canonical use-case layout, every developer invents a different split:
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `src/modules/*/application/use-cases/` ·
 > Type: implementation · Base: Hexagonal (P1) — application layer.
 
 ## Problem
@@ -61,3 +104,13 @@ Rules:
 `check-operation-folder`, `check-no-loose-use-cases`, `check-no-stub-use-cases`,
 `check-use-cases-paginated`, `check-use-case-spec` via the module audit
 orchestrator. **Status: ✅ in use** (all `invesback` business modules).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

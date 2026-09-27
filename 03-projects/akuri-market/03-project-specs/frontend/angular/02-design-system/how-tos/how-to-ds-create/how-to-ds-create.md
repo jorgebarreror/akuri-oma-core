@@ -1,6 +1,48 @@
+---
+file: how-to-ds-create.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_DS_CREATE
+summary: Produce a coherent, UNIVERSAL, token-driven design system the pages and the showcase can
+---
+
 # How-To — Create Design System (universal, token-driven, outside-in)
 
-> File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-create/how-to-ds-create.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a coherent, UNIVERSAL, token-driven design system the pages and the showcase can
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-create/how-to-ds-create.md
 > Constructs: `<app-root>/shared/design/` (e.g. `src/app/shared/design/`) — the UNIVERSAL design
 > system of akuri-front: **tokens** (two tiers: `primitives/` — colors, gradients, typography,
 > effects, shadows, spacing — and `composites/` — surfaces, status, forms, components, data-viz,
@@ -106,3 +148,13 @@ Each empty leaf folder carries a `.gitkeep`.
 
 ## how it is invoked (orchestrator role)
 This is the "create design system" STEP of `orchestrate-create-angular-instance`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

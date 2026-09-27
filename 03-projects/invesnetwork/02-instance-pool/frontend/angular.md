@@ -1,6 +1,50 @@
+---
+file: angular.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ANGULAR
+summary: - **frontend/invesnetwork-platform.md** — the multi-app Angular workspace `invesnetwork-platform`,
+category: frontend
+scope: the frontend specification
+---
+
 # Instance Pool — invesfront (frontend, Angular web — RETIRED)
 
-> File: 02-instance-pool/frontend/angular.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: - **frontend/invesnetwork-platform.md** — the multi-app Angular workspace `invesnetwork-platform`,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 02-instance-pool/frontend/angular.md
 > Produced by: how-to-write-a-instance-pool.template.md
 > Level: L4
 > **Status: RETIRED (2026-09-12).** This instance-pool was the sandbox frontend `invesfront` —
@@ -24,3 +68,13 @@ history.
 
 ## Deterministic gate
 - run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

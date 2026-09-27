@@ -1,6 +1,50 @@
+---
+file: construction-kit.inventory.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: CONSTRUCTION_KIT.INVENTORY
+summary: Scope note: the layout primitives (`ds-layout`, `ds-container`, `ds-row`, `ds-section`,
+category: build-on-demand
+scope: the build-on-demand specification
+---
+
 # Construction Kit Inventory — build-on-demand exemption (directed)
 
-> File: 03-project-specs/frontend/angular/02-design-system/rules/build-on-demand/construction-kit.inventory.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Scope note: the layout primitives (`ds-layout`, `ds-container`, `ds-row`, `ds-section`,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/rules/build-on-demand/construction-kit.inventory.md
 > Level: L4 (per-technology) · Kind: planning record · Governed by: `override-construction-kit.md`
 > Status: ACTIVE · Author: Akuri-OMA audit 2026-09-05 · Review: 2026-12-05
 >
@@ -69,3 +113,13 @@ Justification types (the two cases this exemption exists for):
 - The inventory MUST NOT be used to build duplicate/shared-platform logic per product (Task
   Engine, calendar, documents) — the exemption is for the DS kit only, never for re-creating
   shared engines per product. — MUST
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

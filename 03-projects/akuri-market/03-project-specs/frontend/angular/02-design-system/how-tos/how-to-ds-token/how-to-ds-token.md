@@ -1,6 +1,48 @@
+---
+file: how-to-ds-token.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_DS_TOKEN
+summary: Add ONE design token to its correct domain file, so a new visual value becomes a reusable,
+---
+
 # How-To — Add a Design-System Token (add one token to its domain)
 
-> File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-token/how-to-ds-token.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Add ONE design token to its correct domain file, so a new visual value becomes a reusable,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-token/how-to-ds-token.md
 > Constructs: ONE design token added to its TIER + DOMAIN file under
 > `src/shared/design/tokens/` (`--ds-<domain>-<role>-<modifier>`), following semantic naming
 > (ds-tokens-only), tier placement + no-mixing (ds-tokens-domain-files), and contrast pairing.
@@ -57,7 +99,7 @@ No other file changes. The token is immediately available to all consumers via t
 ## steps
 1. Run the deterministic builder: `python3 deterministic/build.py --root <monorepo> --instance <name> --app-root <app-shell> --tier <primitives|composites> --domain <domain> --name <kebab-token> --value <value>`.
    It appends the token to the domain file in the right tier (idempotent, non-destructive; FAILS
-   if the token already exists or the tier/domain is unknown).
+WRITE INFO:    if the token already exists or the tier/domain is unknown).
 2. Verify: token present in `<tier>/<domain>.css`, NOT duplicated in another domain file.
 3. `npm run build` (RC=0).
 
@@ -68,3 +110,13 @@ No other file changes. The token is immediately available to all consumers via t
 ## how it is invoked (orchestrator role)
 This is the ENGINEERING step for a token; invoked by `orchestrate-create-design-system-element`
 with a tokens scope, or directly to add a single token.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

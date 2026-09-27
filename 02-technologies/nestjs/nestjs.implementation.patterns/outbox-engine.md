@@ -1,6 +1,49 @@
+---
+file: outbox-engine.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: OUTBOX_ENGINE
+summary: Business effects and their notifications/events must not diverge. Writing an event
+category: nestjs.implementation.patterns
+---
+
 # Outbox Engine — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `src/modules/engines/outbox-engine/` ·
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Business effects and their notifications/events must not diverge. Writing an event
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `src/modules/engines/outbox-engine/` ·
 > Type: implementation · Base: Architecture P2 *Transactional Outbox* + Engine
 > Standard (IM-08).
 
@@ -53,3 +96,13 @@ SchedulerRegistry and the bridge would re-emit into a different bus than the
 
 `check-outbox.ts` (`00-audit/tools/05-audit-patterns/`) + `outbox-engine.service.spec.ts`.
 **Status: ✅ implemented** — audit snapshot `audit-20260919-072015` PASS.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L3
+area: A2
+position: 1
+title: README
+summary: La capa UX (`shared/ux`) contiene componentes **de aplicación**: piezas reutilizables
+---
+
 # UX Layer — componentes de aplicación (estándar)
 
-> Document: DS-UX-STD-001 · Status: ACTIVE · Date: 2026-09-20 (amended: bloques funcionales + adopted consolidados)
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: La capa UX (`shared/ux`) contiene componentes **de aplicación**: piezas reutilizables
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Document: DS-UX-STD-001 · Status: ACTIVE · Date: 2026-09-20 (amended: bloques funcionales + adopted consolidados)
 > Governs: `invesfront/src/app/shared/ux` (A3)
 > Capa: UX = sobre `shared/design` (ds-*), debajo de los módulos. NUNCA al revés.
 
@@ -162,3 +204,13 @@ Reglas:
   `ux-recent-list`/`ux-activity-timeline` → row click; `ux-progress-item` → emite
   `open` + `percent` unificado (`data().percent` como fallback);
   `ux-data-table-card` → loading/empty; `ux-skeleton` → variantes chart/agenda/timeline.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

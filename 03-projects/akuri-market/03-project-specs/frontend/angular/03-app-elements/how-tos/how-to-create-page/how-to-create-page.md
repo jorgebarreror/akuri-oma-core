@@ -1,6 +1,48 @@
+---
+file: how-to-create-page.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CREATE_PAGE
+summary: Produce the canonical page skeleton from a chosen **page architecture template** — the OMA page
+---
+
 # How-To — Create Page (architecture / skeleton, OMA page contract)
 
-> File: 03-project-specs/frontend/angular/03-app-elements/how-tos/how-to-create-page/how-to-create-page.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce the canonical page skeleton from a chosen **page architecture template** — the OMA page
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/03-app-elements/how-tos/how-to-create-page/how-to-create-page.md
 > Constructs: the `src/modules/<module>/pages/<module>-<page>/` SKELETON for a page, from a
 > **page architecture template**. The module that owns the page and the page itself are
 > EXPLICITLY requested by the orchestrator (`--module` + `--page` + `--template` — all THREE
@@ -103,7 +145,7 @@ architecture is not explicitly requested (non-negotiable conditions of entry).
    `template.json` (regions → primitive snippets + sections), and `integrator.scaffold.ts`
    (region placeholders).
 3. Register it in the registry table above and in `deterministic/check.py` (the checker fails
-   if a documented template has no folder, or a folder is undocumented).
+WRITE INFO:    if a documented template has no folder, or a folder is undocumented).
 
 ## architecture (what to build — the skeleton)
 
@@ -209,3 +251,13 @@ template's regions from the selected primitives.
 ## how it is invoked (orchestrator role)
 This how-to is the PHASE A skeleton of the page. `how-to-populate-page` (Phase B) builds the
 real functional page against akuri-back through the api-sdk.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

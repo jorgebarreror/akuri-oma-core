@@ -1,7 +1,7 @@
 ---
 file: how-to-create-listener.md
 doc-type: HOW_TO
-level: A2
+level: L3
 area: A2
 position: 7
 title: CREATE_LISTENER
@@ -14,7 +14,9 @@ entry:
 
 # CREATE_LISTENER
 
+
 ## CHAPTER 1: PURPOSE & USE MODES
+
 
 ### SECTION 01-PURPOSE
 
@@ -24,6 +26,7 @@ the outbox and dispatches each event to the matching lifecycle use case.
 WRITE RULE: the listener never implements business logic; the mapping is
 event-name to use-case; unknown events are logged and skipped, never crash the
 consumer.
+
 
 ### SECTION 02-USE-MODES
 
@@ -35,25 +38,32 @@ WRITE INFO: INFORM reads to understand the listener construction. CONSTRUCT
 executes CHAPTER 3 to build the listener. AUDIT verifies a module or this
 document against this how-to.
 
+
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
 
 ### SECTION 01-TECHNOLOGIES
 
 WRITE INFO: TECH=TYPESCRIPT, TECH=NODE (ts-node), TECH=YAML (BARREL).
 
+
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
 WRITE INFO: ARCH_PATTERN=SINGLE_TOOL_THREE_FLAVORS, ARCH_PATTERN=BARREL_RESOLUTION.
+
 
 ### SECTION 03-DESIGN-PATTERNS
 
 WRITE INFO: DESIGN_PATTERN=COMMAND (each VERB is a command), DESIGN_PATTERN=REGISTRY (BARREL resolves TOOL_ID).
 
+
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
 WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH (frontmatter is the only header), VISUAL_PATTERN=NUMBERED_SECTIONS.
 
+
 ## CHAPTER 3: STEPS
+
 
 ### SECTION 01-PRECONDITIONS
 
@@ -67,23 +77,24 @@ ELSE CONTINUE
 
 WRITE INFO: the same tool runs three flavors: --action=create (write if absent), --action=audit (verify, exit 0=PASS), --action=fix (remediate to canonical content).
 INVOKE --tool=build-listener --action=create --module-dir=<abs> --entity=<kebab> --event=<Action>
-WAIT for RESULT
+WRITE INFO: WAIT for RESULT
 IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
 ELSE CONTINUE
 
 ### SECTION 03-VERIFY-ARTIFACT
 
 INVOKE --tool=check-listener-no-logic --path=<application/listeners/<entity>.listener.ts>
-WAIT for RESULT
+WRITE INFO: WAIT for RESULT
 IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
 ELSE
   INVOKE --tool=check-event-to-use-case-mapping --path=<application/listeners/<entity>.listener.ts>
-  WAIT for RESULT
+WRITE INFO:   WAIT for RESULT
   IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
   ELSE CONTINUE
 END
 
 ## CHAPTER 4: EVALUATION & CLOSING
+
 
 ### SECTION 01-EVALUATION
 
@@ -94,14 +105,13 @@ ELSE
   IF RESULT != PASS THEN VERDICT=FAIL
   ELSE VERDICT=PASS
 END
-
-The document is CLOSED only if VERDICT=PASS.
+WRITE INFO: The document is CLOSED only if VERDICT=PASS.
 
 ### SECTION 02-REPORT
 
-WRITE report with format:
-  WRITE document = <path of this how-to>
-  WRITE use_mode = <USE_MODE>
-  WRITE verdict = <VERDICT>
-  WRITE result = <PASS | FAIL>
-  WRITE details = <for FAIL: the TOOL_ID and its output>
+WRITE INFO: report with format:
+WRITE INFO: TE document = <path of this how-to>
+WRITE INFO: TE use_mode = <USE_MODE>
+WRITE INFO: TE verdict = <VERDICT>
+WRITE INFO: TE result = <PASS | FAIL>
+WRITE INFO: TE details = <for FAIL: the TOOL_ID and its output>

@@ -1,7 +1,7 @@
 ---
 file: README.md
-doc-type: BARREL
-level: A2
+doc-type: README
+level: L3
 area: A2
 position: 0
 title: HOW_TO_CATALOG
@@ -13,7 +13,9 @@ summary: Barrel index of the local how-to set of the nestjs-akuri-oma-module
 
 # HOW_TO_CATALOG
 
+
 ## CHAPTER 1: PURPOSE & USE MODES
+
 
 ### SECTION 01-PURPOSE
 
@@ -27,6 +29,7 @@ three flavors — create (write if absent), audit (verify, no writes), fix
 (remediate to canonical content). Each built artifact is verified by the check
 tool named in the catalog table.
 
+
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
@@ -35,35 +38,42 @@ WRITE INFO: INFORM reads to locate a how-to. CONSTRUCT runs a tool with
 --action=create. AUDIT runs a tool with --action=audit (exit 0 = PASS, 1 =
 FAIL). FIX runs a tool with --action=fix to remediate diverged artifacts.
 
+
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
 
 ### SECTION 01-TECHNOLOGIES
 
 WRITE INFO: TECH=TYPESCRIPT, TECH=NODE (ts-node), TECH=YAML (BARREL), TECH=MARKDOWN.
 
+
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
 WRITE INFO: ARCH_PATTERN=BARREL_RESOLUTION, ARCH_PATTERN=CHECKER_CONTRACT.
+
 
 ### SECTION 03-DESIGN-PATTERNS
 
 WRITE INFO: DESIGN_PATTERN=REGISTRY (BARREL resolves TOOL_ID), DESIGN_PATTERN=COMMAND (each VERB is a command), DESIGN_PATTERN=STRATEGY (--action selects the flavor).
 
+
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
 WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH, VISUAL_PATTERN=NUMBERED_SECTIONS.
 
+
 ## CHAPTER 3: STEPS
+
 
 ### SECTION 01-RESOLVE-A-TOOL
 
 READ barrel.yaml
-WRITE the TOOL_ID to its tool path
+WRITE INFO: the TOOL_ID to its tool path
 IF the TOOL_ID is registered THEN CONTINUE ELSE STOP_PIPELINE with REPORT=FAIL
 
 ### SECTION 02-CATALOG-THE-HOW-TOS
 
-WRITE the catalog with columns area, how-to, artifact, verification check:
+WRITE INFO: the catalog with columns area, how-to, artifact, verification check:
 
 | Area | How-to | Construye | Verifica con (tools/) |
 |---|---|---|---|
@@ -82,9 +92,10 @@ WRITE the catalog with columns area, how-to, artifact, verification check:
 | docs | how-to-report-audit | audit.summary.md en docs/audits/audit-<ts>/ | build-audit-summary --action=audit, check-audits-dated, check-audits-max |
 | cross-cutting | how-to-create-module | scaffold del módulo | check-module-scaffold, check-declared-built |
 
+
 ### SECTION 03-MAP-TO-THE-ORCHESTRATOR
 
-WRITE the cycle per artifact:
+WRITE INFO: the cycle per artifact:
 
 how-to/<area>/how-to-<x>/tools/build-*.ts --action=create -> artifact .ts -> tools/*/check-*.ts -> PASS/FAIL
 
@@ -93,13 +104,14 @@ the how-to tool builds it (create), audits it (audit) and remediates it (fix);
 the check tool it invokes verifies it. Audit how-tos are not versioned here:
 the orchestrator IS the audit recipe.
 
+
 ### SECTION 04-USE-A-HOW-TO
 
-WRITE the construct command of a tool:
+WRITE INFO: the construct command of a tool:
 
 ts-node how-to/<area>/how-to-<x>/tools/build-<x>.ts --action=create --module-dir <abs-module> --entity <kebab> [--fields <name:type,...>]
 
-WRITE the audit and fix commands:
+WRITE INFO: the audit and fix commands:
 
 ts-node how-to/<area>/how-to-<x>/tools/build-<x>.ts --action=audit --module-dir <abs-module> --entity <kebab>
 ts-node how-to/<area>/how-to-<x>/tools/build-<x>.ts --action=fix --module-dir <abs-module> --entity <kebab>
@@ -107,7 +119,9 @@ ts-node how-to/<area>/how-to-<x>/tools/build-<x>.ts --action=fix --module-dir <a
 WRITE INFO: each form documents its fields and its deterministic tool; the
 three flavors (create | audit | fix) are always invoked on the same file.
 
+
 ## CHAPTER 4: EVALUATION & CLOSING
+
 
 ### SECTION 01-EVALUATION
 
@@ -118,14 +132,13 @@ ELSE
   IF RESULT != PASS THEN VERDICT=FAIL
   ELSE VERDICT=PASS
 END
-
-The document is CLOSED only if VERDICT=PASS.
+WRITE INFO: The document is CLOSED only if VERDICT=PASS.
 
 ### SECTION 02-REPORT
 
-WRITE report with format:
-  WRITE document = <path of this barrel>
-  WRITE use_mode = <USE_MODE>
-  WRITE verdict = <VERDICT>
-  WRITE result = <PASS | FAIL>
-  WRITE details = <for FAIL: the TOOL_ID and its output>
+WRITE INFO: report with format:
+WRITE INFO: TE document = <path of this barrel>
+WRITE INFO: TE use_mode = <USE_MODE>
+WRITE INFO: TE verdict = <VERDICT>
+WRITE INFO: TE result = <PASS | FAIL>
+WRITE INFO: TE details = <for FAIL: the TOOL_ID and its output>

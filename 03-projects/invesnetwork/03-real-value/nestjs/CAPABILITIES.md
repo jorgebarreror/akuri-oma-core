@@ -1,6 +1,50 @@
+---
+file: CAPABILITIES.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: CAPABILITIES
+summary: **Coverage: ~70%** — Core filter operators done; missing deep nesting, relation subqueries, geometry, GROUP BY.
+category: nestjs
+scope: the nestjs specification
+---
+
 # InvesNetwork — Capabilities Inventory
 
-> Current state of NestJS backend + Angular frontend capabilities,
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: **Coverage: ~70%** — Core filter operators done; missing deep nesting, relation subqueries, geometry, GROUP BY.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Current state of NestJS backend + Angular frontend capabilities,
 > mapped against Directus research findings.
 
 ---
@@ -697,3 +741,13 @@ The Angular frontend is **feature-complete** for the current backend capabilitie
 
 *Generated: 2026-09-21*
 *Source: Directus research (13 docs, 352 capabilities) + NestJS backend + Angular frontend*
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

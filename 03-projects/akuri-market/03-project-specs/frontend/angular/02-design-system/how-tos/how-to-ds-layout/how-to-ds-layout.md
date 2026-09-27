@@ -1,6 +1,48 @@
+---
+file: how-to-ds-layout.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_DS_LAYOUT
+summary: Produce ONE outside-in layout primitive the design system provides and pages compose. Pages
+---
+
 # How-To — Design-System Layout Primitive (outside-in structural element)
 
-> File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-layout/how-to-ds-layout.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce ONE outside-in layout primitive the design system provides and pages compose. Pages
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-layout/how-to-ds-layout.md
 > Constructs: ONE design-system layout PRIMITIVE under `src/shared/design/components/layout/` —
 > the layout CATEGORY inside components — one of `ds-layout`, `ds-container`
 > (header/body/footer/aside), `ds-row`, `ds-section`, or `ds-subsection`. It is a reusable,
@@ -61,3 +103,13 @@ and a `components/layout/index.ts` barrel entry.
 ## how it is invoked (orchestrator role)
 This is the ENGINEERING step of a layout primitive; invoked by
 `orchestrate-create-design-system-element` with a layout scope, or directly to add a primitive.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

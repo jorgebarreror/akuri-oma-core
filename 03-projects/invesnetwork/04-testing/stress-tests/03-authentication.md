@@ -13,81 +13,87 @@ summary: Declares how to obtain and reuse a Firebase ID token for stress-testing
 
 # STRESS_TEST_AUTHENTICATION
 
+
 ## CHAPTER 1: PURPOSE & USE MODES
+
 
 ### SECTION 01-PURPOSE
 
-WRITE purpose = "To declare how the suite obtains a valid token to hit protected
+WRITE INFO: purpose = "To declare how the suite obtains a valid token to hit protected
 endpoints without registering one user per request: mint ONCE in `setup()` and reuse
 it across every VU."
 
+
 ### SECTION 02-USE-MODES
 
-- USE_MODE=INFORM: understand the register → token → reuse → cleanup cycle.
+WRITE INFO: - USE_MODE=INFORM: understand the register → token → reuse → cleanup cycle.
 - USE_MODE=CONSTRUCT: implement the `auth` scenario in the suite.
 - USE_MODE=AUDIT: verify the scenario reuses the token and does not register per request.
 - USE_MODE=FIX: move the minting into `setup()` if it is inside `default`.
 
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
+
 ### SECTION 01-TECHNOLOGIES
 
-- TECH=K6 (`setup()` runs once; `data` is injected into `default`).
+WRITE INFO: - TECH=K6 (`setup()` runs once; `data` is injected into `default`).
 - TECH=FIREBASE_AUTH (the backend verifies the ID token with Firebase Admin).
 - TECH=NESTJS (guard `AuthGuard('firebase')`; see `src/shared/guards/firebase-auth.guard.ts`).
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
-- ARCH_PATTERN=BFF_AUTH (backend login returns the Firebase ID token).
+WRITE INFO: - ARCH_PATTERN=BFF_AUTH (backend login returns the Firebase ID token).
 - ARCH_PATTERN=SINGLE_ACTOR_REUSE (one actor, one token, N VUs).
 
 ### SECTION 03-DESIGN-PATTERNS
 
-- DESIGN_PATTERN=FIXTURE (the actor and its token are the scenario fixture).
+WRITE INFO: - DESIGN_PATTERN=FIXTURE (the actor and its token are the scenario fixture).
 - DESIGN_PATTERN=TEARDOWN (`DELETE /auth/e2e-test/cleanup`).
 
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
-- VISUAL_PATTERN=ONE_FLOW_PER_SECTION.
+WRITE INFO: - VISUAL_PATTERN=ONE_FLOW_PER_SECTION.
 - VISUAL_PATTERN=NUMBERED_SECTIONS.
 
 ## CHAPTER 3: STEPS
 
+
 ### SECTION 01-MINT-TOKEN-IN-SETUP
 
-EXECUTE in k6 `setup()`:
+WRITE INFO: EXECUTE in k6 `setup()`:
   `POST {BASE_URL}/auth/register` body `{ email, password, firstName, lastName, termsAccepted: true, privacyAccepted: true }`
   with a UNIQUE email (`stress.<timestamp>.<rand>@e2e-test.com`).
 READ response `201`; capture `body.token` (Firebase ID token) and `body.user.id`.
-RETURN `{ token, userId, email }` as `data`.
+WRITE INFO: RETURN `{ token, userId, email }` as `data`.
 
 ### SECTION 02-REUSE-ACROSS-VUS
 
 LOOP over each VU request DO
-  set header `Authorization: Bearer ${data.token}`
+WRITE INFO:   set header `Authorization: Bearer ${data.token}`
 END
-CONFIRM no `register` call happens inside `default`.
+WRITE INFO: CONFIRM no `register` call happens inside `default`.
 IF a 401 appears THEN the token expired — re-run setup (tokens live ~1h).
 
 ### SECTION 03-VERIFY-TOKEN-LIFETIME
 
-CONFIRM at start and end of the run that a protected call returns 200.
+WRITE INFO: CONFIRM at start and end of the run that a protected call returns 200.
 IF the run exceeds the token TTL THEN split into windows and re-mint between windows.
 
 ### SECTION 04-TEARDOWN
 
-EXECUTE after the run:
+WRITE INFO: EXECUTE after the run:
   `DELETE {BASE_URL}/auth/e2e-test/cleanup?email=<actor email>`
 IF the endpoint returns 404 THEN it is already cleaned up (idempotent) → CONTINUE.
 
 ### SECTION 05-KNOWN-COST
 
-RECORD that the Firebase strategy verifies the token AND fetches the UserRecord on
+WRITE INFO: RECORD that the Firebase strategy verifies the token AND fetches the UserRecord on
 EVERY protected request (`verifyIdToken` + `getUser`, network round-trips to Google).
 CONSEQUENCE: latencies on protected rows measure Firebase latency + backend; do NOT
 attribute them to the DB alone. Attribute the baseline to `dbStatus` for DB-only cost.
 
 ## CHAPTER 4: EVALUATION & CLOSING
+
 
 ### SECTION 01-EVALUATION
 
@@ -96,8 +102,8 @@ IF result != PASS THEN VERDICT=FAIL ELSE VERDICT=PASS.
 
 ### SECTION 02-REPORT
 
-WRITE report with format:
-  WRITE document = 03-authentication.md
-  WRITE verdict = <VERDICT>
-  WRITE result = <PASS | FAIL>
-  WRITE details = <token TTL observed; 401 count; cleanup result>
+WRITE INFO: report with format:
+WRITE INFO: TE document = 03-authentication.md
+WRITE INFO: TE verdict = <VERDICT>
+WRITE INFO: TE result = <PASS | FAIL>
+WRITE INFO: TE details = <token TTL observed; 401 count; cleanup result>

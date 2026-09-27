@@ -1,6 +1,48 @@
+---
+file: how-to-ds-populate.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_DS_POPULATE
+summary: Produce a working, token-driven design system the pages and showcase consume. It is the
+---
+
 # How-To — Populate Design System (engineering: tokens, fonts, components)
 
-> File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-populate/how-to-ds-populate.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a working, token-driven design system the pages and showcase consume. It is the
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-populate/how-to-ds-populate.md
 > Constructs: the REAL design system under `<app-root>/shared/design/` (e.g.
 > `src/app/shared/design/`) — actual design tokens (tokens/ + theme.css `@theme`), real font
 > faces (fonts/), and real design-system components (components/). PHASE B ONLY (engineering):
@@ -93,3 +135,13 @@ Also populates the showcase example pages (`design/showcase/showcase-pages/`, fr
 ## how it is invoked (orchestrator role)
 This is the ENGINEERING step of the design-system element; invoked by
 `orchestrate-create-design-system-element` (Phase B) or directly after the skeleton.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

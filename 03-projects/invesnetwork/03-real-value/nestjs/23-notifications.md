@@ -1,6 +1,50 @@
+---
+file: 23-notifications.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 23_NOTIFICATIONS
+summary: A **multi-channel notification system** that delivers messages to users through their preferred channel — email, SMS, push notification, or in-app notificati
+category: nestjs
+scope: the nestjs specification
+---
+
 # Notifications (Email, SMS, Push, In-App)
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A **multi-channel notification system** that delivers messages to users through their preferred channel — email, SMS, push notification, or in-app notification. The system handles template management, delivery tracking, and provider abstraction.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A **multi-channel notification system** that delivers messages to users through their preferred channel — email, SMS, push notification, or in-app notification. The system handles template management, delivery tracking, and provider abstraction.
 
@@ -57,3 +101,13 @@ A **multi-channel notification system** that delivers messages to users through 
 - Delivery records in the database enable auditing and debugging
 - Template entities allow non-developers to edit message content
 - The notification sender port decouples business logic from delivery mechanics
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

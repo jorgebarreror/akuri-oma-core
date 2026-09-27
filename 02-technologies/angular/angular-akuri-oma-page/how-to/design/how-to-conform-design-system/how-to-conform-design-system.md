@@ -1,6 +1,48 @@
+---
+file: how-to-conform-design-system.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_CONFORM_DESIGN_SYSTEM
+summary: en: Canonical recipe to make a page/section conform to the design system (ÅREA
+---
+
 # How-to: conform to the design system
 
-en: Canonical recipe to make a page/section conform to the design system (ÅREA
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe to make a page/section conform to the design system (ÅREA
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe to make a page/section conform to the design system (ÅREA
 B). The contract is data-driven from `tools/03-audit-design/ds.contract.json`;
 the checks read it and pass/fail accordingly. This how-to explains what the
 checks enforce, so the builder output is green by construction.
@@ -27,7 +69,7 @@ en: Objective: sections/pages that pass check-semantic-tokens / component-usage
 
 | es: Objetivo: secciones que pasan los checks de ÁREA B por construcción.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP D1 — Use only design tokens
 
@@ -88,3 +130,13 @@ es: La cadena role=page→role=body es el único contenedor obligatorio.
 ## Finished
 
 | es: finished — página/sección conforme al design system (ÁREA B).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

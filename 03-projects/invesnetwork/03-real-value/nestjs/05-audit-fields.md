@@ -1,6 +1,50 @@
+---
+file: 05-audit-fields.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 05_AUDIT_FIELDS
+summary: Every record in the system **automatically tracks its own history** — who created it, who last modified it, when it was created, when it was updated, and if 
+category: nestjs
+scope: the nestjs specification
+---
+
 # Audit Fields (Golden Rule)
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Every record in the system **automatically tracks its own history** — who created it, who last modified it, when it was created, when it was updated, and if applicable, who deleted it and when. This is a non-negotiable rule applied to every single database record.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 Every record in the system **automatically tracks its own history** — who created it, who last modified it, when it was created, when it was updated, and if applicable, who deleted it and when. This is a non-negotiable rule applied to every single database record.
 
@@ -36,3 +80,13 @@ Every record in the system **automatically tracks its own history** — who crea
 - The authenticated user context is extracted from the Firebase token, never from client-supplied data
 - Soft-delete preserves the record for audit purposes while hiding it from normal queries
 - The `SYSTEM_ACTOR` sentinel distinguishes automated changes from human changes
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

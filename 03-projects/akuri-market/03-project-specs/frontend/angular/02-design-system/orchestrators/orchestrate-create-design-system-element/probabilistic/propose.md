@@ -1,6 +1,50 @@
+---
+file: propose.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: PROPOSE
+summary: Your job: PROPOSE the engineering plan for ONE design-system element of `akuri-front` (token,
+category: probabilistic
+scope: the probabilistic specification
+---
+
 # Proposer — orchestrate-create-design-system-element
 
-Your job: PROPOSE the engineering plan for ONE design-system element of `akuri-front` (token,
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Your job: PROPOSE the engineering plan for ONE design-system element of `akuri-front` (token,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: Your job: PROPOSE the engineering plan for ONE design-system element of `akuri-front` (token,
 component, layout primitive, or fonts) using this orchestrator. You are the PROBABILISTIC
 proposer; the co-located `deterministic/check.py` GUARANTEES after you.
 
@@ -23,3 +67,13 @@ proposer; the co-located `deterministic/check.py` GUARANTEES after you.
 - `deterministic/check.py <orchestrator.md> --check-doc` PASS (exit 0).
 - When invoked to build: `--gather <instance> <scope> <name> [<domain|kind>]` and
   `--probe <instance>` must both PASS.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

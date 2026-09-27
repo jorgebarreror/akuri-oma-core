@@ -1,6 +1,48 @@
+---
+file: how-to-document-module.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_DOCUMENT_MODULE
+summary: en: Canonical documentation set for an Angular module. Docs are the memory of
+---
+
 # How-to: document a module
 
-en: Canonical documentation set for an Angular module. Docs are the memory of
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical documentation set for an Angular module. Docs are the memory of
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical documentation set for an Angular module. Docs are the memory of
 the module: purpose, strategies, capabilities, coherence. They are
 deterministically checked (structure + substance) and kept in `docs/`.
 
@@ -25,13 +67,13 @@ en: Objective: document the module canonically.
 
 | es: Objetivo: documentar el módulo canónicamente.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP D1 — Scaffold the docs
 
 ```
 INVOKE --tool ts-node how-to/docs/how-to-document-module/tools/build-docs.ts
-  --module-dir <module-root> --module <name> --action create
+WRITE INFO:   --module-dir <module-root> --module <name> --action create
 ```
 
 en: Writes `docs/info/01-purpose.md` shell only (idempotent). The other three
@@ -64,7 +106,7 @@ INVOKE --tool ts-node tools/09-audit-docs-content/check-no-filler.ts docs/info
 INVOKE --tool ts-node tools/09-audit-docs-content/check-references-exist.ts <module-root>
 INVOKE --tool ts-node tools/09-audit-docs-content/check-built-declared.ts <module-root>
 INVOKE --tool ts-node tools/09-audit-docs-content/check-readme-substance.ts README.md --module=<name>
-COLLECT --severity FAIL si alguna falla.
+WRITE INFO: COLLECT --severity FAIL si alguna falla.
 ```
 
 ## Definition of done
@@ -75,3 +117,13 @@ COLLECT --severity FAIL si alguna falla.
 ## Finished
 
 | es: finished — documentación canónica y verídica.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

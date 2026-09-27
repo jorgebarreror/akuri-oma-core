@@ -1,6 +1,48 @@
+---
+file: how-to-ds-component.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_DS_COMPONENT
+summary: Produce one reusable, token-driven, UNIVERSAL design-system component the pages and showcase
+---
+
 # How-To — Design-System Component (engineering: one ds component)
 
-> File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-component/how-to-ds-component.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce one reusable, token-driven, UNIVERSAL design-system component the pages and showcase
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-ds-component/how-to-ds-component.md
 > Constructs: ONE real design-system component under `src/shared/design/components/<name>/` — a
 > standalone + OnPush Angular component styled ONLY with design tokens + Tailwind utilities,
 > using the `ds-` prefix (universal), and exported in `components/index.ts`. PHASE B ONLY
@@ -55,3 +97,13 @@ and a `components/index.ts` barrel entry `export * from './<name>/<name>.compone
 ## how it is invoked (orchestrator role)
 This is the ENGINEERING step of ONE component; invoked by `orchestrate-create-design-system-element`
 with a component scope, or directly to add a single component.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,50 @@
+---
+file: 09-automation-flows.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 09_AUTOMATION_FLOWS
+summary: A system that lets you **automate business processes** by defining triggers, conditions, and actions. When something happens (a new listing is created, a cro
+category: nestjs
+scope: the nestjs specification
+---
+
 # Automation & Flows Engine
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A system that lets you **automate business processes** by defining triggers, conditions, and actions. When something happens (a new listing is created, a cron schedule fires, someone calls a webhook), the system automatically executes a chain of operations — like a digital assembly line.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A system that lets you **automate business processes** by defining triggers, conditions, and actions. When something happens (a new listing is created, a cron schedule fires, someone calls a webhook), the system automatically executes a chain of operations — like a digital assembly line.
 
@@ -59,3 +103,13 @@ A system that lets you **automate business processes** by defining triggers, con
 - Firestore run-logs don't impact transactional database performance
 - Domain events allow loose coupling between automation and other modules
 - Idempotency keys prevent duplicate webhook triggers
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

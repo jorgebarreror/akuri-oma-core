@@ -1,6 +1,48 @@
+---
+file: how-to-post-to-backend.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_POST_TO_BACKEND
+summary: Produce the concrete send-data paths: the section calls `state.submitCreate(payload)` /
+---
+
 # How-To — Post to Backend (engineering: the front→back write from the UI)
 
-> File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-post-to-backend/how-to-post-to-backend.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce the concrete send-data paths: the section calls `state.submitCreate(payload)` /
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-post-to-backend/how-to-post-to-backend.md
 > Constructs: the front→back WRITE use cases end to end: a dumb section renders the form/action,
 > the state service exposes the submit methods (built by how-to-connect-state-service), and the
 > data service calls the api-sdk create/update/delete. This how-to wires the SECTION to the
@@ -81,3 +123,13 @@ business/data/<name>.data.service.ts           # (from how-to-connect-data-servi
 ## how it is invoked (orchestrator role)
 This is the WRITE step of `orchestrate-connect-page-to-backend` (Phase B); it runs AFTER the
 state step and makes the page able to SEND data (create/update/delete).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

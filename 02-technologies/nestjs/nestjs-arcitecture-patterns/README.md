@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L3
+area: A2
+position: 1
+title: README
+summary: **English is ALWAYS the language of documentation** (code comments, module docs,
+---
+
 # AKURI-OMA NestJS Architecture Patterns — Catalog
 
-> **Catalog of architecture patterns for the InvesNetwork NestJS stack** (L4, arena A3).
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: **English is ALWAYS the language of documentation** (code comments, module docs,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > **Catalog of architecture patterns for the InvesNetwork NestJS stack** (L4, arena A3).
 > Each pattern is **clearly specified and documented** in its own file, covering: what it
 > solves, when to use it, how it is implemented in this stack (real A3 paths), its
 > **deterministic gate** (`src/modules/00-audit/tools/05-audit-patterns/check-*.ts`) and its
@@ -60,3 +102,13 @@ docs):
 > Modules do **not** copy this content: they reference `nestjs-arcitecture-patterns/<pattern>.md`
 > from their `02-strategies.md`. The `Architecture Patterns` section of each module declares
 > WHICH patterns it combines and HOW (columns: Pattern | How it applies here | A3 refs | Gate).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

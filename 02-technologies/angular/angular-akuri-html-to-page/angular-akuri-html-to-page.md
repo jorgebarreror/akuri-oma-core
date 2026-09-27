@@ -1,18 +1,51 @@
 ---
 file: angular-akuri-html-to-page.md
 doc-type: ORCHESTRATOR
-level: A2
+level: L3
 area: A2
 position: 1
 title: CONVERT_HTML_TO_AKURI_OMA_PAGE
 summary: Orchestrated conversion of an HTML/CSS/JS page into a canonical Akuri-OMA
   Angular page (proposal + build), using the design system and mock data switchable
   to the api-sdk. The page verdict is delegated to angular-akuri-oma-page (A+B).
+scope: the angular-akuri-html-to-page specification
 ---
 
 # 🧩 CONVERT_HTML_TO_AKURI_OMA_PAGE
 
-en: Deterministic mechanism that ingests a plain **HTML/CSS/JS page** and produces (1) a
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Deterministic mechanism that ingests a plain **HTML/CSS/JS page** and produces (1) a
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Deterministic mechanism that ingests a plain **HTML/CSS/JS page** and produces (1) a
 **proposal** — the integration plan that maps the HTML onto the Akuri-OMA ontology — and
 (2) the **canonical Angular page**: orchestrator + universal integrator + dumb sections +
 `business/{state,data,models}`. Data is **local mock** by default and switches to the
@@ -81,3 +114,13 @@ gate reports ÁREA A + ÁREA B `PASS — FAILs=0, WARNs=0`, with a dated run sna
 ---
 
 akuri-oma · technologies/angular/angular-akuri-html-to-page · conversión HTML→página OMA
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

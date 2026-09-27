@@ -1,6 +1,50 @@
+---
+file: 15-request-controls.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 15_REQUEST_CONTROLS
+summary: Infrastructure that **protects the system from abuse** and **makes debugging possible**. Rate limiting prevents any single IP from flooding the server, and e
+category: nestjs
+scope: the nestjs specification
+---
+
 # Request Controls (Rate Limiting & Request ID)
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Infrastructure that **protects the system from abuse** and **makes debugging possible**. Rate limiting prevents any single IP from flooding the server, and every request gets a unique ID so you can trace it through the system if something goes wrong.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 Infrastructure that **protects the system from abuse** and **makes debugging possible**. Rate limiting prevents any single IP from flooding the server, and every request gets a unique ID so you can trace it through the system if something goes wrong.
 
@@ -42,3 +86,13 @@ Infrastructure that **protects the system from abuse** and **makes debugging pos
 - The audit interceptor runs after the response is sent, so it captures timing accurately
 - System readiness guard prevents partially-initialized systems from serving bad data
 - The throttler is configurable per environment (stricter in production)
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

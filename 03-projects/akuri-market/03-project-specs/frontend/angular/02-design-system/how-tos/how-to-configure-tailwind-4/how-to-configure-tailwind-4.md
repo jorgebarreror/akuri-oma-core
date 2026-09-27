@@ -1,6 +1,48 @@
+---
+file: how-to-configure-tailwind-4.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CONFIGURE_TAILWIND_4
+summary: Produce the styling baseline of the instance so that design-system tokens and pages can use
+---
+
 # How-To — Configure Tailwind CSS 4 (PostCSS + CSS)
 
-> File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-configure-tailwind-4/how-to-configure-tailwind-4.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce the styling baseline of the instance so that design-system tokens and pages can use
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/how-tos/how-to-configure-tailwind-4/how-to-configure-tailwind-4.md
 > Constructs: the Tailwind CSS 4 wiring of `akuri-front` — `tailwindcss@^4` + `@tailwindcss/postcss`
 > installed, `postcss.config.js` with the plugin, and `@import "tailwindcss";` at the top of
 > `src/styles.css`. The system uses plain CSS; Tailwind 4 is the utility layer.
@@ -49,3 +91,13 @@ akuri-front/
 
 ## how it is invoked (orchestrator role)
 This is the "configure tailwind" STEP of `orchestrate-create-angular-instance`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

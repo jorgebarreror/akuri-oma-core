@@ -1,6 +1,50 @@
+---
+file: 17-pagination.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 17_PAGINATION
+summary: A **uniform way to break large lists into pages**. Every list endpoint in the system returns data in the same format, making it easy for frontend code to han
+category: nestjs
+scope: the nestjs specification
+---
+
 # Pagination
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A **uniform way to break large lists into pages**. Every list endpoint in the system returns data in the same format, making it easy for frontend code to handle any list — whether it's properties, users, or tasks.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A **uniform way to break large lists into pages**. Every list endpoint in the system returns data in the same format, making it easy for frontend code to handle any list — whether it's properties, users, or tasks.
 
@@ -58,3 +102,13 @@ Every list endpoint returns this envelope:
 - Separate count queries are necessary because database `LIMIT` doesn't return the total
 - The uniform envelope prevents per-endpoint custom pagination logic
 - The DTO validation rejects invalid page/limit values (e.g., page=0, limit=-1)
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

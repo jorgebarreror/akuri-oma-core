@@ -1,6 +1,48 @@
+---
+file: how-to-create-layout.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_CREATE_LAYOUT
+summary: en: Canonical recipe for a GLOBAL LAYOUT. Layouts are the only artifacts allowed
+---
+
 # How-to: create a layout
 
-en: Canonical recipe for a GLOBAL LAYOUT. Layouts are the only artifacts allowed
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe for a GLOBAL LAYOUT. Layouts are the only artifacts allowed
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe for a GLOBAL LAYOUT. Layouts are the only artifacts allowed
 to render `<router-outlet>`; they live under `shared/layouts/<layout>/` and are
 referenced from `app.routes.ts` as `{ path: ..., component: <Layout> }`. The
 page gate audits them with `--kind=layout` (structure = just the universal
@@ -29,7 +71,7 @@ recognized by the gate as kind=layout.
 
 | es: Objetivo: scaffolding de un layout canónico.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP L1 — Anchor inputs
 
@@ -42,7 +84,7 @@ es: Nombre del layout y raíz; el gate resuelve shared/layouts junto a modules/.
 
 ```
 INVOKE --tool ts-node how-to/cross-cutting/how-to-create-layout/tools/build-layout.ts
-  --layouts-dir <apps-root>/shared/layouts --layout <name> --action create
+WRITE INFO:   --layouts-dir <apps-root>/shared/layouts --layout <name> --action create
 ```
 
 en: The builder writes `.<name>.layout.ts` (standalone, OnPush, host) and
@@ -61,7 +103,7 @@ es: Referenciar el layout en app.routes.ts como componente raíz con loadChildre
 
 ```
 INVOKE --tool ts-node tools/04-run-gate/run-page.ts
-  --root <modules-root> --kind layout --domain both
+WRITE INFO:   --root <modules-root> --kind layout --domain both
 ```
 
 en: check-universal-integrator (kind=layout) accepts NO integrator and requires
@@ -80,3 +122,13 @@ es: El gate kind=layout exige router-outlet y el contrato de diseño completo.
 ## Finished
 
 | es: finished — layout creado y verificado por el gate (kind=layout).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

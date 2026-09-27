@@ -1,6 +1,50 @@
+---
+file: taxonomy.md
+doc-type: SPEC
+level: L3
+area: A2
+position: 1
+title: TAXONOMY
+summary: Los componentes del DS viven agrupados por bloque funcional (`components/<bloque>/<nombre>/`):
+category: components
+scope: the components specification
+---
+
 # Design System — Taxonomía de componentes
 
-> Document: DS-TAXO-001 · Status: ACTIVE · Date: 2026-09-20 (amended: bloques funcionales + adopted fuera del DS)
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Los componentes del DS viven agrupados por bloque funcional (`components/<bloque>/<nombre>/`):
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Document: DS-TAXO-001 · Status: ACTIVE · Date: 2026-09-20 (amended: bloques funcionales + adopted fuera del DS)
 > Governs: `invesfront/src/app/shared/design/components` (A3)
 > Método: Akuri-OMA — clasificación por complejidad y dominio de uso, no por posición en disco.
 
@@ -186,3 +230,13 @@ o en los módulos. La capa UX compone ds-* con vocabulario de negocio.
 2. **Un componente cambia de categoría solo por decisión explícita** (amendment a este doc) — nunca por el código que lo consume.
 3. **El gate `check-colors.mjs` se aplica por igual** a standard y complex; los custom de la app también (misma fuente de tokens).
 4. **Nuevos custom** se registran en la tabla de consumidores de este documento al crearse (build-on-demand).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

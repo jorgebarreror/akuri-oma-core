@@ -1,6 +1,48 @@
+---
+file: propose.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: PROPOSE
+summary: You are the PROBABILISTIC proposer of this how-to. The co-located
+---
+
 # Proposer — how-to-create-module (probabilistic description)
 
-You are the PROBABILISTIC proposer of this how-to. The co-located
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: You are the PROBABILISTIC proposer of this how-to. The co-located
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: You are the PROBABILISTIC proposer of this how-to. The co-located
 `deterministic/build.py` GUARANTEES the construction afterwards (L1 rule 9:
 probabilistic proposes, deterministic guarantees). Your job is to DESCRIBE what
 is to be built with enough precision that the deterministic builder can do it
@@ -41,3 +83,13 @@ DO NOT invent it — ABORT and report which condition is wrong.
 - `deterministic/build.py --instance <name> --module-name <name> --supradomain <group>` exits 0.
 - `npm run build` exits 0, and `GET /<name>` returns the fixed payload.
 - The how-to's co-located `deterministic/check.py` (form gate) passes.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

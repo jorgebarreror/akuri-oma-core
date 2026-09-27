@@ -1,6 +1,50 @@
+---
+file: orchestrate-bootstrap-nestjs.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_BOOTSTRAP_NESTJS
+summary: Assemble the full `src/main.ts` configuration SO it matches the real `akuri-market-backend` bootstrap:
+category: orchestrate-bootstrap-nestjs
+scope: the orchestrate-bootstrap-nestjs specification
+---
+
 # Orchestrator — Bootstrap a NestJS instance (full main.ts configuration)
 
-> File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-bootstrap-nestjs/orchestrate-bootstrap-nestjs.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Assemble the full `src/main.ts` configuration SO it matches the real `akuri-market-backend` bootstrap:
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-bootstrap-nestjs/orchestrate-bootstrap-nestjs.md
 > Kind: orchestrator · Target: configure the COMPLETE `src/main.ts` bootstrap of an existing NestJS
 > instance (Firebase init, CORS allow-list, version metadata, .env/ConfigModule, Swagger header) by
 > composing the bootstrap-config how-tos in canonical order.
@@ -54,3 +98,13 @@ this orchestrator to UPGRADE it; do not hand-edit main.ts.
 `how-to-configure-bootstrap-env`, `how-to-configure-bootstrap-firebase`,
 `how-to-configure-bootstrap-cors`, `how-to-configure-bootstrap-version`,
 `how-to-configure-bootstrap-swagger`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

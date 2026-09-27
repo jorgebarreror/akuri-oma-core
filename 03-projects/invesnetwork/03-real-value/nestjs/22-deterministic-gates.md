@@ -1,6 +1,50 @@
+---
+file: 22-deterministic-gates.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 22_DETERMINISTIC_GATES
+summary: A system of **automated checks that verify code quality, structure, and behavior** without human judgment. Every standard in the system has a corresponding "
+category: nestjs
+scope: the nestjs specification
+---
+
 # Deterministic Gates (Automated Quality Verification)
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A system of **automated checks that verify code quality, structure, and behavior** without human judgment. Every standard in the system has a corresponding "gate" — a script that runs and returns PASS or FAIL. If the gate fails, the code doesn't ship.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A system of **automated checks that verify code quality, structure, and behavior** without human judgment. Every standard in the system has a corresponding "gate" — a script that runs and returns PASS or FAIL. If the gate fails, the code doesn't ship.
 
@@ -54,3 +98,13 @@ Three types of gates coexist:
 - The orchestrator pattern means gates are composable and extensible
 - Co-located Jest tests verify behavior without external test infrastructure
 - Exit codes (0=PASS, non-zero=FAIL) integrate with any CI system
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

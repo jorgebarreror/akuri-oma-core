@@ -1,6 +1,50 @@
+---
+file: orchestrate-create-nestjs-instance.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CREATE_NESTJS_INSTANCE
+summary: Produce a minimal, RUNNING NestJS backend instance (project skeleton + core + dependencies +
+category: orchestrate-create-nestjs-instance
+scope: the orchestrate-create-nestjs-instance specification
+---
+
 # Orchestrator — Create NestJS Instance (bootstrap a working backend)
 
-> File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-create-nestjs-instance/orchestrate-create-nestjs-instance.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a minimal, RUNNING NestJS backend instance (project skeleton + core + dependencies +
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-create-nestjs-instance/orchestrate-create-nestjs-instance.md
 > Kind: orchestrator · Target: bootstrap a NEW working AkuriMarket-type NestJS backend in A3
 > (the execution area), with the minimum conditions to START building modules in it.
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology).
@@ -59,3 +103,13 @@ the instance-update path, not this one.
 ## how-tos it may invoke
 - `how-tos/how-to-create-module` (for the placeholder) — but the instance bootstrap itself is
   orchestrated here; it is the first orchestrator of the backend stack.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,48 @@
+---
+file: how-to-report-audit.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_REPORT_AUDIT
+summary: en: Canonical recipe to REPORT a module audit from its `results.json`. Every
+---
+
 # How-to: report an audit
 
-en: Canonical recipe to REPORT a module audit from its `results.json`. Every
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe to REPORT a module audit from its `results.json`. Every
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe to REPORT a module audit from its `results.json`. Every
 orchestrator STEP that invokes a tool uses `--json --out=` to stream results
 into the run folder; at the end, STEP 10 REPORT renders the summary.
 
@@ -27,7 +69,7 @@ en: Objective: emit a truthful, bounded audit report.
 
 | es: Objetivo: emitir un reporte verídico y acotado.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP R1 — Collect results
 
@@ -42,7 +84,7 @@ es: cada STEP añade su resultado al results.json del run.
 
 ```
 INVOKE --tool ts-node how-to/docs/how-to-report-audit/tools/build-audit-summary.ts
-  --results docs/audits/audit-<ts>/results.json
+WRITE INFO:   --results docs/audits/audit-<ts>/results.json
   --out docs/audits/audit-<ts>/audit.summary.md
 
 COLLECT --severity FAIL si el summary reporta ≥1 FAIL.
@@ -57,6 +99,7 @@ es: PASS solo si todo pasó; el exit del builder es el veredicto.
 
 ```
 INVOKE --tool ts-node tools/01-audit-support/prune-old-runs.ts docs/audits --keep 3
+WRITE INFO: content
 ```
 
 en: only the latest 3 snapshots survive; older runs are DELETED (never
@@ -82,3 +125,13 @@ REPORT: conclusión del CHAPTER 4 del orquestador:
 ## Finished
 
 | es: finished — reporte emitido y acotado.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

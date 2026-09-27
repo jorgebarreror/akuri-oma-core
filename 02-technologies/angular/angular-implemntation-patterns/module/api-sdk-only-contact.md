@@ -1,6 +1,49 @@
+---
+file: api-sdk-only-contact.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: API_SDK_ONLY_CONTACT
+summary: Pages must talk to the backend, but allowing every page to craft `HttpClient` calls
+category: module
+---
+
 # AI-04 api-sdk Only Contact — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `invesnetwork-shared/src/lib/api-sdk` + `shared/core/api-config.token.ts` · Type: implementation
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Pages must talk to the backend, but allowing every page to craft `HttpClient` calls
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `invesnetwork-shared/src/lib/api-sdk` + `shared/core/api-config.token.ts` · Type: implementation
 
 ## Problem
 
@@ -81,3 +124,13 @@ Invariants (MUST):
 - A2 reference how-tos: `how-to-connect-data-service`, `how-to-post-to-backend`.
 - **Status:** ✅ in use — sdk in `invesnetwork-shared/src/lib/api-sdk/`, wired in
   `app.config.ts` with the four core interceptors.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

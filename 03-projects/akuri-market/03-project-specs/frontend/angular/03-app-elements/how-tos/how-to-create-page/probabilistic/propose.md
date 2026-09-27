@@ -1,6 +1,48 @@
+---
+file: propose.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: PROPOSE
+summary: Your job: PROPOSE the page SKELETON for `akuri-front` under `src/modules/<page>/`, SELECTING a
+---
+
 # Proposer — how-to-create-page (architecture, OMA page contract)
 
-Your job: PROPOSE the page SKELETON for `akuri-front` under `src/modules/<page>/`, SELECTING a
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Your job: PROPOSE the page SKELETON for `akuri-front` under `src/modules/<page>/`, SELECTING a
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: Your job: PROPOSE the page SKELETON for `akuri-front` under `src/modules/<page>/`, SELECTING a
 **page architecture template** (`--template <page-type>.<device-suffix>`). You are the
 PROBABILISTIC proposer; the co-located `deterministic/build.py` GUARANTEES after you
 (idempotent skeleton + route wiring + template composition from `examples/_conforming/`).
@@ -51,3 +93,13 @@ PROBABILISTIC proposer; the co-located `deterministic/build.py` GUARANTEES after
   composite exist, and every selectable composite is documented in the how-to registry.
 - `deterministic/build.py --root <monorepo> --instance <name> --page <kebab> --template <page-type>.<suffix>`
   exit 0 when executed.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

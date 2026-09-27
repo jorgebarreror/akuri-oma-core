@@ -1,6 +1,48 @@
+---
+file: how-to-connect-state-service.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CONNECT_STATE_SERVICE
+summary: Produce a state service that owns the page lifecycle deterministically: primary load on init
+---
+
 # How-To — Connect State Service (engineering: the page lifecycle)
 
-> File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-connect-state-service/how-to-connect-state-service.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a state service that owns the page lifecycle deterministically: primary load on init
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-connect-state-service/how-to-connect-state-service.md
 > Constructs: the `business/state/<name>.state.service.ts` of a page — the orchestrator of the
 > page lifecycle. It consumes ONLY the page data service, exposes the lifecycle signals
 > (data / loading / error / submitting / outcome), triggers the PRIMARY LOAD on init, and exposes
@@ -95,3 +137,13 @@ src/modules/<name>/business/state/<name>.state.service.ts
 ## how it is invoked (orchestrator role)
 This is the STATE step of `orchestrate-connect-page-to-backend` (Phase B); it runs AFTER the
 data step and BEFORE the sections render.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

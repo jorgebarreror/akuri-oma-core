@@ -1,6 +1,49 @@
+---
+file: audit-fields.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: AUDIT_FIELDS
+summary: Without mandatory audit fields every record silently loses its own history: who
+category: nestjs.implementation.patterns
+---
+
 # Audit Fields (Golden Rule) — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs every persisted record in this stack ·
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Without mandatory audit fields every record silently loses its own history: who
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs every persisted record in this stack ·
 > Type: implementation · Base: A2 `rules/audit-fields` (invesnetwork).
 
 ## Problem
@@ -47,3 +90,13 @@ Implementation notes:
 Verified at persistence level by the module/instance gate
 (`deterministic/check.py <artifact>`, exit 0 PASS) and by schema review in the module
 audit. **Status: ✅ in use** (A2 `rules/audit-fields`; every `invesback` Prisma model).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

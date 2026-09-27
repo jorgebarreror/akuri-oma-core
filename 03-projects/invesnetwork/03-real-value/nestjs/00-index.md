@@ -1,6 +1,50 @@
+---
+file: 00-index.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 00_INDEX
+summary: Each capability file follows a consistent structure:
+category: nestjs
+scope: the nestjs specification
+---
+
 # InvesNetwork Backend — Capabilities Index
 
-> Non-technical guide to every capability in the NestJS backend.
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Each capability file follows a consistent structure:
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Non-technical guide to every capability in the NestJS backend.
 > Each file explains what the capability does, how it's implemented, and why it matters.
 
 ---
@@ -97,3 +141,13 @@ Each capability file follows a consistent structure:
 ---
 
 *Generated: 2026-09-21*
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

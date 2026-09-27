@@ -1,6 +1,50 @@
+---
+file: AM-001-compact-type-scale.md
+doc-type: SPEC
+level: L3
+area: A2
+position: 1
+title: AM_001_COMPACT_TYPE_SCALE
+summary: La **escala compacta** declarada por la directiva de cliente del 2026-09-05 es el estándar
+category: amendments
+scope: the amendments specification
+---
+
 # AM-001 — Escala tipográfica compacta canónica
 
-> Amendment: AM-001 · Date: 2026-09-08 · Status: APPROVED · File: design/docs/amendments/
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: La **escala compacta** declarada por la directiva de cliente del 2026-09-05 es el estándar
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Amendment: AM-001 · Date: 2026-09-08 · Status: APPROVED · File: design/docs/amendments/
 > Targets: spec `frontend-lient-specification-ui.md` §12 · Registered divergence — never silent.
 
 ## Decisión
@@ -36,3 +80,13 @@ canónico del sistema de diseño:
 - Revisar en la siguiente renovación del spec si el cliente revierte la directiva compacta.
 
 <!-- end -->
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

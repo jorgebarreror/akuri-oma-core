@@ -1,6 +1,48 @@
+---
+file: how-to-configure-bootstrap-env.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CONFIGURE_BOOTSTRAP_ENV
+summary: Make environment configuration available everywhere in the app: `.env` is loaded by `dotenv/config`
+---
+
 # How-To — Configure environment (.env / ConfigModule) in the bootstrap
 
-> File: 03-project-specs/backend/nestjs/how-tos/how-to-configure-bootstrap-env/how-to-configure-bootstrap-env.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Make environment configuration available everywhere in the app: `.env` is loaded by `dotenv/config`
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/how-tos/how-to-configure-bootstrap-env/how-to-configure-bootstrap-env.md
 > Constructs: `.env` loading + global `@nestjs/config` ConfigModule wiring.
 > This is a CONSTRUCTOR (probabilistic description + deterministic/build.py).
 
@@ -36,3 +78,13 @@ so any service can `@Inject(ConfigService)` and read env vars (port, Firebase, C
 ## gate
 Deterministic `deterministic/check.py` (form). Behavior: `ConfigService.get('FIREBASE_PROJECT_ID')`
 returns the `.env` value (or an explicitly-injected test value).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

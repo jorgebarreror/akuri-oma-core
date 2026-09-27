@@ -1,6 +1,50 @@
+---
+file: api-sdk-load-post-pattern.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: API_SDK_LOAD_POST_PATTERN
+summary: A page connected to the backend follows a FIXED lifecycle through its state service, driven by
+category: api-sdk-load-post-pattern
+scope: the api-sdk-load-post-pattern specification
+---
+
 # Rule — api-sdk-load-post-pattern (page lifecycle: primary load, secondary loads, post)
 
-> File: 03-project-specs/frontend/angular/04-state-and-api-sdk/rules/api-sdk-load-post-pattern/api-sdk-load-post-pattern.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A page connected to the backend follows a FIXED lifecycle through its state service, driven by
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/04-state-and-api-sdk/rules/api-sdk-load-post-pattern/api-sdk-load-post-pattern.md
 > Level: L4 (per-technology) · Gate: connection-checker (lifecycle audit) · Kind: rule (boundary)
 
 A page connected to the backend follows a FIXED lifecycle through its state service, driven by
@@ -48,3 +92,13 @@ Exceptions are a methodology decision, not a per-page freedom. — MUST
   path for each of create/update/delete; data service exposes the CRUD set (list/getById + the
   three writes) as separate methods. Proximity: the probabilistic/ and deterministic/ companions
   are co-located.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,49 @@
+---
+file: routing-system.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: ROUTING_SYSTEM
+summary: A large Angular app with many screens needs a routing strategy that keeps startup
+category: module
+---
+
 # AI-02 Routing System — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `app.routes.ts` + `modules/*/routes.ts` · Type: implementation
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A large Angular app with many screens needs a routing strategy that keeps startup
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `app.routes.ts` + `modules/*/routes.ts` · Type: implementation
 
 ## Problem
 
@@ -72,3 +115,13 @@ Invariants (MUST):
   (`akuri-market/03-project-specs/frontend/angular/03-app-elements/`) and the
   instance `deterministic/check.py`.
 - **Status:** ✅ in use — `app.routes.ts` + per-module routes files across `modules/`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

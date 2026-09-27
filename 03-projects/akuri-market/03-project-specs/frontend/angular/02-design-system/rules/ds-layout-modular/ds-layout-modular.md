@@ -1,6 +1,50 @@
+---
+file: ds-layout-modular.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: DS_LAYOUT_MODULAR
+summary: A page is built MODULARLY, from the OUTSIDE IN: layout → page → containers → rows → sections →
+category: ds-layout-modular
+scope: the ds-layout-modular specification
+---
+
 # Rule — ds-layout-modular (page built outside-in)
 
-> File: 03-project-specs/frontend/angular/02-design-system/rules/ds-layout-modular/ds-layout-modular.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A page is built MODULARLY, from the OUTSIDE IN: layout → page → containers → rows → sections →
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/rules/ds-layout-modular/ds-layout-modular.md
 > Level: L4 (per-technology) · Gate: structure-checker (layout audit) · Kind: rule (boundary)
 
 A page is built MODULARLY, from the OUTSIDE IN: layout → page → containers → rows → sections →
@@ -42,3 +86,13 @@ composition keeps pages declarative, consistent and reusable).
 ## map
 
 Audited by the `ds-layout-modular` rule gate during architecture → engineering → functionality.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

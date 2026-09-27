@@ -1,6 +1,50 @@
+---
+file: construction-detail.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: CONSTRUCTION_DETAIL
+summary: - **Use-cases**: CRUD + lifecycle (archive/restore/suspend/purge), `setStock`, `findByBarcode`.
+category: smart-grocery
+scope: the smart-grocery specification
+---
+
 # Feature — Smart Grocery: Construction Detail (persistence → backend → frontend)
 
-> Folder: 05-features/smart-grocery/ · Level: L2 · Companion of `README.md` + `vertical.md`.
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: - **Use-cases**: CRUD + lifecycle (archive/restore/suspend/purge), `setStock`, `findByBarcode`.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Folder: 05-features/smart-grocery/ · Level: L2 · Companion of `README.md` + `vertical.md`.
 > Describes, function-by-function, HOW each functionality travels the three layers.
 
 ---
@@ -140,3 +184,13 @@
 Scaffold modules (product-catalog → inspection → shopping-proposal → purchase-session → reporting),
 bind persistence (migrate then boot), backend use-cases+endpoints+test, frontend pages via api-sdk.
 Pricing and AI come from their own features via ports (cross-module wall).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

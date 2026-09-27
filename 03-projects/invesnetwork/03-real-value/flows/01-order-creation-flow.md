@@ -1,6 +1,50 @@
+---
+file: 01-order-creation-flow.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 01_ORDER_CREATION_FLOW
+summary: 1. [Overview of Order Types](#1-overview-of-order-types)
+category: flows
+scope: the flows specification
+---
+
 # InvesNetwork — Detailed Order Creation Flow
 
-> **Version:** 1.0  
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: 1. [Overview of Order Types](#1-overview-of-order-types)
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > **Version:** 1.0  
 > **Date:** 2026-09-21  
 > **Scope:** All "order"-type entities across the InvesNetwork platform  
 > **Stack:** NestJS + Firebase Auth + Firestore + DataConnect (Postgres) + Stripe
@@ -321,14 +365,14 @@ sequenceDiagram
         DB-->>UC: OK
         ENT-->>UC: { charged: false, remaining: N }
         UC->>EVT: emit(BILLING_FLOW_ACTIVATED, { charged: false })
-    else Beyond the plan limit
+WRITE INFO:     else Beyond the plan limit
         ENT-->>UC: { isEntitled: false }
         UC->>EVT: emit(BILLING_CHARGE_FLOW_ACTIVATION, { amountCents: 7900 })
         Note over EVT: Payments module listens for the event
         EVT->>PAY: Handles BILLING_CHARGE_FLOW_ACTIVATION
         PAY->>DB: INSERT Transaction (PENDING) + Stripe charge
         PAY->>EVT: emit(BILLING_FLOW_ACTIVATED, { charged: true, amountCents: 7900 })
-    end
+WRITE INFO:     end
 
     UC-->>API: TransactionRecord created
     API-->>FE: { id, recordNumber, status: "IN_PROGRESS" }
@@ -418,7 +462,7 @@ sequenceDiagram
         UC->>EVT: emit(CHANGE_ORDER_APPROVED)
         UC-->>API: OK
         API-->>FE: Change Order approved
-    else Rejected
+WRITE INFO:     else Rejected
         CLIENTE->>FE: Rejects with a reason
         FE->>API: POST /projects/:id/change-orders/:id/reject<br/>{ rejectedReason }
         API->>UC: ChangeOrderRejectUseCase.execute()
@@ -427,7 +471,7 @@ sequenceDiagram
         UC->>EVT: emit(CHANGE_ORDER_REJECTED)
         UC-->>API: OK
         API-->>FE: Change Order rejected
-    end
+WRITE INFO:     end
 ```
 
 ### 5.3 Flow States (FSM)
@@ -505,21 +549,21 @@ sequenceDiagram
         DB-->>API: OK
         API->>EVT: emit(OFFER_ACCEPTED)
         API-->>FE: Offer accepted → Closing process starts
-    else Rejected
+WRITE INFO:     else Rejected
         VENDEDOR->>FE: Rejects the offer
         FE->>API: PATCH /property-offers/:id { status: "REJECTED" }
         API->>DB: UPDATE status: PENDING → REJECTED
         DB-->>API: OK
         API->>EVT: emit(OFFER_REJECTED)
         API-->>FE: Offer rejected
-    else Counter-offer
+WRITE INFO:     else Counter-offer
         VENDEDOR->>FE: Sends a counter-offer
         FE->>API: PATCH /property-offers/:id<br/>{ status: "COUNTER_OFFER", counterAmountCents, counterMessage }
         API->>DB: UPDATE status: PENDING → COUNTER_OFFER
         DB-->>API: OK
         API->>EVT: emit(OFFER_COUNTERED)
         API-->>FE: Counter-offer sent to the buyer
-    end
+WRITE INFO:     end
 ```
 
 ### 6.3 Flow States (FSM)
@@ -621,24 +665,24 @@ graph TB
         FE_UI[UI Components]
         FE_SVC[HTTP Services]
         FE_STATE[State Management]
-    end
+WRITE INFO:     end
 
     subgraph "API Gateway (NestJS)"
         GUARD[AuthGuard Firebase]
         CTRL[Controllers]
         UC[Use Cases]
         EVT[EventEmitter2]
-    end
+WRITE INFO:     end
 
     subgraph "Persistence (DataConnect)"
         DB[(Postgres)]
         OUTBOX[Outbox Table]
-    end
+WRITE INFO:     end
 
     subgraph "External Services"
         STRIPE[Stripe]
         FIREBASE[Firebase Auth]
-    end
+WRITE INFO:     end
 
     subgraph "Domain Modules"
         PAY[Payments Module]
@@ -647,7 +691,7 @@ graph TB
         CLOSING[Closing Module]
         OFFER[Offer Module]
         BIZ[Business Domain]
-    end
+WRITE INFO:     end
 
     FE_UI --> FE_SVC --> FE_STATE
     FE_STATE -->|HTTP| GUARD --> CTRL
@@ -763,3 +807,13 @@ Every entity has **two independent statuses**:
 | Method | Route | Description |
 |--------|------|-------------|
 | `POST` | `/closings/:id/order-service` | Order a closing service |
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

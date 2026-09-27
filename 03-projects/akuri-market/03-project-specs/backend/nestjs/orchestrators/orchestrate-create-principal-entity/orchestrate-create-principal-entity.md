@@ -1,6 +1,50 @@
+---
+file: orchestrate-create-principal-entity.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CREATE_PRINCIPAL_ENTITY
+summary: Build a complete principal entity UNIFORMLY and PROGRESSIVELY, without the waste of everything-
+category: orchestrate-create-principal-entity
+scope: the orchestrate-create-principal-entity specification
+---
+
 # Orchestrator — Create Principal Entity (master-detail aware)
 
-> File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-create-principal-entity/orchestrate-create-principal-entity.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Build a complete principal entity UNIFORMLY and PROGRESSIVELY, without the waste of everything-
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-create-principal-entity/orchestrate-create-principal-entity.md
 > Kind: orchestrator · Target: build a complete principal entity (module → entity → 2 use-case sets
 > → domain-errors → ports/adapters → controller/swagger → tests → doc), one entity at a time.
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology).
@@ -82,3 +126,13 @@ re-run. Do not assume an input; the Socratic negotiation gathers it.
 `how-to-create-module`, `how-to-create-entity`, `how-to-create-use-cases`,
 `how-to-create-domain-errors`, `how-to-create-ports-adapters`, `how-to-create-endpoint`,
 `how-to-create-test`, `how-to-document-module`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

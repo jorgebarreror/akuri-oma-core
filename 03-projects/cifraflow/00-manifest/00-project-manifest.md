@@ -1,6 +1,50 @@
+---
+file: 00-project-manifest.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 00_PROJECT_MANIFEST
+summary: Fill this form to produce a conforming artifact. A filled manifest is the source of truth for everything built.
+category: 00-manifest
+scope: the 00-manifest specification
+---
+
 # Project Manifest — CifraFlow
 
-> File: 00-manifest/00-project-manifest.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Fill this form to produce a conforming artifact. A filled manifest is the source of truth for everything built.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 00-manifest/00-project-manifest.md
 > Produced by: how-to-write-a-manifest.template.md
 > Level: L2
 
@@ -86,3 +130,13 @@ as rewards.
 
 ## Deterministic gate
 - run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

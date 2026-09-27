@@ -1,6 +1,48 @@
+---
+file: how-to-create-use-cases.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CREATE_USE_CASES
+summary: Produce both use-case sets that drive an entity's CRUD (core) and its lifecycle/workflow
+---
+
 # How-To — Create the Two Use-Case Sets (CRUD + Workflow)
 
-> File: 03-project-specs/backend/nestjs/how-tos/how-to-create-use-cases/how-to-create-use-cases.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce both use-case sets that drive an entity's CRUD (core) and its lifecycle/workflow
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/how-tos/how-to-create-use-cases/how-to-create-use-cases.md
 > Constructs: the TWO use-case families of a principal entity, EACH IN ITS OWN FOLDER:
 >   - CRUD set:     `application/use-cases/core/<entity>/`     (create, find-all, find-by-id, update, delete)
 >   - Workflow set: `application/use-cases/lifecycle/<entity>/` (soft-delete, archive, restore, suspend, purge)
@@ -73,3 +115,13 @@ consistent). One action, one file. Bilingual header `//en://es:`.
 - Engineering (connection-checker): every declared port is injected; no dangling reference;
   lifecycle ones extend `BaseLifecycleUseCase`.
 - Functionality (behavior-gate): the unit tests (how-to-create-test) pass for each set.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

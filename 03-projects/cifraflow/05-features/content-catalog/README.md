@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L2
+area: A2
+position: 1
+title: README
+summary: The Content Catalog feature is the Netflix-style catalog of the CifraFlow platform: external
+---
+
 # Feature — Content Catalog (content-catalog)
 
-> Folder: 05-features/content-catalog/ · Level: L2 · Product owner: `business-domains/gaming-core`
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The Content Catalog feature is the Netflix-style catalog of the CifraFlow platform: external
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Folder: 05-features/content-catalog/ · Level: L2 · Product owner: `business-domains/gaming-core`
 > The WHAT — conceptual, zero technology. The construction guide (persistence → backend →
 > frontend trace) lives in `vertical.md`; the build/audit machinery is the per-technology
 > orchestrator, not a doc.
@@ -50,3 +92,13 @@ and transmit scores. The platform owns the registration lifecycle; the author ow
 
 ## Deterministic gate
 - run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

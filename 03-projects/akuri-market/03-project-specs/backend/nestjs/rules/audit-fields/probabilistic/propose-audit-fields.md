@@ -1,6 +1,50 @@
+---
+file: propose-audit-fields.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: PROPOSE_AUDIT_FIELDS
+summary: Probabilistic proposal for the audit-fields invariant.
+category: probabilistic
+scope: the probabilistic specification
+---
+
 # Propose — audit-fields
 
-Probabilistic proposal for the audit-fields invariant.
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Probabilistic proposal for the audit-fields invariant.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: Probabilistic proposal for the audit-fields invariant.
 
 ## Problem
 Records carry only recordStatus/workflowStatus/createdAt/updatedAt. Without `deletedAt` and the
@@ -26,3 +70,13 @@ present in the schema model, the domain entity, and are mapped by the adapter. M
   bootstrap/system writes. The production backend behind akuri-market-backend registers the
   resolved authenticated actor (service account or user uid).
 - Soft-delete is distinguished from physical purge (gated, explicit operation only).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

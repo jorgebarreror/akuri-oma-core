@@ -1,6 +1,50 @@
+---
+file: PLAN-adaptacion-akuri-market.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: PLAN_ADAPTACION_AKURI_MARKET
+summary: El prototipo NO se "porta" tal cual: se usa como **referencia de intención** para producir artefactos Akuri-OMA conformantes, según la cadena **A1 gobierna →
+category: akuri-market
+scope: the akuri-market specification
+---
+
 # PLAN — Adaptación de Compra Inteligente a Akuri-OMA (construcción A2 + A3 de akuri-market)
 
-> Destino: `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications/akuri-market/`
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: El prototipo NO se "porta" tal cual: se usa como **referencia de intención** para producir artefactos Akuri-OMA conformantes, según la cadena **A1 gobierna → A2 declara → A3 construye/verifica**. Regla operadora: *no parchear / no reconstruir a mano imitando* — re-construir conformante, inspirado por (no atado a) el legado.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Destino: `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications/akuri-market/`
 > Guía: `/AKURI-OMA/akuri-oma-specifications/invesnetwork/` (A2 espejo)
 > Semilla A3 (referencia de intención): `akuri-market-monorepo/prototype/compra-inteligente/`
 > Estado actual: `akuri-market/` está **vacío** — no hay A2 declarado ni A3 construido. Todo se construye aquí fresh, usando invesnetwork como plantilla de estructura y el prototipo como guía de INTENCIÓN (nunca como código a copiar ciego.
@@ -209,3 +253,13 @@ el prototipo `compra-inteligente`; se re-ubicará como **referencia legado** baj
 - Semilla A3: `akuri-market-monorepo/prototype/compra-inteligente/`
 - Máquina de construcción (backend/frontend: `invesnetwork/03-project-specs/...`
 - Entregable visual: `docs/visual/_PROPUESTAVISUAL.html` (lista para Stage 1 del build-protocol)
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

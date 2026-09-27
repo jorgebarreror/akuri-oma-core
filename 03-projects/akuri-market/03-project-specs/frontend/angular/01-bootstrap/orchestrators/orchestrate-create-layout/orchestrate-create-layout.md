@@ -1,6 +1,50 @@
+---
+file: orchestrate-create-layout.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CREATE_LAYOUT
+summary: Adjust the canonical layout deterministically when a page/feature demands it: add/move/rename a
+category: orchestrate-create-layout
+scope: the orchestrate-create-layout specification
+---
+
 # Orchestrator — Create Layout (build/adjust a canonical layout — Phase B)
 
-> File: 03-project-specs/frontend/angular/01-bootstrap/orchestrators/orchestrate-create-layout/orchestrate-create-layout.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Adjust the canonical layout deterministically when a page/feature demands it: add/move/rename a
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/01-bootstrap/orchestrators/orchestrate-create-layout/orchestrate-create-layout.md
 > Kind: orchestrator · Target: build or adjust a folder layout in A3 `akuri-front` — add/rename/
 > move a folder under `src/app/core`, `src/app/modules` or `src/app/shared`, keeping aliases and build green.
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology.
@@ -57,3 +101,13 @@ Before assembling anything this orchestrator ASKS (accepts ONLY valid options, e
 - When invoked to build, check.py ALSO verifies instance bootstrapped + laid out (structure
   probe), plus validates the gathered inputs (Socratic sufficiency test). A checker that is
   silent when conditions are missing is NON-CONFORMANT and fails.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,50 @@
+---
+file: orchestrate-connect-page-to-backend.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CONNECT_PAGE_TO_BACKEND
+summary: Produce the full front↔back wiring for ONE page: data service (sole api-sdk contact) →
+category: orchestrate-connect-page-to-backend
+scope: the orchestrate-connect-page-to-backend specification
+---
+
 # Orchestrator — Connect Page to Backend (wire an OMA page to akuri-back end-to-end — Phase B)
 
-> File: 03-project-specs/frontend/angular/04-state-and-api-sdk/orchestrators/orchestrate-connect-page-to-backend/orchestrate-connect-page-to-backend.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce the full front↔back wiring for ONE page: data service (sole api-sdk contact) →
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/04-state-and-api-sdk/orchestrators/orchestrate-connect-page-to-backend/orchestrate-connect-page-to-backend.md
 > Kind: orchestrator · Target: connect an EXISTING OMA page in A3 to akuri-back through the
 > generated api-sdk — PRIMARY LOAD on init, SECONDARY LOADS, and WRITE (create) from the UI.
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology).
@@ -76,3 +120,13 @@ exit 0 only if all valid.
 - When invoked to build, check.py ALSO verifies instance + page skeleton + api-sdk present
   (structure probe), plus validates the gathered inputs (Socratic sufficiency test). A checker
   that is silent when conditions are missing is NON-CONFORMANT and fails.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

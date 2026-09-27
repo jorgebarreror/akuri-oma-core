@@ -1,6 +1,50 @@
+---
+file: 08-content-versions.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 08_CONTENT_VERSIONS
+summary: A system for managing **multiple versions of content** — like a document editor's "draft" and "published" modes. Content creators can work on changes in a dr
+category: nestjs
+scope: the nestjs specification
+---
+
 # Content Versions (Draft/Published)
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A system for managing **multiple versions of content** — like a document editor's "draft" and "published" modes. Content creators can work on changes in a draft version without affecting what the public sees, then publish when ready.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A system for managing **multiple versions of content** — like a document editor's "draft" and "published" modes. Content creators can work on changes in a draft version without affecting what the public sees, then publish when ready.
 
@@ -42,3 +86,13 @@ A system for managing **multiple versions of content** — like a document edito
 - Hash-based optimistic concurrency is simpler and more reliable than version numbers
 - Firestore's document model naturally supports versioned content
 - The service layer ensures all business rules are enforced during publish/unpublish
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

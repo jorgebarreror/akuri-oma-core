@@ -1,6 +1,48 @@
+---
+file: how-to-create-module.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_CREATE_MODULE
+summary: en: This guide shows the canonical way to bootstrap a NEW Angular module under
+---
+
 # How-to: create an Angular module
 
-en: This guide shows the canonical way to bootstrap a NEW Angular module under
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: This guide shows the canonical way to bootstrap a NEW Angular module under
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: This guide shows the canonical way to bootstrap a NEW Angular module under
 `src/app/modules/<module>/`. A module in this codebase is **routes + pages +
 shared** — the folder tree below. All artifacts are produced by deterministic
 builders and verified with the deterministic audit tools. The whole build is
@@ -30,7 +72,7 @@ en: Objective: produce the canonical module scaffold.
 
 | es: Objetivo: producir el scaffolding canónico del módulo.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP R1 — Determine the module identity
 
@@ -46,7 +88,7 @@ es: Fije el nombre del módulo (kebab-case) y su carpeta absoluta.
 WRITE INFO: |core menjel| crear carpeta pages/ shopicious.
 
 INVOKE --tool ts-node how-to/cross-cutting/how-to-create-module/tools/build-module.ts
-  --module-dir <module-root>
+WRITE INFO:   --module-dir <module-root>
   --action create
 
 COLLECT --severity PASS: folders pages/ + shared/ + docs/info/ + docs/audits/ present.
@@ -62,7 +104,7 @@ es: El builder crea las carpetas base; `docs/audits/` guarda snapshots fechados.
 
 ```
 INVOKE --tool ts-node how-to/routing/how-to-create-routes/tools/build-routes.ts
-  --module-dir <module-root> --module <name> --pages <p1,p2,...>
+WRITE INFO:   --module-dir <module-root> --module <name> --pages <p1,p2,...>
   --action create
 
 COLLECT --severity PASS: <name>.routes.ts exists, exports <MOD>_ROUTES.
@@ -75,8 +117,9 @@ en: Produces `<module>.routes.ts` with the canonical shape:
 ```
 WRITE RULE: |core router| el módulo se carga por loadChildren bajo un layout.
 INVOKE --tool ts-node tools/02-audit-routes/check-app-routes-wired.ts --module=<name>
-COLLECT --severity FAIL si loadChildren ausente.
+WRITE INFO: COLLECT --severity FAIL si loadChildren ausente.
 INVOKE --tool ts-node tools/05-audit-layouts/check-layout-embedding.ts --module=<name>
+WRITE INFO: content
 ```
 
 es: Genera el archivo de rutas canónico; conéctelo en app.routes.ts bajo un
@@ -86,13 +129,13 @@ layout y verifíquelo con 02-audit-routes y 05-audit-layouts.
 
 ```
 LOCATE los pages/<page>/ que dan forma al módulo.
-LOOP cada page:
+WRITE INFO: LOOP cada page:
    INVOKE --tool ts-node how-to/pages/how-to-create-page/tools/build-page.ts
-     --page-dir <module-root>/pages/<page> --page <page> --action create
+WRITE INFO:      --page-dir <module-root>/pages/<page> --page <page> --action create
    (anatomía profunda → angular-akuri-oma-page)
-LOOP cada layout global:
+WRITE INFO: LOOP cada layout global:
    INVOKE --tool ts-node how-to/pages/how-to-create-layout/tools/build-layout.ts
-     --layout-dir shared/layouts/<layout> --layout <layout> --action create
+WRITE INFO:      --layout-dir shared/layouts/<layout> --layout <layout> --action create
 ```
 
 en: Pages are scaffolded inside the module; layouts live under the GLOBAL
@@ -106,9 +149,9 @@ global y envuelven las rutas como `component:`.
 
 ```
 INVOKE --tool ts-node how-to/docs/how-to-document-module/tools/build-docs.ts
-  --module-dir <module-root> --module <name> --action create
+WRITE INFO:   --module-dir <module-root> --module <name> --action create
 INVOKE --tool ts-node how-to/docs/how-to-report-audit/tools/build-audit-summary.ts
-  --results <run>/results.json   (en STEP 10 REPORT)
+WRITE INFO:   --results <run>/results.json   (en STEP 10 REPORT)
 ```
 
 en: Docs are canonically named (01-purpose … 04-coherence); README.md at the
@@ -143,3 +186,13 @@ es: La confirmación final es el gate determinista (STEP 07) y los tests (STEP 0
 ## Finished
 
 | es: finished — módulo canónico creado y verificado.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

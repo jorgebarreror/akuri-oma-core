@@ -1,6 +1,50 @@
+---
+file: orchestrate-create-angular-instance.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CREATE_ANGULAR_INSTANCE
+summary: Produce a minimal, RUNNING Angular workspace (`akuri-front`) created with the Angular CLI, then
+category: orchestrate-create-angular-instance
+scope: the orchestrate-create-angular-instance specification
+---
+
 # Orchestrator — Create Angular Instance (bootstrap a working akuri-front)
 
-> File: 03-project-specs/frontend/angular/01-bootstrap/orchestrators/orchestrate-create-angular-instance/orchestrate-create-angular-instance.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a minimal, RUNNING Angular workspace (`akuri-front`) created with the Angular CLI, then
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/01-bootstrap/orchestrators/orchestrate-create-angular-instance/orchestrate-create-angular-instance.md
 > Kind: orchestrator · Target: bootstrap a NEW working AkuriMarket-type Angular workspace in A3
 > (the execution area), named `akuri-front`, with the minimum conditions to START building pages.
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology).
@@ -89,3 +133,13 @@ Before assembling anything this orchestrator ASKS (accepts ONLY valid options, e
 - When invoked to build, the same check.py DOES the real CLI probe + validates the gathered inputs
   (Socratic sufficiency test). A checker that is silent when conditions are missing is
   NON-CONFORMANT and fails.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

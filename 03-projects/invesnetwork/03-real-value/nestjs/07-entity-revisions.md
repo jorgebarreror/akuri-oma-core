@@ -1,6 +1,50 @@
+---
+file: 07-entity-revisions.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 07_ENTITY_REVISIONS
+summary: The system that **remembers every change** made to a record and allows **reverting to any previous version**. When someone edits a property listing, the syst
+category: nestjs
+scope: the nestjs specification
+---
+
 # Entity Revisions & Revert
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The system that **remembers every change** made to a record and allows **reverting to any previous version**. When someone edits a property listing, the system saves both the old and new versions, and an authorized user can undo the change by reverting to the previous version.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 The system that **remembers every change** made to a record and allows **reverting to any previous version**. When someone edits a property listing, the system saves both the old and new versions, and an authorized user can undo the change by reverting to the previous version.
 
@@ -42,3 +86,13 @@ The system that **remembers every change** made to a record and allows **reverti
 - Revert-through-service ensures permissions are re-checked (a user who can't edit normally can't revert either)
 - Storing revisions in Firestore (not the primary DB) avoids impacting transactional performance
 - The revision ID is deterministic, enabling optimistic concurrency checks
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

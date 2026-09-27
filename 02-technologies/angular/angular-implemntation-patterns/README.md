@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L3
+area: A2
+position: 1
+title: README
+summary: Akuri-OMA has THREE kinds of documented decisions. They must NEVER be mixed in one
+---
+
 # AKURI-OMA Angular Implementation Patterns — Catalog
 
-> **Catalog of implementation patterns for the Angular stack** (L4, arena A3).
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Akuri-OMA has THREE kinds of documented decisions. They must NEVER be mixed in one
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > **Catalog of implementation patterns for the Angular stack** (L4, arena A3).
 > Each pattern documents HOW a standard is implemented in Angular with real A3 paths,
 > its deterministic gate and its status.
 > Pages and modules do NOT re-document the pattern — they reference this catalog from
@@ -86,3 +128,13 @@ This is a structural rule: an English-only doc is the canonical artifact.
 - A2 rules of reference: `projects/akuri-market/03-project-specs/frontend/angular/`
   (`01-bootstrap`, `02-design-system`, `03-app-elements`, `04-state-and-api-sdk`).
 - A2 source layout (frontend rules): `projects/invesnetwork/00-manifest/source-layout.md`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

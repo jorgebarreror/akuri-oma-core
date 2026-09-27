@@ -1,7 +1,7 @@
 ---
 file: how-to-report-audit.md
 doc-type: HOW_TO
-level: A2
+level: L3
 area: A2
 position: 14
 title: REPORT_AUDIT
@@ -15,7 +15,9 @@ entry:
 
 # REPORT_AUDIT
 
+
 ## CHAPTER 1: PURPOSE & USE MODES
+
 
 ### SECTION 01-PURPOSE
 
@@ -29,6 +31,7 @@ WRITE RULE: only the last 3 snapshots are kept; older ones are deleted
 (prune), never archived. The snapshot is evidence of what was audited and
 what was fixed — it is not a remediation ledger.
 
+
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
@@ -39,25 +42,32 @@ WRITE INFO: INFORM reads to understand the audit report construction.
 CONSTRUCT executes CHAPTER 3 to produce the report. AUDIT verifies a report
 or this document against this how-to.
 
+
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
 
 ### SECTION 01-TECHNOLOGIES
 
 WRITE INFO: TECH=MARKDOWN, TECH=YAML (BARREL), TECH=NODE (ts-node).
 
+
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
 WRITE INFO: ARCH_PATTERN=SINGLE_TOOL_THREE_FLAVORS, ARCH_PATTERN=BARREL_RESOLUTION.
+
 
 ### SECTION 03-DESIGN-PATTERNS
 
 WRITE INFO: DESIGN_PATTERN=COMMAND (each VERB is a command), DESIGN_PATTERN=REGISTRY (BARREL resolves TOOL_ID).
 
+
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
 WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH (frontmatter is the only header), VISUAL_PATTERN=NUMBERED_SECTIONS.
 
+
 ## CHAPTER 3: STEPS
+
 
 ### SECTION 01-PRECONDITIONS
 
@@ -74,7 +84,7 @@ ELSE CONTINUE
 
 WRITE INFO: the same tool runs three flavors: --action=create (write if absent), --action=audit (verify, exit 0=PASS), --action=fix (remediate to canonical content).
 INVOKE --tool=build-audit-summary --action=create --snapshot=<docs/audits/<snapshot-name>> --results=<results>
-WAIT for RESULT
+WRITE INFO: WAIT for RESULT
 IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
 ELSE CONTINUE
 
@@ -85,18 +95,19 @@ verifies audit.summary.md exists and matches the canonical report of the
 results (exit 0 = PASS); --action=fix restores it.
 
 INVOKE --tool=build-audit-summary --action=audit --snapshot=<docs/audits/<snapshot-name>> --results=<results>
-WAIT for RESULT
+WRITE INFO: WAIT for RESULT
 IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
 ELSE CONTINUE
 
 ### SECTION 04-PRUNE-OLD-RUNS
 
 INVOKE --tool=prune-old-runs --path=<docs/audits/>
-WAIT for RESULT
+WRITE INFO: WAIT for RESULT
 IF RESULT != PASS THEN STOP_PIPELINE with REPORT=FAIL
 ELSE CONTINUE
 
 ## CHAPTER 4: EVALUATION & CLOSING
+
 
 ### SECTION 01-EVALUATION
 
@@ -107,14 +118,13 @@ ELSE
   IF RESULT != PASS THEN VERDICT=FAIL
   ELSE VERDICT=PASS
 END
-
-The document is CLOSED only if VERDICT=PASS.
+WRITE INFO: The document is CLOSED only if VERDICT=PASS.
 
 ### SECTION 02-REPORT
 
-WRITE report with format:
-  WRITE document = <path of this how-to>
-  WRITE use_mode = <USE_MODE>
-  WRITE verdict = <VERDICT>
-  WRITE result = <PASS | FAIL>
-  WRITE details = <for FAIL: the TOOL_ID and its output>
+WRITE INFO: report with format:
+WRITE INFO: TE document = <path of this how-to>
+WRITE INFO: TE use_mode = <USE_MODE>
+WRITE INFO: TE verdict = <VERDICT>
+WRITE INFO: TE result = <PASS | FAIL>
+WRITE INFO: TE details = <for FAIL: the TOOL_ID and its output>

@@ -1,6 +1,49 @@
+---
+file: read-models.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: READ_MODELS
+summary: Heavy read paths (search / listing / feed) hit the canonical write schema with N+1 queries and
+category: nestjs-arcitecture-patterns
+---
+
 # CQRS / Read Models — Pattern
 
-> Level L4 · Arena A3. Governs `dataconnect/schema/readmodels.gql` + connector queries. Phase 2
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Heavy read paths (search / listing / feed) hit the canonical write schema with N+1 queries and
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3. Governs `dataconnect/schema/readmodels.gql` + connector queries. Phase 2
 > of `00-other/implementation-plan.md`.
 
 ## Problem
@@ -31,3 +74,13 @@ expensive joins. As cards, lists and feeds grow, latency and query cost grow wit
 
 `check-read-models.ts` (PASS): `readmodels.gql` declares the 3 `@view` types as SQL views;
 connector queries exist; the consuming use-case exists. **Status: ✅ IMPLEMENTED.**
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

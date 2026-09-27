@@ -1,6 +1,50 @@
+---
+file: sqlite-prisma.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: SQLITE_PRISMA
+summary: Fill this form to produce a conforming tech-stack artifact.
+category: sqlite
+scope: the sqlite specification
+---
+
 # Tech-Stack — Prisma + SQLite (persistence, sandbox)
 
-> File: 01-tech-stack/persistence/sqlite/sqlite-prisma.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Fill this form to produce a conforming tech-stack artifact.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 01-tech-stack/persistence/sqlite/sqlite-prisma.md
 > Produced by: how-to-write-a-tech-stack.template.md
 > Level: L3
 
@@ -34,3 +78,13 @@ Fill this form to produce a conforming tech-stack artifact.
 
 ## Deterministic gate
 - run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

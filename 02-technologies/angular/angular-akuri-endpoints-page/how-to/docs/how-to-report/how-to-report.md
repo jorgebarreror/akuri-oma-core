@@ -1,6 +1,48 @@
+---
+file: how-to-report.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_REPORT
+summary: en: Canonical recipe to REPORT a Stage-1 endpoint-evaluation run from its collected
+---
+
 # How-to: report an endpoint evaluation (Stage 1)
 
-en: Canonical recipe to REPORT a Stage-1 endpoint-evaluation run from its collected
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe to REPORT a Stage-1 endpoint-evaluation run from its collected
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe to REPORT a Stage-1 endpoint-evaluation run from its collected
 results. Each run produces a dated snapshot under `docs/reports/`; the summary is
 rendered and the gate verdict is persisted as `gate-stage1.json`.
 
@@ -42,7 +84,7 @@ es: cada STEP añade su resultado a stages.json del run.
 
 ```
 INVOKE --tool node how-to/docs/how-to-report/tools/build-endpoint-summary.ts
-  --run docs/reports/report-<ts> --page <page> [--areaA PASS|FAIL] [--areaB PASS|FAIL]
+WRITE INFO:   --run docs/reports/report-<ts> --page <page> [--areaA PASS|FAIL] [--areaB PASS|FAIL]
 ```
 
 en: Rendering is deterministic: an area is PASS only when it has ZERO FAIL and ZERO WARN.
@@ -54,6 +96,7 @@ es: Un área es PASS solo con 0 FAIL y 0 WARN; el exit del builder es el veredic
 
 ```
 INVOKE --tool node tools/dist/05-report/prune-reports.js <page>/docs/reports [--max 3]
+WRITE INFO: content
 ```
 
 en: only the latest 3 snapshots survive; older runs are ARCHIVED under
@@ -80,3 +123,13 @@ REPORT: conclusión del gate:
 ## Finished
 
 | es: finished — reporte emitido y acotado; Stage-2 bloqueado hasta gate PASS.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

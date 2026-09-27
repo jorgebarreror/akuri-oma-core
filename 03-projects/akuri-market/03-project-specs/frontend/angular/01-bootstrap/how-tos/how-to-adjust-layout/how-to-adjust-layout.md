@@ -1,6 +1,48 @@
+---
+file: how-to-adjust-layout.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_ADJUST_LAYOUT
+summary: Keep the canonical layout the SOLE source of folder truth while letting pages/features demand
+---
+
 # How-To — Adjust Layout (engineering: adjust the canonical layout when needed)
 
-> File: 03-project-specs/frontend/angular/01-bootstrap/how-tos/how-to-adjust-layout/how-to-adjust-layout.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Keep the canonical layout the SOLE source of folder truth while letting pages/features demand
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/01-bootstrap/how-tos/how-to-adjust-layout/how-to-adjust-layout.md
 > Constructs:an ADJUSTMENT to the canonical `src/core`, `src/modules`, `src/shared` layout — moving/
 > adding/renaming a folder (or a page folder) when a page/feature needs it, keeping the
 > canonical shape and the tsconfig aliases consistent.
@@ -48,3 +90,13 @@ deterministically, without breaking aliases or the build.
 ## how it is invoked (orchestrator role)
 This is the ADJUST step of the layout element; invoked by `orchestrate-create-layout` (Phase B)
 or directly when a page/feature needs a new canonical folder.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

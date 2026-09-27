@@ -1,6 +1,50 @@
+---
+file: 03-row-level-scoping.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 03_ROW_LEVEL_SCOPING
+summary: The system that ensures **each user only sees data they own or are authorized to access**. When a user queries properties, they only see properties belonging
+category: nestjs
+scope: the nestjs specification
+---
+
 # Row-Level Data Scoping
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The system that ensures **each user only sees data they own or are authorized to access**. When a user queries properties, they only see properties belonging to their organization — not everyone's properties.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 The system that ensures **each user only sees data they own or are authorized to access**. When a user queries properties, they only see properties belonging to their organization — not everyone's properties.
 
@@ -33,3 +77,13 @@ The system that ensures **each user only sees data they own or are authorized to
 - The `X-Organization-Id` header (not JWT claims) allows the same auth token to access different organizations
 - Field projection reduces payload size and prevents accidental data exposure
 - Scoping happens at the query level, not post-filtering, so pagination remains correct
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

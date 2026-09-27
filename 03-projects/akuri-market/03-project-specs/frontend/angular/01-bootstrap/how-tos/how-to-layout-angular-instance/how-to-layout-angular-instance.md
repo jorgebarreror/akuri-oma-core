@@ -1,6 +1,48 @@
+---
+file: how-to-layout-angular-instance.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_LAYOUT_ANGULAR_INSTANCE
+summary: Produce the canonical, methodology-fixed folder layout so every future artifact (design-system,
+---
+
 # How-To — Layout Angular Instance (core / modules / shared)
 
-> File: 03-project-specs/frontend/angular/01-bootstrap/how-tos/how-to-layout-angular-instance/how-to-layout-angular-instance.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce the canonical, methodology-fixed folder layout so every future artifact (design-system,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/01-bootstrap/how-tos/how-to-layout-angular-instance/how-to-layout-angular-instance.md
 > Constructs: the canonical folder layout of `akuri-front` — `src/app/core`, `src/app/modules`,
 > `src/app/shared` (with `api-sdk` and `design` placeholders), plus tsconfig path aliases
 > `@core/*`, `@modules/*`, `@shared/*`, and the app-routes wiring.
@@ -58,3 +100,13 @@ Each empty leaf folder gets a `.gitkeep`.
 
 ## how it is invoked (orchestrator role)
 This is the "arrange layout" STEP of `orchestrate-create-angular-instance`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

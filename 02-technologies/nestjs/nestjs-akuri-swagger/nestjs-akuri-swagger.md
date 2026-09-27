@@ -1,7 +1,7 @@
 ---
 file: nestjs-akuri-swagger.md
 doc-type: ORCHESTRATOR
-level: A2
+level: L3
 area: A2
 position: 1
 title: AUDIT_NESTJS_AKURI_SWAGGER
@@ -11,11 +11,14 @@ summary: Orchestrated audit of the Swagger/OpenAPI contract of a NestJS backend
   BARREL and closes with a REPORT. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:
   required: [backend-root, base-url, openapi-ref]
+scope: the nestjs-akuri-swagger specification
 ---
 
 # AUDIT_NESTJS_AKURI_SWAGGER
 
+
 ## CHAPTER 1: PURPOSE & USE MODES
+
 
 ### SECTION 01-PURPOSE
 
@@ -35,6 +38,7 @@ WRITE RULE: Dev-only auxiliary segments (default: seed) are excluded from the
 gate as INFO. The seed module exists ONLY to create/delete fake data in
 dev/local; it never ships to production. Its routes are DEV-ONLY, never FAIL.
 
+
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT.
@@ -43,7 +47,9 @@ WRITE INFO: INFORM reads this document to understand the audit pipeline.
 CONSTRUCT executes the STEPS to audit a backend's Swagger. AUDIT verifies a
 backend or another document against this orchestrator.
 
+
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
 
 ### SECTION 01-TECHNOLOGIES
 
@@ -51,22 +57,27 @@ WRITE INFO: TECH=NESTJS, TECH=TYPESCRIPT, TECH=SWAGGER, TECH=OPENAPI.
 The backend exposes the Swagger UI at /explorer and the raw document at
 /explorer-json. See catalog references for adoption cases.
 
+
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
 WRITE INFO: ARCH_PATTERN=GLOBAL_PREFIX (routes served under /api via
 setGlobalPrefix). ARCH_PATTERN=CONTROLLER_ROUTES (NestJS @Controller +
 @Get/@Post/@Put/@Patch/@Delete decorators). See catalog.
 
+
 ### SECTION 03-DESIGN-PATTERNS
 
 WRITE INFO: DESIGN_PATTERN=SINGLE_PURPOSE_TOOL (one tool per check).
 DESIGN_PATTERN=BARREL_RESOLUTION (invoke by TOOL_ID). See catalog.
 
+
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
 WRITE INFO: VISUAL_PATTERN=NUMBERED_FOLDERS (NN-<verb>-<target>). See catalog.
 
+
 ## CHAPTER 3: STEPS
+
 
 ### SECTION 01-ENTRY-GATE-AND-LOCATE
 
@@ -77,10 +88,9 @@ discoverable. It never invents a backend to audit.
 
 INVOKE --tool=check-entry-args --required=backend-root --required=base-url --required=openapi-ref
 IF result != PASS THEN
-  COLLECT --severity=ABORT "Missing required ENTRY ARGUMENT. Nothing to audit."
+WRITE INFO:   COLLECT --severity=ABORT "Missing required ENTRY ARGUMENT. Nothing to audit."
   STOP with REPORT=FAIL
 CONTINUE
-
 WRITE INFO: backend-root is the absolute path of the NestJS source tree.
 base-url is the running backend origin (e.g. http://127.0.0.1:3156).
 openapi-ref is where the raw OpenAPI document lives (e.g. <base-url>/explorer-json).
@@ -93,23 +103,20 @@ All snapshot paths below derive from that <docs>.
 
 INVOKE --tool=check-path-exists --path=<backend-root>
 IF result != PASS THEN
-  COLLECT --severity=ABORT "backend-root not found. Aborting."
+WRITE INFO:   COLLECT --severity=ABORT "backend-root not found. Aborting."
   STOP with REPORT=FAIL
 CONTINUE
-
 INVOKE --tool=check-not-empty --path=<backend-root>
 IF result != PASS THEN
-  COLLECT --severity=ABORT "backend-root is empty. Nothing to audit."
+WRITE INFO:   COLLECT --severity=ABORT "backend-root is empty. Nothing to audit."
   STOP with REPORT=FAIL
 CONTINUE
-
 INVOKE --tool=check-openapi-serves --base=<base-url> --ref=<openapi-ref>
 IF result != PASS THEN
-  COLLECT --severity=ABORT "OpenAPI not served. Start the backend and retry."
+WRITE INFO:   COLLECT --severity=ABORT "OpenAPI not served. Start the backend and retry."
   STOP with REPORT=FAIL
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 02-AUDIT-OPENAPI-DOCUMENT
 
@@ -118,10 +125,9 @@ declare paths, and every operation must carry a summary and a description.
 
 INVOKE --tool=check-openapi-valid --ref=<openapi-ref>
 IF result != PASS THEN
-  COLLECT --severity=CRITICAL "OpenAPI invalid or operation missing summary/description."
+WRITE INFO:   COLLECT --severity=CRITICAL "OpenAPI invalid or operation missing summary/description."
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 03-RUNTIME-SMOKE
 
@@ -132,10 +138,9 @@ route, entity not found), 5xx, timeout, ok, other.
 
 INVOKE --tool=check-endpoints-smoke --base=<base-url> --ref=<openapi-ref> --json --out=<smoke-report.json>
 IF result != PASS THEN
-  COLLECT --severity=CRITICAL "Smoke FAIL: <n> route-404, <n> 5xx, <n> timeout."
+WRITE INFO:   COLLECT --severity=CRITICAL "Smoke FAIL: <n> route-404, <n> 5xx, <n> timeout."
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 04-CHECK-ROUTE-VS-CONTRACT
 
@@ -147,13 +152,13 @@ applies the global --prefix (default api), and reports:
 
 INVOKE --tool=check-route-vs-contract --path=<backend-root> --ref=<openapi-ref> --prefix=api --exclude=seed
 IF result != PASS THEN
-  COLLECT --severity=CRITICAL "Route-vs-contract FAIL: <n> source-only, <n> contract-only."
+WRITE INFO:   COLLECT --severity=CRITICAL "Route-vs-contract FAIL: <n> source-only, <n> contract-only."
 CONTINUE
-
 WRITE INFO: Routes under the dev-only auxiliary segments (default: seed) are
 reported as DEV-ONLY INFO. They never fail the gate.
 
 REPORT PASS
+
 
 ### SECTION 05-AUDIT-ANNOTATIONS
 
@@ -164,10 +169,9 @@ imported from another repository.
 
 INVOKE --tool=check-swagger-completeness --path=<backend-root>
 IF result != PASS THEN
-  COLLECT --severity=WARNING "Swagger annotation gap on <controller>."
+WRITE INFO:   COLLECT --severity=WARNING "Swagger annotation gap on <controller>."
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 06-RUN-CONSISTENCY-CHECK
 
@@ -176,11 +180,10 @@ gate was produced by STEP 03 against the SAME base-url and openapi-ref.
 
 INVOKE --tool=check-consistency --smoke=<smoke-report.json> --base=<base-url> --ref=<openapi-ref>
 IF result != PASS THEN
-  COLLECT --severity=ABORT "Smoke report does not match the audited target."
+WRITE INFO:   COLLECT --severity=ABORT "Smoke report does not match the audited target."
   STOP with REPORT=FAIL
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 07-RUN-FINAL-GATE
 
@@ -189,11 +192,10 @@ requires 0 route-404, 0 5xx, 0 timeout, 0 network errors, and --consistent.
 
 INVOKE --tool=check-swagger-gate --report=<smoke-report.json> --consistent=pass
 IF result != PASS THEN
-  COLLECT --severity=ABORT "Swagger gate FAIL: <n> route-404, <n> 5xx, <n> timeout."
+WRITE INFO:   COLLECT --severity=ABORT "Swagger gate FAIL: <n> route-404, <n> 5xx, <n> timeout."
   STOP with REPORT=FAIL
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 08-AUDIT-SNAPSHOTS
 
@@ -203,15 +205,13 @@ IMPLEMENTATION (A3), the specification (A2) only declares this rule.
 
 INVOKE --tool=check-audits-dated --path=<docs>/audits/
 IF result != PASS THEN
-  COLLECT --severity=WARNING "Non-dated folder in docs/audits/."
+WRITE INFO:   COLLECT --severity=WARNING "Non-dated folder in docs/audits/."
 CONTINUE
-
 INVOKE --tool=check-audits-max --path=<docs>/audits/
 IF result != PASS THEN
-  COLLECT --severity=WARNING "Too many audit snapshots. Keep at most 3."
+WRITE INFO:   COLLECT --severity=WARNING "Too many audit snapshots. Keep at most 3."
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ### SECTION 09-REPORT
 
@@ -229,24 +229,22 @@ INVOKE --tool=make-dir --path=<docs>/audits/
 IF result != PASS THEN
   STOP with REPORT=FAIL
 CONTINUE
-
 INVOKE --tool=build-audit-summary --out=<docs>/audits --report=<smoke-report.json> --verdict=<pass|fail>
 WRITE INFO: Creates <snapshotName>/ and writes audit.summary.md + smoke-report.json.
 IF result != PASS THEN
   STOP with REPORT=FAIL
 CONTINUE
-
 INVOKE --tool=prune-old-runs --path=<docs>/audits/
 WRITE INFO: If more than 3 dated runs: delete the oldest (never archived).
 
 INVOKE --tool=check-audits-max --path=<docs>/audits/
 IF result != PASS THEN
-  COLLECT --severity=WARNING "More than 3 snapshots kept. Prune the oldest."
+WRITE INFO:   COLLECT --severity=WARNING "More than 3 snapshots kept. Prune the oldest."
 CONTINUE
-
-REPORT PASS
+WRITE INFO: REPORT PASS
 
 ## CHAPTER 4: EVALUATION & CLOSING
+
 
 ### SECTION 01-EVALUATION
 
@@ -258,6 +256,7 @@ only to collect the full picture.
 WRITE RULE: the audit is APPROVED only when STEP 07 PASS.
 WRITE RULE: STEP 09 RUNS REGARDLESS of the gate verdict.
 WRITE RULE: dev-only auxiliary routes (seed) never fail the gate.
+
 
 ### SECTION 02-REPORT
 

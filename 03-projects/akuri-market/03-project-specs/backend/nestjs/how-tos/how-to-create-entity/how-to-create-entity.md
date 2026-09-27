@@ -1,6 +1,48 @@
+---
+file: how-to-create-entity.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CREATE_ENTITY
+summary: Define the domain entity class that mirrors the persistent definition (the table/collection in the
+---
+
 # How-To — Create an Entity
 
-> File: 03-project-specs/backend/nestjs/how-tos/how-to-create-entity/how-to-create-entity.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Define the domain entity class that mirrors the persistent definition (the table/collection in the
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/how-tos/how-to-create-entity/how-to-create-entity.md
 > Constructs: `domain/entities/{entity}.ts` (pure business data + behavior, zero external deps).
 > Supports MASTER-DETAIL: a detail entity is created the same way, one file per entity.
 > This is a CONSTRUCTOR: probabilistic description + deterministic builder (build.py).
@@ -63,3 +105,13 @@ A file `domain/entities/{entity}.entity.ts` with:
   ownership mode (inherited axes emit no own transitions/lifecycle). Zero framework imports.
 - Engineering (connection): depends only on domain types; nothing external.
 - Functionality: exercised by the use-case unit tests at a later step (not this how-to).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

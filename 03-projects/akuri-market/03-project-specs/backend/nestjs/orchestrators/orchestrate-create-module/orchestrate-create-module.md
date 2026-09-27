@@ -1,6 +1,50 @@
+---
+file: orchestrate-create-module.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CREATE_MODULE
+summary: Create one OMA module (`.module.ts` + hexagonal skeleton) under the correct supradomain in a
+category: orchestrate-create-module
+scope: the orchestrate-create-module specification
+---
+
 # Orchestrator — Create Module
 
-> File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-create-module/orchestrate-create-module.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Create one OMA module (`.module.ts` + hexagonal skeleton) under the correct supradomain in a
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/orchestrators/orchestrate-create-module/orchestrate-create-module.md
 > Kind: orchestrator · Target: create a single OMA NestJS module in A3, with a verifiable target
 > instance + module name, scaffolded and minimally populated (never a dead/non-compiling shell).
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology).
@@ -94,3 +138,13 @@ run the populate/update path, not this one.
 - `how-tos/how-to-create-module` (scaffold skeleton).
 - `how-tos/how-to-create-entity` + the use-case/port chain (mode with-principal-entity).
 - `how-tos/how-to-create-endpoint` (wiring the minimal/CRUD controller).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

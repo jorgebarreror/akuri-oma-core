@@ -1,6 +1,48 @@
+---
+file: how-to-report-audit.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_REPORT_AUDIT
+summary: en: Canonical recipe to REPORT a page/layout audit run from its collected
+---
+
 # How-to: report an audit
 
-en: Canonical recipe to REPORT a page/layout audit run from its collected
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe to REPORT a page/layout audit run from its collected
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe to REPORT a page/layout audit run from its collected
 results. Each gate run produces a dated snapshot; the summary is rendered and
 the gate verdict is persisted.
 
@@ -26,7 +68,7 @@ en: Objective: emit a truthful, bounded audit report with the two-area verdict.
 
 | es: Objetivo: emitir un reporte verídico y acotado con veredicto por área.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP R1 — Collect results
 
@@ -40,7 +82,7 @@ es: cada STEP añade su resultado al results.json del run.
 
 ```
 INVOKE --tool node how-to/docs/how-to-report-audit/tools/build-audit-summary.ts
-  --run docs/audits/audit-<ts> --page <page> [--areaA PASS|FAIL] [--areaB PASS|FAIL]
+WRITE INFO:   --run docs/audits/audit-<ts> --page <page> [--areaA PASS|FAIL] [--areaB PASS|FAIL]
 
 COLLECT --severity FAIL si alguna área reporta FAIL.
 ```
@@ -56,6 +98,7 @@ veredicto. Los flags overridean el derivado.
 
 ```
 INVOKE --tool node tools/dist/06-report/prune-audits.js <page>/docs/audits [--max 3]
+WRITE INFO: content
 ```
 
 en: only the latest 3 snapshots survive; older runs are ARCHIVED under
@@ -82,3 +125,13 @@ REPORT: conclusión del gate:
 ## Finished
 
 | es: finished — reporte emitido y acotado.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

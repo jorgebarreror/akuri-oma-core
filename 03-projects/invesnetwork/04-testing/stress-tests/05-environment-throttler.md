@@ -13,49 +13,54 @@ summary: Declares the environment prerequisites (backend, DB, dataconnect emulat
 
 # STRESS_TEST_ENVIRONMENT_AND_THROTTLER
 
+
 ## CHAPTER 1: PURPOSE & USE MODES
+
 
 ### SECTION 01-PURPOSE
 
-WRITE purpose = "To declare the minimum environment and the contract to raise the global
+WRITE INFO: purpose = "To declare the minimum environment and the contract to raise the global
 throttler ceiling, without which any stress test measures the limit and not the capacity."
+
 
 ### SECTION 02-USE-MODES
 
-- USE_MODE=INFORM: know the prerequisites and the override.
+WRITE INFO: - USE_MODE=INFORM: know the prerequisites and the override.
 - USE_MODE=CONSTRUCT: launch the test instance with the high ceiling.
 - USE_MODE=AUDIT: verify that `app.module.ts` exposes `THROTTLE_LIMIT`/`THROTTLE_TTL_MS`.
 - USE_MODE=FIX: restore the default if the override became hardcoded.
 
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
+
 ### SECTION 01-TECHNOLOGIES
 
-- TECH=NESTJS (`@nestjs/throttler`, `ThrottlerGuard` global via `APP_GUARD`).
+WRITE INFO: - TECH=NESTJS (`@nestjs/throttler`, `ThrottlerGuard` global via `APP_GUARD`).
 - TECH=POSTGRES (Cloud SQL Auth Proxy on `localhost:5434`) or PGlite.
 - TECH=FIREBASE_DATA_CONNECT (emulator on `localhost:10400`).
 - TECH=DOCKER (`--network host` on Linux).
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
-- ARCH_PATTERN=ENV_OVERRIDE (per-environment config, default untouched).
+WRITE INFO: - ARCH_PATTERN=ENV_OVERRIDE (per-environment config, default untouched).
 - ARCH_PATTERN=ISOLATED_TEST_INSTANCE (separate port; never the dev instance).
 
 ### SECTION 03-DESIGN-PATTERNS
 
-- DESIGN_PATTERN=DEFAULT_SAFE (without env vars, behavior does not change).
+WRITE INFO: - DESIGN_PATTERN=DEFAULT_SAFE (without env vars, behavior does not change).
 - DESIGN_PATTERN=SINGLE_IP_KEYING (the limit is per IP; one source IP).
 
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
-- VISUAL_PATTERN=ENV_TABLE.
+WRITE INFO: - VISUAL_PATTERN=ENV_TABLE.
 - VISUAL_PATTERN=NUMBERED_SECTIONS.
 
 ## CHAPTER 3: STEPS
 
+
 ### SECTION 01-CONFIRM-PREREQUISITES
 
-CONFIRM `GET {BASE_URL}/api/utility/health` == 200.
+WRITE INFO: CONFIRM `GET {BASE_URL}/api/utility/health` == 200.
 CONFIRM `GET {BASE_URL}/api/utility/db-status` == 200 with `status: ok`.
 CONFIRM `docker pull grafana/k6` succeeds.
 IF DB is down THEN `GET /utility/db-status` returns `maintenance` → fix DB first.
@@ -63,31 +68,31 @@ IF DB is down THEN `GET /utility/db-status` returns `maintenance` → fix DB fir
 ### SECTION 02-READ-THROTTLER-CONTRACT
 
 READ `invesnetwork-backend/src/app.module.ts`:
-
-| env var | default | meaning |
+WRITE INFO: | env var | default | meaning |
 |---|---|---|
 | `THROTTLE_LIMIT` | `100` prod / `500` dev | requests per window per IP |
 | `THROTTLE_TTL_MS` | `60000` | window size (ms) |
 
 ### SECTION 03-LAUNCH-TEST-INSTANCE
 
-EXECUTE (dedicated port, high ceiling):
+WRITE INFO: EXECUTE (dedicated port, high ceiling):
   `PORT=3157 THROTTLE_LIMIT=1000000 NODE_ENV=local node --enable-source-maps dist/src/main`
 CONFIRM 600 sequential requests to `/api/utility/health` return 0×429.
 CONFIRM the dev instance on the default port is untouched.
 
 ### SECTION 04-MULTI-INSTANCE-SAFETY
 
-RECORD that a second instance is safe for testing because every scheduled job uses
+WRITE INFO: RECORD that a second instance is safe for testing because every scheduled job uses
 `@SynchronizedCron` (distributed lock): only one instance runs each tick.
 CONFIRM before duplicating an instance that no new `@Cron` (unsynchronized) was added.
 
 ### SECTION 05-FALLBACK
 
 IF the ceiling cannot be raised THEN run with `--throttle-tolerant` and mark the report
-PIPELINE-ONLY. CONFIRM the report does NOT claim a capacity number.
+WRITE INFO: PIPELINE-ONLY. CONFIRM the report does NOT claim a capacity number.
 
 ## CHAPTER 4: EVALUATION & CLOSING
+
 
 ### SECTION 01-EVALUATION
 
@@ -96,8 +101,8 @@ IF result != PASS THEN VERDICT=FAIL ELSE VERDICT=PASS.
 
 ### SECTION 02-REPORT
 
-WRITE report with format:
-  WRITE document = 05-environment-throttler.md
-  WRITE verdict = <VERDICT>
-  WRITE result = <PASS | FAIL>
-  WRITE details = <port used; 429 count at burst; DB status>
+WRITE INFO: report with format:
+WRITE INFO: TE document = 05-environment-throttler.md
+WRITE INFO: TE verdict = <VERDICT>
+WRITE INFO: TE result = <PASS | FAIL>
+WRITE INFO: TE details = <port used; 429 count at burst; DB status>

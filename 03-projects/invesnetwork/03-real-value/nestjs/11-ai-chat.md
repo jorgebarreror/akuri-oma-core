@@ -1,6 +1,50 @@
+---
+file: 11-ai-chat.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 11_AI_CHAT
+summary: An **intelligent conversation interface** where users can ask questions about properties, listings, investments, and the platform in natural language. The AI
+category: nestjs
+scope: the nestjs specification
+---
+
 # AI Chat
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: An **intelligent conversation interface** where users can ask questions about properties, listings, investments, and the platform in natural language. The AI understands context, uses platform tools to fetch real data, and provides helpful responses — like having a knowledgeable assistant always available.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 An **intelligent conversation interface** where users can ask questions about properties, listings, investments, and the platform in natural language. The AI understands context, uses platform tools to fetch real data, and provides helpful responses — like having a knowledgeable assistant always available.
 
@@ -57,3 +101,13 @@ An **intelligent conversation interface** where users can ask questions about pr
 - Tool-augmented AI prevents hallucination — the AI fetches real data, not guesses
 - Page context injection makes responses relevant to what the user is looking at
 - Multi-agent architecture allows specialized expertise per domain
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

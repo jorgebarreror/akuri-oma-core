@@ -1,6 +1,50 @@
+---
+file: override-construction-kit.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: OVERRIDE_CONSTRUCTION_KIT
+summary: `rules/build-on-demand/build-on-demand.md` — the MUST lines: (1) "A design-system component in
+category: build-on-demand
+scope: the build-on-demand specification
+---
+
 # Override — construction-kit build-on-demand exemption
 
-> Level: L4 (per-technology) · Status: ACTIVE · Author: Akuri-OMA audit 2026-09-05 · Date: 2026-09-05 · Review: 2026-12-05
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: `rules/build-on-demand/build-on-demand.md` — the MUST lines: (1) "A design-system component in
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level: L4 (per-technology) · Status: ACTIVE · Author: Akuri-OMA audit 2026-09-05 · Date: 2026-09-05 · Review: 2026-12-05
 
 ## Base rule
 `rules/build-on-demand/build-on-demand.md` — the MUST lines: (1) "A design-system component in
@@ -57,3 +101,13 @@ exempt forever, and every exemption traces to a client decision or a standard ob
 - Base rule: `rules/build-on-demand/build-on-demand.md` (same folder).
 - Inventory: `rules/build-on-demand/construction-kit.inventory.md` (co-located, authoritative).
 - Methodology: `01-principles/05-overrides.md` (granted at the level that owns the base rule, L4).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

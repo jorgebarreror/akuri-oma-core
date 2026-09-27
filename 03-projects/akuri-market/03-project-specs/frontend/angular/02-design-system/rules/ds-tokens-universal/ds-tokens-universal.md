@@ -1,6 +1,50 @@
+---
+file: ds-tokens-universal.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: DS_TOKENS_UNIVERSAL
+summary: The design system is a UNIVERSAL, PARAMETRIZABLE layer: it is not coupled to a product, a brand,
+category: ds-tokens-universal
+scope: the ds-tokens-universal specification
+---
+
 # Rule — ds-tokens-universal (parametrizable, exportable design system)
 
-> File: 03-project-specs/frontend/angular/02-design-system/rules/ds-tokens-universal/ds-tokens-universal.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The design system is a UNIVERSAL, PARAMETRIZABLE layer: it is not coupled to a product, a brand,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/rules/ds-tokens-universal/ds-tokens-universal.md
 > Level: L4 (per-technology) · Gate: structure-checker (portability audit) · Kind: rule (boundary)
 
 The design system is a UNIVERSAL, PARAMETRIZABLE layer: it is not coupled to a product, a brand,
@@ -43,3 +87,13 @@ parametrizable design system is reusable across products and projects).
 
 Audited by the `ds-tokens-universal` rule gate during architecture → engineering →
 functionality.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

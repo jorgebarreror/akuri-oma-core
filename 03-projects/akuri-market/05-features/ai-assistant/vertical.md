@@ -1,6 +1,50 @@
+---
+file: vertical.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: VERTICAL
+summary: - Backend `src/modules/business-operation/ai-analysis/` → F1..F5 (for F5 reconciles via
+category: ai-assistant
+scope: the ai-assistant specification
+---
+
 # Feature — AI Assistant: Vertical Trace (the construction guide)
 
-> Folder: 05-features/ai-assistant/ · Level: L2 · Companion of `README.md` (same functionalities).
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: - Backend `src/modules/business-operation/ai-analysis/` → F1..F5 (for F5 reconciles via
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Folder: 05-features/ai-assistant/ · Level: L2 · Companion of `README.md` (same functionalities).
 
 ## top-down (functionality → layer element)
 
@@ -34,3 +78,13 @@
   (the deterministic gate explicitly asserts AI output validity).
 - Frontend "done": api-sdk contact + page rows real.
 - "pending" = declared partial state, not a gap.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

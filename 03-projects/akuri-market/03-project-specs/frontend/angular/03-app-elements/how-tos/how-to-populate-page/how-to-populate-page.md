@@ -1,6 +1,48 @@
+---
+file: how-to-populate-page.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_POPULATE_PAGE
+summary: Produce a page that shows REAL data from akuri-back (no mock): the page's data service calls
+---
+
 # How-To — Populate Page (engineering: functional page using api-sdk + design-system)
 
-> File: 03-project-specs/frontend/angular/03-app-elements/how-tos/how-to-populate-page/how-to-populate-page.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a page that shows REAL data from akuri-back (no mock): the page's data service calls
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/03-app-elements/how-tos/how-to-populate-page/how-to-populate-page.md
 > Constructs: the FUNCTIONAL page under `src/modules/<name>/` — filling the OMA skeleton
 > (orchestrator + integrator + dumb sections) with real behavior: the DATA SERVICE calls an
 > akuri-back operation through the api-sdk, the STATE SERVICE exposes the result, the dumb
@@ -38,7 +80,7 @@ src/modules/<name>/
 - The DATA SERVICE imports ONLY the api-sdk (`@shared/api-sdk`) — NO raw `HttpClient`, NO
   direct URL (api-sdk-only-contact rule). — MUST
 - The STATE SERVICE consumes the data service and exposes signals; the INTEGRATOR and SECTIONS
-  read the signals. Sections NEVER call the data service or the api-sdk. — MUST
+WRITE INFO:   read the signals. Sections NEVER call the data service or the api-sdk. — MUST
 - Rendering uses design-system components/tokens + Tailwind utilities (design-system-consumption
   + styling-css-tailwind rules). — MUST
 - The route is lazy-loaded (pre-existing skeleton wiring). — MUST
@@ -79,3 +121,13 @@ src/modules/<name>/
 ## how it is invoked (orchestrator role)
 This how-to is the FUNCTIONALITY step of `orchestrate-create-page` (Phase B) and the proof
 that the instance wiring (api-sdk + design-system + tailwind) works against the real akuri-back sandbox.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

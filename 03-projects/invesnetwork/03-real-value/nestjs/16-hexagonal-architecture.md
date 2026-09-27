@@ -1,6 +1,50 @@
+---
+file: 16-hexagonal-architecture.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 16_HEXAGONAL_ARCHITECTURE
+summary: An architectural pattern where **business logic is completely separated from infrastructure**. The business core defines "ports" (interfaces) for what it nee
+category: nestjs
+scope: the nestjs specification
+---
+
 # Hexagonal Architecture (Ports & Adapters)
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: An architectural pattern where **business logic is completely separated from infrastructure**. The business core defines "ports" (interfaces) for what it needs, and "adapters" (implementations) connect those ports to real systems like databases, APIs, or file storage. The business code never knows which database or API it's talking to.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 An architectural pattern where **business logic is completely separated from infrastructure**. The business core defines "ports" (interfaces) for what it needs, and "adapters" (implementations) connect those ports to real systems like databases, APIs, or file storage. The business code never knows which database or API it's talking to.
 
@@ -59,3 +103,13 @@ Business code uses: PropertyRepositoryPort (never knows about DataConnect)
 - The `@Global` decorator makes platform-wide adapters available everywhere without repeated imports
 - Port interfaces are pure TypeScript — no framework dependencies
 - The composition root (`app.module.ts`) is the only place that knows both sides of a contract
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

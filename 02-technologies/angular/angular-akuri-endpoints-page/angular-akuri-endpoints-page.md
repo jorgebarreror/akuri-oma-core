@@ -1,7 +1,7 @@
 ---
 file: angular-akuri-endpoints-page.md
 doc-type: ORCHESTRATOR
-level: A2
+level: L3
 area: A2
 position: 1
 title: EVAL_ANGULAR_AKURI_ENDPOINTS_PAGE
@@ -11,6 +11,7 @@ summary: Orchestrated STAGE-1 evaluation of the ENDPOINT FUNCTIONALITY of an
   both gates AUTHORIZES Stage 2 (real page) via the sibling angular-akuri-ux-ui-page.
 entry:
   required: [page-root, api-base]
+scope: the angular-akuri-endpoints-page specification
 ---
 
 # EVAL_ANGULAR_AKURI_ENDPOINTS_PAGE
@@ -19,6 +20,37 @@ entry:
 
 ### SECTION 01-PURPOSE
 
+WRITE INFO: - ## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: - ## CHAPTER 1: PURPOSE & USE MODES
+
+- ### SECTION 01-PURPOSE
 WRITE INFO: This ORCHESTRATOR runs a Stage-1 endpoint evaluation of an Angular
 page step by step: it locates the page and its data-services, audits the endpoint
 CONTRACT (method + relative path + typed request/response + no double-write of
@@ -32,7 +64,7 @@ Use modes:
 - CONSTRUCT: scaffold/repair the data-service contracts this mechanism audits.
 - AUDIT: run the deterministic evaluation (default).
 
-## CHAPTER 2: KEYWORDS
+- ## CHAPTER 2: KEYWORDS
 
 | Keyword | Meaning |
 |---------|---------|
@@ -54,7 +86,7 @@ Severity: `ABORT` stops the run (gate FAIL) · `CRITICAL` finding (gate FAIL) ·
 `WARNING` finding · `INFO` advisory. Every step opens with a `CONFIRM EXISTENCE`
 entry gate (`IF NOT → ABORT` + FEEDBACK).
 
-## CHAPTER 3: STEPS
+- ## CHAPTER 3: STEPS
 
 ### STEP 01 — LOCATE THE PAGE & ITS DATA-SERVICES
 ```
@@ -73,6 +105,7 @@ ACTIONS:
      SET apiBase  = <api-base> (entry: live backend / swagger base)
   5. REPORT STEP 01: PASS — N data-service(s) to evaluate.
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 02 — AUDIT ENDPOINT CONTRACT — ÁREA A
@@ -94,6 +127,7 @@ ACTIONS:
         → IF NOT: CRITICAL "<detail> (no-double-write)."
   REPORT STEP 02: PASS — 0/… findings by rule.
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 03 — RUN ENDPOINTS AGAINST LIVE BACKEND — ÁREA B (Stage 1, no UI)
@@ -110,6 +144,7 @@ ACTIONS:
       → IF NOT PASS: ABORT Stage 2  FEEDBACK "A endpoint devolvió FAIL — no abrir la página."
   REPORT STEP 03: PASS — functional N/N.
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 04 — RUN FINAL GATE (both areas, independently)
@@ -125,6 +160,7 @@ ACTIONS:
   4. CONFIRM ÁREA B (functional) = 0 FAIL → IF NOT → ABORT
   5. REPORT STEP 04: PASS — both areas compliant.
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 05 — REPORT (snapshot + ledger)
@@ -142,6 +178,7 @@ ACTIONS:
   6. USE TOOL tools/05-report/prune-reports.ts ARGS <pageRoot> [--max 3]
   7. REPORT STEP 09: PASS
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 06 — RUN BUILD (frontend verification, non-blocking)
@@ -155,9 +192,10 @@ ACTIONS:
   3. CONFIRM 0 errors → IF NOT → ABORT  FEEDBACK "Build FAIL (errors)."
   4. REPORT STEP 06: PASS
 END STEP
+WRITE INFO: content
 ```
 
-## CHAPTER 4: EXECUTION FLOW
+- ## CHAPTER 4: EXECUTION FLOW
 
 ```
 STEP 01 LOCATE ──► STEP 02 AUDIT CONTRACT (ÁREA A)
@@ -172,3 +210,13 @@ STEP 01 LOCATE ──► STEP 02 AUDIT CONTRACT (ÁREA A)
 - **The two areas never merge** — each has its own gate and snapshot verdict.
 - The page endpoint evaluation is APPROVED when STEP 04 PASSES AND STEP 06 PASSES.
 - Fix pipeline: remediate findings and re-run from STEP 01 (never skip).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

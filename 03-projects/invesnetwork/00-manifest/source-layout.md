@@ -1,6 +1,50 @@
+---
+file: source-layout.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: SOURCE_LAYOUT
+summary: Every implementation layer scoped by the tech-stack has three canonical roots:
+category: 00-manifest
+scope: the 00-manifest specification
+---
+
 # Source Layout — What Goes in core / modules / shared (L2)
 
-> File: 00-manifest/source-layout.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Every implementation layer scoped by the tech-stack has three canonical roots:
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 00-manifest/source-layout.md
 > Level: L2 (project) · Area: A2 declares · Source of truth for the MEANING of the three canonical
 > roots (`core`, `modules`, `shared`) inside a layer's source tree. Reference from the manifest §2.
 > Backend and frontend use the SAME folder names but with DIFFERENT semantics (each obeys its own
@@ -113,3 +157,13 @@ Moving an artifact between roots is a placement decision (this doc) + a mechanic
 (backend: bootstrap orchestrator / L4 how-to; frontend: `03-project-specs/frontend/angular/workspace-layout/how-tos/how-to-adjust-layout`). Both must be
 recorded (manifest §2 + instance-pool) and every referencing deterministic gate re-run. A template
 never moves on its own: it belongs where its governing rule says.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

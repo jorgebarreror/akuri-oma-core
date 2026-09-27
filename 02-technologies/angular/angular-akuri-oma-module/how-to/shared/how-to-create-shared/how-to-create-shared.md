@@ -1,6 +1,48 @@
+---
+file: how-to-create-shared.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_CREATE_SHARED
+summary: en: Canonical recipe for `shared/` inside a module. Module-scoped shared
+---
+
 # How-to: create module shared elements
 
-en: Canonical recipe for `shared/` inside a module. Module-scoped shared
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe for `shared/` inside a module. Module-scoped shared
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe for `shared/` inside a module. Module-scoped shared
 elements (presentational components, utils) live in `shared/ui` and
 `shared/utils`, re-exported by a barrel `shared/index.ts`. Sharing ACROSS
 modules is forbidden module-to-module; cross-cutting elements move to the app
@@ -28,13 +70,13 @@ en: Objective: create/share module elements correctly.
 
 | es: Objetivo: crear compartir elementos del módulo correctamente.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP S1 — Scaffold
 
 ```
 INVOKE --tool ts-node how-to/shared/how-to-create-shared/tools/build-shared.ts
-  --module-dir <module-root> --action create
+WRITE INFO:   --module-dir <module-root> --action create
 
 COLLECT --severity PASS: shared/{ui,utils}/ + shared/index.ts barrier.
 ```
@@ -54,7 +96,7 @@ es: Cada elemento se coloca en su subcarpeta y se re-exporta del barrel.
 ```
 INVOKE --tool ts-node tools/04-audit-shared/check-shared-barrel.ts <module-root>/shared
 INVOKE --tool ts-node tools/04-audit-shared/check-no-cross-module-imports.ts <module-root>
-COLLECT --severity FAIL si alguna falla.
+WRITE INFO: COLLECT --severity FAIL si alguna falla.
 ```
 
 ## Definition of done
@@ -65,3 +107,13 @@ COLLECT --severity FAIL si alguna falla.
 ## Finished
 
 | es: finished — shared del módulo creado y verificado.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

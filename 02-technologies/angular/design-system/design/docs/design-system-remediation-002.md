@@ -1,6 +1,50 @@
+---
+file: design-system-remediation-002.md
+doc-type: SPEC
+level: L3
+area: A2
+position: 1
+title: DESIGN_SYSTEM_REMEDIATION_002
+summary: Este plan cierra los gaps que quedan **después** de DS-REMED-001, más los riesgos detectados
+category: docs
+scope: the docs specification
+---
+
 # Design System — Plan de Remediación 002 (DS-REMED-002)
 
-> Document: DS-REMED-002 · Status: COMPLETA — Fases 0-6 ✅ (2026-09-08) · Date: 2026-09-08
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Este plan cierra los gaps que quedan **después** de DS-REMED-001, más los riesgos detectados
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Document: DS-REMED-002 · Status: COMPLETA — Fases 0-6 ✅ (2026-09-08) · Date: 2026-09-08
 > Supersedes: DS-REMED-001 (gaps G1–G12 cerrados: Montserrat ✓, grid 12 ✓, radius-standard ✓,
 > spacing 8pt ✓, premium/destructive ✓, estados operativos tokens ✓ — verificación abajo)
 > Fase 6 (R6): cierre de la deuda a11y (teclado/ARIA) + showcase/layout para primitivas sin ejemplo.
@@ -336,3 +380,13 @@ herramienta (axe) queda como mejora opcional sobre la línea base calculada.
 | D-7 | Deuda a11y R5 | ✅ **Cierre R6** — teclado/ARIA de select/date/time/table/tabs/upload/nav/menús + `aria-current`, focus rings, botones Clear no anidados, `/showcase/layout` |
 
 <!-- end -->
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

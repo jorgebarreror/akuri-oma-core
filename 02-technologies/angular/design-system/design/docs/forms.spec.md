@@ -1,6 +1,50 @@
+---
+file: forms.spec.md
+doc-type: SPEC
+level: L3
+area: A2
+position: 1
+title: FORMS.SPEC
+summary: Los formularios son **ciudadanos de primera clase**: el patrón más repetido y con más errores del producto.
+category: docs
+scope: the docs specification
+---
+
 # Design System — Spec de Formularios (ciudadanos de primera clase)
 
-> Document: DS-FORMS-001 · Status: ACTIVE · Date: 2026-09-21
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Los formularios son **ciudadanos de primera clase**: el patrón más repetido y con más errores del producto.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Document: DS-FORMS-001 · Status: ACTIVE · Date: 2026-09-21
 > Governs: `shared/design/components/form` (A3) · Fuente: Akuri-OMA `angular-akuri-form-design` (how-to)
 > Regla: **todo formulario del sistema debe cumplir esta spec**. Un form NO es un conjunto libre de inputs: es una estructura gobernada por leyes deterministas que un checker audita en CI.
 
@@ -83,3 +127,13 @@ renderiza su propio borde. El `neutral` aplica cuando el dato no puede editarse 
 6. A11y: `aria-invalid` + `aria-describedby` en los controles.
 
 Un form que falle el gate **no pasa a producción**.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

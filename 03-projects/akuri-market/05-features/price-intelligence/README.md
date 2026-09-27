@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L2
+area: A2
+position: 1
+title: README
+summary: Own the **pricing reality** of the product: the Venezuelan exchange-rate pair (BCV official +
+---
+
 # Feature — Price Intelligence (Venezuelan pricing + web price search)
 
-> Folder: 05-features/price-intelligence/ · Level: L2 · Product owner: `AkuriMarket`
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Own the **pricing reality** of the product: the Venezuelan exchange-rate pair (BCV official +
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Folder: 05-features/price-intelligence/ · Level: L2 · Product owner: `AkuriMarket`
 > (manifest 2026-09-07)
 
 ## purpose
@@ -47,3 +89,13 @@ when the integrated backend wires the external source.
 - Construction guide: `vertical.md`.
 - Domain-pure rule exemplar: `../03-project-specs/backend/nestjs/rules/domain-pure/`.
 - Manifest scope-include: `../00-manifest/00-project-manifest.md` §2.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

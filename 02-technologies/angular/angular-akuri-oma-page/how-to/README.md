@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L3
+area: A2
+position: 1
+title: README
+summary: en: Local design-time recipes of the `angular-akuri-oma-page` toolset. Each
+---
+
 # how-to — angular-akuri-oma-page
 
-en: Local design-time recipes of the `angular-akuri-oma-page` toolset. Each
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Local design-time recipes of the `angular-akuri-oma-page` toolset. Each
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Local design-time recipes of the `angular-akuri-oma-page` toolset. Each
 how-to folder contains a guide (`.md`) and — where a deterministic builder makes
 sense — a `tools/build-*.ts`. Every builder is idempotent and three-flavored:
 
@@ -32,3 +74,13 @@ en: Builders CREATE (or FIX) the artifacts that the `tools/` checkers AUDIT:
 - build-audit-summary → STEP REPORT de cada run (results.json + 00-summary.md).
 
 es: los builders CREAN lo que los checkers AUDITAN.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

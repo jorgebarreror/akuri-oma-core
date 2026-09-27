@@ -1,6 +1,48 @@
+---
+file: how-to-create-domain-errors.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CREATE_DOMAIN_ERRORS
+summary: Define the module's domain-error classes that extend the SHARED base error hierarchy
+---
+
 # How-To — Create Domain Errors (bilingual i18n, codes)
 
-> File: 03-project-specs/backend/nestjs/how-tos/how-to-create-domain-errors/how-to-create-domain-errors.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Define the module's domain-error classes that extend the SHARED base error hierarchy
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/how-tos/how-to-create-domain-errors/how-to-create-domain-errors.md
 > Constructs: `domain/errors/{entity}.errors.ts` + `domain/errors/index.ts` + bilingual error-catalog.
 > This is a CONSTRUCTOR (probabilistic description + deterministic/build.py).
 
@@ -76,3 +118,13 @@ export class {Entity}DuplicateError extends ConflictError {
   resolved via `@/`); no dangling reference.
 - Functionality: the exception filter maps each `code` to the right HTTP status (tested at the
   controller/e2e step) and the payload carries `i18n`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

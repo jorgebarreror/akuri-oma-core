@@ -1,6 +1,50 @@
+---
+file: pagination.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: PAGINATION
+summary: EVERY endpoint that returns a LIST of records (any module) MUST paginate and return a UNIFORM
+category: pagination
+scope: the pagination specification
+---
+
 # Rule — pagination (golden rule: uniform list responses)
 
-> File: 03-project-specs/backend/nestjs/rules/pagination/pagination.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: EVERY endpoint that returns a LIST of records (any module) MUST paginate and return a UNIFORM
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/backend/nestjs/rules/pagination/pagination.md
 > Level: L4 (per-technology) + transversal L3 · Gate: structure-checker + test · Kind: rule (invariant)
 
 EVERY endpoint that returns a LIST of records (any module) MUST paginate and return a UNIFORM
@@ -34,3 +78,13 @@ Implementation contract (mirrors `akuri-market-backend/src/shared/dtos/paginated
   defaults (page 1, limit 10, maxLimit 100).
 - test (behavior gate): a module's list endpoint returns the uniform envelope and honor
   `page`/`limit` slicing and clamping.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

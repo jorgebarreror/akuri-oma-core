@@ -1,6 +1,50 @@
+---
+file: 27-seed-system.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 27_SEED_SYSTEM
+summary: A system for **populating the database with initial data** — roles, permissions, plans, demo data, and test fixtures. It runs automatically on first startup 
+category: nestjs
+scope: the nestjs specification
+---
+
 # Seed System
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A system for **populating the database with initial data** — roles, permissions, plans, demo data, and test fixtures. It runs automatically on first startup and can be triggered manually for development and testing.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A system for **populating the database with initial data** — roles, permissions, plans, demo data, and test fixtures. It runs automatically on first startup and can be triggered manually for development and testing.
 
@@ -54,3 +98,13 @@ A system for **populating the database with initial data** — roles, permission
 - The seed engine handles dependency ordering (roles before users, plans before subscriptions)
 - Per-domain seed controllers allow independent development and testing
 - The bootstrap module runs at application startup, ensuring essential data is always present
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

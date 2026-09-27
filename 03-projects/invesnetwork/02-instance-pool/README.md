@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L2
+area: A2
+position: 1
+title: README
+summary: This pool records the CONCRETE deployment of each declared technology (L3 tech-stack) in the
+---
+
 # Instance Pool — InvesNetwork Ecosystem
 
-> File: 02-instance-pool/README.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: This pool records the CONCRETE deployment of each declared technology (L3 tech-stack) in the
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 02-instance-pool/README.md
 > Produced by: how-to-write-a-instance-pool.template.md (index; per-tech docs in the folders)
 > Level: L4 — the real code instances of each technology, organized by physical layer; where they live, how they are named, their entry points.
 
@@ -70,3 +112,13 @@ The `invesback` sandbox MUST keep the real ecosystem data untouched. Therefore:
   ecosystem DB.
 - The full backend (`invesnetwork-backend`) is the one that owns the production adapters
   (Data Connect, Firestore, Cloud Storage).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

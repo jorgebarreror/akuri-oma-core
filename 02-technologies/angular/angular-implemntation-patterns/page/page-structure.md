@@ -1,6 +1,49 @@
+---
+file: page-structure.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: PAGE_STRUCTURE
+summary: Pages in a large app accumulate logic (state, data loading, formatting, layout) in a
+category: page
+---
+
 # AI-03 Page Structure — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `modules/<module>/pages/<page>/` · Type: implementation
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Pages in a large app accumulate logic (state, data loading, formatting, layout) in a
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `modules/<module>/pages/<page>/` · Type: implementation
 
 ## Problem
 
@@ -99,3 +142,13 @@ Invariants (MUST):
 - A2 reference: `akuri-market/03-project-specs/frontend/angular/03-app-elements/`
   (`how-to-create-page`, `how-to-populate-page`, rule `skeleton-vs-population`).
 - **Status:** ✅ in use — all `modules/*/pages/*` follow this anatomy.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

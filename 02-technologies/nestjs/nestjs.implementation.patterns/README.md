@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L3
+area: A2
+position: 1
+title: README
+summary: Akuri-OMA has THREE kinds of documented decisions. They must NEVER be mixed in one
+---
+
 # AKURI-OMA NestJS Implementation Patterns — Catalog
 
-> **Catalog of implementation patterns for the NestJS stack** (L4, arena A3).
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Akuri-OMA has THREE kinds of documented decisions. They must NEVER be mixed in one
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > **Catalog of implementation patterns for the NestJS stack** (L4, arena A3).
 > Each pattern documents HOW a standard is implemented in NestJS with real A3 paths,
 > its deterministic gate and its status.
 > Modules do NOT re-document the pattern — they reference this catalog from
@@ -76,3 +118,13 @@ Every `*.md` in this catalog uses this fixed structure (aligned with
 `docs/info/*.md`, this catalog). Spanish (es) may only appear as a bilingual
 companion translated after the English text — never as the primary language.
 This is a structural rule: an English-only doc is the canonical artifact.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

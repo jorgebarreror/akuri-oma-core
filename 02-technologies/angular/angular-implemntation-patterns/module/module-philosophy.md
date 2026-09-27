@@ -1,6 +1,49 @@
+---
+file: module-philosophy.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: MODULE_PHILOSOPHY
+summary: In a large single-repo Angular app, "module" is ambiguous: it can mean a lazy-loaded
+category: module
+---
+
 # AI-01 Module Philosophy — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/modules/*` · Type: implementation
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: In a large single-repo Angular app, "module" is ambiguous: it can mean a lazy-loaded
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/modules/*` · Type: implementation
 
 ## Problem
 
@@ -71,3 +114,13 @@ slices grouped by business supradomain (backend) vs feature pages grouped by UI 
   `core`/`api-sdk`/`design`/`layouts` → `modules`), enforced by the instance's
   `deterministic/check.py`.
 - **Status:** ✅ in use — 17 modules under `projects/invesnetwork/src/app/modules/`.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

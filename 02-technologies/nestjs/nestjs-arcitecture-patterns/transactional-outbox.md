@@ -1,6 +1,49 @@
+---
+file: transactional-outbox.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: TRANSACTIONAL_OUTBOX
+summary: An operation often must do two things that cannot be atomic across systems:
+category: nestjs-arcitecture-patterns
+---
+
 # Transactional Outbox — Pattern
 
-> Level L4 · Arena A3. Governs `src/modules/engines/outbox-engine/` and the DataConnect
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: An operation often must do two things that cannot be atomic across systems:
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3. Governs `src/modules/engines/outbox-engine/` and the DataConnect
 > `outbox_events` table (`dataconnect/schema/outbox.gql`). Closes gaps **G3**, **G3b**.
 > Source: `src/modules/00-patterns/transactional-outbox.md`.
 
@@ -11,8 +54,7 @@ An operation often must do two things that cannot be atomic across systems:
 1. Commit business data (DataConnect / Postgres).
 2. Publish an event that causes an external or cross-module effect (FCM push, webhook,
    email/sms via the communications modules, cross-domain listeners).
-
-If these are two separate steps — the DataConnect mutation, then `eventEmitter.emitAsync(...)` —
+WRITE INFO: If these are two separate steps — the DataConnect mutation, then `eventEmitter.emitAsync(...)` —
 and the process dies between them, or a listener throws, the event is lost. In-process
 `EventEmitter2` is **at-most-once**: no durability, no retry, no ordering guarantee.
 
@@ -62,3 +104,13 @@ Result: **at-least-once** delivery. An event is never lost; it may be published 
 dedupe table + unique key, `@Global` engine, `@Cron` relay, `tryRecordDelivery` + `consumer`
 on publisher port, at least one atomic `@transaction`+`outboxEvent_insert` mutation, migrated
 publishers, and cleanup wired. **Status: ✅ IMPLEMENTED.**
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

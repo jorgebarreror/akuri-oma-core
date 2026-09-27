@@ -1,6 +1,49 @@
+---
+file: saga-engine.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: SAGA_ENGINE
+summary: Cross-module processes with several steps cannot commit atomically (no distributed
+category: nestjs.implementation.patterns
+---
+
 # Saga Engine — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `src/modules/engines/saga-engine/` ·
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Cross-module processes with several steps cannot commit atomically (no distributed
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `src/modules/engines/saga-engine/` ·
 > Type: implementation · Base: Architecture P7 *Saga Orchestration* + Engine
 > Standard (IM-08).
 
@@ -53,3 +96,13 @@ Real A3: `invesnetwork-backend/src/modules/engines/saga-engine/saga-engine.servi
 
 `check-saga.ts` (`00-audit/tools/05-audit-patterns/`) + engine specs.
 **Status: ✅ implemented** — audit snapshot `audit-20260919-072015` PASS.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

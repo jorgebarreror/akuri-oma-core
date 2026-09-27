@@ -1,6 +1,50 @@
+---
+file: orchestrate-create-page.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: ORCHESTRATE_CREATE_PAGE
+summary: Produce a complete functional page: skeleton (if absent) → api-sdk + design-system usage → route
+category: orchestrate-create-page
+scope: the orchestrate-create-page specification
+---
+
 # Orchestrator — Create Page (build a functional page end-to-end — Phase B)
 
-> File: 03-project-specs/frontend/angular/03-app-elements/orchestrators/orchestrate-create-page/orchestrate-create-page.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a complete functional page: skeleton (if absent) → api-sdk + design-system usage → route
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/03-app-elements/orchestrators/orchestrate-create-page/orchestrate-create-page.md
 > Kind: orchestrator · Target: build a FUNCTIONAL page in A3 `akuri-front` — from page skeleton to
 > a page that calls akuri-back through the api-sdk and renders with the design-system + Tailwind.
 > Area: A2 declares · builds into A3 · Level: L4 (per-technology.
@@ -52,3 +96,13 @@ Before assembling anything this orchestrator ASKS (accepts ONLY valid options, e
 - When invoked to build, check.py ALSO verifies instance + api-sdk + design-system present
   (structure probe), plus validates the gathered inputs (Socratic sufficiency test). A checker
   that is silent when conditions are missing is NON-CONFORMANT and fails.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

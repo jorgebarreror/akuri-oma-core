@@ -1,6 +1,50 @@
+---
+file: ds-tokens-only.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: DS_TOKENS_ONLY
+summary: The design system and every surface that consumes it (pages, layouts, showcase, components) MUST
+category: ds-tokens-only
+scope: the ds-tokens-only specification
+---
+
 # Rule — ds-tokens-only (no hardcoded styling)
 
-> File: 03-project-specs/frontend/angular/02-design-system/rules/ds-tokens-only/ds-tokens-only.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The design system and every surface that consumes it (pages, layouts, showcase, components) MUST
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/02-design-system/rules/ds-tokens-only/ds-tokens-only.md
 > Level: L4 (per-technology) · Gate: connection-checker (styling audit) · Kind: rule (boundary)
 
 The design system and every surface that consumes it (pages, layouts, showcase, components) MUST
@@ -41,3 +85,13 @@ defeats theming, dark mode, rebranding and cross-project reuse).
 ## map
 
 Audited by the `ds-tokens-only` rule gate during architecture → engineering → functionality.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

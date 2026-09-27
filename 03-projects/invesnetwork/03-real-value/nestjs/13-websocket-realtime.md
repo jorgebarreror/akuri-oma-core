@@ -1,6 +1,50 @@
+---
+file: 13-websocket-realtime.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 13_WEBSOCKET_REALTIME
+summary: A system that allows the server to **push updates to users in real-time** — without the user having to refresh the page. When a new message arrives, a task i
+category: nestjs
+scope: the nestjs specification
+---
+
 # WebSocket & Real-Time Communication
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: A system that allows the server to **push updates to users in real-time** — without the user having to refresh the page. When a new message arrives, a task is assigned, or a notification comes in, the user sees it instantly.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 A system that allows the server to **push updates to users in real-time** — without the user having to refresh the page. When a new message arrives, a task is assigned, or a notification comes in, the user sees it instantly.
 
@@ -53,3 +97,13 @@ A system that allows the server to **push updates to users in real-time** — wi
 - Firebase Auth handshake ensures only authenticated users can connect
 - Domain event → WebSocket bridge keeps business logic decoupled from real-time delivery
 - Namespace separation prevents one gateway from being overwhelmed by all event types
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

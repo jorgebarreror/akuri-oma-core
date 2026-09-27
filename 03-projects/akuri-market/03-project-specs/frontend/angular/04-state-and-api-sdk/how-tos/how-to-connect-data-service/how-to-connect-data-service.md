@@ -1,6 +1,48 @@
+---
+file: how-to-connect-data-service.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CONNECT_DATA_SERVICE
+summary: Produce a data service that reaches akuri-back exclusively through the generated api-sdk
+---
+
 # How-To — Connect Data Service (engineering: the page's sole backend contact)
 
-> File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-connect-data-service/how-to-connect-data-service.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce a data service that reaches akuri-back exclusively through the generated api-sdk
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-connect-data-service/how-to-connect-data-service.md
 > Constructs: the `business/data/<name>.data.service.ts` of a page — the page's ONLY backend
 > contact. It injects the generated api-sdk services and exposes typed methods for the CRUD
 > use-case set: read-all (list / PRIMARY LOAD), read-one (getById / SECONDARY LOAD), create,
@@ -83,3 +125,13 @@ state needs.
 ## how it is invoked (orchestrator role)
 This is the DATA step of `orchestrate-connect-page-to-backend` (Phase B); it runs before the
 state step so the state service can consume the data service's CRUD set.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,50 @@
+---
+file: vertical.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: VERTICAL
+summary: - **`Contenido`** — the catalog entity (metadata only, domain-pure): `tipo` (GAME | LESSON),
+category: content-catalog
+scope: the content-catalog specification
+---
+
 # Feature — Content Catalog: Vertical Trace (the construction guide)
 
-> Folder: 05-features/content-catalog/ · Level: L2 · Companion of `README.md` (same functionalities).
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: - **`Contenido`** — the catalog entity (metadata only, domain-pure): `tipo` (GAME | LESSON),
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Folder: 05-features/content-catalog/ · Level: L2 · Companion of `README.md` (same functionalities).
 > For each functionality, the bidirectional vertical chain: top-down (functionality → layers)
 > and bottom-up (layers → functionality). An element with no row here is an orphan (model bug);
 > a functionality with no element per layer is incomplete (vertical gap).
@@ -54,3 +98,13 @@ Every element placed in A3 traces back to exactly one functionality above.
 
 ## Deterministic gate
 - run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,48 @@
+---
+file: how-to-configure-transloco-i18n.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CONFIGURE_TRANSLOCO_I18N
+summary: Provide the app with runtime i18n: two languages (`en`, `es`), per-page translation files,
+---
+
 # How-To — Configure Transloco i18n (per-page translations, merged)
 
-> File: 03-project-specs/frontend/angular/01-bootstrap/how-tos/how-to-configure-transloco-i18n/how-to-configure-transloco-i18n.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Provide the app with runtime i18n: two languages (`en`, `es`), per-page translation files,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/01-bootstrap/how-tos/how-to-configure-transloco-i18n/how-to-configure-transloco-i18n.md
 > Constructs/operates: the app-wide Transloco i18n pipeline — every page/module owns its own
 > `i18n/en.json` + `i18n/es.json`, and `tools/i18n-merge.js` consolidates them into a single
 > per-language asset (`public/assets/i18n/<lang>.json`) that Transloco loads at runtime. Same
@@ -71,3 +113,13 @@ This is the ENGINEERING step of the i18n pipeline; invoked by
 `orchestrate-create-design-system-element` with an i18n scope, or directly when a new app
 instance needs translations. Adding a page's translations is NOT a how-to invocation — the page
 owner creates `page/i18n/{en,es}.json` and runs the merge.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

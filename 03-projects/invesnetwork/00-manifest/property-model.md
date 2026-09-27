@@ -1,6 +1,50 @@
+---
+file: property-model.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: PROPERTY_MODEL
+summary: Searchability is the driver: the elements covering >90% of searches are **hard, indexed columns**;
+category: 00-manifest
+scope: the 00-manifest specification
+---
+
 # Property & Listing Model (L2)
 
-> File: 00-manifest/property-model.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Searchability is the driver: the elements covering >90% of searches are **hard, indexed columns**;
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 00-manifest/property-model.md
 > Level: L2 (project) · Area: A2 declares · Governs how a property is described (asset) and how a
 > listing offers it commercially. Reference from the manifest §2 and `supradomains.md`.
 >
@@ -91,3 +135,13 @@ One indexed join: `Listing JOIN Property ON listing.propertyId = property.id`.
 2. `listings`: **remove** `city/state/zipCode/bedrooms/bathrooms/squareFeet/yearBuilt/latitude/longitude/amenities/attributes`; ensure offer columns present (`isFeatured/featuredUntil/expiresAt/commercialStatus/advertisementStatus`).
 3. `property_groups`: add `tier`, `standardFields`, `allowedListingTypes`.
 4. Repositories/DTOs/search: read asset fields from Property, offer fields from Listing; compile the join.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

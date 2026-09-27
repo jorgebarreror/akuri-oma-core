@@ -1,6 +1,48 @@
+---
+file: how-to-create-page.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_CREATE_PAGE
+summary: en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
+---
+
 # How-to: create a page
 
-en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
 `angular-akuri-oma-page` audits (ÅREA A: funcionamiento/arquitectura, ÅREA B:
 diseño/design system). The page is a standalone component owning business +
 state + data over a set of sections, embedded in a LAYOUT (the page itself
@@ -40,7 +82,7 @@ against the mechanism gates.
 
 | es: Objetivo: scaffolding de la página y verificación por el gate.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP P1 — Anchor inputs
 
@@ -54,7 +96,7 @@ es: Nombre y carpeta de la página; debe estar dentro de un módulo con rutas.
 
 ```
 INVOKE --tool ts-node how-to/cross-cutting/how-to-create-page/tools/build-page.ts
-  --root <page-root-parent> --page <page> --action create
+WRITE INFO:   --root <page-root-parent> --page <page> --action create
 ```
 
 en: The builder writes the orchestrator, business/{state,data,models}, sections
@@ -68,7 +110,7 @@ es: El builder escribe la anatomía completa. Idempotente: create/audit/fix.
 
 ```
 INVOKE --tool ts-node tools/04-run-gate/run-page.ts
-  --root <modules-root> --page <page> --kind page --domain both
+WRITE INFO:   --root <modules-root> --page <page> --kind page --domain both
 ```
 
 en: ÅREA A (structure) — page-shape, universal-integrator, routes,
@@ -85,7 +127,7 @@ coincidir con un layout de la cadena de montaje real en app.routes.ts.
 
 ```
 INVOKE --tool node tools/dist/05-run-build/run-ng-build.js <module-root>
-   (la página registrada en <module>.routes.ts DEBE compilar standalone).
+WRITE INFO:    (la página registrada en <module>.routes.ts DEBE compilar standalone).
 ```
 
 en: Standalone pages must compile; a page without its template/imports fails the
@@ -101,3 +143,13 @@ real build even if the gate passed.
 ## Finished
 
 | es: finished — página creada y verificada por el gate en ambas áreas.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

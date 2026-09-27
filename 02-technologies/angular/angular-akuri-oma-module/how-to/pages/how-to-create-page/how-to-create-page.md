@@ -1,6 +1,48 @@
+---
+file: how-to-create-page.md
+doc-type: HOW_TO
+level: L3
+area: A2
+position: 1
+title: HOW_TO_CREATE_PAGE
+summary: en: Canonical recipe for a PAGE inside a module. The page is the fundamental
+---
+
 # How-to: create a page
 
-en: Canonical recipe for a PAGE inside a module. The page is the fundamental
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: en: Canonical recipe for a PAGE inside a module. The page is the fundamental
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: en: Canonical recipe for a PAGE inside a module. The page is the fundamental
 element of the Angular codebase: a standalone component owning business + state
 + data over a set of sections, embedded in a LAYOUT (the page itself NEVER
 renders `<router-outlet>`). This how-to scaffolds the shell; the DEEP anatomy
@@ -39,7 +81,7 @@ en: Objective: scaffold the page shell.
 
 | es: Objetivo: scaffolding de la página.
 
-### CHAPTER / STEPS
+- ### CHAPTER / STEPS
 
 #### STEP P1 — Anchor inputs
 
@@ -53,7 +95,7 @@ es: Nombre y carpeta de la página; debe quedar cableada en las rutas.
 
 ```
 INVOKE --tool ts-node how-to/pages/how-to-create-page/tools/build-page.ts
-  --page-dir <module-root>/pages/<page> --page <page> --action create
+WRITE INFO:   --page-dir <module-root>/pages/<page> --page <page> --action create
 
 COLLECT --severity PASS: page.ts + business/state + business/data +
   business/models + sections/ + integrators/ + i18n/ scaffolded.
@@ -70,7 +112,7 @@ es: El builder escribe el shell de la página y las carpetas; NO sobrescribe.
 INVOKE --tool ts-node tools/03-audit-pages/check-page-canonic.ts <page-dir> --page=<page>
 INVOKE --tool ts-node tools/03-audit-pages/check-page-no-router-outlet.ts <page-dir>
 INVOKE --tool ts-node tools/03-audit-pages/check-page-wired-in-routes.ts <page-dir> --routes=[routes file] --page=<page>
-COLLECT --severity FAIL si alguna falla.
+WRITE INFO: COLLECT --severity FAIL si alguna falla.
 ```
 
 #### STEP P4 — Delegate the deep audit
@@ -81,6 +123,7 @@ con angular-akuri-oma-page:
    ÅREA A — funcionamiento y gestión de datos (state/data/models/integrators).
    ÅREA B — diseño y design system (sections + ds.contract.json).
 INVOKE --tool ts-node <angular-akuri-oma-page>/tools/00-run-orchestrator.ts (o el entry del mecanismo)
+WRITE INFO: content
 ```
 
 en: The module-level mechanism only checks shape; substance is the page
@@ -97,3 +140,13 @@ del mecanismo de página.
 ## Finished
 
 | es: finished — página creada y verificada (profunda → mecanismo de página).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

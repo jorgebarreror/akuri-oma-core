@@ -1,6 +1,49 @@
+---
+file: ux-layer.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: UX_LAYER
+summary: Reusable application components (a property card, a KPI grid, a filter bar) are too
+category: design
+---
+
 # AI-08 UX Layer — Implementation Pattern
 
-> Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/shared/ux` · Type: implementation
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Reusable application components (a property card, a KPI grid, a filter bar) are too
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/shared/ux` · Type: implementation
 > Document of record: `shared/ux/README.md` — **DS-UX-STD-001 · Status: ACTIVE · 2026-09-08**
 
 ## Problem
@@ -65,3 +108,13 @@ Invariants (MUST — DS-UX-STD-001):
 - Invariants 1–8 are the review contract for every new `shared/ux/*` addition
   (documented as DS-UX-STD-001, ACTIVE 2026-09-08).
 - **Status:** ✅ in use — `shared/ux/` catalog in the production app.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

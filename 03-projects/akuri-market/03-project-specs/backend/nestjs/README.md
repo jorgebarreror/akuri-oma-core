@@ -1,6 +1,48 @@
+---
+file: README.md
+doc-type: README
+level: L2
+area: A2
+position: 1
+title: README
+summary: The construction machine of the integrated AkuriMarket backend. What governs it (rules), how
+---
+
 # Specification — Backend NestJS 11
 
-> Element-id: `backend.nestjs.api` · Version: 11 (`@nestjs/core ^11.0.1`)
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The construction machine of the integrated AkuriMarket backend. What governs it (rules), how
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Element-id: `backend.nestjs.api` · Version: 11 (`@nestjs/core ^11.0.1`)
 > Level: L4 (per-technology) · Area: A2 (declares) · Coherence: `akuri-market-backend/`, entry `src/main.ts` (A3)
 
 The construction machine of the integrated AkuriMarket backend. What governs it (rules), how
@@ -80,3 +122,13 @@ hold before writing anything. If a precondition fails, the how-to/orchestrator d
   (hexagonal-modular scope above) is a **spec (how-to)**, not a rule.
 - `how-tos/` = the construction conventions (this is where the "how" lives).
 - `orchestrators/` = composite build plans that invoke how-tos in canonical order with bundled rules.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

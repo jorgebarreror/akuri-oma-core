@@ -1,6 +1,50 @@
+---
+file: angular-akuri-oma-page.md
+doc-type: SPEC
+level: L3
+area: A2
+position: 1
+title: ANGULAR_AKURI_OMA_PAGE
+summary: Severity: `ABORT` stops the run (gate FAIL) · `CRITICAL` finding (gate FAIL) ·
+category: angular-akuri-oma-page
+scope: the angular-akuri-oma-page specification
+---
+
 # angular-akuri-oma-page — Orchestrator (5 STEPS + gates)
 
-> File: `angular-akuri-oma-page.md` — the PAGE/LAYOUT-audit ORCHESTRATOR. It imports
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Severity: `ABORT` stops the run (gate FAIL) · `CRITICAL` finding (gate FAIL) ·
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: `angular-akuri-oma-page.md` — the PAGE/LAYOUT-audit ORCHESTRATOR. It imports
 > and reuses the vocabulary of `angular-akuri-oma-module.md` and adds the page-anatomy
 > audit. A page is the fundamental element of the Angular module; a layout is a
 > page-with-`<router-outlet>` (the only artifact allowed to render the outlet).
@@ -93,6 +137,7 @@ ACTIONS:
      → IF OK: CONTINUE (grounded) → IF NOT: WARNING "Some page files missing."
   5. REPORT STEP 01: PASS
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 02 — INVENTORY SECTIONS & CONTENT ORIGIN
@@ -113,8 +158,9 @@ ACTIONS:
        → IF texto de usuario SIN i18n → WARNING "Determinar si admite traducción."
        → IF DS-PREFAB sin @Input alimentado → INFO "Verificar entradas."
      END FOR EACH
-  3. REPORT STEP 02: PASS — inventario de N secciones + origen de contenido.
+WRITE INFO:   3. REPORT STEP 02: PASS — inventario de N secciones + origen de contenido.
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 03 — AUDIT PAGE ARCHITECTURE — ÁREA A (funcionamiento y arquitectura)
@@ -149,6 +195,7 @@ ACTIONS:
 
   REPORT STEP 03: PASS — 0/… findings by rule
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 04 — AUDIT SECTIONS, DATA ORIGIN & BACKEND — ÁREA A
@@ -172,7 +219,7 @@ ACTIONS:
         CONFIRM the section injectes only framework (FormBuilder, Router, TranslocoService)
           → IF NOT: WARNING "Section '<section>' injects business services."
       END FOR EACH
-      CONFIRM every selector used in the template has its file in sections/ (no orphans)
+WRITE INFO:       CONFIRM every selector used in the template has its file in sections/ (no orphans)
   3.2 AUDIT business/
       CONFIRM business/state/<page>.state.service.ts exists
       CONFIRM business/data/<page>.data.service.ts exists (api-sdk, no raw HttpClient)
@@ -183,7 +230,7 @@ ACTIONS:
         → IF NOT: WARNING "<detail> (state-business)."
   3.3 AUDIT functional states (FU-P then FU-S)
       CONFIRM FU-P: loading indicator, error signal (`error: => set(...)`), empty/offline, controlled navigation
-      IF the page has a form →
+WRITE INFO:       IF the page has a form →
         CONFIRM FU-S: per-field validation, submit disabled while loading/offline
         USE TOOL tools/02-audit-architecture/check-functional-states.ts ARGS <pageRoot>
         → IF NOT: WARNING "Page lacks a loading/error state or unguarded submit."
@@ -193,6 +240,7 @@ ACTIONS:
 
   REPORT STEP 04: PASS
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 05 — AUDIT SPEC DRIFT — ÁREA A (declarado = construido)
@@ -219,6 +267,7 @@ ACTIONS:
 
   REPORT STEP 05: PASS
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 06 — AUDIT DESIGN SYSTEM — ÁREA B (diseño) vía ds.contract.json
@@ -261,12 +310,13 @@ ACTIONS:
         → IF NOT: WARNING "Surface does not adapt to dark mode."
   5.6 AUDIT layout contract
       CONFIRM body container present (the only mandatory container) — layoutContract.bodyContainerRequired
-      IF header exists → CONFIRM header COMPLETE (left=título + right=acciones)
+WRITE INFO:       IF header exists → CONFIRM header COMPLETE (left=título + right=acciones)
         USE TOOL tools/03-audit-design/check-layout-contract.ts ARGS <pageRoot>
         → IF NOT: CRITICAL "No body container — the only mandatory container."
 
   REPORT STEP 06: PASS
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 07 — RUN FINAL GATE (both areas, independently)
@@ -287,6 +337,7 @@ ACTIONS:
      FEEDBACK "ÁREA B (diseño) gate FAIL: <n> critical, <n> warning. Remediate and re-run from STEP 01."
   6. REPORT STEP 07: PASS — both areas compliant
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 08 — RUN BUILD (frontend verification)
@@ -302,6 +353,7 @@ ACTIONS:
   3. CONFIRM result = 0 errors → IF NOT → ABORT  FEEDBACK "Build FAIL (errors)."
   4. REPORT STEP 08: PASS — build green
 END STEP
+WRITE INFO: content
 ```
 
 ### STEP 09 — REPORT (snapshot + ledger)
@@ -327,6 +379,7 @@ ACTIONS:
      <pageRoot>/_archive/legacy-audit-archive/ — docs/audits/ keeps at most 3.
   9. REPORT STEP 09: PASS
 END STEP
+WRITE INFO: content
 ```
 
 ---
@@ -347,3 +400,13 @@ STEP 01 LOCATE ──► STEP 02 INVENTORY SECTIONS & CONTENT ORIGIN
 - STEP 09 RUNS REGARDLESS of the gate verdict (immutable evidence of every run).
 - Fix pipeline: remediate findings and re-run from STEP 01 (never skip).
 - **The two areas never merge** — each has its own gate and snapshot verdict.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

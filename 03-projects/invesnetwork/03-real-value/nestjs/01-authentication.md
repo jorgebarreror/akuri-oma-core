@@ -1,6 +1,50 @@
+---
+file: 01-authentication.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: 01_AUTHENTICATION
+summary: The system that controls **who you are** (authentication) and **what you're allowed to do** (authorization). Every user must prove their identity before acce
+category: nestjs
+scope: the nestjs specification
+---
+
 # Authentication & Authorization
 
-## What it is
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: The system that controls **who you are** (authentication) and **what you're allowed to do** (authorization). Every user must prove their identity before accessing any feature, and the system checks their permissions before allowing any action.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: ## What it is
 
 The system that controls **who you are** (authentication) and **what you're allowed to do** (authorization). Every user must prove their identity before accessing any feature, and the system checks their permissions before allowing any action.
 
@@ -38,3 +82,13 @@ The system that controls **who you are** (authentication) and **what you're allo
 - Guards compose cleanly in NestJS — each guard is independent and testable
 - The `@CurrentUser` decorator eliminates manual token parsing in every controller
 - Organization context via headers (not JWT claims) allows the same token to access different orgs
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

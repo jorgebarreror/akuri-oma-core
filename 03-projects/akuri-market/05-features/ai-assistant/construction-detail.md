@@ -1,6 +1,50 @@
+---
+file: construction-detail.md
+doc-type: SPEC
+level: L2
+area: A2
+position: 1
+title: CONSTRUCTION_DETAIL
+summary: - `AI_PROVIDER`, `AI_MODEL`, `AI_KEY` (env; production keys live in the integrated backend env,
+category: ai-assistant
+scope: the ai-assistant specification
+---
+
 # Feature — AI Assistant: Construction Detail (persistence → backend → frontend)
 
-> Folder: 05-features/ai-assistant/ · Level: L2 · Companion of `README.md` + `vertical.md`.
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: - `AI_PROVIDER`, `AI_MODEL`, `AI_KEY` (env; production keys live in the integrated backend env,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Folder: 05-features/ai-assistant/ · Level: L2 · Companion of `README.md` + `vertical.md`.
 > Doctrine: the AI is a **probabilistic proposer**; the deterministic gate is the test suite (L1 rule 9).
 
 ---
@@ -105,3 +149,13 @@ Scaffold `ai-analysis` module → config (F1) → deterministic validation helpe
 → OCR/transcribe/structure use-cases with stub ports (F2/F3/F4) → reconcile engine + stock update (F5)
 → frontend settings/scanner/capture consumption via api-sdk. Real LLM/OCR plugs behind `AI_*` ports
 later; quality never decides correctness (gates do).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

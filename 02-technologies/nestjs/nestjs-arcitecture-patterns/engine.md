@@ -1,6 +1,49 @@
+---
+file: engine.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: ENGINE
+summary: Some capabilities are platform-wide (idempotency, durable event relay, saga orchestration,
+category: nestjs-arcitecture-patterns
+---
+
 # Engine (global platform `@Global`) — Pattern
 
-> Level L4 · Arena A3. Governs `src/modules/engines/` — one folder per cross-cutting engine:
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Some capabilities are platform-wide (idempotency, durable event relay, saga orchestration,
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > Level L4 · Arena A3. Governs `src/modules/engines/` — one folder per cross-cutting engine:
 > `idempotency-engine`, `outbox-engine`, `saga-engine`, `workflow-engine`.
 
 ## Problem
@@ -45,3 +88,13 @@ Each engine:
 
 Per-engine gates: `check-idempotency.ts`, `check-outbox.ts`, `check-saga.ts` (all PASS).
 `workflow-engine` is verified via its own specs + the module gate. **Status: ✅ IMPLEMENTED.**
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

@@ -1,6 +1,48 @@
+---
+file: how-to-create-api-sdk.md
+doc-type: HOW_TO
+level: L2
+area: A2
+position: 1
+title: HOW_TO_CREATE_API_SDK
+summary: Produce the api-sdk home so pages know where the typed client lives and the contract wiring is
+---
+
 # How-To — Create Api-SDK (architecture / skeleton)
 
-> File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-create-api-sdk/how-to-create-api-sdk.md
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: Produce the api-sdk home so pages know where the typed client lives and the contract wiring is
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: see the technology sections of this repository.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: CONTENT
+
+### SECTION 01-CONTENT
+
+WRITE INFO: > File: 03-project-specs/frontend/angular/04-state-and-api-sdk/how-tos/how-to-create-api-sdk/how-to-create-api-sdk.md
 > Constructs: the `src/shared/api-sdk` SKELETON — `orval.config.ts` (declares input: akuri-back
 > OpenAPI JSON, output: generated/), a `generated/` placeholder folder and an `index.ts` barrel
 > stub. PHASE A ONLY (architecture): the real orval generation is the ENGINEERING of
@@ -55,3 +97,13 @@ src/shared/api-sdk/
 ## how it is invoked (orchestrator role)
 This is the "create api-sdk skeleton" STEP of `orchestrate-create-angular-instance` (Phase A).
 `orchestrate-create-<element>`/`how-to-populate-api-sdk` later performs the engineering (Phase B).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the document closes when its gate passes.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.
