@@ -485,6 +485,47 @@ server.add_tool(
 )
 
 
+def _oma_select(
+    instance: Annotated[
+        str,
+        Field(description="Instance id '<project>/<layer>/<stem>' (from oma_instances)."),
+    ],
+    target_kind: Annotated[
+        str,
+        Field(description="Artifact kind of the action, e.g. 'page', 'layout', 'module'."),
+    ] = "page",
+    technology: Annotated[
+        str,
+        Field(description="Override the technology (default: the instance's technology). Empty = instance's."),
+    ] = "",
+) -> dict:
+    """Select, from ALL the corpus, the RULES and DOCUMENTS that affect an action: the RULESET
+    (rules that must hold), the CONSTRUCTOR (the how-to that builds it), the PATTERNS and the
+    module's TOOLS. Everything that affects this action, nothing that does not."""
+    sel = _ROOTS.a2 / "tools" / "select-context.py"
+    if not sel.exists():
+        raise FileNotFoundError(f"selector not found: {sel} (is A2 the specifications repo?)")
+    argv = [sys.executable, str(sel), "--instance", instance, "--target-kind", target_kind, "--json"]
+    if technology:
+        argv += ["--technology", technology]
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip() or "select-context failed")
+    return json.loads(proc.stdout)
+
+
+server.add_tool(
+    _oma_select,
+    name="oma_select",
+    description=(
+        "Select the rules and documents that affect an action (from all the corpus), given an "
+        "instance + artifact kind: the RULESET (what must hold), the CONSTRUCTOR (the how-to that "
+        "builds it), the PATTERNS and the module TOOLS. The mechanism to scope a context before "
+        "touching A3."
+    ),
+)
+
+
 def main() -> None:
     server.run(transport="stdio")
 
