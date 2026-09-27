@@ -1,13 +1,18 @@
 ---
 file: sqlite-prisma.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: SQLITE_PRISMA
-summary: 1. **instance** — the SQLite file database persisted through the Prisma ORM, the SANDBOX persistence
-category: persistence
-scope: the persistence specification
+summary: the SQLite file database persisted through the Prisma ORM, the SANDBOX persistence
+layer: persistence
+technology: sqlite-prisma
+instance: the SQLite file database persisted through the Prisma ORM, the SANDBOX persistence
+repo-location: invesnetwork-monorepo/invesback/prisma/ (schema.prisma, migrations/,
+entry-point: invesback/prisma/schema.prisma (datasource provider = "sqlite",
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — SQLite + Prisma (persistence, invesback sandbox)

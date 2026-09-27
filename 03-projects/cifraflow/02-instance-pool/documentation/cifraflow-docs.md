@@ -1,13 +1,18 @@
 ---
 file: cifraflow-docs.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: CIFRAFLOW_DOCS
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: documentation
-scope: the documentation specification
+summary: The CifraFlow documentation instance: product/design/DTA docs plus the backend specification
+layer: documentation
+technology: unknown
+instance: The CifraFlow documentation instance: product/design/DTA docs plus the backend specification
+repo-location: cifraflow-docs/ and cifraflow-backend/docs/ in cifraflow-monorepo/.
+entry-point: cifraflow-backend/docs/specification/README.md (the specification index: filosofía, modelo
+status: production
+ruleset: []
 ---
 
 # Instance Pool — cifraflow-docs (Documentation — REAL)

@@ -1,13 +1,18 @@
 ---
 file: nestjs.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: NESTJS
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: backend
-scope: the backend specification
+summary: The CifraFlow backend (NestJS 11 API), one backend for the whole platform. The PRODUCTION
+layer: backend
+technology: nestjs
+instance: The CifraFlow backend (NestJS 11 API), one backend for the whole platform. The PRODUCTION
+repo-location: cifraflow-backend/ in cifraflow-monorepo/.
+entry-point: cifraflow-backend/src/main.ts.
+status: production
+ruleset: []
 ---
 
 # Instance Pool — cifraflow-backend (NestJS — REAL)

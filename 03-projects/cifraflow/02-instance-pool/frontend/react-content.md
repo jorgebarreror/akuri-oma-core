@@ -1,13 +1,18 @@
 ---
 file: react-content.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: REACT_CONTENT
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: frontend
-scope: the frontend specification
+summary: The reference external game app (Vite + React 19): the deployed content prototype that
+layer: frontend
+technology: react-content
+instance: The reference external game app (Vite + React 19): the deployed content prototype that
+repo-location: GAMES/cifraflow-prototipo-completo-juego-/ (under cifraflow-monorepo/'s sibling tree).
+entry-point: src/main.tsx (Vite entry); firebase.json declares the hosting site cifraflow-prototype-dev.
+status: production
+ruleset: []
 ---
 
 # Instance Pool — cifraflow-prototipo-completo-juego- (Content — REAL)

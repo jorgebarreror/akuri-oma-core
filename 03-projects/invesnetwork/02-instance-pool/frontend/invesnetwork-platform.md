@@ -1,13 +1,18 @@
 ---
 file: invesnetwork-platform.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: INVESNETWORK_PLATFORM
-summary: 1. **instance** — the PRODUCTION Angular workspace of the ecosystem: a multi-app workspace
-category: frontend
-scope: the frontend specification
+summary: the PRODUCTION Angular workspace of the ecosystem: a multi-app workspace
+layer: frontend
+technology: angular
+instance: the PRODUCTION Angular workspace of the ecosystem: a multi-app workspace
+repo-location: invesnetwork-monorepo/invesnetwork-platform/ (standalone Angular workspace).
+entry-point: invesnetwork-platform/angular.json (workspace config); bootstrap
+status: production
+ruleset: [angular-page]
 ---
 
 # Instance Pool — invesnetwork-platform (frontend, Angular web — REAL)

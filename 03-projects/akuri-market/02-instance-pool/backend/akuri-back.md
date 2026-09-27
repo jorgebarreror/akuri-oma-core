@@ -1,13 +1,18 @@
 ---
 file: akuri-back.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: AKURI_BACK
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: backend
-scope: the backend specification
+summary: The AkuriMarket sandbox backend (NestJS 11), the methodology test-bed mirroring the integrated
+layer: backend
+technology: nestjs
+instance: The AkuriMarket sandbox backend (NestJS 11), the methodology test-bed mirroring the integrated
+repo-location: akuri-back/ in akuri-market-monorepo/.
+entry-point: akuri-back/src/main.ts (sandbox port).
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — akuri-back (backend, sandbox)

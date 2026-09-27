@@ -1,13 +1,18 @@
 ---
 file: angular.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: ANGULAR
-summary: - **frontend/invesnetwork-platform.md** — the multi-app Angular workspace `invesnetwork-platform`,
-category: frontend
-scope: the frontend specification
+summary: angular
+layer: frontend
+technology: angular
+instance: angular
+repo-location: unknown
+entry-point: unknown
+status: retired
+ruleset: [angular-page]
 ---
 
 # Instance Pool — invesfront (frontend, Angular web — RETIRED)

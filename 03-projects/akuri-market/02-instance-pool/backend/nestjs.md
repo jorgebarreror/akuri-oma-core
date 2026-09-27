@@ -1,13 +1,18 @@
 ---
 file: nestjs.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: NESTJS
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: backend
-scope: the backend specification
+summary: The integrated AkuriMarket backend (NestJS 11 API), one backend for the product.
+layer: backend
+technology: nestjs
+instance: The integrated AkuriMarket backend (NestJS 11 API), one backend for the product.
+repo-location: akuri-market-backend/ in akuri-market-monorepo/.
+entry-point: akuri-market-backend/src/main.ts.
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — NestJS backend (integrated)

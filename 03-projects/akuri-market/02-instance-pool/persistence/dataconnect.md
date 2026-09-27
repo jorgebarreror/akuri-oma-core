@@ -1,13 +1,18 @@
 ---
 file: dataconnect.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: DATACONNECT
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: persistence
-scope: the persistence specification
+summary: The AkuriMarket operational relational DB (Firebase Data Connect / Cloud SQL Postgres).
+layer: persistence
+technology: dataconnect
+instance: The AkuriMarket operational relational DB (Firebase Data Connect / Cloud SQL Postgres).
+repo-location: akuri-market-backend/dataconnect/ (schema + connectors + generated client).
+entry-point: akuri-market-backend/dataconnect/dataconnect.yaml (specVersion: "v1").
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Data Connect (persistence)

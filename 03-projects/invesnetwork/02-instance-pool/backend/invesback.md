@@ -1,13 +1,18 @@
 ---
 file: invesback.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: INVESBACK
-summary: 1. **instance** — invesback, the sandbox NestJS 11 backend inside the invesnetwork monorepo.
-category: backend
-scope: the backend specification
+summary: invesback, the sandbox NestJS 11 backend inside the invesnetwork monorepo.
+layer: backend
+technology: nestjs
+instance: invesback, the sandbox NestJS 11 backend inside the invesnetwork monorepo.
+repo-location: invesnetwork-monorepo/invesback/
+entry-point: src/main.ts (bootstrap), compilado a dist/main.js.
+status: declared
+ruleset: []
 ---
 
 # Instance — invesback (NestJS — sandbox)

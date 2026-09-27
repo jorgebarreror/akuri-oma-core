@@ -1,13 +1,18 @@
 ---
 file: flutter.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: FLUTTER
-summary: 1. **instance** — the Flutter mobile apps, first-class mobile frontends DISTINCT from the
-category: frontend
-scope: the frontend specification
+summary: invesnetwork_mobile (Flutter app for the InvesNetwork surface),
+layer: frontend
+technology: flutter
+instance: invesnetwork_mobile (Flutter app for the InvesNetwork surface),
+repo-location: invesnetwork-monorepo/invesnetwork_mobile/ and
+entry-point: lib/main.dart in each app (Dart entry); pubspec.yaml declares the app + its
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Flutter (frontend, mobile)

@@ -1,13 +1,18 @@
 ---
 file: capacitor.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: CAPACITOR
-summary: 1. **instance** — the Capacitor native wrappers around the Angular web surface
-category: frontend
-scope: the frontend specification
+summary: akuri-market-mobile (Android + iOS wrapper around the akuri-market web surface). It makes the
+layer: frontend
+technology: capacitor
+instance: akuri-market-mobile (Android + iOS wrapper around the akuri-market web surface). It makes the
+repo-location: akuri-market-monorepo/akuri-market-capacitor/, app under akuri-market-mobile/.
+entry-point: akuri-market-mobile/capacitor.config.{ts,json}; native platform sources under
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Capacitor (frontend, mobile wrapper)

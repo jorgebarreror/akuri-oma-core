@@ -1,13 +1,18 @@
 ---
 file: dataconnect.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: DATACONNECT
-summary: Fill this form to produce a conforming instance-pool artifact.
-category: persistence
-scope: the persistence specification
+summary: The Firebase Data Connect operational database instance of the ecosystem.
+layer: persistence
+technology: dataconnect
+instance: The Firebase Data Connect operational database instance of the ecosystem.
+repo-location: invesnetwork-backend/dataconnect/.
+entry-point: invesnetwork-backend/dataconnect/dataconnect.yaml (the Data Connect config + schema source).
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Data Connect persistence

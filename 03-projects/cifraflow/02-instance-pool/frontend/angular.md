@@ -1,13 +1,18 @@
 ---
 file: angular.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: ANGULAR
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: frontend
-scope: the frontend specification
+summary: The CifraFlow platform workspace (Angular 21), one multi-project workspace for all platform
+layer: frontend
+technology: angular
+instance: The CifraFlow platform workspace (Angular 21), one multi-project workspace for all platform
+repo-location: cifraflow-platform/ in cifraflow-monorepo/.
+entry-point: cifraflow-platform/angular.json (multi-project workspace); per-project src/main.ts.
+status: production
+ruleset: [angular-page]
 ---
 
 # Instance Pool — cifraflow-platform (Angular — REAL)

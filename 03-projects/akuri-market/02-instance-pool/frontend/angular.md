@@ -1,13 +1,18 @@
 ---
 file: angular.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: ANGULAR
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: frontend
-scope: the frontend specification
+summary: The AkuriMarket mobile-first web surface (Angular 22 standalone), a single app akuri-market.
+layer: frontend
+technology: angular
+instance: The AkuriMarket mobile-first web surface (Angular 22 standalone), a single app akuri-market.
+repo-location: akuri-market-frontend/ in akuri-market-monorepo/.
+entry-point: akuri-market-frontend/src/main.ts; routes in src/app/app.routes.ts.
+status: declared
+ruleset: [angular-page]
 ---
 
 # Instance Pool — Angular (frontend, web)

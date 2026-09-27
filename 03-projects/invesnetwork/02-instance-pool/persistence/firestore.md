@@ -1,13 +1,18 @@
 ---
 file: firestore.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: FIRESTORE
-summary: 1. **instance** — the Firebase Firestore NoSQL document store of the ecosystem, used as
-category: persistence
-scope: the persistence specification
+summary: the Firebase Firestore NoSQL document store of the ecosystem, used as
+layer: persistence
+technology: firestore
+instance: the Firebase Firestore NoSQL document store of the ecosystem, used as
+repo-location: invesnetwork-monorepo/invesnetwork-backend/ (config firebase.json +
+entry-point: invesnetwork-backend/firebase.json (the firestore service block pointing to
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Firestore (persistence, cache/logs/telemetry)

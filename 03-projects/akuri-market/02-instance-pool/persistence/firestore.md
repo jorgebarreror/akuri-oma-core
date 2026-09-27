@@ -1,13 +1,18 @@
 ---
 file: firestore.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: FIRESTORE
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: persistence
-scope: the persistence specification
+summary: The AkuriMarket NoSQL store for cache/logs/telemetry (NOT the primary relational store).
+layer: persistence
+technology: firestore
+instance: The AkuriMarket NoSQL store for cache/logs/telemetry (NOT the primary relational store).
+repo-location: akuri-market-backend/ (config firebase.json; firestore.rules, firestore.indexes.json).
+entry-point: Firebase Admin SDK consumed inside the integrated backend.
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Firestore (persistence)

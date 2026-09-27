@@ -1,13 +1,18 @@
 ---
 file: capacitor-storage.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: CAPACITOR_STORAGE
-summary: 1. **instance** — the device/browser local storage of the Angular-in-Capacitor surfaces
-category: persistence
-scope: the persistence specification
+summary: the device/browser local storage of the Angular-in-Capacitor surfaces
+layer: persistence
+technology: capacitor-storage
+instance: the device/browser local storage of the Angular-in-Capacitor surfaces
+repo-location: lives inside the Capacitor/Angular surfaces (no standalone folder): key
+entry-point: device APIs localStorage/sessionStorage invoked by the shared services at
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Capacitor Storage (persistence, device-local)

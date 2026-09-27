@@ -1,13 +1,18 @@
 ---
 file: dataconnect.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: DATACONNECT
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: persistence
-scope: the persistence specification
+summary: The Firebase Data Connect operational database instance of the CifraFlow platform.
+layer: persistence
+technology: dataconnect
+instance: The Firebase Data Connect operational database instance of the CifraFlow platform.
+repo-location: cifraflow-backend/dataconnect/.
+entry-point: cifraflow-backend/dataconnect/dataconnect.yaml (the Data Connect config + schema source).
+status: declared
+ruleset: []
 ---
 
 # Instance Pool — Data Connect persistence

@@ -1,13 +1,18 @@
 ---
 file: nestjs.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: NESTJS
-summary: 1. **instance** — ONE concrete deployment of the technology in the repo
-category: backend
-scope: the backend specification
+summary: The integrated InvesNetwork backend (NestJS 11 API), one backend for the whole ecosystem.
+layer: backend
+technology: nestjs
+instance: The integrated InvesNetwork backend (NestJS 11 API), one backend for the whole ecosystem.
+repo-location: invesnetwork-backend/ in invesnetwork-monorepo/.
+entry-point: invesnetwork-backend/src/main.ts.
+status: production
+ruleset: []
 ---
 
 # Instance Pool — invesnetwork-backend (NestJS — REAL)

@@ -1,13 +1,18 @@
 ---
 file: invesnetwork-documentation.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: INVESNETWORK_DOCUMENTATION
-summary: 1. **instance** — the documentation site of the ecosystem: an Astro-based docs site hosting the
-category: documentation
-scope: the documentation specification
+summary: the documentation site of the ecosystem: an Astro-based docs site hosting the
+layer: documentation
+technology: astro
+instance: the documentation site of the ecosystem: an Astro-based docs site hosting the
+repo-location: invesnetwork-monorepo/invesnetwork-documentation/.
+entry-point: invesnetwork-documentation/astro.config.mjs (Astro config); content under
+status: production
+ruleset: []
 ---
 
 # Instance Pool — invesnetwork-documentation (documentation — REAL)

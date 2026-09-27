@@ -1,13 +1,18 @@
 ---
 file: capacitor.md
-doc-type: SPEC
-level: L2
+doc-type: INSTANCE
+level: L4
 area: A2
 position: 1
 title: CAPACITOR
-summary: 1. **instance** — the Capacitor native wrappers around the Angular web surfaces, one workspace
-category: frontend
-scope: the frontend specification
+summary: invesnetwork-mobile (Android + iOS wrapper around the main invesnetwork web surface),
+layer: frontend
+technology: capacitor
+instance: invesnetwork-mobile (Android + iOS wrapper around the main invesnetwork web surface),
+repo-location: invesnetwork-monorepo/invesnetwork-capacitor/, apps under
+entry-point: each app's capacitor.config.{ts,json}; native platform sources under
+status: production
+ruleset: []
 ---
 
 # Instance Pool — invesnetwork-capacitor (frontend, mobile wrapper — REAL)
