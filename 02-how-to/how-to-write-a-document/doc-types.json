@@ -34,6 +34,11 @@
       "checker": null,
       "note": "an orchestrator (Socratic, verifies preconditions and invokes how-tos/tools)"
     },
+    "INSTANCE": {
+      "extra": ["layer", "technology", "instance", "repo-location", "entry-point", "status", "ruleset"],
+      "checker": null,
+      "note": "one concrete deployment of a technology (A2 instance-pool): where it lives in A3 and which rules govern it"
+    },
     "RULE": {
       "extra": ["category", "scope", "gate", "actions"],
       "checker": "check-rule",
