@@ -96,6 +96,12 @@ def make_roots() -> Roots:
 
 _ROOTS = make_roots()
 
+# project (A2 03-projects folder) -> declared A3 root name
+A3_FOR_PROJECT = {
+    "invesnetwork": "a3-invesnetwork",
+    "akuri-market": "a3-akurimarket",
+}
+
 
 # --------------------------------------------------------------------------- runner
 def _split_cli(cli: str) -> list[str]:
@@ -333,8 +339,21 @@ def _oma_context(
     runner = _ROOTS.a2 / "tools" / "run-context.py"
     if not runner.exists():
         raise FileNotFoundError(f"context runner not found: {runner} (is A2 the specifications repo?)")
+    if not target and instance:
+        parts = instance.split("/")
+        if len(parts) != 3:
+            raise ValueError("instance id must be <project>/<layer>/<stem>")
+        project, layer, stem = parts
+        rows = _oma_instances(project=project, layer=layer)
+        row = next((r for r in rows if (r.get("file") or "").endswith(f"{stem}.md")), None)
+        if not row or not row.get("path"):
+            raise ValueError(f"instance not found (or no A3 path): {instance}")
+        root_name = A3_FOR_PROJECT.get(project)
+        if not root_name:
+            raise ValueError(f"no A3 root declared for project '{project}'")
+        target = str(_ROOTS.base(root_name) / row["path"].rstrip("/"))
     if not target:
-        raise ValueError("target is required (the path the gates run against)")
+        raise ValueError("target is required (or provide an 'instance' whose A3 path is resolvable)")
     argv = [sys.executable, str(runner), "--target", target, "--action", action]
     if instance:
         argv += ["--instance", instance]
