@@ -42,6 +42,8 @@ def run(script: Path, *args: str) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the whole corpus against the three gates.")
     parser.add_argument("--root", default=str(REPO_ROOT), help="Corpus root (default: akuri-oma-system).")
+    parser.add_argument("--exclude", action="append", default=[],
+                        help="Path substring to skip, relative to root (repeatable). E.g. an artifact tree that is copied, not corpus.")
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
@@ -53,6 +55,8 @@ def main() -> int:
         return 2
 
     docs = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts and "node_modules" not in p.parts)
+    if args.exclude:
+        docs = [p for p in docs if not any(x in str(p.relative_to(root)) for x in args.exclude)]
     failures = 0
     for doc in docs:
         c_fm = run(CHECK_DOCUMENT, "--path", str(doc))

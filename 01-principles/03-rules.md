@@ -101,6 +101,11 @@ enforced by one or more rules.
 WRITE RULE: proximity — the guarantee sits next to what it guarantees, in A2, next to
 the artifact it verifies. — MUST
 
+WRITE INFO: companion directive `../04-directives/explicit-beats-heuristic.md` —
+"declare, don't infer" — sits at this same L1 level: where a thing CAN be declared (its
+kind, level, classification or normative attribute), it is DECLARED on the artifact;
+inference only proposes, never authorizes.
+
 WRITE INFO: the rules of a technology are A2 specification: they live with the
 project's tech-stack, one set per technology. Equivalent rules exist side by side and
 NEVER mix. Example: an Angular file name is `kebab-case`; a React file name is

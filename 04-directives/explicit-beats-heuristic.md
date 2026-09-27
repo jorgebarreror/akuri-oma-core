@@ -5,9 +5,10 @@ level: L1
 area: A1
 position: 2
 title: DIRECTIVE_EXPLICIT_BEATS_HEURISTIC
-summary: What a thing IS is declared on the artifact it classifies; context, naming,
-  and structure are never authority. Heuristics propose; only the declaration
-  authorizes.
+summary: Declare, don't infer. What a thing IS is declared on the artifact it classifies;
+  where a thing CAN be declared (kind, level, classification, normative attribute) it is
+  declared, never inferred from context, naming or structure. Heuristics propose; only
+  the declaration authorizes.
 category: transversal
 scope: every semantic classification or normative attribute that a deterministic gate enforces.
 ---
@@ -18,8 +19,11 @@ scope: every semantic classification or normative attribute that a deterministic
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: this directive states that what a thing IS is declared on the artifact it
-classifies; heuristics propose, only the declaration authorizes.
+WRITE INFO: this directive states "declare, don't infer": what a thing IS is declared on
+the artifact it classifies; where a thing CAN be declared (its kind, level,
+classification or normative attribute) it is declared, never inferred. Heuristics
+propose, only the declaration authorizes. It sits at the same L1 level as the proximity
+rule (`../01-principles/03-rules.md` SECTION 02).
 
 WRITE INFO: this is a DIRECTIVE (conceptual): its enforcement — the RULE with its
 gate (create/audit/fix) — is implemented in A2, where the directive is applied.
@@ -53,6 +57,10 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 ## CHAPTER 3: STEPS
 
 ### SECTION 01-THE-DIRECTIVE
+
+WRITE RULE: where a thing CAN be declared (its kind, level, classification or normative
+attribute), it MUST be declared on the artifact; inference from context, naming or
+structure is never the authority. — MUST
 
 WRITE RULE: a classification that a deterministic gate enforces MUST be declared
 explicitly on the artifact it classifies (e.g. an `@akuri-class` marker on a schema
