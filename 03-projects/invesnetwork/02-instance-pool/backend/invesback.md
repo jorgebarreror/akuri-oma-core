@@ -13,7 +13,7 @@ repo-location: invesnetwork-monorepo/invesback/
 path: src/main.ts
 entry-point: src/main.ts (bootstrap), compilado a dist/main.js.
 status: declared
-ruleset: []
+ruleset: [nestjs-module]
 ---
 
 # Instance — invesback (NestJS — sandbox)

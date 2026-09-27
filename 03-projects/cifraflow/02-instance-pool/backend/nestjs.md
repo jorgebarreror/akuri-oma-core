@@ -13,7 +13,7 @@ repo-location: cifraflow-backend/ in cifraflow-monorepo/.
 path: cifraflow-backend/
 entry-point: cifraflow-backend/src/main.ts.
 status: production
-ruleset: []
+ruleset: [nestjs-module]
 ---
 
 # Instance Pool — cifraflow-backend (NestJS — REAL)

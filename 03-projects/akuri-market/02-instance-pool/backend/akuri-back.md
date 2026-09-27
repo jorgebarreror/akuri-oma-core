@@ -13,7 +13,7 @@ repo-location: akuri-back/ in akuri-market-monorepo/.
 path: akuri-back/
 entry-point: akuri-back/src/main.ts (sandbox port).
 status: declared
-ruleset: []
+ruleset: [nestjs-module]
 ---
 
 # Instance Pool — akuri-back (backend, sandbox)
