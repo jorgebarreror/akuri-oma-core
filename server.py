@@ -6,7 +6,7 @@ agent harness.
 
 Single source of truth (the Akuri-OMA trilogy):
   A1 = methodology root  -> /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system  (governs)
-  A2 = specs root        -> /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-projects    (declares)
+  A2 = specs root        -> /media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications    (declares)
   A3 = code roots        -> /media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo (is-the-truth)
 Roots are declared at startup (env or CLI), never invented by the model. The rules:
   cadena A1 gobierna -> A2 declara -> A3 construye/verifica; desync -> fix A2, never bend A3.
@@ -43,7 +43,7 @@ Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
 A1_DEFAULT = "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system"
-A2_DEFAULT = "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-projects"
+A2_DEFAULT = "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications"
 A3_INVESNETWORK_DEFAULT = (
     "/media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo"
 )

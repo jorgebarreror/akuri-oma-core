@@ -13,7 +13,7 @@ guarantees).
 | Root | Meaning | Default |
 |---|---|---|
 | `a1` | methodology (governs, immutable L1) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system` |
-| `a2` | per-project specs (declares) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-projects` |
+| `a2` | per-project specs (declares) | `/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications` |
 | `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
 | `a3-akurimarket` | real akuri-market code (is-the-truth) | `/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
 
