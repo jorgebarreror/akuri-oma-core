@@ -10,10 +10,10 @@ layer: frontend
 technology: angular
 instance: angular
 repo-location: unknown
-path: projects/invesnetwork/src/app/shared/design
+path: invesnetwork-platform/projects/invesnetwork-shared/src/lib/design-system
 entry-point: unknown
 status: retired
-ruleset: [angular-page, invesnetwork-angular-page]
+ruleset: []
 ---
 
 # Instance Pool — invesfront (frontend, Angular web — RETIRED)

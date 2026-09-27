@@ -52,6 +52,7 @@ WRITE INFO: domains live as folders by domain:
   - `architecture-patterns/` — e.g. master-detail, hexagonal, api-sdk as sole egress
   - `design-patterns/` — general design specifications
   - `ux-ui-patterns/` — recurring UX/UI solutions (ui-patterns) and behavior patterns (ux-patterns)
+  - `naming-conventions/` — the technology-agnostic naming principle; the per-technology value is owned by that technology's pack (see `file-naming-agreements.md`)
 
 ### SECTION 02-WHAT-A-SPEC-IS
 

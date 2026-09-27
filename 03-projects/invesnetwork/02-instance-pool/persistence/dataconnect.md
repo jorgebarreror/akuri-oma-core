@@ -13,7 +13,7 @@ repo-location: invesnetwork-backend/dataconnect/.
 path: invesnetwork-backend/dataconnect/
 entry-point: invesnetwork-backend/dataconnect/dataconnect.yaml (the Data Connect config + schema source).
 status: declared
-ruleset: [invesnetwork-angular-page]
+ruleset: [dataconnect-schema, dataconnect-connector]
 ---
 
 # Instance Pool — Data Connect persistence

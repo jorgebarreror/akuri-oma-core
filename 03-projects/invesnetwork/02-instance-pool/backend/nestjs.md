@@ -13,7 +13,7 @@ repo-location: invesnetwork-backend/ in invesnetwork-monorepo/.
 path: invesnetwork-backend/
 entry-point: invesnetwork-backend/src/main.ts.
 status: production
-ruleset: [invesnetwork-angular-page]
+ruleset: [nestjs-module]
 ---
 
 # Instance Pool — invesnetwork-backend (NestJS — REAL)

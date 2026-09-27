@@ -10,10 +10,10 @@ layer: persistence
 technology: firestore
 instance: the Firebase Firestore NoSQL document store of the ecosystem, used as
 repo-location: invesnetwork-monorepo/invesnetwork-backend/ (config firebase.json +
-path: firestore.indexes.json
+path: invesnetwork-backend/
 entry-point: invesnetwork-backend/firebase.json (the firestore service block pointing to
 status: declared
-ruleset: [invesnetwork-angular-page]
+ruleset: []
 ---
 
 # Instance Pool — Firestore (persistence, cache/logs/telemetry)

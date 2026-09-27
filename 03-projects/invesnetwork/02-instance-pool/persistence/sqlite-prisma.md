@@ -10,10 +10,10 @@ layer: persistence
 technology: sqlite-prisma
 instance: the SQLite file database persisted through the Prisma ORM, the SANDBOX persistence
 repo-location: invesnetwork-monorepo/invesback/prisma/ (schema.prisma, migrations/,
-path: dev.db
+path: invesback/prisma/
 entry-point: invesback/prisma/schema.prisma (datasource provider = "sqlite",
 status: declared
-ruleset: [invesnetwork-angular-page]
+ruleset: []
 ---
 
 # Instance Pool — SQLite + Prisma (persistence, invesback sandbox)

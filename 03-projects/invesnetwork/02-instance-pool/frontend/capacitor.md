@@ -10,10 +10,10 @@ layer: frontend
 technology: capacitor
 instance: invesnetwork-mobile (Android + iOS wrapper around the main invesnetwork web surface),
 repo-location: invesnetwork-monorepo/invesnetwork-capacitor/, apps under
-path: invesnetwork-mobile/
+path: invesnetwork-capacitor/
 entry-point: each app's capacitor.config.{ts,json}; native platform sources under
 status: production
-ruleset: [invesnetwork-angular-page]
+ruleset: []
 ---
 
 # Instance Pool — invesnetwork-capacitor (frontend, mobile wrapper — REAL)

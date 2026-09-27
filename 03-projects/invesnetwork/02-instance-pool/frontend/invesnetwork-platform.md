@@ -10,7 +10,7 @@ layer: frontend
 technology: angular
 instance: the PRODUCTION Angular workspace of the ecosystem: a multi-app workspace
 repo-location: invesnetwork-monorepo/invesnetwork-platform/ (standalone Angular workspace).
-path: projects/
+path: invesnetwork-platform/projects/
 entry-point: invesnetwork-platform/angular.json (workspace config); bootstrap
 status: production
 ruleset: [angular-page, invesnetwork-angular-page]

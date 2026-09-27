@@ -10,10 +10,10 @@ layer: frontend
 technology: flutter
 instance: invesnetwork_mobile (Flutter app for the InvesNetwork surface),
 repo-location: invesnetwork-monorepo/invesnetwork_mobile/ and
-path: invesnetwork-monorepo/invesflow-mobile/
+path: invesflow-mobile/
 entry-point: lib/main.dart in each app (Dart entry); pubspec.yaml declares the app + its
 status: declared
-ruleset: [invesnetwork-angular-page]
+ruleset: []
 ---
 
 # Instance Pool — Flutter (frontend, mobile)
