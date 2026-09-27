@@ -10,6 +10,7 @@ layer: frontend
 technology: capacitor
 instance: akuri-market-mobile (Android + iOS wrapper around the akuri-market web surface). It makes the
 repo-location: akuri-market-monorepo/akuri-market-capacitor/, app under akuri-market-mobile/.
+path: akuri-market-mobile/capacitor.config.{ts,json}
 entry-point: akuri-market-mobile/capacitor.config.{ts,json}; native platform sources under
 status: declared
 ruleset: []

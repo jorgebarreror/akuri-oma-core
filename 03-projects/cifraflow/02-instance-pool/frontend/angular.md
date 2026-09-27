@@ -10,6 +10,7 @@ layer: frontend
 technology: angular
 instance: The CifraFlow platform workspace (Angular 21), one multi-project workspace for all platform
 repo-location: cifraflow-platform/ in cifraflow-monorepo/.
+path: cifraflow-platform/
 entry-point: cifraflow-platform/angular.json (multi-project workspace); per-project src/main.ts.
 status: production
 ruleset: [angular-page]

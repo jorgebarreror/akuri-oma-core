@@ -10,6 +10,7 @@ layer: backend
 technology: nestjs
 instance: The AkuriMarket sandbox backend (NestJS 11), the methodology test-bed mirroring the integrated
 repo-location: akuri-back/ in akuri-market-monorepo/.
+path: akuri-back/
 entry-point: akuri-back/src/main.ts (sandbox port).
 status: declared
 ruleset: []

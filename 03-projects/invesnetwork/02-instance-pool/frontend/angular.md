@@ -10,6 +10,7 @@ layer: frontend
 technology: angular
 instance: angular
 repo-location: unknown
+path: projects/invesnetwork/src/app/shared/design
 entry-point: unknown
 status: retired
 ruleset: [angular-page]

@@ -10,6 +10,7 @@ layer: persistence
 technology: dataconnect
 instance: The Firebase Data Connect operational database instance of the ecosystem.
 repo-location: invesnetwork-backend/dataconnect/.
+path: invesnetwork-backend/dataconnect/
 entry-point: invesnetwork-backend/dataconnect/dataconnect.yaml (the Data Connect config + schema source).
 status: declared
 ruleset: []

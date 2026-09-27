@@ -10,6 +10,7 @@ layer: persistence
 technology: dataconnect
 instance: The Firebase Data Connect operational database instance of the CifraFlow platform.
 repo-location: cifraflow-backend/dataconnect/.
+path: cifraflow-backend/dataconnect/
 entry-point: cifraflow-backend/dataconnect/dataconnect.yaml (the Data Connect config + schema source).
 status: declared
 ruleset: []

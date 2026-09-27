@@ -10,6 +10,7 @@ layer: backend
 technology: nestjs
 instance: The CifraFlow backend (NestJS 11 API), one backend for the whole platform. The PRODUCTION
 repo-location: cifraflow-backend/ in cifraflow-monorepo/.
+path: cifraflow-backend/
 entry-point: cifraflow-backend/src/main.ts.
 status: production
 ruleset: []

@@ -73,10 +73,11 @@ def main() -> int:
                 "technology": f.get("technology"),
                 "instance": f.get("instance"),
                 "repo_location": f.get("repo-location"),
+                "path": f.get("path"),
                 "entry_point": f.get("entry-point"),
                 "status": f.get("status"),
                 "ruleset": parse_list(f.get("ruleset", "")),
-                "path": str(path.relative_to(REPO)),
+                "file": str(path.relative_to(REPO)),
             })
 
     if args.json:

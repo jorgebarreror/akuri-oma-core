@@ -10,6 +10,7 @@ layer: persistence
 technology: sqlite-prisma
 instance: The AkuriMarket sandbox relational store (SQLite via Prisma ORM) for akuri-back.
 repo-location: akuri-back/prisma/ (schema.prisma, dev.db).
+path: schema.prisma
 entry-point: Prisma client generated from schema.prisma, consumed inside akuri-back adapters.
 status: declared
 ruleset: []

@@ -10,6 +10,7 @@ layer: frontend
 technology: react-content
 instance: The reference external game app (Vite + React 19): the deployed content prototype that
 repo-location: GAMES/cifraflow-prototipo-completo-juego-/ (under cifraflow-monorepo/'s sibling tree).
+path: GAMES/cifraflow-prototipo-completo-juego-/
 entry-point: src/main.tsx (Vite entry); firebase.json declares the hosting site cifraflow-prototype-dev.
 status: production
 ruleset: []

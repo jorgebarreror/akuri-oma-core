@@ -10,6 +10,7 @@ layer: documentation
 technology: unknown
 instance: The CifraFlow documentation instance: product/design/DTA docs plus the backend specification
 repo-location: cifraflow-docs/ and cifraflow-backend/docs/ in cifraflow-monorepo/.
+path: cifraflow-docs/
 entry-point: cifraflow-backend/docs/specification/README.md (the specification index: filosofía, modelo
 status: production
 ruleset: []

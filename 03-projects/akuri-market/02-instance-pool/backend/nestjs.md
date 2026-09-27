@@ -10,6 +10,7 @@ layer: backend
 technology: nestjs
 instance: The integrated AkuriMarket backend (NestJS 11 API), one backend for the product.
 repo-location: akuri-market-backend/ in akuri-market-monorepo/.
+path: akuri-market-backend/
 entry-point: akuri-market-backend/src/main.ts.
 status: declared
 ruleset: []

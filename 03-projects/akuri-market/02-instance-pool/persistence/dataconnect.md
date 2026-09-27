@@ -10,6 +10,7 @@ layer: persistence
 technology: dataconnect
 instance: The AkuriMarket operational relational DB (Firebase Data Connect / Cloud SQL Postgres).
 repo-location: akuri-market-backend/dataconnect/ (schema + connectors + generated client).
+path: akuri-market-backend/dataconnect/dataconnect.yaml
 entry-point: akuri-market-backend/dataconnect/dataconnect.yaml (specVersion: "v1").
 status: declared
 ruleset: []

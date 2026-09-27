@@ -10,6 +10,7 @@ layer: backend
 technology: nestjs
 instance: The integrated InvesNetwork backend (NestJS 11 API), one backend for the whole ecosystem.
 repo-location: invesnetwork-backend/ in invesnetwork-monorepo/.
+path: invesnetwork-backend/
 entry-point: invesnetwork-backend/src/main.ts.
 status: production
 ruleset: []

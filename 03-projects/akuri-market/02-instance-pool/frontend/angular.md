@@ -10,6 +10,7 @@ layer: frontend
 technology: angular
 instance: The AkuriMarket mobile-first web surface (Angular 22 standalone), a single app akuri-market.
 repo-location: akuri-market-frontend/ in akuri-market-monorepo/.
+path: akuri-market-frontend/
 entry-point: akuri-market-frontend/src/main.ts; routes in src/app/app.routes.ts.
 status: declared
 ruleset: [angular-page]

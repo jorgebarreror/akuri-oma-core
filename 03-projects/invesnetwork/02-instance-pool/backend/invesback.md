@@ -10,6 +10,7 @@ layer: backend
 technology: nestjs
 instance: invesback, the sandbox NestJS 11 backend inside the invesnetwork monorepo.
 repo-location: invesnetwork-monorepo/invesback/
+path: src/main.ts
 entry-point: src/main.ts (bootstrap), compilado a dist/main.js.
 status: declared
 ruleset: []

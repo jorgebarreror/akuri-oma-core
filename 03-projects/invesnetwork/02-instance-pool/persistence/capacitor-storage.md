@@ -10,6 +10,7 @@ layer: persistence
 technology: capacitor-storage
 instance: the device/browser local storage of the Angular-in-Capacitor surfaces
 repo-location: lives inside the Capacitor/Angular surfaces (no standalone folder): key
+path: invesnetwork-platform/projects/invesnetwork-shared/
 entry-point: device APIs localStorage/sessionStorage invoked by the shared services at
 status: declared
 ruleset: []
