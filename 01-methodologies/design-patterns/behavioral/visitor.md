@@ -1,43 +1,72 @@
+---
+file: visitor.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: VISITOR
+summary: Add new operations to existing objects without modifying them, useful when many unrelated operations apply to the same set of object structures.
+category: Behavioral
+---
+
 # Visitor
 
-> **Category:** Behavioral
-> **Source references:** geeksforgeeks.org/system-design/design-patterns/ and medium.com/@kashafabdullah01/design-patterns-7731ee70024b
+## CHAPTER 1: PURPOSE & USE MODES
 
-## Intent
-Add new operations to existing objects without modifying them, useful when many unrelated operations apply to the same set of object structures.
+### SECTION 01-PURPOSE
 
-## Problem
-When several unrelated operations must be performed on the same object structures, adding each operation as a method bloats the classes and forces them to change every time a new operation appears, violating the Open/Closed Principle.
+WRITE INFO: Add new operations to existing objects without modifying them, useful when many unrelated operations apply to the same set of object structures.
 
-## Solution
-Separate the operations from the objects they act on. Each element accepts a visitor, and the visitor implements an operation variant per element type. To add a new operation, you add a new visitor class without touching the element classes.
+### SECTION 02-USE-MODES
 
-## Structure / Participants
-- **Visitor (interface):** Declares a visit method for (at least one) concrete element type.
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: TECHNOLOGY-AGNOSTIC (L3, A2).
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here; see `../../architecture-patterns/`.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here; see `../../design-patterns/`.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: THE-PATTERN
+
+### SECTION 01-PROBLEM
+
+WRITE INFO: When several unrelated operations must be performed on the same object structures, adding each operation as a method bloats the classes and forces them to change every time a new operation appears, violating the Open/Closed Principle.
+
+### SECTION 02-SOLUTION
+
+WRITE INFO: Separate the operations from the objects they act on. Each element accepts a visitor, and the visitor implements an operation variant per element type. To add a new operation, you add a new visitor class without touching the element classes.
+
+### SECTION 03-STRUCTURE
+
+WRITE INFO: - **Visitor (interface):** Declares a visit method for (at least one) concrete element type.
 - **ConcreteVisitor:** Implements one operation across all element types.
 - **Element (interface):** Declares an `accept` method taking a visitor.
 - **ConcreteElement:** Implements `accept` by calling the visitor's matching method.
 - **Client:** Creates visitors and applies them to the object structure.
 
-## Applicability
-- Use when many distinct, unrelated operations are performed on the same object set.
+### SECTION 04-APPLICABILITY
+
+WRITE INFO: - Use when many distinct, unrelated operations are performed on the same object set.
 - Use to add new behavior without modifying existing element classes.
 - Use when the element structure is stable but operations change frequently.
 - Use to keep related operations together in one visitor class.
 
-## Consequences
-### Benefits
-- Complies with the Open/Closed Principle — operations extend without modifying elements.
-- Co-locates related operations in a single visitor class.
-- Works well with composite and collection structures.
-- Centralizes behavior across a class hierarchy.
+### SECTION 05-EXAMPLE
 
-### Drawbacks
-- Adding a new element type requires updating every visitor.
-- Encapsulation can be breached because visitors may need internal element state.
-- The double-dispatch mechanics add indirection and complexity.
-
-## Example (code)
+WRITE INFO: example
 ```python
 class Shape:
     def accept(self, visitor): raise NotImplementedError
@@ -89,10 +118,27 @@ a circle of radius 5
 a 4x6 rectangle
 ```
 
-## Related Patterns
-- **Composite:** Visitors pair well with composite structures to traverse and operate on all nodes.
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-CONSEQUENCES
+
+WRITE INFO: ### Benefits
+- Complies with the Open/Closed Principle — operations extend without modifying elements.
+- Co-locates related operations in a single visitor class.
+- Works well with composite and collection structures.
+- Centralizes behavior across a class hierarchy.
+
+### Drawbacks
+- Adding a new element type requires updating every visitor.
+- Encapsulation can be breached because visitors may need internal element state.
+- The double-dispatch mechanics add indirection and complexity.
+
+### SECTION 02-RELATED-PATTERNS
+
+WRITE INFO: - **Composite:** Visitors pair well with composite structures to traverse and operate on all nodes.
 - **Iterator:** An iterator can drive a visitor over a collection's elements.
 
-## Sources
-- geeksforgeeks.org/system-design/design-patterns/
+### SECTION 03-SOURCES
+
+WRITE INFO: - geeksforgeeks.org/system-design/design-patterns/
 - medium.com/@kashafabdullah01/design-patterns-7731ee70024b

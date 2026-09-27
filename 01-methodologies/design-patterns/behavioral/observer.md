@@ -1,42 +1,71 @@
+---
+file: observer.md
+doc-type: PATTERN
+level: L3
+area: A2
+position: 1
+title: OBSERVER
+summary: Define a one-to-many dependency between objects so that when one object changes state, all its dependents (subscribers) are notified and updated automatically.
+category: Behavioral
+---
+
 # Observer
 
-> **Category:** Behavioral
-> **Source references:** geeksforgeeks.org/system-design/design-patterns/ and medium.com/@kashafabdullah01/design-patterns-7731ee70024b
+## CHAPTER 1: PURPOSE & USE MODES
 
-## Intent
-Define a one-to-many dependency between objects so that when one object changes state, all its dependents (subscribers) are notified and updated automatically.
+### SECTION 01-PURPOSE
 
-## Problem
-When multiple objects need to stay in sync with the state of another object, tightly coupling them to it makes each notify update manual, error-prone, and hard to extend. Adding a new dependent requires changing the subject's code, and direct polling wastes resources.
+WRITE INFO: Define a one-to-many dependency between objects so that when one object changes state, all its dependents (subscribers) are notified and updated automatically.
 
-## Solution
-The subject (observable) keeps a list of its observers and exposes methods to attach/detach them. Whenever its state changes, it broadcasts a notification to every registered observer. Observers expose a common `update` interface so the subject knows nothing about their concrete types — only that they have subscribed.
+### SECTION 02-USE-MODES
 
-## Structure / Participants
-- **Subject (Observable):** Holds the list of observers and notifies them of state changes.
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: TECHNOLOGY-AGNOSTIC (L3, A2).
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here; see `../../architecture-patterns/`.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here; see `../../design-patterns/`.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: THE-PATTERN
+
+### SECTION 01-PROBLEM
+
+WRITE INFO: When multiple objects need to stay in sync with the state of another object, tightly coupling them to it makes each notify update manual, error-prone, and hard to extend. Adding a new dependent requires changing the subject's code, and direct polling wastes resources.
+
+### SECTION 02-SOLUTION
+
+WRITE INFO: The subject (observable) keeps a list of its observers and exposes methods to attach/detach them. Whenever its state changes, it broadcasts a notification to every registered observer. Observers expose a common `update` interface so the subject knows nothing about their concrete types — only that they have subscribed.
+
+### SECTION 03-STRUCTURE
+
+WRITE INFO: - **Subject (Observable):** Holds the list of observers and notifies them of state changes.
 - **Observer (interface):** Declares the `update` method that the subject calls.
 - **ConcreteObservers:** Implement `update` to react to the subject's notifications.
 - **Client:** Configures which observers are attached to which subjects.
 
-## Applicability
-- Use when an object should notify other objects without coupling to their internals.
+### SECTION 04-APPLICABILITY
+
+WRITE INFO: - Use when an object should notify other objects without coupling to their internals.
 - Use when multiple views or handlers must stay consistent with a shared model.
 - Use when the set of dependents changes dynamically at runtime.
 - Use in event-driven systems, publish/subscribe, and UI updates.
 
-## Consequences
-### Benefits
-- Loose coupling between subject and observers.
-- Supports broadcast communication and dynamic subscription.
-- Observers can be added or removed without changing the subject.
-- Shared notification logic is centralized in the subject.
+### SECTION 05-EXAMPLE
 
-### Drawbacks
-- Observers are notified in an undefined order, which can cause unexpected interactions.
-- A poorly managed list can leak memory if observers are never detached.
-- Notification storms can hurt performance when many observers react eagerly.
-
-## Example (code)
+WRITE INFO: example
 ```python
 class Subject:
     def __init__(self, state=0):
@@ -79,10 +108,27 @@ Output:
 [notify] pushed update: 100
 ```
 
-## Related Patterns
-- **Mediator:** Centralizes communication instead of broadcast; can complement Observer.
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-CONSEQUENCES
+
+WRITE INFO: ### Benefits
+- Loose coupling between subject and observers.
+- Supports broadcast communication and dynamic subscription.
+- Observers can be added or removed without changing the subject.
+- Shared notification logic is centralized in the subject.
+
+### Drawbacks
+- Observers are notified in an undefined order, which can cause unexpected interactions.
+- A poorly managed list can leak memory if observers are never detached.
+- Notification storms can hurt performance when many observers react eagerly.
+
+### SECTION 02-RELATED-PATTERNS
+
+WRITE INFO: - **Mediator:** Centralizes communication instead of broadcast; can complement Observer.
 - **Model-View-Controller (MVC):** Built on observer relationships between model and views.
 
-## Sources
-- geeksforgeeks.org/system-design/design-patterns/
+### SECTION 03-SOURCES
+
+WRITE INFO: - geeksforgeeks.org/system-design/design-patterns/
 - medium.com/@kashafabdullah01/design-patterns-7731ee70024b
