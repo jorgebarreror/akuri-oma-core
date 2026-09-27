@@ -190,6 +190,7 @@ export function parsePseudocode(text, vocab, source = '<inline>') {
   const lines = String(text).split(/\r?\n/);
   const cleaned = [];
   let inFrontmatter = false;
+  let inFence = false;
   let first = true;
 
   for (let i = 0; i < lines.length; i += 1) {
@@ -203,6 +204,9 @@ export function parsePseudocode(text, vocab, source = '<inline>') {
       if (stripped === '---') inFrontmatter = false;
       continue;
     }
+    // Fenced code blocks are LITERAL content: never parsed as pseudocode.
+    if (stripped.startsWith('```')) { inFence = !inFence; continue; }
+    if (inFence) continue;
     if (stripped === '') continue;
     cleaned.push({ line: stripped, number: i + 1 });
   }

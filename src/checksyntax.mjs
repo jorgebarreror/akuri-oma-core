@@ -28,6 +28,7 @@ export function checkSyntaxText(text, vocab) {
   const failures = [];
   let inPseudocode = false;
   let openWrite = false;
+  let inFence = false;
   let inFrontmatter = false;
   let first = true;
 
@@ -44,6 +45,13 @@ export function checkSyntaxText(text, vocab) {
       continue;
     }
     if (!stripped) continue;
+
+    // Fenced code blocks are LITERAL content: exempt from the GRAMMAR.
+    if (stripped.startsWith('```')) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
 
     const { kind, value } = classify(stripped, vocab);
 
