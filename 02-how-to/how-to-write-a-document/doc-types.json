@@ -19,6 +19,11 @@
       "checker": "check-directive",
       "note": "conceptual normative statement (A1); no gate"
     },
+    "SPEC": {
+      "extra": ["category", "scope"],
+      "checker": null,
+      "note": "a specification (A2): methodology, technology or project"
+    },
     "RULE": {
       "extra": ["category", "scope", "gate", "actions"],
       "checker": "check-rule",
