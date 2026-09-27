@@ -72,7 +72,7 @@ export function checkSyntaxText(text, vocab) {
           openWrite = true;
           continue;
         }
-        if (tokens.length && tokens[0].startsWith('--target=')) {
+        if (tokens.some((t) => t.startsWith('--target='))) {
           openWrite = true;
           continue;
         }

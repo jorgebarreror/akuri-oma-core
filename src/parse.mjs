@@ -45,14 +45,20 @@ function parseStop(line) {
 
 function parseInvoke(line) {
   const args = parseArgs(line.slice('INVOKE'.length));
-  if (!args.tool) throw new ParseError(`INVOKE requires --tool=<TOOL_ID>: ${line}`);
+  if (args.rule) return { kind: 'invoke', rule: args.rule, args };
+  if (!args.tool) throw new ParseError(`INVOKE requires --tool=<TOOL_ID> or --rule=<RULE_ID>: ${line}`);
   return { kind: 'invoke', tool: args.tool, args };
 }
 
 function parseWrite(line) {
   const rest = line.slice('WRITE'.length).trim();
-  const target = /^--target=(\S+)/.exec(rest);
-  if (target) return { kind: 'write', target: target[1], content: [] };
+  if (rest.startsWith('--')) {
+    const args = parseArgs(rest);
+    if (!args.target) throw new ParseError(`WRITE with arguments requires --target=<path>: ${line}`);
+    const stmt = { kind: 'write', target: args.target, content: [] };
+    if (args.template) stmt.template = args.template;
+    return stmt;
+  }
   const m = /^([A-Za-z_]+):\s*(.*)$/.exec(rest);
   if (!m) throw new ParseError(`WRITE requires a TYPE or --target: ${line}`);
   const content = m[2].trim() ? [m[2].trim()] : [];

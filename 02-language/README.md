@@ -60,6 +60,12 @@ string with `==` or `!=`, or asserts `EXISTS <token>`.
 WRITE RULE: inside `INVOKE`, an argument value may reference a variable with
 `${name}`. Undefined variables fail the step with a clear message.
 
+WRITE RULE: the content of a `WRITE --target` and its optional `--template` file
+interpolate `${name}` the same way; the template may be inline or an external file.
+
+WRITE INFO: an INVOKE targets a TOOL (`--tool=<TOOL_ID>`) or applies a RULE
+(`--rule=<RULE_ID>`), which resolves to the rule's declared GATE tool via the barrel.
+
 ## CHAPTER 3: EVALUATION
 
 INVOKE --tool=check-syntax --path=02-language/README.md

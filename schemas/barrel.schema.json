@@ -21,6 +21,23 @@
           "args": { "type": "array", "items": { "type": "string" } }
         }
       }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["gate"],
+            "additionalProperties": true,
+            "properties": {
+              "gate": { "type": "string" },
+              "actions": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        ]
+      }
     }
   }
 }

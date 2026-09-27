@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { resolveTool } from './barrel.mjs';
+import { resolveTool, resolveRule } from './barrel.mjs';
 import { evaluateCondition } from './condition.mjs';
 import { runTool } from './runner.mjs';
 
@@ -47,11 +47,27 @@ export function execute(program, ctx) {
     switch (stmt.kind) {
       case 'write': {
         if (stmt.target) {
-          const target = interpolate(stmt.target, vars);
+          let target;
+          let body;
+          try {
+            target = interpolate(stmt.target, vars);
+            if (stmt.template) {
+              const src = interpolate(stmt.template, vars);
+              const srcAbs = path.isAbsolute(src) ? src : path.join(cwd, src);
+              body = interpolate(readFileSync(srcAbs, 'utf8'), vars);
+            } else {
+              body = interpolate(stmt.content.join('\n'), vars);
+            }
+          } catch (error) {
+            steps.push({ kind: 'write', target: stmt.target, template: stmt.template ?? null, verdict: 'FAIL', stderr: error.message });
+            vars.RESULT = 'FAIL';
+            log(`  write FAIL — ${error.message}`);
+            return;
+          }
           const abs = path.isAbsolute(target) ? target : path.join(cwd, target);
           mkdirSync(path.dirname(abs), { recursive: true });
-          writeFileSync(abs, `${stmt.content.join('\n')}\n`);
-          steps.push({ kind: 'write', target, verdict: 'PASS' });
+          writeFileSync(abs, body.endsWith('\n') ? body : `${body}\n`);
+          steps.push({ kind: 'write', target, template: stmt.template ?? null, verdict: 'PASS' });
           log(`  write ${target}`);
         } else {
           steps.push({ kind: 'write', type: stmt.type, bytes: stmt.content.join('\n').length, verdict: 'PASS' });
@@ -60,27 +76,30 @@ export function execute(program, ctx) {
       }
 
       case 'invoke': {
+        const label = stmt.rule ? `rule ${stmt.rule}` : stmt.tool;
         let args;
         try {
           args = {};
           for (const [k, v] of Object.entries(stmt.args)) {
-            if (k === 'tool') continue;
+            if (k === 'tool' || k === 'rule') continue;
             args[k] = interpolate(v, vars);
           }
         } catch (error) {
-          steps.push({ kind: 'invoke', tool: stmt.tool, verdict: 'FAIL', exitCode: 1, counts: { PASS: 0, FAIL: 1, WARN: 0, INFO: 0 }, stderr: error.message });
+          steps.push({ kind: 'invoke', tool: stmt.tool ?? null, rule: stmt.rule ?? null, verdict: 'FAIL', exitCode: 1, counts: { PASS: 0, FAIL: 1, WARN: 0, INFO: 0 }, stderr: error.message });
           vars.RESULT = 'FAIL';
-          log(`  ${stmt.tool} FAIL — ${error.message}`);
+          log(`  ${label} FAIL — ${error.message}`);
           return;
         }
 
         let descriptor;
         try {
-          descriptor = resolveTool(ctx.barrel, stmt.tool);
+          descriptor = stmt.rule
+            ? resolveRule(ctx.barrel, stmt.rule)
+            : resolveTool(ctx.barrel, stmt.tool);
         } catch (error) {
-          steps.push({ kind: 'invoke', tool: stmt.tool, args, verdict: 'FAIL', exitCode: 1, counts: { PASS: 0, FAIL: 1, WARN: 0, INFO: 0 }, stderr: error.message });
+          steps.push({ kind: 'invoke', tool: stmt.tool ?? null, rule: stmt.rule ?? null, args, verdict: 'FAIL', exitCode: 1, counts: { PASS: 0, FAIL: 1, WARN: 0, INFO: 0 }, stderr: error.message });
           vars.RESULT = 'FAIL';
-          log(`  ${stmt.tool} FAIL — ${error.message}`);
+          log(`  ${label} FAIL — ${error.message}`);
           return;
         }
 
@@ -88,6 +107,8 @@ export function execute(program, ctx) {
         steps.push({
           kind: 'invoke',
           tool: r.tool,
+          rule: stmt.rule ?? null,
+          gate: descriptor.gate ?? null,
           args,
           runtime: r.runtime,
           exitCode: r.exitCode,
@@ -99,7 +120,7 @@ export function execute(program, ctx) {
           timedOut: r.timedOut,
         });
         vars.RESULT = r.verdict;
-        log(`  ${r.tool} ${r.verdict} (exit=${r.exitCode})`);
+        log(`  ${label} ${r.verdict} (exit=${r.exitCode})`);
         if (ctx.onStep) ctx.onStep(r);
         return;
       }

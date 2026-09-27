@@ -17,6 +17,8 @@ tools:
     path: tools/relative/path.(mjs|js|ts|py)
     runtime: node | ts-node | python3   # optional; inferred from extension
     args: [--flag]                      # optional; prepended to entry args
+rules:
+  <RULE_ID>: <GATE_TOOL_ID>             # optional; or { gate: <TOOL_ID>, actions: [create, audit, fix] }
 catalog:
   patterns: ../relative/README.md       # optional; documentation pointer
 ```
@@ -24,6 +26,10 @@ catalog:
 ## Resolution rules
 
 - `TOOL_ID` is the exact string used by `INVOKE --tool=<TOOL_ID>`.
+- `RULE_ID` is the exact string used by `INVOKE --rule=<RULE_ID>`. It resolves to
+  its **gate** `TOOL_ID`, which is invoked with the given arguments (e.g.
+  `--action=create|audit|fix`). A rule with no declared gate fails the step.
+  This is how a context applies rules by reference, without repeating their text.
 - `path` is resolved relative to the directory that contains the barrel file.
 - If `runtime` is omitted the engine infers it: `.mjs`/`.js` → `node`,
   `.ts` → `ts-node` (or `node` of a compiled sibling in `dist/` when present),

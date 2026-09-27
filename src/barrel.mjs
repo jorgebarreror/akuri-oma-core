@@ -40,6 +40,7 @@ export function loadBarrel(file) {
     schemaVersion: raw.schemaVersion ?? 1,
     barrel: raw.barrel ?? path.basename(abs),
     catalog: raw.catalog ?? {},
+    rules: raw.rules && typeof raw.rules === 'object' ? raw.rules : {},
     dir,
     file: abs,
     tools,
@@ -84,4 +85,20 @@ export function resolveTool(barrel, toolId) {
   }
 
   return { id: toolId, runtime, command, script, args: declaredArgs };
+}
+
+/**
+ * Resolve a RULE_ID to its GATE tool descriptor. A rule is applied by invoking
+ * its gate: `INVOKE --rule=<RULE_ID> --action=<create|audit|fix>`.
+ * The barrel declares `rules: { <RULE_ID>: <GATE_TOOL_ID> | { gate, actions } }`.
+ * @returns {{ id, runtime, command, script, args, rule, gate, actions }}
+ */
+export function resolveRule(barrel, ruleId) {
+  const entry = barrel.rules?.[ruleId];
+  if (!entry) throw new BarrelError(`RULE_ID not found in barrel: ${ruleId}`);
+  const gate = String(typeof entry === 'string' ? entry : entry.gate ?? '');
+  if (!gate) throw new BarrelError(`rule "${ruleId}" has no gate`);
+  const descriptor = resolveTool(barrel, gate);
+  const actions = typeof entry === 'object' && Array.isArray(entry.actions) ? entry.actions.map(String) : null;
+  return { ...descriptor, rule: ruleId, gate, actions };
 }

@@ -22,7 +22,7 @@ export function verdictFrom(exitCode, counts) {
 function toArgv(entryArgs) {
   const argv = [];
   for (const [key, value] of Object.entries(entryArgs ?? {})) {
-    if (key === 'tool' || key === '_positional') continue;
+    if (key === 'tool' || key === 'rule' || key === '_positional') continue;
     argv.push(`--${key}=${value}`);
   }
   return argv;
