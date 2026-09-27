@@ -29,9 +29,10 @@ NODE = os.environ.get("AKURI_OMA_NODE", "node")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Resolve a context and run the akuri-oma engine.")
-    ap.add_argument("--technology", required=True)
-    ap.add_argument("--applies-to", required=True)
+    ap.add_argument("--technology")
+    ap.add_argument("--applies-to")
     ap.add_argument("--project")
+    ap.add_argument("--instance", help="An instance id <project>/<layer>/<stem> (or a doc path).")
     ap.add_argument("--action", default="audit", choices=["create", "audit", "fix"])
     ap.add_argument("--target", required=True)
     ap.add_argument("--emit", default="/tmp/oma-context", help="Base path to keep the generated context.")
@@ -42,10 +43,16 @@ def main() -> int:
         print(f"FAIL: engine not found: {oma} (set AKURI_OMA_ENGINE)")
         return 2
 
-    cmd = [sys.executable, str(RESOLVE), "--technology", args.technology,
-           "--applies-to", args.applies_to, "--action", args.action, "--out", args.emit]
-    if args.project:
-        cmd += ["--project", args.project]
+    cmd = [sys.executable, str(RESOLVE), "--action", args.action, "--out", args.emit]
+    if args.instance:
+        cmd += ["--instance", args.instance]
+    else:
+        if not args.technology or not args.applies_to:
+            print("FAIL: provide --instance, or --technology + --applies-to")
+            return 2
+        cmd += ["--technology", args.technology, "--applies-to", args.applies_to]
+        if args.project:
+            cmd += ["--project", args.project]
     if subprocess.run(cmd).returncode != 0:
         return 1
 
