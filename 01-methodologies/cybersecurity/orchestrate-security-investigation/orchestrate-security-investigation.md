@@ -1,6 +1,23 @@
+---
+file: orchestrate-security-investigation.md
+doc-type: ORCHESTRATOR
+level: L2
+area: A2
+position: 1
+title: SECURITY_INVESTIGATION
+summary: The security-investigation orchestrator: an artifact-by-artifact run
+  that evaluates existing and potential cybersecurity risks for any project on
+  the Firebase + Google Cloud stack.
+scope: every project on the Firebase + Google Cloud stack.
+---
+
 # AKURI-OMA Security Investigation — Orchestrator (Formal Specification)
 
-> File: `cybersecurity/orchestrate-security-investigation/orchestrate-security-investigation.md`
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: > File: `cybersecurity/orchestrate-security-investigation/orchestrate-security-investigation.md`
 > — the security-investigation ORCHESTRATOR: an artifact-by-artifact orchestrated run that
 > evaluates EXISTING cybersecurity risks (static analysis of the real repo) and POTENTIAL
 > cybersecurity risks (threat model T1–T8) for any project on the Firebase + Google Cloud
@@ -19,9 +36,33 @@
 
 ---
 
-## KEYWORDS SUMMARY
+### SECTION 02-USE-MODES
 
-| Keyword | Meaning |
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: stack = Firebase + Google Cloud; security baseline in `../../README.md`.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: NONE here.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: THE-INVESTIGATION
+
+### SECTION 01-KEYWORDS-SUMMARY
+
+WRITE INFO: | Keyword | Meaning |
 |---------|---------|
 | `STEP <NN> <VERB> <TARGET>` | Declares an investigation step. Runs in order. |
 | `DESCRIPCION <text>` | What the step does, in one sentence. |
@@ -50,9 +91,9 @@ FEEDBACK to the user.
 
 ---
 
-## 1. LANGUAGE — pseudocode keywords
+### SECTION 02-LANGUAGE-PSEUDOCODE-KEYWORDS
 
-Every step is a sequence of ACTIONS. Each ACTION is one line: a VERB, its TARGET, and
+WRITE INFO: Every step is a sequence of ACTIONS. Each ACTION is one line: a VERB, its TARGET, and
 optional ARGS. Every ACTION ends with exactly two branches and a FEEDBACK to the user.
 
 | Keyword | Meaning |
@@ -83,9 +124,9 @@ always with a FEEDBACK to the user.
 
 ---
 
-## 2. STEPS
+### SECTION 03-STEPS
 
-### STEP 01 — LOCATE FIREBASE SURFACES
+WRITE INFO: ### STEP 01 — LOCATE FIREBASE SURFACES
 ```
 DESCRIPCION Locates the Firebase/Google-Cloud surfaces of the repository under investigation:
              firestore.rules, storage.rules, dataconnect (spec + authorization), firebase.json,
@@ -363,8 +404,9 @@ END STEP
 
 ---
 
-## 3. EXECUTION FLOW
+### SECTION 04-EXECUTION-FLOW
 
+WRITE INFO: 3. EXECUTION FLOW
 ```
 STEP 01 LOCATE FIREBASE SURFACES ──► STEP 02 ENUMERATE DEPENDENCIES ──► STEP 03 INVENTORY SECRETS
    ──► STEP 04 AUDIT DENY-BY-DEFAULT RULES ──► STEP 05 AUDIT BACKEND AUTHORIZATION
@@ -384,9 +426,9 @@ STEP 01 LOCATE FIREBASE SURFACES ──► STEP 02 ENUMERATE DEPENDENCIES ──
 - Remediation cycle: fix findings, then re-run from STEP 01 (never skip). A re-run MUST NOT
   be worse than the previous run (anti-regression), per `03-definitions` "audit cycle".
 
-## 4. Entry Conditions (Socratic — the golden rule)
+### SECTION 05-ENTRY-CONDITIONS-SOCRATIC-THE-GOLDEN-RULE
 
-The orchestrator ABORTS if any condition is not correctly given:
+WRITE INFO: The orchestrator ABORTS if any condition is not correctly given:
 
 - `--repo <path>` is a real directory. — MUST
 - The repo is a project on the Firebase + Google Cloud stack (has at least one Firebase
@@ -394,9 +436,9 @@ The orchestrator ABORTS if any condition is not correctly given:
 - No other investigation run with the same `--ts` exists (idempotence). — MUST
 - The register rules (risk/README.md §3) are readable before STEP 10 runs. — MUST
 
-## 5. Deterministic gate (this orchestrator's own check)
+### SECTION 06-DETERMINISTIC-GATE-THIS-ORCHESTRATOR-S-OWN-CHECK
 
-- Form gate: `deterministic/check.py <orchestrate-security-investigation.md>` validates that
+WRITE INFO: - Form gate: `deterministic/check.py <orchestrate-security-investigation.md>` validates that
   this document declares File header, purpose, Socratic flags, preconditions, the 11-step
   ordered invocation, per-step tools, severities, entry conditions, the snapshot report, and
   the register sync — no placeholders.
@@ -405,3 +447,13 @@ The orchestrator ABORTS if any condition is not correctly given:
   scoring threats, syncing the register, and materializing the snapshot.
 - Exit 0 PASS / 1 FAIL. Probabilistic proposes (the threat model, the scoring weights);
   this deterministic gate guarantees (L1 rule 9).
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: run the orchestrator's deterministic gate `deterministic/check.py` — exit 0 PASS / 1 FAIL.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.
