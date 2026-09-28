@@ -5,9 +5,10 @@ level: A1
 area: pseudocode-engine
 position: 1
 title: LANGUAGE_REFERENCE_AND_VOCABULARY
-summary: How this engine loads and uses the akuri-oma vocabulary. The grammar and
-  the families are normative in A1; this document does NOT restate them. It fixes
-  only the engine-level agreements (the condition dialect and interpolation).
+summary: This repository owns the akuri-oma pseudocode language — the grammar
+  (pseudocode-language.md) and the vocabulary (vocab.base.yaml). A1 and every
+  other consumer load them; this document fixes the engine-level agreements
+  (the condition dialect and interpolation).
 ---
 
 # LANGUAGE REFERENCE & VOCABULARY
@@ -16,20 +17,23 @@ summary: How this engine loads and uses the akuri-oma vocabulary. The grammar an
 
 ### SECTION 01-NORMATIVE-SPEC
 
-WRITE INFO: the normative language — words, families and line form — is
-`akuri-oma-system/05-pseudocode/pseudocode-language.md` and its `vocab.base.yaml`.
-This repository does NOT restate it; it implements it.
+WRITE INFO: this repository owns the normative language — words, families and
+line form — in `02-language/pseudocode-language.md` and its `vocab.base.yaml`.
 
-WRITE RULE: the engine loads the vocabulary from `--vocab <file>`; the bundled
-`02-language/vocab.base.yaml` is a PINNED snapshot of A1 for standalone use,
-sync-proven by `tests/a1-conformance.test.mjs`.
+WRITE RULE: the engine is the SINGLE SOURCE of the language. akuri-oma-system
+(A1) and every other consumer INVOKE the engine; they do not restate the
+grammar, nor keep a copy of the vocabulary, nor ship their own checker.
+
+WRITE RULE: the engine loads the vocabulary from `--vocab <file>`, defaulting to
+the owned `02-language/vocab.base.yaml`. A consumer may pass a wider vocabulary,
+but it never redefines the base.
 
 ## CHAPTER 2: ENGINE-LEVEL AGREEMENTS
 
 ### SECTION 01-CONDITIONS
 
-WRITE INFO: A1 fixes `IF <condition> THEN <action>` but leaves the condition
-expression open. The engine adopts one small dialect; see
+WRITE INFO: the language fixes `IF <condition> THEN <action>` but leaves the
+condition expression open. The engine adopts one small dialect; see
 `03-contracts/conditions.md`.
 
 WRITE RULE: a condition compares `RESULT`, a variable, a number or a quoted

@@ -5,18 +5,20 @@ level: A1
 area: pseudocode-engine
 position: 1
 title: AKURI_PSEUDOCODE_ENGINE
-summary: Standalone deterministic engine that parses, validates and executes the
-  akuri-oma pseudocode language. A PROPOSER (probabilistic) writes pseudocode;
-  the ENGINE (deterministic) guarantees it by invoking TOOLS through a BARREL.
-  Installable in any project that declares a vocabulary and a barrel.
+summary: Standalone deterministic engine that OWNS, parses, validates and
+  executes the akuri-oma pseudocode language. A PROPOSER (probabilistic) writes
+  pseudocode; the ENGINE (deterministic) guarantees it by invoking TOOLS through
+  a BARREL. A1 and every other consumer use it; none redefines the language.
 ---
 
 # AKURI PSEUDOCODE ENGINE
 
-`akuri-pseudocode` is the **runtime** of the akuri-oma pseudocode language. It is
-independent of any application: it can be used by `akuri-oma-system` (A1),
-`akuri-oma-specifications` (A2), a real codebase (A3), the `akuri-design` fork, or any
-external project that needs deterministic, reproducible pipelines.
+`akuri-pseudocode` is the **owner and runtime** of the akuri-oma pseudocode
+language. It owns the grammar (`02-language/pseudocode-language.md`) and the
+vocabulary (`02-language/vocab.base.yaml`), and it is independent of any
+application: `akuri-oma-system` (A1), `akuri-oma-specifications` (A2), a real
+codebase (A3), the `akuri-design` fork, and any external project **use** it for
+deterministic, reproducible pipelines.
 
 It does three things, and only three:
 
@@ -28,8 +30,9 @@ It does three things, and only three:
 ## The rule this engine enforces
 
 WRITE RULE: a PROPOSER writes pseudocode with the official words; a TOOL
-guarantees every RULE; the ENGINE is the only executor. The engine never
-legislates language meaning: it loads the vocabulary with `--vocab`.
+guarantees every RULE; the ENGINE is the only executor. The engine OWNS the base
+vocabulary and grammar and loads them with `--vocab`; a consumer may pass a wider
+vocabulary, but it never redefines the base.
 
 ## Quick start
 
@@ -55,7 +58,7 @@ node bin/oma.mjs mcp
 | Path | What it holds |
 |---|---|
 | `01-philosophy/` | Why determinism; PROPOSER vs TOOLS; the minimal vocabulary. |
-| `02-language/` | The normative grammar reference + a standalone `vocab.base.yaml`. |
+| `02-language/` | The normative language: the grammar + the source-of-truth `vocab.base.yaml`. |
 | `03-contracts/` | Stable contracts: IR, barrel, tool I/O, conditions, reports. |
 | `04-how-to/` | Create a mechanism, add a tool, run and validate. |
 | `05-engine/` | Internal engine design. |
@@ -69,12 +72,13 @@ node bin/oma.mjs mcp
 
 ## Governance
 
-WRITE RULE: the language is normative in `akuri-oma-system/05-pseudocode`; this
-repository **implements** it. The bundled `02-language/vocab.base.yaml` is a
-convenience copy for standalone use; when A1 is available, pass its file with
-`--vocab`.
+WRITE RULE: this repository **owns** the language. The grammar
+(`02-language/pseudocode-language.md`) and the vocabulary
+(`02-language/vocab.base.yaml`) are normative here and nowhere else.
+`akuri-oma-system` (A1) and every other consumer **use** the engine; they neither
+restate the grammar, nor keep a copy of the vocabulary, nor ship their own checker.
 
-WRITE AGREEMENT: see `99-AGREEMENTS/ADR-0001-standalone-engine.md`.
+WRITE AGREEMENT: see `99-AGREEMENTS/ADR-0003-language-ownership.md`.
 
 ## Close
 

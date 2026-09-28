@@ -18,7 +18,7 @@ import { loadVocab } from '../../src/vocab.mjs';
 
 const ENGINE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEFAULT_VOCAB = path.join(ENGINE_ROOT, '02-language', 'vocab.base.yaml');
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const PROTOCOL_VERSION = '2024-11-05';
 
 const TOOLS = [

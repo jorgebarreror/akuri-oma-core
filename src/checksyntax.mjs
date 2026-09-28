@@ -1,10 +1,11 @@
 /**
- * checksyntax.mjs — dependency-free JavaScript port of the official
- * `akuri-oma-system/05-pseudocode/tools/check-syntax.py`.
+ * checksyntax.mjs — the reference validator of the akuri-oma pseudocode
+ * GRAMMAR. This module is the single implementation of `check-syntax`:
+ * akuri-oma-system (A1) and every other consumer INVOKE it (CLI or MCP); they
+ * do not ship their own. The vocabulary is loaded from `--vocab`.
  *
- * The Python tool is normative. This port exists so the standalone engine can
- * validate documents without depending on A1 being present. When a real checker
- * is supplied with `--checker`, the engine runs that one instead (see audit.mjs).
+ * When an external checker is supplied with `--checker`, the engine delegates
+ * to it instead (see audit.mjs).
  */
 
 function classify(stripped, vocab) {

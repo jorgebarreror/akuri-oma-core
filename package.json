@@ -1,6 +1,6 @@
 {
   "name": "@akuri/pseudocode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deterministic engine for the akuri-oma pseudocode language: parse, validate and execute mechanisms through a barrel of tools.",
   "type": "module",
   "license": "MIT",

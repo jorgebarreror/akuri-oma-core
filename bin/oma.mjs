@@ -11,11 +11,12 @@ import { loadVocab } from '../src/vocab.mjs';
 
 const ENGINE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_VOCAB = path.join(ENGINE_ROOT, '02-language', 'vocab.base.yaml');
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 const SELF_DOCS = [
   '01-philosophy/README.md',
   '02-language/README.md',
+  '02-language/pseudocode-language.md',
   '03-contracts/README.md',
   '04-how-to/README.md',
   '04-how-to/create-a-mechanism.md',

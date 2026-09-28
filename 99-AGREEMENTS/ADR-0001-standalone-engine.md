@@ -1,6 +1,6 @@
 # ADR-0001 — The pseudocode engine is a standalone artifact
 
-- Status: accepted
+- Status: accepted (the clause "the language is normative in A1" is superseded in part by ADR-0003)
 - Date: 2026-09-25
 - Deciders: akuri-oma maintainers
 
