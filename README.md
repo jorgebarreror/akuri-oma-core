@@ -78,7 +78,7 @@ WRITE INFO: the repository structure is:
   ├── 02-how-to/         support — form-mechanisms to produce each artifact (template + deterministic + probabilistic)
   ├── 03-definitions/    support — the reduced lexicon
   ├── 04-directives/    L1 — the conceptual directives, one compact document per directive
-  └── 05-pseudocode/     support — the pseudocode mini-language
+  └── 05-pseudocode/     support — consumes the pseudocode engine (akuri-pseudocode)
   ```
 
 ### SECTION 03-THE-IDEA

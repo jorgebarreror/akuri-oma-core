@@ -16,6 +16,7 @@ Exit:
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -26,13 +27,28 @@ REPO_ROOT = TOOLS.parents[2]
 
 CHECK_DOCUMENT = TOOLS / "check-document.py"
 CHECK_STEPS = TOOLS / "check-steps.py"
-CHECK_SYNTAX = REPO_ROOT / "05-pseudocode" / "tools" / "check-syntax.py"
-VOCAB = REPO_ROOT / "05-pseudocode" / "vocab.base.yaml"
+
+# The pseudocode language is OWNED by the akuri-pseudocode engine. A1 consumes
+# it: the same checker (oma check-syntax) and the same vocabulary, invoked,
+# never copied. No vocab.base.yaml and no check-syntax live in A1.
+ENGINE_ROOT = Path(os.environ.get("AKURI_PSEUDOCODE_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode"))
+NODE = os.environ.get("AKURI_OMA_NODE", "node")
+CHECK_SYNTAX = ENGINE_ROOT / "bin" / "oma.mjs"
+VOCAB = ENGINE_ROOT / "02-language" / "vocab.base.yaml"
 
 
 def run(script: Path, *args: str) -> int:
     proc = subprocess.run(
         [sys.executable, str(script), *args],
+        capture_output=True,
+        text=True,
+    )
+    return proc.returncode
+
+
+def run_engine(doc: Path) -> int:
+    proc = subprocess.run(
+        [NODE, str(CHECK_SYNTAX), "check-syntax", "--vocab", str(VOCAB), "--path", str(doc)],
         capture_output=True,
         text=True,
     )
@@ -51,7 +67,7 @@ def main() -> int:
         print(f"FAIL: root not found: {root}")
         return 2
     if not CHECK_SYNTAX.exists() or not VOCAB.exists():
-        print("FAIL: check-syntax or vocab.base.yaml not found beside the root")
+        print(f"FAIL: pseudocode engine not found at {ENGINE_ROOT} (set AKURI_PSEUDOCODE_ROOT)")
         return 2
 
     docs = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts and "node_modules" not in p.parts)
@@ -61,7 +77,7 @@ def main() -> int:
     for doc in docs:
         c_fm = run(CHECK_DOCUMENT, "--path", str(doc))
         c_st = run(CHECK_STEPS, "--path", str(doc))
-        c_sy = run(CHECK_SYNTAX, "--vocab", str(VOCAB), "--path", str(doc))
+        c_sy = run_engine(doc)
         ok = c_fm == 0 and c_st == 0 and c_sy == 0
         if not ok:
             failures += 1
