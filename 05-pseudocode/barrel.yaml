@@ -1,0 +1,11 @@
+---
+schemaVersion: 1
+barrel: pseudocode-language
+tools:
+  check-syntax:
+    path: ../../akuri-pseudocode/bin/oma.mjs
+    runtime: node
+    args: [check-syntax]
+catalog:
+  reference: ../../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---

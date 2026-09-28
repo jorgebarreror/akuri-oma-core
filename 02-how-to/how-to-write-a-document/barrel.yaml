@@ -1,0 +1,22 @@
+---
+schemaVersion: 1
+barrel: how-to-write-a-document
+tools:
+  check-frontmatter:
+    path: tools/check-frontmatter.py
+    runtime: python3
+  check-steps:
+    path: tools/check-steps.py
+    runtime: python3
+  check-document:
+    path: tools/check-document.py
+    runtime: python3
+  check-rule:
+    path: tools/check-rule.py
+    runtime: python3
+  check-ruleset:
+    path: tools/check-ruleset.py
+    runtime: python3
+catalog:
+  reference: ../../../../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---

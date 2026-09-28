@@ -1,0 +1,11 @@
+---
+schemaVersion: 1
+barrel: adl-language
+tools:
+  adl-check:
+    path: ../../akuri-adl/bin/adl.mjs
+    runtime: node
+    args: [check]
+catalog:
+  reference: ../../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---

@@ -82,6 +82,10 @@ WRITE INFO: the repository structure is:
   └── 06-adl/            support — consumes the design language (akuri-adl)
   ```
 
+WRITE INFO: support also carries the two language ENGINES A1 consumes:
+`akuri-pseudocode` (the process language) and `akuri-adl` (the design language). A1
+references them; it neither defines nor governs their grammars.
+
 ### SECTION 03-THE-IDEA
 
 WRITE INFO: a project is born top-down: manifest → tech-stack → instances →

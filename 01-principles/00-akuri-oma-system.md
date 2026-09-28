@@ -83,6 +83,11 @@ WRITE RULE: 10. Instruction = hierarchical plan. Gather only the L1..L5 docs tha
 
 WRITE RULE: 11. A language between AI and programmer. A bidirectional protocol; both speak the same lexicon; rules specialize-when-selected to the context. — MUST
 
+WRITE INFO: the language of rule 11 is realized by two engines A1 CONSUMES and never
+governs: `akuri-pseudocode` owns the process language (the STEPS of every document) and
+`akuri-adl` owns the design language (a page's structure and its renderer-agnostic Design
+Plan). Both are normative outside A1; A1 only references them (`05-pseudocode/`, `06-adl/`).
+
 ## CHAPTER 4: EVALUATION & CLOSING
 
 ### SECTION 01-EVALUATION

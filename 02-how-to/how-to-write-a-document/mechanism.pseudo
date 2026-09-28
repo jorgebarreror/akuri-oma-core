@@ -1,0 +1,28 @@
+# WRITE_DOCUMENT — gate one document against the A1 document contract and the grammar.
+#
+# Entry: doc.
+
+## CHAPTER 1: GATE THE DOCUMENT
+
+### SECTION 01-FRONTMATTER
+
+INVOKE --tool=check-frontmatter --path=${doc}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-STRUCTURE
+
+INVOKE --tool=check-steps --path=${doc}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 03-ROLE-OR-TYPE
+
+INVOKE --tool=check-document --path=${doc}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: document conforms to the A1 document contract.
