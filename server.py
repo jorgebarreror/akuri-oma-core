@@ -40,7 +40,7 @@ except Exception:
 
 server = MCPServer("akuri-oma")
 
-RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow"]
+RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow", "pseudocode"]
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
@@ -53,6 +53,8 @@ A3_AKURIMARKET_DEFAULT = (
     "/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo"
 )
 A3_CIFRAFLOW_DEFAULT = "/mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo"
+# The pseudocode engine owns the language (grammar + vocabulary + checker); A1 consumes it.
+PSEUDOCODE_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode"
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,7 @@ class Roots:
     a3_invesnetwork: Path
     a3_akurimarket: Path
     a3_cifraflow: Path
+    pseudocode: Path
 
     def base(self, root: str) -> Path:
         """The declared base directory for a root name. Fails loud on an unknown root."""
@@ -71,6 +74,7 @@ class Roots:
             "a3-invesnetwork": self.a3_invesnetwork,
             "a3-akurimarket": self.a3_akurimarket,
             "a3-cifraflow": self.a3_cifraflow,
+            "pseudocode": self.pseudocode,
         }
         if root not in bases:
             raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
@@ -95,6 +99,12 @@ def make_roots() -> Roots:
         a3_invesnetwork=Path(os.environ.get("AKURI_OMA_A3_INVESNETWORK", A3_INVESNETWORK_DEFAULT)),
         a3_akurimarket=Path(os.environ.get("AKURI_OMA_A3_AKURIMARKET", A3_AKURIMARKET_DEFAULT)),
         a3_cifraflow=Path(os.environ.get("AKURI_OMA_A3_CIFRAFLOW", A3_CIFRAFLOW_DEFAULT)),
+        pseudocode=Path(
+            os.environ.get(
+                "AKURI_PSEUDOCODE_ROOT",
+                os.environ.get("AKURI_OMA_ENGINE", PSEUDOCODE_DEFAULT),
+            )
+        ),
     )
 
 
@@ -129,13 +139,24 @@ def _substitute(argv: list[str], root_path: Path, artifact: Path | None) -> list
     return [one(item) for item in argv]
 
 
-def _run(py_path: Path, *args: str) -> dict:
-    """Run a deterministic Python script (check.py/build.py) and return a faithful result."""
-    if not py_path.exists():
-        raise FileNotFoundError(f"deterministic script not found: {py_path}")
+def _interpreter(script: Path) -> list[str]:
+    """Infer the interpreter from the script's own extension, so a gate may declare a
+    Python tool (check.py/build.py) or a Node tool (e.g. the akuri-pseudocode engine)."""
+    suffix = script.suffix.lower()
+    if suffix in (".mjs", ".cjs", ".js"):
+        return [os.environ.get("AKURI_OMA_NODE", "node")]
+    if suffix == ".ts":
+        return [os.environ.get("AKURI_OMA_TS_NODE", "npx"), "ts-node"]
+    return [sys.executable]
+
+
+def _run(script: Path, *args: str) -> dict:
+    """Run a deterministic script (check.py/build.py or the engine's node CLI)."""
+    if not script.exists():
+        raise FileNotFoundError(f"deterministic script not found: {script}")
     try:
         proc = subprocess.run(
-            [sys.executable, str(py_path), *args],
+            [*_interpreter(script), str(script), *args],
             capture_output=True,
             text=True,
             timeout=120,
@@ -149,7 +170,7 @@ def _run(py_path: Path, *args: str) -> dict:
             "pass": passed,
             "exit_code": proc.returncode,
             "output": output,
-            "script": str(py_path),
+            "script": str(script),
             "args": list(args),
         }
     except subprocess.TimeoutExpired:
@@ -157,8 +178,8 @@ def _run(py_path: Path, *args: str) -> dict:
             "kind": "timeout",
             "pass": False,
             "exit_code": -1,
-            "output": f"timed out after 120s: {py_path}",
-            "script": str(py_path),
+            "output": f"timed out after 120s: {script}",
+            "script": str(script),
             "args": list(args),
         }
 
@@ -172,7 +193,9 @@ def _oma_roots() -> dict:
         "a3-invesnetwork": str(_ROOTS.a3_invesnetwork),
         "a3-akurimarket": str(_ROOTS.a3_akurimarket),
         "a3-cifraflow": str(_ROOTS.a3_cifraflow),
-        "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3.",
+        "pseudocode": str(_ROOTS.pseudocode),
+        "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3. "
+        "pseudocode is the engine that owns the language; A1 consumes it.",
     }
 
 
@@ -181,8 +204,8 @@ def _oma_discover(
         RootName,
         Field(
             description="Which declared root to scan. Values: a1 (methodology), a2 "
-            "(per-project specs), a3-invesnetwork / a3-akurimarket (real codebases). "
-            "Use oma_roots to see the paths."
+            "(per-project specs), a3-invesnetwork / a3-akurimarket (real codebases), "
+            "pseudocode (the language engine). Use oma_roots to see the paths."
         ),
     ],
     kind: Annotated[
@@ -236,7 +259,8 @@ def _oma_check(
         RootName,
         Field(
             description="Root to resolve checker/artifact against. Values: a1 (methodology), a2 "
-            "(specs), a3-invesnetwork / a3-akurimarket (code). Use oma_roots to see the paths."
+            "(specs), a3-invesnetwork / a3-akurimarket (code), pseudocode (the language engine). "
+            "Use oma_roots to see the paths."
         ),
     ],
     checker: Annotated[
@@ -259,9 +283,9 @@ def _oma_check(
             description="The checker's OWN entry arguments, stated explicitly, as one string. "
             "Two placeholders are substituted for you: {artifact} = the resolved artifact, and "
             "{root} = the resolved root base. Examples: '--path {artifact}' for the A1 how-to "
-            "gates; '--path {artifact} --vocab {root}/05-pseudocode/vocab.base.yaml' for "
-            "check-syntax.py. Leave empty only when the checker reads the artifact positionally "
-            "(sys.argv[1])."
+            "gates; for the pseudocode gate use root 'pseudocode' with checker 'bin/oma.mjs' and "
+            "cli 'check-syntax --path {artifact} --vocab {root}/02-language/vocab.base.yaml'. "
+            "Leave empty only when the checker reads the artifact positionally (sys.argv[1])."
         ),
     ] = "",
 ) -> dict:
