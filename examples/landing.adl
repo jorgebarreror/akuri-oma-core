@@ -1,0 +1,16 @@
+# Layout: landing — the shell every landing page fills.
+LAYOUT landing
+  THEME | ds=akuri | mode=light
+  AREA header
+    SECTION brand
+      COMPONENT logo | use=brand-logo
+    END
+  END
+  AREA body
+  END
+  AREA footer
+    SECTION legal
+      CONTENT copyright | bind=data.footer.copyright | tag=small
+    END
+  END
+END

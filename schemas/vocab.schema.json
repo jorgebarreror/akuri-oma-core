@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akuri.dev/schemas/adl-vocab.schema.json",
+  "title": "akuri adl vocabulary",
+  "type": "object",
+  "required": ["blocks", "leaves", "directives", "flow"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "blocks": { "$ref": "#/$defs/words" },
+    "leaves": { "$ref": "#/$defs/words" },
+    "directives": { "$ref": "#/$defs/words" },
+    "flow": { "$ref": "#/$defs/words" },
+    "areas": { "$ref": "#/$defs/words" }
+  },
+  "$defs": {
+    "words": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    }
+  }
+}

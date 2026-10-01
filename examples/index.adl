@@ -1,0 +1,16 @@
+# Page: index — fills layout 'landing'.
+PAGE index
+  USES | layout=landing
+  THEME | ds=akuri | mode=light
+  DATA | source=data/index.data.yaml
+  AREA body
+    SECTION hero
+      CONTENT headline | bind=data.hero.title | tag=h1
+      CONTENT subtitle | bind=data.hero.subtitle | tag=p
+      COMPONENT cta | use=button-primary | bind=data.hero.cta
+    END
+    SECTION status
+      STATE | name=loading|empty|error|ok
+    END
+  END
+END

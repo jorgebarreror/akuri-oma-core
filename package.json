@@ -1,0 +1,31 @@
+{
+  "name": "@akuri/adl",
+  "version": "0.1.0",
+  "description": "Deterministic engine for the Akuri Design Language (ADL): parse a page or layout sketch, check the hard norms and build the renderer-agnostic Design Plan. Standalone; consumed by akuri-studio and every technology adapter.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "adl": "./bin/adl.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./mcp": "./adapters/mcp/server.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "adapters",
+    "schemas",
+    "02-language"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/adl.mjs check examples/index.adl examples/landing.adl",
+    "check:self": "node bin/adl.mjs check-self",
+    "mcp": "node bin/adl.mjs mcp",
+    "plan": "node bin/adl.mjs plan examples/index.adl --layout examples/landing.adl --data examples/data/index.data.yaml"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
