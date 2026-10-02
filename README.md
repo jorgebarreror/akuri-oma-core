@@ -79,7 +79,10 @@ WRITE INFO: the repository structure is:
   ├── 03-definitions/    support — the reduced lexicon
   ├── 04-directives/    L1 — the conceptual directives, one compact document per directive
   ├── 05-pseudocode/     support — consumes the pseudocode engine (akuri-pseudocode)
-  └── 06-adl/            support — consumes the design language (akuri-adl)
+  ├── 06-adl/            support — consumes the design language (akuri-adl)
+  ├── 07-cibersecurity/  L1 — reserved (cybersecurity concerns; empty placeholder)
+  ├── 08-risk-management/ L1 — reserved (risk management; empty placeholder)
+  └── 99-AGREEMENTS/     L1 — the closed decisions log of the structural proposal
   ```
 
 WRITE INFO: support also carries the two language ENGINES A1 consumes:
@@ -108,8 +111,8 @@ WRITE INFO: support (`02-how-to/`, `03-definitions/`) lives here, evolves, and n
 contradicts L1.
 
 WRITE INFO: the prior (verbose) guides, the expanded glossary, and superseded
-principles were moved to `../akuri-legacy/oma/` — preserved as reference, no longer
-part of the system.
+principles were moved to `../akuri-oma-system-legacy/` — preserved as reference, no
+longer part of the system.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

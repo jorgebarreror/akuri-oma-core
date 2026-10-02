@@ -213,4 +213,4 @@ naming the rule.
 
 WRITE INFO: Heart `00-akuri-oma-system.md` (rules 8, 9) · Metamodel `01-metamodel.md`
 SECTION 02–03 · Guideline (form-template) `../02-how-to/how-to-write-a-document/` ·
-Glossary `../03-definitions/rule.md`, `../03-definitions/override.md`.
+Glossary `../03-definitions/README.md` (terms `rule`, `override`).

@@ -120,4 +120,4 @@ naming the missing element.
 WRITE INFO: Heart `00-akuri-oma-system.md` · Metamodel `01-metamodel.md` · Authoring —
 an override is granted at the level that owns its base rule; it is authored from the
 skeleton in SECTION 04 (there is no global override how-to — overrides go by level) ·
-Glossary `../03-definitions/override.md`, `../03-definitions/strict-by-default.md`.
+Glossary `../03-definitions/README.md` (terms `override`, `strict-by-default`).

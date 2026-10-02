@@ -122,5 +122,5 @@ complete; FAIL otherwise, naming the missing functionality or the orphan element
 WRITE INFO: Methodology `02-methodology.md` SECTION 01 · Rules `03-rules.md` ·
 Overrides `05-overrides.md` · Authoring — a feature enters as a folder under the
 project's `05-features/`; the per-technology how-tos and orchestrators execute it
-(there is no global feature how-to) · Glossary `../03-definitions/feature.md`,
-`../03-definitions/functionality.md`.
+(there is no global feature how-to) · Glossary `../03-definitions/README.md` (terms
+`feature`, `functionality`).
