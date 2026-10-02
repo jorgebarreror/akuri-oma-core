@@ -114,6 +114,7 @@ WRITE INFO: each concept lives at a level:
   | akuri | the colocated folder (`<repo>/.akuri/`) that hosts a project's documentation AND the data of the methodology tools (manifest, tech-stack, instance-pool, rules, rulesets, tools, docs); discovered LOCAL-FIRST by the external artifacts | L2..L5, area A3 |
   | colocated-corpus | the principle that a project's docs/declarations live inside the project (`.akuri/`), versioned with its code, not in an external folder | L1 (see SECTION 06) |
   | local-first | the resolution order every external artifact uses: the project's `.akuri/<section>` before A2 | L1 (see SECTION 06) |
+  | component | a self-describing unit the engine interacts with (methodology, registry, engine, knowledge pack, project), exposing a manifest with kind + version + capabilities | L1 (see SECTION 07) |
 
 ### SECTION 05-THE-OPERATIONAL-AREAS
 
@@ -188,6 +189,42 @@ specifications (methodologies, technologies, project POINTERS); A3 hosts L5, the
 and, when a project colocalizes, its `.akuri/` (which physically hosts L2..L4 content
 discovered LOCAL-FIRST). The arena is the folder boundary; the level is the authority
 of what lives inside it. Both axes always apply.
+
+### SECTION 07-THE-COMPONENT-MODEL
+
+WRITE INFO: every artifact the engine interacts with is a COMPONENT: a self-describing
+unit exposing a manifest (`manifest.yaml` or `pack.yaml`) with `schemaVersion`, `kind`,
+`version` and `capabilities`. ONE engine (`akuri-oma-mcp`) discovers and composes every
+component — the packs by globbing `*/pack.yaml`, the rest by declared roots. The kinds:
+
+| kind | Component | Nature |
+|---|---|---|
+| `methodology` | A1 `akuri-oma-system/` | the governance root; normative corpus the engine consumes; governs the engine |
+| `registry` | A2 `akuri-oma-specifications/` | the global cross-project index (WHERE everything lives) |
+| `engine` | `akuri-adl/` · `akuri-pseudocode/` · `akuri-oma-mcp/` | executable; owns a language (adl, pseudocode) or the composition access point |
+| `technology` · `documentation` · `design` · `methodologies` | `akuri-packs/<slug>/` | knowledge packs: DATA composed by the engine |
+| `project` | `A3/<repo>/.akuri/` | per-project declarations (manifest, tech-stack, instances, rules) |
+
+WRITE RULE: ONE MECHANISM — every component self-describes with a manifest and is
+discovered by the single engine. Adding a component is adding a self-describing folder
+or root; the engine needs no new code. — MUST
+
+WRITE RULE: nature is NOT flattened — a `methodology` component governs and is never
+composed as a knowledge pack; an `engine` component executes and is consumed but never
+governed by A1 (heart rule 11). Only `kind: technology|documentation|design|methodologies`
+are knowledge DATA. — MUST
+
+WRITE INFO: A2's scope is the GLOBAL INDEX — it resolves every name to a location:
+project → its repo + `.akuri/` root, technology → its pack + version, methodology → the
+methodologies pack. The project's `.akuri/` is PER-PROJECT scope (what THIS project
+declares). The two scopes are distinct and never conflated: a project cannot resolve
+cross-project names from its own `.akuri/`; A2 cannot know a project's local decisions
+better than its `.akuri/`.
+
+WRITE RULE: A2 = declarative registry — A2 stays as the declared index (legible, single
+source of truth for where things live); the engine may also auto-discover (packs by
+`pack.yaml`, projects by `repo-location` + `akuri-root`), but the registry wins on
+ambiguity. — MUST
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

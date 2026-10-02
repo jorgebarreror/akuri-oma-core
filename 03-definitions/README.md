@@ -51,10 +51,11 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 WRITE INFO: the lexicon is kept minimal: only the terms that carry weight in the core
 principles and the it-forms (`akuri`, `akuri-oma`, `architecture`, `audit-pipeline`,
-`build-pipeline`, `colocated-corpus`, `directive`, `engineering`, `engineering-tool`,
-`feature`, `fix-pipeline`, `functionality`, `gate`, `how-to`, `instance-pool`,
-`level-of-authority`, `local-first`, `manifest`, `operational-area`, `orchestrator`,
-`override`, `pack`, `rule`, `ruleset`, `strict-by-default`, `test`, `workflow`). Terms that
+`build-pipeline`, `colocated-corpus`, `component`, `directive`, `engineering`,
+`engineering-tool`, `feature`, `fix-pipeline`, `functionality`, `gate`, `how-to`,
+`instance-pool`, `level-of-authority`, `local-first`, `manifest`, `operational-area`,
+`orchestrator`, `override`, `pack`, `rule`, `ruleset`, `strict-by-default`, `test`,
+`workflow`). Terms that
 were pruned (environments, naming-convention, layer, element-id, boilerplate, etc.)
 were moved to the legacy corpus; their meaning lives in the principles, not in
 separate files.
@@ -71,6 +72,7 @@ WRITE INFO: quick reference (alphabetical):
   | `audit-pipeline` | ladder of deterministic rules that VERIFY |
   | `build-pipeline` | ladder of rule-bricks that ASSEMBLE |
   | `colocated-corpus` | the principle that a project's docs/declarations live inside the project (`.akuri/`), versioned with its code, not in an external folder |
+  | `component` | a self-describing unit the engine interacts with (methodology, registry, engine, knowledge pack, project) exposing a manifest (`schemaVersion · kind · version · capabilities`); discovered by ONE engine |
   | `directive` | a conceptual normative statement (A1); no gate; enforced by rules in A2 |
   | `engineering` | whether it works and how pieces glue |
   | `engineering-tool` | a capability the system uses to build/verify (MCP server, memory, code-intelligence, CLI, agent); declared per project, distinct from product technologies |
@@ -83,7 +85,7 @@ WRITE INFO: quick reference (alphabetical):
   | `level-of-authority` | the decision scope of a rule (L1..L5) |
   | `local-first` | the resolution order every external artifact uses: the project's `.akuri/<section>` before A2 |
   | `manifest` | the project's purpose + scope (source of truth) |
-  | `operational-area` | the physical arena of work (A1 Methodology · A2 Specification · A3 Execution) |
+  | `operational-area` | the physical arena of work (A1 Methodology · A2 Registry/Index · A3 Execution) |
   | `orchestrator` | the L4 citizen that ASSEMBLES: verifies preconditions, invokes how-tos in order, bundles governing directives/rules per step; NEVER uses a rule directly |
   | `override` | scoped, audited direction of a strict rule |
   | `pack` | a self-contained knowledge artifact (`akuri-packs/<slug>/`) standardizing ONE domain — a technology, documentation, design or methodology (rules, rulesets, constructors, patterns, gates) — with its `pack.yaml`; DATA for the engine, never a decision-maker |
@@ -148,6 +150,16 @@ WRITE DEF: colocated-corpus — the principle that a project's documentation and
 data of the methodology tools live inside the project (under `.akuri/`), versioned
 with its code and its branches, rather than in an external folder. A2 stays as the
 declarative registry: it resolves the project's location and its `.akuri/` root.
+
+WRITE DEF: component — a self-describing unit the engine interacts with, exposing a
+manifest (`manifest.yaml` or `pack.yaml`) with `schemaVersion`, `kind`, `version` and
+`capabilities`. Kinds: `methodology` (A1), `registry` (A2), `engine` (adl, pseudocode,
+the engine itself), knowledge `pack` (technology/documentation/design/methodologies),
+and `project` (A3 `.akuri/`). ONE engine discovers and composes every component;
+adding one is adding a self-describing folder, with zero engine code. Nature is NOT
+flattened: only knowledge packs are DATA; methodology governs, engines execute. See
+`../01-principles/01-metamodel.md` SECTION 07. Companion terms: `pack`,
+`operational-area`, `engineering-tool`.
 
 WRITE DEF: directive — a conceptual normative statement at exactly one level: it
 states what must (or must not) happen and obliges, but it is conceptual and carries
@@ -250,9 +262,10 @@ source of truth for everything built.
 
 WRITE DEF: operational-area — the physical arena where the system operates — the
 second axis (A1..A3), orthogonal to the authority levels (L1..L5 decision scope).
-Exactly three: A1 Methodology (governs), A2 Specification (declares, per project), A3
-Execution (builds / is-the-truth, per codebase). Every artifact lives in exactly one
-arena AND carries exactly one level.
+Exactly three: A1 Methodology (governs), A2 Registry/Index (declares WHERE everything
+lives — projects, packs, technologies — cross-project scope), A3 Execution (builds /
+is-the-truth, per codebase, with its `.akuri/` as per-project scope). Every artifact
+lives in exactly one arena AND carries exactly one level.
   - Coherence: A2 MUST match A3's reality ("declared = built"). Do not confuse with
     the levels — an arena is a folder boundary; a level is the authority of what lives
     inside it.
