@@ -1,7 +1,6 @@
 ---
 schemaVersion: 1
 technology: next
-pack: akuri-oma-next
-version: 1.0.0
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-next
+pack: next
+path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/next
 ---

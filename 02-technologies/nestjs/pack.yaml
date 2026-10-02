@@ -1,7 +1,6 @@
 ---
 schemaVersion: 1
 technology: nestjs
-pack: akuri-oma-nest
-version: 1.0.0
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-nest
+pack: nest
+path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/nest
 ---

@@ -1,7 +1,6 @@
 ---
 schemaVersion: 1
 technology: dataconnect
-pack: akuri-oma-dataconnect
-version: 1.0.0
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-dataconnect
+pack: dataconnect
+path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/dataconnect
 ---

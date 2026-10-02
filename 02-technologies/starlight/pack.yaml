@@ -1,7 +1,6 @@
 ---
 schemaVersion: 1
 technology: starlight
-pack: akuri-oma-starlight
-version: 1.0.0
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-starlight
+pack: starlight
+path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/starlight
 ---
