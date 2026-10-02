@@ -42,4 +42,9 @@ packs:
     kind: documentation
     technology: documentation
     version: 0.1.0
+  methodologies:
+    path: methodologies
+    kind: methodology
+    technology: methodologies
+    version: 0.1.0
 ---

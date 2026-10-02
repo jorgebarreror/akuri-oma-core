@@ -1,0 +1,14 @@
+# SECURITY_INVESTIGATION — deterministic static security investigation for the stack.
+#
+# Entry: repo.
+
+## CHAPTER 1: INVESTIGATE
+
+### SECTION 01-RUNTIME
+
+INVOKE --tool=run-security --repo=${repo}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: security investigation PASS — findings scored and register synced.
