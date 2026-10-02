@@ -1,0 +1,13 @@
+---
+schemaVersion: 1
+pack: design
+technology: design
+version: 0.1.0
+kind: technology
+description: Akuri-OMA Design pack — deterministic design-quality detection (own rules + optional Impeccable passthrough) and a design→ADL bridge that turns creative candidates into Akuri design elements. Consumed by any harness via MCP.
+barrel: barrel.yaml
+rulesets: rulesets/
+patterns: "*pattern*"
+constructor-design: tools
+---
+

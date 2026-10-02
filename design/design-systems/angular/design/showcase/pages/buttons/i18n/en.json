@@ -1,0 +1,27 @@
+{
+  "SHOWCASE_BUTTONS": {
+    "TITLE": "Buttons",
+    "ACTIONS_TITLE": "Actions with text",
+    "STATUS_TITLE": "Status buttons",
+    "STATUS_LABEL": "Colour + text",
+    "STATUS_ICON_LABEL": "Colour + icon",
+    "STATUS_MOBILE_LABEL": "Mobile · colour + icon + label below",
+    "CRUD_TITLE": "CRUD actions",
+    "CRUD_TEXT_LABEL": "Text",
+    "CRUD_ICON_LABEL": "Icon",
+    "CRUD_MOBILE_LABEL": "Mobile",
+    "FILTER_TITLE": "Filter actions",
+    "FILTER_TEXT_LABEL": "Text",
+    "FILTER_ICON_LABEL": "Icon",
+    "FILTER_MOBILE_LABEL": "Mobile",
+    "FILTER_SEARCH": "Search",
+    "FILTER_ON": "Filter on",
+    "FILTER_OFF": "Filter off",
+    "FILTER_ADVANCED": "Advanced filter",
+    "SUBTITLE": "Button variants, sizes and states",
+    "HIERARCHY_TITLE": "Button hierarchy (Fase 1)",
+    "HIERARCHY_LABEL": "One dominant action per zone",
+    "BEHAVIOR_TITLE": "Behavior (R2 — native controls)",
+    "BEHAVIOR_LABEL": "Real <button>/<a>: focus, Enter/Space, submit, loading, icon"
+  }
+}

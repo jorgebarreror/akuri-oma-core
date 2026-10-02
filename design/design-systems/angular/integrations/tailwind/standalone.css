@@ -1,0 +1,12 @@
+/* ═══ Optional Tailwind 4 integration entry ═════════════════════════════════
+ * Only for consumers that ALREADY use Tailwind 4. The DS base itself is
+ * dependency-free (dist/design.css from tools/build.mjs); this entry lets a
+ * Tailwind app consume the DS as @theme utilities.
+ *
+ * Requires (in the CONSUMING app): tailwindcss + @tailwindcss/postcss.
+ * Build: npx postcss integrations/tailwind/standalone.css -o dist/design.tailwind.css
+ * (or import it from the app's global styles).
+ * ───────────────────────────────────────────────────────────────────────── */
+@import '../../design/styles.tailwind.css';
+
+@source "../../demo";

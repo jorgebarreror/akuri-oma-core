@@ -1,0 +1,38 @@
+/* ═══ Tokens barrel — two tiers, one file per domain ═══
+ *
+ * 1) PRIMITIVES (./primitives) — fundamental vocabulary.
+ *    Define WHAT exists. Only self- or colors.css-referenced.
+ *      colors.css     → single source of truth for every color (anchors + 50–950 scales)
+ *      gradients.css  → color-to-color transitions (across / same-family tonalities)
+ *      typography.css → fonts, sizes, weights, text roles
+ *      effects.css    → motion (durations, easing)
+ *      shadows.css    → elevation, brand-tinted shadows, z-index
+ *      spacing.css    → spacing scale, gaps, containers, grid constants
+ *
+* 2) COMPOSITES (./composites) — semantic implementations.
+ *    Define HOW the UI uses the primitives. May reference primitives + other composites.
+ *      surfaces.css     → UI surfaces, borders, radii
+ *      status.css       → state roles (success/danger/info/warning surfaces)
+ *      forms.css        → form controls
+ *      components/      → per-component slot tokens, ONE FILE PER ELEMENT
+ *      data-viz.css     → chart/series roles
+ *      design-mode.css  → design-system inspector/tooling
+ *
+ * Layer rule (enforced by tools/check-colors.mjs): a primitive NEVER references a
+ * composite; composites reference downward only.
+ */
+
+/* colors.css MUST stay first: single source of truth for every color. */
+@import './primitives/colors.css';
+@import './primitives/gradients.css';
+@import './primitives/typography.css';
+@import './primitives/effects.css';
+@import './primitives/shadows.css';
+@import './primitives/spacing.css';
+
+@import './composites/surfaces.css';
+@import './composites/status.css';
+@import './composites/forms.css';
+@import './composites/components/index.css';
+@import './composites/data-viz.css';
+@import './composites/design-mode.css';

@@ -1,0 +1,33 @@
+/* ═══ Akuri-OMA Angular DS — Tailwind 4 base (CSS-first) ══════════════════
+ * The single entry to adopt this design system in ANY Tailwind-4 consumer.
+ * Mirrors the reference instance (~/boilerplate-test/src/styles.css) and adds the
+ * canonical contract (tokens/standard.css) so the DS is expressible in STANDARD
+ * terms (--bg/--surface/--fg/--accent/…) as well as the full --ds-* vocabulary.
+ *
+ *   @import './app/shared/design/styles.tailwind.css';
+ *
+ * Everything derives from tokens/primitives/colors.css (the only file with literal
+ * colors). Change an anchor once; scales, semantic tokens, the canonical contract
+ * and every Tailwind utility re-derive at runtime.
+ * ───────────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import './theme.css';
+@import './tokens/index.css';
+@import './tokens/standard.css';
+@import './fonts/font-faces.css';
+
+/* Dark mode is a Tailwind variant driven by a data-theme/.dark marker on <html>
+   (toggled by the design-system ThemeService). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
+
+html, body { margin: 0; padding: 0; height: 100%; }
+
+/* Global defaults come from tokens, never from literals. */
+body {
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body-line);
+  color: var(--ds-surface-body-on);
+  background: var(--ds-surface-body);
+}
