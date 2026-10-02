@@ -1,0 +1,11 @@
+{
+  "//": "Merge into angular.json under projects.<name>.schematics. It makes `ng generate component` produce a STANDALONE component with INLINE template + styles (no separate .html/.css files), which is the Akuri-OMA convention.",
+  "@schematics/angular:component": {
+    "skipTests": true,
+    "standalone": true,
+    "inlineTemplate": true,
+    "inlineStyle": true,
+    "changeDetection": "OnPush",
+    "style": "css"
+  }
+}

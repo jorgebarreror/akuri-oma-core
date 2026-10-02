@@ -1,0 +1,23 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "mode": "dark",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "gg sans",
+      "stack": "\"gg sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "gg mono",
+      "stack": "\"gg mono\", Consolas, \"Andale Mono\", \"Courier New\", Courier, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#5865f2",
+    "--ds-color-brand-accent": "#4752c4",
+    "--ds-color-brand-contrast": "#dbdee1",
+    "--ds-color-brand-dark": "#313338",
+    "--ds-color-design-neutral": "#949ba4"
+  }
+}

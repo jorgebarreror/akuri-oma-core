@@ -1,0 +1,911 @@
+{
+  "default": "akuri",
+  "themes": [
+    {
+      "id": "agentic",
+      "name": "Agentic",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "category": "E-Commerce & Retail",
+      "mode": "light"
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "category": "Design & Creative",
+      "mode": "light"
+    },
+    {
+      "id": "akuri",
+      "name": "Akuri (InvesNetwork)",
+      "category": "Brand",
+      "mode": "light"
+    },
+    {
+      "id": "ant",
+      "name": "Ant",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "application",
+      "name": "Application",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "arc",
+      "name": "Arc Browser",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "artistic",
+      "name": "Artistic",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "atelier-zero",
+      "name": "Atelier Zero",
+      "category": "Editorial · Studio",
+      "mode": "light"
+    },
+    {
+      "id": "bento",
+      "name": "Bento",
+      "category": "Layout & Structure",
+      "mode": "light"
+    },
+    {
+      "id": "binance",
+      "name": "Binance.US",
+      "category": "Fintech & Crypto",
+      "mode": "light"
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "category": "Automotive",
+      "mode": "light"
+    },
+    {
+      "id": "bmw-m",
+      "name": "BMW M",
+      "category": "Automotive",
+      "mode": "light"
+    },
+    {
+      "id": "bold",
+      "name": "Bold",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "brutalism",
+      "name": "Brutalism",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "bugatti",
+      "name": "Bugatti",
+      "category": "Automotive",
+      "mode": "dark"
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "cal",
+      "name": "Cal.com",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "category": "Design & Creative",
+      "mode": "light"
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "claude",
+      "name": "Claude (Anthropic)",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "category": "Design & Creative",
+      "mode": "light"
+    },
+    {
+      "id": "claymorphism",
+      "name": "Claymorphism",
+      "category": "Morphism & Effects",
+      "mode": "light"
+    },
+    {
+      "id": "clean",
+      "name": "Clean",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "category": "Fintech & Crypto",
+      "mode": "light"
+    },
+    {
+      "id": "colorful",
+      "name": "Colorful",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "composio",
+      "name": "Composio",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "contemporary",
+      "name": "Contemporary",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "cosmic",
+      "name": "Cosmic",
+      "category": "Creative & Artistic",
+      "mode": "dark"
+    },
+    {
+      "id": "creative",
+      "name": "Creative",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "Developer Tools",
+      "mode": "light"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "default",
+      "name": "Neutral Modern",
+      "category": "Starter",
+      "mode": "light"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category": "Productivity & SaaS",
+      "mode": "dark"
+    },
+    {
+      "id": "dithered",
+      "name": "Dithered",
+      "category": "Retro & Nostalgic",
+      "mode": "light"
+    },
+    {
+      "id": "doodle",
+      "name": "Doodle",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "dramatic",
+      "name": "Dramatic",
+      "category": "Bold & Expressive",
+      "mode": "dark"
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "elegant",
+      "name": "Elegant",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "energetic",
+      "name": "Energetic",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "expo",
+      "name": "Expo",
+      "category": "Developer Tools",
+      "mode": "light"
+    },
+    {
+      "id": "expressive",
+      "name": "Expressive",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy",
+      "category": "Creative & Artistic",
+      "mode": "dark"
+    },
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "category": "Automotive",
+      "mode": "dark"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "category": "Design & Creative",
+      "mode": "light"
+    },
+    {
+      "id": "flat",
+      "name": "Flat",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "framer",
+      "name": "Framer",
+      "category": "Design & Creative",
+      "mode": "dark"
+    },
+    {
+      "id": "friendly",
+      "name": "Friendly",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "futuristic",
+      "name": "Futuristic",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "Developer Tools",
+      "mode": "light"
+    },
+    {
+      "id": "glassmorphism",
+      "name": "Glassmorphism",
+      "category": "Morphism & Effects",
+      "mode": "light"
+    },
+    {
+      "id": "gradient",
+      "name": "Gradient",
+      "category": "Morphism & Effects",
+      "mode": "light"
+    },
+    {
+      "id": "hashicorp",
+      "name": "HashiCorp",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "hud",
+      "name": "HUD Design System",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "intercom",
+      "name": "Intercom",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "kami",
+      "name": "kami (紙 / 纸)",
+      "category": "Editorial & Print",
+      "mode": "light"
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "category": "Fintech & Crypto",
+      "mode": "dark"
+    },
+    {
+      "id": "lamborghini",
+      "name": "Lamborghini",
+      "category": "Automotive",
+      "mode": "dark"
+    },
+    {
+      "id": "levels",
+      "name": "Levels",
+      "category": "Layout & Structure",
+      "mode": "light"
+    },
+    {
+      "id": "linear-app",
+      "name": "Linear",
+      "category": "Productivity & SaaS",
+      "mode": "dark"
+    },
+    {
+      "id": "lingo",
+      "name": "Lingo",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "loom",
+      "name": "Loom Design System",
+      "category": "Themed & Unique",
+      "mode": "light"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "category": "Developer Tools",
+      "mode": "light"
+    },
+    {
+      "id": "luxury",
+      "name": "Luxury",
+      "category": "Professional & Corporate",
+      "mode": "dark"
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "category": "Fintech & Crypto",
+      "mode": "light"
+    },
+    {
+      "id": "material",
+      "name": "Material",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "meta",
+      "name": "Meta (Store)",
+      "category": "E-Commerce & Retail",
+      "mode": "light"
+    },
+    {
+      "id": "minimal",
+      "name": "Minimal",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "mintlify",
+      "name": "Mintlify",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "miro",
+      "name": "Miro",
+      "category": "Design & Creative",
+      "mode": "light"
+    },
+    {
+      "id": "mission-control",
+      "name": "Mission Control Design System",
+      "category": "Developer Tools",
+      "mode": "dark"
+    },
+    {
+      "id": "mistral-ai",
+      "name": "Mistral AI",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "modern",
+      "name": "Modern",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "neobrutalism",
+      "name": "Neobrutalism",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "category": "Morphism & Effects",
+      "mode": "dark"
+    },
+    {
+      "id": "neumorphism",
+      "name": "Neumorphism",
+      "category": "Morphism & Effects",
+      "mode": "light"
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "category": "E-Commerce & Retail",
+      "mode": "light"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "category": "Media & Consumer",
+      "mode": "dark"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "opencode-ai",
+      "name": "OpenCode",
+      "category": "AI & LLM",
+      "mode": "dark"
+    },
+    {
+      "id": "pacman",
+      "name": "Pacman",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "category": "Retro & Nostalgic",
+      "mode": "light"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity AI",
+      "category": "AI & LLM",
+      "mode": "dark"
+    },
+    {
+      "id": "perspective",
+      "name": "Perspective",
+      "category": "Layout & Structure",
+      "mode": "light"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "category": "Media & Consumer",
+      "mode": "dark"
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "category": "Backend & Data",
+      "mode": "light"
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "category": "Professional & Corporate",
+      "mode": "light"
+    },
+    {
+      "id": "publication",
+      "name": "Publication",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "category": "Developer Tools",
+      "mode": "dark"
+    },
+    {
+      "id": "refined",
+      "name": "Refined",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "renault",
+      "name": "Renault",
+      "category": "Automotive",
+      "mode": "light"
+    },
+    {
+      "id": "replicate",
+      "name": "Replicate",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "resend",
+      "name": "Resend",
+      "category": "Productivity & SaaS",
+      "mode": "dark"
+    },
+    {
+      "id": "retro",
+      "name": "Retro",
+      "category": "Retro & Nostalgic",
+      "mode": "light"
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "category": "Fintech & Crypto",
+      "mode": "light"
+    },
+    {
+      "id": "runwayml",
+      "name": "Runway",
+      "category": "AI & LLM",
+      "mode": "dark"
+    },
+    {
+      "id": "sanity",
+      "name": "Sanity",
+      "category": "Backend & Data",
+      "mode": "light"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "shadcn",
+      "name": "Shadcn",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "category": "E-Commerce & Retail",
+      "mode": "dark"
+    },
+    {
+      "id": "simple",
+      "name": "Simple",
+      "category": "Modern & Minimal",
+      "mode": "light"
+    },
+    {
+      "id": "skeumorphism",
+      "name": "Skeumorphism",
+      "category": "Morphism & Effects",
+      "mode": "light"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "sleek",
+      "name": "Sleek",
+      "category": "Modern & Minimal",
+      "mode": "dark"
+    },
+    {
+      "id": "spacex",
+      "name": "SpaceX",
+      "category": "Media & Consumer",
+      "mode": "dark"
+    },
+    {
+      "id": "spacious",
+      "name": "Spacious",
+      "category": "Layout & Structure",
+      "mode": "light"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "category": "Media & Consumer",
+      "mode": "dark"
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "category": "E-Commerce & Retail",
+      "mode": "light"
+    },
+    {
+      "id": "storytelling",
+      "name": "Storytelling",
+      "category": "Creative & Artistic",
+      "mode": "light"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "Fintech & Crypto",
+      "mode": "light"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "Backend & Data",
+      "mode": "dark"
+    },
+    {
+      "id": "superhuman",
+      "name": "Superhuman",
+      "category": "Developer Tools",
+      "mode": "light"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "category": "Automotive",
+      "mode": "light"
+    },
+    {
+      "id": "tetris",
+      "name": "Tetris",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "theverge",
+      "name": "The Verge",
+      "category": "Media & Consumer",
+      "mode": "dark"
+    },
+    {
+      "id": "together-ai",
+      "name": "Together AI",
+      "category": "AI & LLM",
+      "mode": "light"
+    },
+    {
+      "id": "totality-festival",
+      "name": "Totality Festival",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "trading-terminal",
+      "name": "Trading Terminal Design System",
+      "category": "Themed & Unique",
+      "mode": "dark"
+    },
+    {
+      "id": "uber",
+      "name": "Uber",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "urdu",
+      "name": "Urdu Modern (Indus Script System)",
+      "category": "Editorial / Personal / Publication",
+      "mode": "light"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "Developer Tools",
+      "mode": "light"
+    },
+    {
+      "id": "vibrant",
+      "name": "Vibrant",
+      "category": "Bold & Expressive",
+      "mode": "light"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage",
+      "category": "Retro & Nostalgic",
+      "mode": "light"
+    },
+    {
+      "id": "vodafone",
+      "name": "Vodafone",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "voltagent",
+      "name": "VoltAgent",
+      "category": "AI & LLM",
+      "mode": "dark"
+    },
+    {
+      "id": "warm-editorial",
+      "name": "Warm Editorial",
+      "category": "Starter",
+      "mode": "light"
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "category": "Developer Tools",
+      "mode": "dark"
+    },
+    {
+      "id": "webex",
+      "name": "Webex",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    },
+    {
+      "id": "webflow",
+      "name": "Webflow",
+      "category": "Design & Creative",
+      "mode": "light"
+    },
+    {
+      "id": "wechat",
+      "name": "WeChat Design System",
+      "category": "Social & Messaging",
+      "mode": "light"
+    },
+    {
+      "id": "wired",
+      "name": "WIRED",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "category": "Fintech & Crypto",
+      "mode": "light"
+    },
+    {
+      "id": "x-ai",
+      "name": "xAI",
+      "category": "AI & LLM",
+      "mode": "dark"
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "Xiaohongshu",
+      "category": "Media & Consumer",
+      "mode": "light"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "category": "Productivity & SaaS",
+      "mode": "light"
+    }
+  ]
+}

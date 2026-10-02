@@ -1,0 +1,27 @@
+{
+  "id": "nike",
+  "name": "Nike",
+  "mode": "light",
+  "category": "E-Commerce & Retail",
+  "fonts": {
+    "primary": {
+      "family": "Helvetica Now Text Medium",
+      "stack": "\"Helvetica Now Text Medium\", \"Helvetica Now Text\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "display": {
+      "family": "Nike Futura ND",
+      "stack": "\"Nike Futura ND\", \"Helvetica Now Display Medium\", \"Helvetica Now Display\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#111111",
+    "--ds-color-brand-accent": "#707072",
+    "--ds-color-brand-contrast": "#111111",
+    "--ds-color-brand-dark": "#111111",
+    "--ds-color-design-neutral": "#707072"
+  }
+}

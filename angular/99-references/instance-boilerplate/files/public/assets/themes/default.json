@@ -1,0 +1,25 @@
+{
+  "id": "default",
+  "name": "Neutral Modern",
+  "mode": "light",
+  "category": "Starter",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", -apple-system, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "stack": "ui-monospace, \"JetBrains Mono\", monospace",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#2f6feb",
+    "--ds-color-brand-accent": "#709cf1",
+    "--ds-color-brand-contrast": "#111111",
+    "--ds-color-brand-dark": "#111111",
+    "--ds-color-design-neutral": "#6b6b6b"
+  }
+}

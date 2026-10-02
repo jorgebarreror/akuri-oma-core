@@ -1,0 +1,29 @@
+{
+  "id": "raycast",
+  "name": "Raycast",
+  "mode": "dark",
+  "category": "Developer Tools",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", \"Inter Fallback\", \"SF Pro Text\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Inter",
+      "stack": "\"Inter\", \"Inter Fallback\", \"SF Pro Display\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "GeistMono",
+      "stack": "\"GeistMono\", ui-monospace, \"SF Mono\", \"Roboto Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#FF6363",
+    "--ds-color-brand-accent": "#ff7777",
+    "--ds-color-brand-contrast": "#f9f9f9",
+    "--ds-color-brand-dark": "#07080a",
+    "--ds-color-design-neutral": "#9c9c9d"
+  }
+}

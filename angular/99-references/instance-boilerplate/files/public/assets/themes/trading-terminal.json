@@ -1,0 +1,24 @@
+{
+  "id": "trading-terminal",
+  "name": "Trading Terminal Design System",
+  "mode": "dark",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "stack": "\"Roboto Mono\", \"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#38bdf8",
+    "--ds-color-brand-accent": "#7dd4fa",
+    "--ds-color-brand-contrast": "#f8fafc",
+    "--ds-color-brand-dark": "#070b12",
+    "--ds-color-design-neutral": "#8492a6"
+  }
+}

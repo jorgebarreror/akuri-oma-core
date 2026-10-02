@@ -1,0 +1,28 @@
+{
+  "id": "duolingo",
+  "name": "Duolingo",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Mona Sans",
+      "stack": "\"Mona Sans\", \"Helvetica Neue\", system-ui, sans-serif"
+    },
+    "display": {
+      "family": "Feather Bold",
+      "stack": "\"Feather Bold\", \"DIN Round Pro\", \"Helvetica Neue\", sans-serif"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "stack": "\"JetBrains Mono\", ui-monospace, Menlo, Monaco, Consolas, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#58cc02",
+    "--ds-color-brand-accent": "#89e219",
+    "--ds-color-brand-contrast": "#3c3c3c",
+    "--ds-color-brand-dark": "#3c3c3c",
+    "--ds-color-design-neutral": "#777777"
+  }
+}

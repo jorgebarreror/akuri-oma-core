@@ -1,0 +1,19 @@
+---
+schemaVersion: 1
+barrel: angular-akuri-html-to-page
+tools:
+  check-input:
+    path: tools/engine-adapter.mjs
+    runtime: node
+    args: [check-input]
+  check-proposal:
+    path: tools/engine-adapter.mjs
+    runtime: node
+    args: [check-proposal]
+  run-html-to-page-gate:
+    path: tools/engine-adapter.mjs
+    runtime: node
+    args: [run-html-to-page-gate]
+catalog:
+  reference: ../../../../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---

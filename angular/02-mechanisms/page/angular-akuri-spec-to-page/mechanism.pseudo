@@ -1,0 +1,21 @@
+# SPEC_TO_PAGE — build a complete, functional Angular page from a pages-plan spec.
+#
+# Entry: spec, adl, layout-adl, data, modules-root, page.
+
+## CHAPTER 1: BUILD, GATE
+
+### SECTION 01-BUILD
+
+INVOKE --tool=build-page-from-spec --spec=${spec} --adl=${adl} --layout-adl=${layout-adl} --data=${data} --modules-root=${modules-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-GATE
+
+INVOKE --tool=run-page-gate --modules-root=${modules-root} --page=${page} --domain=both
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: page built + angular-page gate PASS.

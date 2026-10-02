@@ -1,0 +1,24 @@
+{
+  "id": "glassmorphism",
+  "name": "Glassmorphism",
+  "mode": "light",
+  "category": "Morphism & Effects",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#4f8cff",
+    "--ds-color-brand-accent": "#96bbff",
+    "--ds-color-brand-contrast": "#102033",
+    "--ds-color-brand-dark": "#102033",
+    "--ds-color-design-neutral": "#60708a"
+  }
+}

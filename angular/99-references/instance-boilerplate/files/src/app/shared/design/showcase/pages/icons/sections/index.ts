@@ -1,0 +1,1 @@
+export { IconsMainSection } from './icons-main.section';

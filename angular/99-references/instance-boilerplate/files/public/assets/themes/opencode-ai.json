@@ -1,0 +1,23 @@
+{
+  "id": "opencode-ai",
+  "name": "OpenCode",
+  "mode": "dark",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Berkeley Mono",
+      "stack": "\"Berkeley Mono\", \"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
+    },
+    "mono": {
+      "family": "Berkeley Mono",
+      "stack": "\"Berkeley Mono\", \"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#007aff",
+    "--ds-color-brand-accent": "#0056b3",
+    "--ds-color-brand-contrast": "#fdfcfc",
+    "--ds-color-brand-dark": "#201d1d",
+    "--ds-color-design-neutral": "#9a9898"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "cal",
+  "name": "Cal.com",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Cal Sans",
+      "stack": "\"Cal Sans\", \"Inter\", -apple-system, \"Segoe UI\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "stack": "\"Roboto Mono\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0099ff",
+    "--ds-color-brand-accent": "#47b6ff",
+    "--ds-color-brand-contrast": "#242424",
+    "--ds-color-brand-dark": "#242424",
+    "--ds-color-design-neutral": "#898989"
+  }
+}

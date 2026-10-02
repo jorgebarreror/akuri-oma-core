@@ -1,0 +1,10 @@
+---
+schemaVersion: 1
+barrel: angular-akuri-page-spec
+tools:
+  check-page-spec:
+    path: tools/check-page-spec.py
+    runtime: python3
+catalog:
+  reference: ../../../../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---

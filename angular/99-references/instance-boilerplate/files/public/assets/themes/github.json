@@ -1,0 +1,23 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "mode": "light",
+  "category": "Developer Tools",
+  "fonts": {
+    "primary": {
+      "family": "Segoe UI",
+      "stack": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "stack": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0969da",
+    "--ds-color-brand-accent": "#0550ae",
+    "--ds-color-brand-contrast": "#1f2328",
+    "--ds-color-brand-dark": "#1f2328",
+    "--ds-color-design-neutral": "#656d76"
+  }
+}

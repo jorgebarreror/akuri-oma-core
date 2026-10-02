@@ -1,0 +1,27 @@
+{
+  "id": "coinbase",
+  "name": "Coinbase",
+  "mode": "light",
+  "category": "Fintech & Crypto",
+  "fonts": {
+    "primary": {
+      "family": "CoinbaseText",
+      "stack": "\"CoinbaseText\", \"CoinbaseSans\", \"Coinbase Sans\", \"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+    },
+    "display": {
+      "family": "CoinbaseDisplay",
+      "stack": "\"CoinbaseDisplay\", \"Coinbase Display\", \"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0052ff",
+    "--ds-color-brand-accent": "#578bfa",
+    "--ds-color-brand-contrast": "#0a0b0d",
+    "--ds-color-brand-dark": "#0a0b0d",
+    "--ds-color-design-neutral": "#5b616e"
+  }
+}

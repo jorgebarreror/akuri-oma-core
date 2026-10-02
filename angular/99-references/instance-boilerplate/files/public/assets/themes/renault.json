@@ -1,0 +1,23 @@
+{
+  "id": "renault",
+  "name": "Renault",
+  "mode": "light",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "Renault Group",
+      "stack": "\"Renault Group\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ffcc33",
+    "--ds-color-brand-accent": "#ffde7a",
+    "--ds-color-brand-contrast": "#111111",
+    "--ds-color-brand-dark": "#111111",
+    "--ds-color-design-neutral": "#6f6b63"
+  }
+}

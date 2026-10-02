@@ -1,0 +1,23 @@
+{
+  "id": "starbucks",
+  "name": "Starbucks",
+  "mode": "light",
+  "category": "E-Commerce & Retail",
+  "fonts": {
+    "primary": {
+      "family": "SoDoSans",
+      "stack": "SoDoSans, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#00754A",
+    "--ds-color-brand-accent": "#00bc77",
+    "--ds-color-brand-contrast": "rgba(0, 0, 0, 0.87)",
+    "--ds-color-brand-dark": "rgba(0, 0, 0, 0.87)",
+    "--ds-color-design-neutral": "rgba(0, 0, 0, 0.58)"
+  }
+}

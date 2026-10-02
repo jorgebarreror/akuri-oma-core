@@ -1,0 +1,27 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "mode": "dark",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "SpotifyMixUI",
+      "stack": "\"SpotifyMixUI\", \"CircularSp\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "display": {
+      "family": "SpotifyMixUITitle",
+      "stack": "\"SpotifyMixUITitle\", \"CircularSp\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1ed760",
+    "--ds-color-brand-accent": "#1db954",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#121212",
+    "--ds-color-design-neutral": "#b3b3b3"
+  }
+}

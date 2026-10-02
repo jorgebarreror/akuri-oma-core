@@ -1,0 +1,10 @@
+{
+  "name": "@akuri-oma/angular-akuri-spec-to-page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Build a complete, functional Akuri-OMA Angular page from a pages-plan page-spec (spec.md + adl + data)",
+  "scripts": {
+    "build": "tsc -p tools/tsconfig.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "replicate",
+  "name": "Replicate",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "basier-square",
+      "stack": "\"basier-square\", ui-sans-serif, system-ui, sans-serif"
+    },
+    "display": {
+      "family": "rb-freigeist-neue",
+      "stack": "\"rb-freigeist-neue\", ui-sans-serif, system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "jetbrains-mono",
+      "stack": "\"jetbrains-mono\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ea2804",
+    "--ds-color-brand-accent": "#fc583a",
+    "--ds-color-brand-contrast": "#202020",
+    "--ds-color-brand-dark": "#202020",
+    "--ds-color-design-neutral": "#646464"
+  }
+}

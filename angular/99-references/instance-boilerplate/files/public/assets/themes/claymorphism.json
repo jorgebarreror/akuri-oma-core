@@ -1,0 +1,24 @@
+{
+  "id": "claymorphism",
+  "name": "Claymorphism",
+  "mode": "light",
+  "category": "Morphism & Effects",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#b46a46",
+    "--ds-color-brand-accent": "#ca9277",
+    "--ds-color-brand-contrast": "#2b211c",
+    "--ds-color-brand-dark": "#2b211c",
+    "--ds-color-design-neutral": "#8a7a70"
+  }
+}

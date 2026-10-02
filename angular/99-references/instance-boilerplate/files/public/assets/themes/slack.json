@@ -1,0 +1,27 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Segoe UI",
+      "stack": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "display": {
+      "family": "Larsseit",
+      "stack": "\"Larsseit\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Monaco",
+      "stack": "\"Monaco\", \"Menlo\", \"Courier New\", Courier, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#4a154b",
+    "--ds-color-brand-accent": "#611f69",
+    "--ds-color-brand-contrast": "#1d1c1d",
+    "--ds-color-brand-dark": "#1d1c1d",
+    "--ds-color-design-neutral": "#616061"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "editorial",
+  "name": "Editorial",
+  "mode": "light",
+  "category": "Creative & Artistic",
+  "fonts": {
+    "primary": {
+      "family": "Source Serif Pro",
+      "stack": "\"Source Serif Pro\", Georgia, serif"
+    },
+    "display": {
+      "family": "Georgia",
+      "stack": "Georgia, \"Times New Roman\", serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#9a5a2f",
+    "--ds-color-brand-accent": "#c77c49",
+    "--ds-color-brand-contrast": "#1f1a16",
+    "--ds-color-brand-dark": "#1f1a16",
+    "--ds-color-design-neutral": "#7d7168"
+  }
+}

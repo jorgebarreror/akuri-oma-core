@@ -1,0 +1,27 @@
+{
+  "id": "uber",
+  "name": "Uber",
+  "mode": "light",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "UberMoveText",
+      "stack": "\"UberMoveText\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "display": {
+      "family": "UberMove",
+      "stack": "\"UberMove\", \"UberMoveText\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#000000",
+    "--ds-color-brand-accent": "#e2e2e2",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#4b4b4b"
+  }
+}

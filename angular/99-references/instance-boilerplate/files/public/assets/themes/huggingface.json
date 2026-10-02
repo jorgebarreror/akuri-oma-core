@@ -1,0 +1,29 @@
+{
+  "id": "huggingface",
+  "name": "Hugging Face",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Source Sans Pro",
+      "stack": "\"Source Sans Pro\", Inter, system-ui, -apple-system, sans-serif"
+    },
+    "display": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ffd21e",
+    "--ds-color-brand-accent": "#f59e0b",
+    "--ds-color-brand-contrast": "#0d1117",
+    "--ds-color-brand-dark": "#0d1117",
+    "--ds-color-design-neutral": "#6b7280"
+  }
+}

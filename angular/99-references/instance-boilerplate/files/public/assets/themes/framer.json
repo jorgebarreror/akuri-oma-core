@@ -1,0 +1,28 @@
+{
+  "id": "framer",
+  "name": "Framer",
+  "mode": "dark",
+  "category": "Design & Creative",
+  "fonts": {
+    "primary": {
+      "family": "Inter Variable",
+      "stack": "\"Inter Variable\", \"Inter\", -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "GT Walsheim Framer Medium",
+      "stack": "\"GT Walsheim Framer Medium\", \"GT Walsheim Medium\", \"GT Walsheim\", -apple-system, \"Segoe UI\", Inter, sans-serif"
+    },
+    "mono": {
+      "family": "Azeret Mono",
+      "stack": "\"Azeret Mono\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0099ff",
+    "--ds-color-brand-accent": "#47b6ff",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "rgba(255, 255, 255, 0.6)"
+  }
+}

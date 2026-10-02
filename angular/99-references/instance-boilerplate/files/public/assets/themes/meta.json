@@ -1,0 +1,23 @@
+{
+  "id": "meta",
+  "name": "Meta (Store)",
+  "mode": "light",
+  "category": "E-Commerce & Retail",
+  "fonts": {
+    "primary": {
+      "family": "Optimistic VF",
+      "stack": "\"Optimistic VF\", \"Optimistic\", Inter, Montserrat, Helvetica, Arial, \"Noto Sans\", sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0064e0",
+    "--ds-color-brand-accent": "#0143b5",
+    "--ds-color-brand-contrast": "#1c2b33",
+    "--ds-color-brand-dark": "#1c2b33",
+    "--ds-color-design-neutral": "#65676b"
+  }
+}

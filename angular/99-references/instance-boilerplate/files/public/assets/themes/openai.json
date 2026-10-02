@@ -1,0 +1,27 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Söhne",
+      "stack": "\"Söhne\", \"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    "display": {
+      "family": "Signifier",
+      "stack": "\"Signifier\", \"Source Serif Pro\", Georgia, ui-serif, serif"
+    },
+    "mono": {
+      "family": "Söhne Mono",
+      "stack": "\"Söhne Mono\", ui-monospace, \"JetBrains Mono\", Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#10a37f",
+    "--ds-color-brand-accent": "#0a7a5e",
+    "--ds-color-brand-contrast": "#0d0d0d",
+    "--ds-color-brand-dark": "#0d0d0d",
+    "--ds-color-design-neutral": "#6e6e6e"
+  }
+}

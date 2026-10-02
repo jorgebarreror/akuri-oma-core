@@ -1,0 +1,28 @@
+{
+  "id": "lamborghini",
+  "name": "Lamborghini",
+  "mode": "dark",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Lamborghini",
+      "stack": "\"Lamborghini\", \"Eurostile\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#d4af37",
+    "--ds-color-brand-accent": "#e1c772",
+    "--ds-color-brand-contrast": "#f8f4e6",
+    "--ds-color-brand-dark": "#050505",
+    "--ds-color-design-neutral": "#9b927d"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "mode": "dark",
+  "category": "Backend & Data",
+  "fonts": {
+    "primary": {
+      "family": "Rubik",
+      "stack": "\"Rubik\", -apple-system, system-ui, \"Segoe UI\", Helvetica, Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Dammit Sans",
+      "stack": "\"Dammit Sans\", \"Rubik\", -apple-system, system-ui, \"Segoe UI\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Monaco",
+      "stack": "Monaco, Menlo, \"Ubuntu Mono\", ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#6a5fc1",
+    "--ds-color-brand-accent": "#9a92d5",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#1f1633",
+    "--ds-color-design-neutral": "#9d96b3"
+  }
+}

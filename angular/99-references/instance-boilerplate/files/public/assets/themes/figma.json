@@ -1,0 +1,23 @@
+{
+  "id": "figma",
+  "name": "Figma",
+  "mode": "light",
+  "category": "Design & Creative",
+  "fonts": {
+    "primary": {
+      "family": "figmaSans",
+      "stack": "\"figmaSans\", \"figmaSans Fallback\", \"SF Pro Display\", system-ui, Helvetica, sans-serif"
+    },
+    "mono": {
+      "family": "figmaMono",
+      "stack": "\"figmaMono\", \"figmaMono Fallback\", \"SF Mono\", Menlo, ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#000000",
+    "--ds-color-brand-accent": "rgba(0, 0, 0, 0.85)",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "rgba(0, 0, 0, 0.55)"
+  }
+}

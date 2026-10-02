@@ -1,0 +1,23 @@
+{
+  "id": "playstation",
+  "name": "PlayStation",
+  "mode": "dark",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "SST",
+      "stack": "\"SST\", \"Playstation SST\", Arial, Helvetica, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0070cc",
+    "--ds-color-brand-accent": "#1eaedb",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#cccccc"
+  }
+}

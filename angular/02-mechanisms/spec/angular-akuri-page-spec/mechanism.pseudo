@@ -1,0 +1,16 @@
+# SPEC_ANGULAR_AKURI_OMA_PAGE — deterministic gate for a page specification.
+#
+# Entry: spec-root — a page-spec file (.spec.yaml / .spec.md) or a directory of specs.
+# The PROPOSER writes the spec; the TOOL guarantees the RULE; the ENGINE executes.
+# Runs the completeness/consistency gate of the page-spec and reports PASS/FAIL.
+
+## CHAPTER 1: GATE THE PAGE SPEC
+
+### SECTION 01-COMPLETENESS
+
+INVOKE --tool=check-page-spec --path=${spec-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: page-spec gate PASS — every required block is declared (declared = built).

@@ -1,0 +1,23 @@
+{
+  "id": "webex",
+  "name": "Webex",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "CiscoSansTT",
+      "stack": "\"CiscoSansTT\", Inter, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#00a3a6",
+    "--ds-color-brand-accent": "#00e9ed",
+    "--ds-color-brand-contrast": "#0f172a",
+    "--ds-color-brand-dark": "#0f172a",
+    "--ds-color-design-neutral": "#64748b"
+  }
+}

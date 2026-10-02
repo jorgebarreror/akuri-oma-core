@@ -1,0 +1,25 @@
+{
+  "id": "posthog",
+  "name": "PostHog",
+  "mode": "light",
+  "category": "Backend & Data",
+  "fonts": {
+    "primary": {
+      "family": "IBM Plex Sans Variable",
+      "stack": "\"IBM Plex Sans Variable\", \"IBM Plex Sans\", -apple-system, system-ui, \"Avenir Next\", Avenir, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Ubuntu, Roboto, Noto, Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Source Code Pro",
+      "stack": "\"Source Code Pro\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+      "url": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#F54E00",
+    "--ds-color-brand-accent": "#ff7b3d",
+    "--ds-color-brand-contrast": "#4d4f46",
+    "--ds-color-brand-dark": "#4d4f46",
+    "--ds-color-design-neutral": "#65675e"
+  }
+}

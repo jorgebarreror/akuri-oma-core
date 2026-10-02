@@ -1,0 +1,24 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "mode": "dark",
+  "category": "Backend & Data",
+  "fonts": {
+    "primary": {
+      "family": "Circular",
+      "stack": "\"Circular\", \"custom-font\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Source Code Pro",
+      "stack": "\"Source Code Pro\", \"Office Code Pro\", Menlo, Monaco, Consolas, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#3ecf8e",
+    "--ds-color-brand-accent": "#00c573",
+    "--ds-color-brand-contrast": "#fafafa",
+    "--ds-color-brand-dark": "#171717",
+    "--ds-color-design-neutral": "#898989"
+  }
+}

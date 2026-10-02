@@ -1,0 +1,17 @@
+{
+  "$comment": "ADL use= → real design-system component (Akuri-OMA Angular). Used by build-page-from-spec.",
+  "container": { "tag": "ds-container", "comp": "DsContainerComponent", "import": "@shared/design/components" },
+  "surface":   { "tag": "ds-surface",   "comp": "DsSurfaceComponent",   "import": "@shared/design/components" },
+  "button-primary": { "tag": "ds-button", "comp": "DsButtonComponent", "import": "@shared/design/components", "attrs": "variant=\"primary\"" },
+  "button-secondary": { "tag": "ds-button", "comp": "DsButtonComponent", "import": "@shared/design/components", "attrs": "variant=\"secondary\"" },
+  "form-field": { "tag": "ds-form-field", "comp": "DsFormFieldComponent", "import": "@shared/design/components" },
+  "form-input": { "tag": "ds-form-input", "comp": "DsFormInputComponent", "import": "@shared/design/components" },
+  "form-checkbox": { "tag": "ds-form-checkbox", "comp": "DsFormCheckboxComponent", "import": "@shared/design/components" },
+  "form-actions": { "tag": "ds-form-actions", "comp": "DsFormActionsComponent", "import": "@shared/design/components" },
+  "form-select": { "tag": "ds-form-select", "comp": "DsFormSelectComponent", "import": "@shared/design/components" },
+  "table": { "tag": "ds-table", "comp": "DsTableComponent", "import": "@shared/design/components" },
+  "badge": { "tag": "ds-badge", "comp": "DsBadgeComponent", "import": "@shared/design/components" },
+  "card": { "tag": "ds-card", "comp": "DsCardComponent", "import": "@shared/design/components" },
+  "icon": { "tag": "ds-icon", "comp": "DsIconComponent", "import": "@shared/design/components" },
+  "error-banner": { "tag": "ds-error-banner", "comp": "DsErrorBannerComponent", "import": "@shared" }
+}

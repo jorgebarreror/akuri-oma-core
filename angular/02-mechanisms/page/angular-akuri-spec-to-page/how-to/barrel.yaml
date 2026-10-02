@@ -1,0 +1,7 @@
+---
+barrel: angular-akuri-spec-to-page.how-to
+how-to:
+  spec-to-page:
+    doc: spec-to-page/spec-to-page.md
+    build: ../tools/build-page-from-spec.js
+---

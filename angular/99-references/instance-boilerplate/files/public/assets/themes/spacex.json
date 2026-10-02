@@ -1,0 +1,27 @@
+{
+  "id": "spacex",
+  "name": "SpaceX",
+  "mode": "dark",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "D-DIN",
+      "stack": "\"D-DIN\", \"DIN Alternate\", \"Helvetica Neue\", Arial, Verdana, sans-serif"
+    },
+    "display": {
+      "family": "D-DIN-Bold",
+      "stack": "\"D-DIN-Bold\", \"D-DIN\", \"DIN Alternate\", \"Helvetica Neue\", Arial, Verdana, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#f0f0fa",
+    "--ds-color-brand-accent": "#ffffff",
+    "--ds-color-brand-contrast": "#f0f0fa",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "rgba(240, 240, 250, 0.7)"
+  }
+}

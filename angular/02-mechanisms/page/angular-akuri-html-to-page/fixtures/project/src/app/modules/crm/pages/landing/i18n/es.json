@@ -1,0 +1,17 @@
+{
+  "LANDING": {
+    "TOP_TITLE": "Panel de clientes",
+    "HERO_TITLE": "Todo tu pipeline en un panel",
+    "HERO_BODY": "Visualiza clientes, oportunidades y actividad reciente sin salir del CRM.",
+    "HERO_ACTION": "Crear oportunidad",
+    "FEATURES_TITLE": "Capacidades",
+    "PLANS_TITLE": "Planes",
+    "CONTACT_TITLE": "Habla con ventas",
+    "CONTACT_BODY": "Déjanos tus datos y te contactamos en 24 h.",
+    "CONTACT_ACTION": "Enviar",
+    "FOOTER_TITLE": "Footer",
+    "FOOTER_BODY": "© 2026 Akuri CRM",
+    "LOADING": "Cargando…"
+  },
+  "LANDING_TITLE": "CRM · Panel de clientes"
+}

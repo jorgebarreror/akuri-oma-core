@@ -1,0 +1,28 @@
+{
+  "id": "arc",
+  "name": "Arc Browser",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Argent CF",
+      "stack": "\"Argent CF\", \"Source Serif Pro\", Georgia, serif"
+    },
+    "mono": {
+      "family": "Berkeley Mono",
+      "stack": "\"Berkeley Mono\", ui-monospace, Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff5f5f",
+    "--ds-color-brand-accent": "#ffa6a6",
+    "--ds-color-brand-contrast": "#1a1a1f",
+    "--ds-color-brand-dark": "#1a1a1f",
+    "--ds-color-design-neutral": "#8c8c93"
+  }
+}

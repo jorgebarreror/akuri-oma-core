@@ -1,0 +1,25 @@
+{
+  "id": "ibm",
+  "name": "IBM",
+  "mode": "light",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "IBM Plex Sans",
+      "stack": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", \"SF Mono\", Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0f62fe",
+    "--ds-color-brand-accent": "#5691fe",
+    "--ds-color-brand-contrast": "#161616",
+    "--ds-color-brand-dark": "#161616",
+    "--ds-color-design-neutral": "#6f6f6f"
+  }
+}

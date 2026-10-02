@@ -1,0 +1,27 @@
+{
+  "id": "apple",
+  "name": "Apple",
+  "mode": "light",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "SF Pro Text",
+      "stack": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "display": {
+      "family": "SF Pro Display",
+      "stack": "\"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0071e3",
+    "--ds-color-brand-accent": "#0077ed",
+    "--ds-color-brand-contrast": "#1d1d1f",
+    "--ds-color-brand-dark": "#1d1d1f",
+    "--ds-color-design-neutral": "#6e6e73"
+  }
+}

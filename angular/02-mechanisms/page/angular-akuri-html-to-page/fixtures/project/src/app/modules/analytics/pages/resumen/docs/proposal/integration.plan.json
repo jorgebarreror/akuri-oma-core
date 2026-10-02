@@ -1,0 +1,236 @@
+{
+  "generatedBy": "angular-akuri-html-to-page",
+  "version": "1.0.0",
+  "inputs": {
+    "html": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html",
+    "moduleRoot": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/analytics",
+    "designSystem": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/design-system",
+    "apiSdk": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts",
+    "page": "resumen",
+    "layout": "main-layout",
+    "route": "/main-layout/analytics/resumen"
+  },
+  "source": {
+    "title": "Analytics · Resumen",
+    "lang": "es"
+  },
+  "page": {
+    "name": "resumen",
+    "stem": "Resumen",
+    "selector": "app-resumen",
+    "layout": "main-layout",
+    "route": "/main-layout/analytics/resumen",
+    "dataOrigin": "mock"
+  },
+  "sections": [
+    {
+      "id": "barra",
+      "name": "Resumen analítico",
+      "tag": "header",
+      "heading": "Resumen analítico",
+      "texts": [],
+      "actions": [],
+      "links": [
+        {
+          "href": "/analytics/ventas",
+          "label": "Ventas"
+        },
+        {
+          "href": "/analytics/clientes",
+          "label": "Clientes"
+        }
+      ],
+      "fields": [],
+      "items": [],
+      "dsComponents": [
+        "ds-container"
+      ],
+      "dataModel": null
+    },
+    {
+      "id": "kpis",
+      "name": "Indicadores de hoy",
+      "tag": "section",
+      "heading": "Indicadores de hoy",
+      "texts": [],
+      "actions": [],
+      "links": [],
+      "fields": [],
+      "items": [
+        {
+          "id": "1",
+          "label": "Sesiones: 1.204"
+        },
+        {
+          "id": "2",
+          "label": "Conversión: 3,8 %"
+        },
+        {
+          "id": "3",
+          "label": "Ingresos: 12.430 €"
+        }
+      ],
+      "dsComponents": [
+        "ds-container",
+        "ds-surface"
+      ],
+      "dataModel": "resumen"
+    },
+    {
+      "id": "clientes",
+      "name": "Top clientes",
+      "tag": "section",
+      "heading": "Top clientes",
+      "texts": [],
+      "actions": [],
+      "links": [],
+      "fields": [],
+      "items": [
+        {
+          "cliente": "Acme",
+          "mrr": "2.400 €",
+          "estado": "Activo",
+          "id": "1"
+        },
+        {
+          "cliente": "Globex",
+          "mrr": "1.150 €",
+          "estado": "Riesgo",
+          "id": "2"
+        }
+      ],
+      "table": {
+        "headers": [
+          "Cliente",
+          "MRR",
+          "Estado"
+        ],
+        "rows": [
+          [
+            "Acme",
+            "2.400 €",
+            "Activo"
+          ],
+          [
+            "Globex",
+            "1.150 €",
+            "Riesgo"
+          ]
+        ]
+      },
+      "dsComponents": [
+        "ds-container",
+        "ds-table",
+        "ds-surface"
+      ],
+      "dataModel": "resumen"
+    },
+    {
+      "id": "acciones",
+      "name": "Acciones",
+      "tag": "section",
+      "heading": "Acciones",
+      "texts": [
+        "Exporta el informe o programa una alerta."
+      ],
+      "actions": [
+        "Exportar informe",
+        "Programar alerta"
+      ],
+      "links": [
+        {
+          "href": "/analytics/alertas",
+          "label": "Programar alerta"
+        }
+      ],
+      "fields": [],
+      "items": [],
+      "dsComponents": [
+        "ds-container",
+        "ds-button"
+      ],
+      "dataModel": null
+    },
+    {
+      "id": "pie",
+      "name": "Pie",
+      "tag": "footer",
+      "heading": "",
+      "texts": [
+        "Akuri Analytics"
+      ],
+      "actions": [],
+      "links": [],
+      "fields": [],
+      "items": [],
+      "dsComponents": [
+        "ds-container"
+      ],
+      "dataModel": null
+    }
+  ],
+  "models": [
+    {
+      "name": "resumen",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "cliente",
+          "type": "string"
+        },
+        {
+          "name": "mrr",
+          "type": "string"
+        },
+        {
+          "name": "estado",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "es": {
+      "RESUMEN.BARRA_TITLE": "Resumen analítico",
+      "RESUMEN.KPIS_TITLE": "Indicadores de hoy",
+      "RESUMEN.CLIENTES_TITLE": "Top clientes",
+      "RESUMEN.ACCIONES_TITLE": "Acciones",
+      "RESUMEN.ACCIONES_BODY": "Exporta el informe o programa una alerta.",
+      "RESUMEN.ACCIONES_ACTION": "Exportar informe",
+      "RESUMEN.PIE_TITLE": "Pie",
+      "RESUMEN.PIE_BODY": "Akuri Analytics",
+      "RESUMEN_TITLE": "Analytics · Resumen"
+    },
+    "en": {
+      "RESUMEN.BARRA_TITLE": "Resumen analítico",
+      "RESUMEN.KPIS_TITLE": "Indicadores de hoy",
+      "RESUMEN.CLIENTES_TITLE": "Top clientes",
+      "RESUMEN.ACCIONES_TITLE": "Acciones",
+      "RESUMEN.ACCIONES_BODY": "Exporta el informe o programa una alerta.",
+      "RESUMEN.ACCIONES_ACTION": "Exportar informe",
+      "RESUMEN.PIE_TITLE": "Pie",
+      "RESUMEN.PIE_BODY": "Akuri Analytics",
+      "RESUMEN_TITLE": "Analytics · Resumen"
+    }
+  },
+  "designSystem": {
+    "path": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/design-system",
+    "components": [
+      "ds-button",
+      "ds-container",
+      "ds-surface",
+      "ds-table"
+    ],
+    "tokens": []
+  },
+  "warnings": [
+    "Sin CSS de entrada: los estilos se resuelven solo con el design system."
+  ]
+}

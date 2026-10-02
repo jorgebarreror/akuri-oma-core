@@ -1,0 +1,24 @@
+{
+  "id": "expo",
+  "name": "Expo",
+  "mode": "light",
+  "category": "Developer Tools",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", \"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#000020",
+    "--ds-color-brand-accent": "#000067",
+    "--ds-color-brand-contrast": "#0b0d12",
+    "--ds-color-brand-dark": "#0b0d12",
+    "--ds-color-design-neutral": "#6b7280"
+  }
+}

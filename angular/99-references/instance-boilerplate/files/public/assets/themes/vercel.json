@@ -1,0 +1,23 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "mode": "light",
+  "category": "Developer Tools",
+  "fonts": {
+    "primary": {
+      "family": "Geist",
+      "stack": "\"Geist\", \"Geist Sans\", -apple-system, \"Segoe UI\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", ui-monospace, \"SF Mono\", \"Roboto Mono\", Menlo, Monaco, \"Liberation Mono\", \"DejaVu Sans Mono\", \"Courier New\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0070f3",
+    "--ds-color-brand-accent": "#3b96ff",
+    "--ds-color-brand-contrast": "#171717",
+    "--ds-color-brand-dark": "#171717",
+    "--ds-color-design-neutral": "#666666"
+  }
+}

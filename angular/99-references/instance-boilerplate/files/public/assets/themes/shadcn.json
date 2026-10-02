@@ -1,0 +1,24 @@
+{
+  "id": "shadcn",
+  "name": "Shadcn",
+  "mode": "light",
+  "category": "Modern & Minimal",
+  "fonts": {
+    "primary": {
+      "family": "Geist",
+      "stack": "\"Geist\", \"Geist Sans\", -apple-system, system-ui, \"Segoe UI\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Fira Code",
+      "stack": "\"Fira Code\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#000000",
+    "--ds-color-brand-accent": "#242424",
+    "--ds-color-brand-contrast": "#111827",
+    "--ds-color-brand-dark": "#111827",
+    "--ds-color-design-neutral": "#64748b"
+  }
+}

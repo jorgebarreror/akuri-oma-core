@@ -1,0 +1,28 @@
+# EVAL_ANGULAR_AKURI_HTML_TO_PAGE — deterministic HTML → canonical page pipeline gate.
+#
+# Entry: html, module-root, design-system, api-sdk, page-root, domain.
+
+## CHAPTER 1: INPUT, PROPOSAL, GATE
+
+### SECTION 01-INPUT
+
+INVOKE --tool=check-input --html=${html} --module-root=${module-root} --design-system=${design-system} --api-sdk=${api-sdk}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-PROPOSAL
+
+INVOKE --tool=check-proposal --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 03-GATE
+
+INVOKE --tool=run-html-to-page-gate --page-root=${page-root} --domain=${domain}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: html-to-page PASS — proposal and gate compliant.

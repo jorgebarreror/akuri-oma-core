@@ -1,0 +1,11 @@
+{
+  "SHOWCASE_COLOR": {
+    "TITLE": "Color",
+    "SUBTITLE": "Brand palette and design tokens",
+    "GROUP_SPECIAL": "Special",
+    "GROUP_BRAND": "Brand",
+    "GROUP_DESIGN": "Design",
+    "GROUP_STATE": "State",
+    "GROUP_TOOLING": "Tooling"
+  }
+}

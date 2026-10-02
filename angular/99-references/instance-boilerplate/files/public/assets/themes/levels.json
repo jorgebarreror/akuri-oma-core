@@ -1,0 +1,24 @@
+{
+  "id": "levels",
+  "name": "Levels",
+  "mode": "light",
+  "category": "Layout & Structure",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#2f8f46",
+    "--ds-color-brand-accent": "#44c262",
+    "--ds-color-brand-contrast": "#1f2a24",
+    "--ds-color-brand-dark": "#1f2a24",
+    "--ds-color-design-neutral": "#788276"
+  }
+}

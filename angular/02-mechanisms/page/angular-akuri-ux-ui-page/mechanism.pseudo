@@ -1,0 +1,39 @@
+# EVAL_ANGULAR_AKURI_UX_UI_PAGE — Stage-2 page evaluation (real browser).
+#
+# Entry: page-root.
+# Runs ONLY after the Stage-1 endpoint gate PASS (check-stage1-gate enforces it).
+
+## CHAPTER 1: PRECONDITION, AUDIT, RUN, GATE
+
+### SECTION 01-PRECONDITION
+
+INVOKE --tool=check-locate-page --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+INVOKE --tool=check-stage1-gate --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-AUDIT-STRUCTURE
+
+INVOKE --tool=check-uxui-structure --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+INVOKE --tool=check-no-double-write --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 03-RUN-AND-GATE
+
+INVOKE --tool=run-uxui-gate --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: UX/UI page evaluation PASS — structure and Stage-2 behaviour compliant.

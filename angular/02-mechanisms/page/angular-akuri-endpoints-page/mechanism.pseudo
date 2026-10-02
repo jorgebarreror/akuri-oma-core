@@ -1,0 +1,41 @@
+# EVAL_ANGULAR_AKURI_ENDPOINTS_PAGE — Stage-1 endpoint evaluation (no UI).
+#
+# Entry: page-root, api-base.
+# ÁREA A (contract) and ÁREA B (functional) never merge; each has its own gate.
+
+## CHAPTER 1: LOCATE, AUDIT, RUN, GATE
+
+### SECTION 01-LOCATE
+
+INVOKE --tool=check-locate-page --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-AUDIT-CONTRACT
+
+INVOKE --tool=check-endpoint-contract --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+INVOKE --tool=check-no-double-write --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 03-RUN-FUNCTIONAL
+
+INVOKE --tool=run-endpoints --page-root=${page-root} --base=${api-base}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 04-FINAL-GATE
+
+INVOKE --tool=run-endpoints-gate --page-root=${page-root} --base=${api-base}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: endpoint evaluation PASS — both areas compliant.

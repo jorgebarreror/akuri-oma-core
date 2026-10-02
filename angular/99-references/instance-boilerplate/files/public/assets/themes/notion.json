@@ -1,0 +1,23 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "NotionInter",
+      "stack": "\"NotionInter\", \"Inter\", -apple-system, system-ui, \"Segoe UI\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0075de",
+    "--ds-color-brand-accent": "#005bab",
+    "--ds-color-brand-contrast": "rgba(0, 0, 0, 0.95)",
+    "--ds-color-brand-dark": "rgba(0, 0, 0, 0.95)",
+    "--ds-color-design-neutral": "#615d59"
+  }
+}

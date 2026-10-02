@@ -1,0 +1,24 @@
+/* Akuri-OMA instance — the single global CSS entry (Tailwind 4, CSS-first).
+ * No SCSS/SASS/LESS. The whole look comes from the design tokens; components
+ * never hardcode a value (see the rule ds-tokens-only).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import './app/shared/design/theme.css';
+@import './app/shared/design/tokens/index.css';
+@import './app/shared/design/fonts/font-faces.css';
+
+/* Dark mode is a Tailwind variant driven by a data-theme/.dark marker on <html>
+   (toggled by the design-system ThemeService). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
+
+html, body { margin: 0; padding: 0; height: 100%; }
+
+/* Global defaults come from tokens, never from literals. */
+body {
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body-line);
+  color: var(--ds-surface-body-on);
+  background: var(--ds-surface-body);
+}

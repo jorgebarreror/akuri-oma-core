@@ -1,0 +1,7 @@
+{
+  "//": "Merge into angular.json under projects.<name>.architect.build.configurations.production.budgets. The Akuri-OMA design system has richer components than the Angular defaults allow.",
+  "budgets": [
+    { "type": "initial", "maximumWarning": "2MB", "maximumError": "4MB" },
+    { "type": "anyComponentStyle", "maximumWarning": "16kB", "maximumError": "32kB" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "intercom",
+  "name": "Intercom",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Saans",
+      "stack": "\"Saans\", \"Saans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SaansMono",
+      "stack": "\"SaansMono\", \"SaansMono Fallback\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff5600",
+    "--ds-color-brand-accent": "#ff8547",
+    "--ds-color-brand-contrast": "#111111",
+    "--ds-color-brand-dark": "#111111",
+    "--ds-color-design-neutral": "#7b7b78"
+  }
+}

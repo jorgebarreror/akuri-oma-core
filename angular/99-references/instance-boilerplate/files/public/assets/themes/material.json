@@ -1,0 +1,28 @@
+{
+  "id": "material",
+  "name": "Material",
+  "mode": "light",
+  "category": "Professional & Corporate",
+  "fonts": {
+    "primary": {
+      "family": "Roboto",
+      "stack": "Roboto, Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Google Sans",
+      "stack": "\"Google Sans\", Roboto, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "stack": "\"Roboto Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1a73e8",
+    "--ds-color-brand-accent": "#5b9bef",
+    "--ds-color-brand-contrast": "#202124",
+    "--ds-color-brand-dark": "#202124",
+    "--ds-color-design-neutral": "#5f6368"
+  }
+}

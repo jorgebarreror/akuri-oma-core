@@ -1,0 +1,28 @@
+{
+  "id": "mongodb",
+  "name": "MongoDB",
+  "mode": "dark",
+  "category": "Backend & Data",
+  "fonts": {
+    "primary": {
+      "family": "Euclid Circular A",
+      "stack": "\"Euclid Circular A\", \"Akzidenz-Grotesk Std\", -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif"
+    },
+    "display": {
+      "family": "MongoDB Value Serif for editorial hero headlines * --font-body: Euclid Circular A for geometric body / UI * --font-mono: Source Code Pro for code and wide-tracked labels * The serif-at-hero choice is the typographic signature",
+      "stack": "MongoDB Value Serif for editorial hero headlines * --font-body: Euclid Circular A for geometric body / UI * --font-mono: Source Code Pro for code and wide-tracked labels * The serif-at-hero choice is the typographic signature"
+    },
+    "mono": {
+      "family": "Source Code Pro",
+      "stack": "\"Source Code Pro\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#00ed64",
+    "--ds-color-brand-accent": "#00684a",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#001e2b",
+    "--ds-color-design-neutral": "#b8c4c2"
+  }
+}

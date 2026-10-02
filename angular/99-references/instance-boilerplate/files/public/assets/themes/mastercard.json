@@ -1,0 +1,23 @@
+{
+  "id": "mastercard",
+  "name": "Mastercard",
+  "mode": "light",
+  "category": "Fintech & Crypto",
+  "fonts": {
+    "primary": {
+      "family": "MarkForMC",
+      "stack": "\"MarkForMC\", \"Sofia Sans\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "MarkOffcForMC",
+      "stack": "\"MarkOffcForMC\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#cf4500",
+    "--ds-color-brand-accent": "#ff6517",
+    "--ds-color-brand-contrast": "#141413",
+    "--ds-color-brand-dark": "#141413",
+    "--ds-color-design-neutral": "#696969"
+  }
+}

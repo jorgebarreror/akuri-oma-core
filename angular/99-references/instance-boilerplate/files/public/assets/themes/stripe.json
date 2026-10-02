@@ -1,0 +1,23 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "mode": "light",
+  "category": "Fintech & Crypto",
+  "fonts": {
+    "primary": {
+      "family": "sohne-var",
+      "stack": "\"sohne-var\", \"Söhne\", \"Sohne\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, system-ui, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SourceCodePro",
+      "stack": "\"SourceCodePro\", \"Source Code Pro\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#533afd",
+    "--ds-color-brand-accent": "#4434d4",
+    "--ds-color-brand-contrast": "#061b31",
+    "--ds-color-brand-dark": "#061b31",
+    "--ds-color-design-neutral": "#64748d"
+  }
+}

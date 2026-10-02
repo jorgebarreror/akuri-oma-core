@@ -1,0 +1,28 @@
+{
+  "id": "pacman",
+  "name": "Pacman",
+  "mode": "dark",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Press Start 2P",
+      "stack": "\"Press Start 2P\", \"Arial Black\", system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "Press Start 2P",
+      "stack": "\"Press Start 2P\", ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ffcc00",
+    "--ds-color-brand-accent": "#ffda47",
+    "--ds-color-brand-contrast": "#fff7d6",
+    "--ds-color-brand-dark": "#050505",
+    "--ds-color-design-neutral": "#b9a85d"
+  }
+}

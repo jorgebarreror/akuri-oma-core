@@ -1,0 +1,23 @@
+{
+  "id": "vodafone",
+  "name": "Vodafone",
+  "mode": "light",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "Vodafone",
+      "stack": "\"Vodafone\", \"Vodafone Rg\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#e60000",
+    "--ds-color-brand-accent": "#ff2e2e",
+    "--ds-color-brand-contrast": "#1f1f1f",
+    "--ds-color-brand-dark": "#1f1f1f",
+    "--ds-color-design-neutral": "#6f7375"
+  }
+}

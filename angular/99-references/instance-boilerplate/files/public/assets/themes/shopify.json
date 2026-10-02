@@ -1,0 +1,28 @@
+{
+  "id": "shopify",
+  "name": "Shopify",
+  "mode": "dark",
+  "category": "E-Commerce & Retail",
+  "fonts": {
+    "primary": {
+      "family": "Inter Variable",
+      "stack": "\"Inter Variable\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "NeueHaasGrotesk",
+      "stack": "\"NeueHaasGrotesk\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#36f4a4",
+    "--ds-color-brand-accent": "#2de097",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#a1a1aa"
+  }
+}

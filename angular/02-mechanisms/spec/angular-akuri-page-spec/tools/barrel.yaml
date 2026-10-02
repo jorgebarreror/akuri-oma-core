@@ -1,0 +1,8 @@
+---
+barrel: angular-akuri-page-spec.tools
+tools:
+  check-page-spec:
+    path: check-page-spec.py
+    runtime: python3
+    args: [--path]
+---

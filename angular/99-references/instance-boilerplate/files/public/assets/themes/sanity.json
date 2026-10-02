@@ -1,0 +1,24 @@
+{
+  "id": "sanity",
+  "name": "Sanity",
+  "mode": "light",
+  "category": "Backend & Data",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "stack": "\"Roboto Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#f03e2f",
+    "--ds-color-brand-accent": "#f57c72",
+    "--ds-color-brand-contrast": "#171717",
+    "--ds-color-brand-dark": "#171717",
+    "--ds-color-design-neutral": "#71717a"
+  }
+}

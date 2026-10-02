@@ -1,0 +1,27 @@
+{
+  "id": "airtable",
+  "name": "Airtable",
+  "mode": "light",
+  "category": "Design & Creative",
+  "fonts": {
+    "primary": {
+      "family": "Haas",
+      "stack": "Haas, -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif"
+    },
+    "display": {
+      "family": "Haas Groot Disp",
+      "stack": "\"Haas Groot Disp\", Haas, -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1b61c9",
+    "--ds-color-brand-accent": "#254fad",
+    "--ds-color-brand-contrast": "#181d26",
+    "--ds-color-brand-dark": "#181d26",
+    "--ds-color-design-neutral": "rgba(4, 14, 32, 0.69)"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "webflow",
+  "name": "Webflow",
+  "mode": "light",
+  "category": "Design & Creative",
+  "fonts": {
+    "primary": {
+      "family": "WF Visual Sans Variable",
+      "stack": "\"WF Visual Sans Variable\", \"Inter\", Arial, system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "Inconsolata",
+      "stack": "\"Inconsolata\", ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#146ef5",
+    "--ds-color-brand-accent": "#0055d4",
+    "--ds-color-brand-contrast": "#080808",
+    "--ds-color-brand-dark": "#080808",
+    "--ds-color-design-neutral": "#5a5a5a"
+  }
+}
