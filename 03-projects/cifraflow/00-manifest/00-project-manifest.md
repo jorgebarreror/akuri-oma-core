@@ -4,139 +4,72 @@ doc-type: SPEC
 level: L2
 area: A2
 position: 1
-title: 00_PROJECT_MANIFEST
-summary: Fill this form to produce a conforming artifact. A filled manifest is the source of truth for everything built.
+title: 00_PROJECT_MANIFEST_POINTER
+summary: CifraFlow lives in its repo; A2 declares WHERE. Content and declarations
+  are colocated in `<repo>/.akuri/`, discovered LOCAL-FIRST by the engine.
 category: 00-manifest
-scope: the 00-manifest specification
+scope: the 00-manifest pointer
+repo-location: /mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo
+akuri-root: .akuri
 ---
 
-# Project Manifest — CifraFlow
+# Project Manifest — CifraFlow (pointer)
 
 ## CHAPTER 1: PURPOSE & USE MODES
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: Fill this form to produce a conforming artifact. A filled manifest is the source of truth for everything built.
+WRITE INFO: this document is a POINTER. The CifraFlow project's corpus and
+declarations (00-manifest, 01-tech-stack, 02-instance-pool, 03-project-specs,
+05-features) live colocated in the project repo under `.akuri/`. A2 only resolves
+`repo-location` + `akuri-root`.
 
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
+WRITE INFO: read in USE_MODE=INFORM to resolve where CifraFlow lives; the colocated
+`.akuri/` is the CONSTRUCT/AUDIT/FIX target, not this pointer.
+
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
 ### SECTION 01-TECHNOLOGIES
 
-WRITE INFO: see the technology sections of this repository.
+WRITE INFO: TECH-NEUTRAL.
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
-WRITE INFO: NONE here.
+WRITE INFO: ARCH_PATTERN=POINTER (registry resolves the project location).
 
 ### SECTION 03-DESIGN-PATTERNS
 
-WRITE INFO: NONE here.
+WRITE INFO: DESIGN_PATTERN=REGISTRY.
 
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
-WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 
-## CHAPTER 3: CONTENT
+## CHAPTER 3: STEPS
 
-### SECTION 01-CONTENT
+### SECTION 01-THE-POINTER
 
-WRITE INFO: > File: 00-manifest/00-project-manifest.md
-> Produced by: how-to-write-a-manifest.template.md
-> Level: L2
+WRITE INFO: A2 declares, the project holds:
 
-Fill this form to produce a conforming artifact. A filled manifest is the source of truth for everything built.
+| A2 `03-projects/cifraflow/` | Holds |
+|---|---|
+| `00-manifest/00-project-manifest.md` | this pointer |
+| `README.md` | the project pointer index |
 
-## 1. Purpose
-
-CifraFlow is an educational-gaming platform where external **games and lessons are registered
-as a Netflix-style catalog** (metadata + author-hosted URLs only — the platform hosts NO content),
-players authenticate, play, and transmit scores that are converted to **AIK tokens** and credited
-to **accumulators**, with multi-role incentives (sponsor, parent, teacher, principal) redeemable
-as rewards.
-
-## 2. Scope-Includes (what it covers)
-
-- **Catalog of content** (`gaming-core`): registration, approval workflow, versioning and
-  publication of games/lessons as metadata — a game and a lesson differ only in `tipo`
-  (both flow through the same table/mechanics).
-- **Identity & auth** (`core-services/iam`, `user-profiles`, `institution`): registration,
-  login, Google auth, roles (STUDENT, PARENT, TEACHER, DIRECTOR, SPONSOR, DEVELOPER),
-  player profiles, schools/classrooms/students mapping.
-- **Authentication platform↔content**: issuing the identity token that redirects the player to
-  the external content (any technology), valid until transmission.
-- **Score transmission & conversion** (`gaming-core`): idempotent `transmission_id` reception,
-  effective rate frozen per scoring event, **points → AIK tokens** conversion, anti-fraud
-  (duration/density validations).
-- **Accumulators & rewards**: AIK-token accumulators; player is the source of truth; geographic
-  context stored as player attributes at play time; multi-role prizes (sponsor, parent, teacher,
-  principal) redeemable within their scope; rate stimuli remain sponsor-exclusive.
-- **Conversion rates** (`gaming-core`): adjustable over time (stock-market analogy), effective
-  rate frozen per event.
-- **Master data & catalogs** (`support-services`): `geography` (Country → State → Municipality →
-  Parish → School), `catalog` (extensible Topics and Levels = academic cycle + grade), templates,
-  communications-hub, invitations.
-- **Monetization** (`monetization`): billing and subscriptions (pending merge decision).
-- **Persistence → backend → frontend vertical chain** for each feature (each feature is a
-  vertical slice).
-- **Client surfaces**: admin console (`cifraflow-admin`), user portal (`cifraflow-user`),
-  play surface (`cifraflow-play`), marketing/elearning surfaces, and external game/lesson
-  apps (author-built, any technology) that authenticate against the platform.
-
-> **Organization**: modules and pages are grouped into **per-layer supradomains** — see
-> `00-manifest/supradomains.md` (definition, decision rule, current placements). Backend and
-> frontend use DIFFERENT supradomain sets because each obeys its own architecture.
-> **Source layout**: every layer has three canonical roots `core` / `modules` / `shared` — see
-> `00-manifest/source-layout.md` for what goes in each, per layer.
-
-## 3. Scope-Excludes (explicitly out of scope)
-
-- **Hosting, storing, encrypting, distributing or serving ANY content resource** (bundles,
-  packages, covers, media, assets, downloadable files) — the platform registers only URLs that
-  live in the author's own infrastructure. This is the hard limit of the CifraFlow philosophy.
-- Legacy game/lesson hosting (`legacy/content`, `legacy/gaming-hub`, `legacy/play`) — retired
-  to `gaming-core` (metadata only), kept only as reference.
-- Author-side game logic and point-earning rules — owned by the content author (they define how
-  points are earned inside the game).
-- Identity/authorization concerns other than the platform's own.
-- Historical data, backups, or infrastructure operations not tied to a feature's vertical slice.
-
-## 4. Features (derived from purpose within scope)
-
-- `FE-CONTENT-CATALOG` — content registration/approval/versioning (metadata only, `gaming-core`).
-- `FE-GAME-AUTH` — platform↔content authentication (identity token issuance and redirect).
-- `FE-SCORE-TRANSMISSION` — idempotent score reception + anti-fraud.
-- `FE-CONVERSION` — points → AIK tokens conversion with frozen effective rate.
-- `FE-ACCUMULATORS` — AIK-token accumulators and derived projections.
-- `FE-REWARDS` — multi-role prizes and redemptions (sponsor/parent/teacher/principal).
-- `FE-TOPICS-LEVELS` — extensible Topics and Levels catalogs.
-- `FE-GEOGRAPHY` — Country/State/Municipality/Parish/School hierarchy.
-- `FE-AUTH-USERS` — identity, roles, profiles, schools/classrooms/students.
-- `FE-SUBSCRIPTIONS` — billing and subscription lifecycle.
-- `FE-SYSTEM-MONITOR` — audit logs and observability.
-
-## 5. References
-
-- Client expectation / product docs: `cifraflow-backend/docs/specification/` in
-  `cifraflow-monorepo/` (01-filosofia, 02-modelo-de-datos, 03-contrato-api, 04-workflows,
-  05-experiencia-de-usuario, 06-analisis-y-plan-ajustes, 07-arquitectura-objetivo).
-- Authoring: `how-to-write-a-manifest` (this form), `01-principles/01-metamodel.md`,
-  `01-principles/02-methodology.md`.
-- Reference project: `invesnetwork/` (this manifest follows its structure and principles).
-- Lexicon: `03-definitions/` (`feature`, `functionality`, `architecture`, `engineering`, `test`, `override`).
-
-## Deterministic gate
-- run `deterministic/check.py <artifact>` — exit 0 PASS / 1 FAIL. Probabilistic proposes; this guarantees (L1 rule 9).
+WRITE INFO: the colocated `.akuri/` holds the real corpus: manifest, tech-stack,
+instance-pool, project-specs and features.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
 ### SECTION 01-EVALUATION
 
-WRITE INFO: the document closes when its gate passes.
+WRITE INFO: verify with: `python3 <engine>/tools/list-instances.py --project cifraflow`
+(resolves from `.akuri` local-first).
 
-### SECTION 02-REPORT
+### SECTION 02-CLOSING
 
-WRITE INFO: REPORT verdict = PASS | FAIL.
+WRITE INFO: A2 fragmentada by design; the project's `.akuri/` is its source of truth.
