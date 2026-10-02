@@ -4,68 +4,74 @@ doc-type: README
 level: L2
 area: A2
 position: 1
-title: METHODOLOGIES
-summary: General, technology-agnostic specifications — best practices divided by
-  domain (cybersecurity, risk, architecture-patterns, design-patterns, ...), each
-  conformed as a validatable RULESET/RULE, never bare prose.
+title: METHODOLOGIES_POINTER
+summary: A2 declares WHERE the general methodologies live; the content and its gates
+  live in the methodologies pack (`akuri-packs/methodologies/`), discovered by the
+  engine as a data plugin. A2 keeps only this pointer, like 02-technologies and
+  03-projects.
 ---
 
-# 01 Methodologies
+# 01 Methodologies — Pointer
 
 ## CHAPTER 1: PURPOSE & USE MODES
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: general best-practice specifications that hold for ANY system and ANY
-technology. They are not mentioned prose: each is conformed as a validatable
-RULESET/RULE with its deterministic gate.
+WRITE INFO: this section is a POINTER. The general, technology-agnostic methodologies,
+pattern catalogs (architecture, design, ux-ui), strategies and conventions live in the
+methodologies pack: `path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/methodologies`
+(declared in `pack.yaml` here). The engine resolves them via `pack_dir("methodologies")`
+and discovers their gates/rulesets local-first through `search_dirs()`.
 
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
+WRITE INFO: read in USE_MODE=INFORM to resolve where a methodology lives; the pack is
+AUDIT/CONSTRUCT/FIX targets, not this pointer.
+
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
 ### SECTION 01-TECHNOLOGIES
 
-WRITE INFO: TECHNOLOGY-AGNOSTIC. No technology is owned here.
+WRITE INFO: TECH-NEUTRAL.
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
-WRITE INFO: ARCH_PATTERN=DOMAIN_FOLDERS (one domain per folder).
+WRITE INFO: ARCH_PATTERN=POINTER (registry resolves the pack path).
 
 ### SECTION 03-DESIGN-PATTERNS
 
-WRITE INFO: DESIGN_PATTERN=ONE_SPEC_ONE_RULESET_OR_RULE.
+WRITE INFO: DESIGN_PATTERN=REGISTRY.
 
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
-WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 
 ## CHAPTER 3: STEPS
 
-### SECTION 01-DOMAINS
+### SECTION 01-THE-POINTER
 
-WRITE INFO: domains live as folders by domain:
-  - `cybersecurity/` — e.g. no API key, code or information that compromises security is exposed publicly
-  - `risk/` — risk-management specifications
-  - `architecture-patterns/` — e.g. master-detail, hexagonal, api-sdk as sole egress
-  - `design-patterns/` — general design specifications
-  - `ux-ui-patterns/` — recurring UX/UI solutions (ui-patterns) and behavior patterns (ux-patterns)
-  - `naming-conventions/` — the technology-agnostic naming principle; the per-technology value is owned by that technology's pack (see `file-naming-agreements.md`)
+WRITE INFO: A2 declares, the pack holds:
 
-### SECTION 02-WHAT-A-SPEC-IS
+| A2 `01-methodologies/` | Holds |
+|---|---|
+| `pack.yaml` | the declaration: pack, kind, path |
+| `README.md` | this pointer |
 
-WRITE INFO: a domain holds specs; a spec is a RULESET naming the RULEs that apply, or
-a single RULE. Example: `cybersecurity/no-secrets-exposed` is a RULE valid for any
-technology, with its own gate.
+WRITE INFO: the pack at `akuri-packs/methodologies/` holds the real content:
+architecture-patterns, design-patterns, ux-ui-patterns, naming-conventions, risk,
+construction-intake, cybersecurity (orchestrator + rules/rulesets).
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
 ### SECTION 01-EVALUATION
 
-WRITE INFO: a methodology spec is valid when it is a RULE/RULESET with a gate.
+WRITE INFO: verify with: `python3 <specs>/tools/resolve-context.py --instance
+invesnetwork/...` (composes the general rulesets from the pack) and
+`oma_discover(root="methodologies")`.
 
-### SECTION 02-REPORT
+### SECTION 02-CLOSING
 
-WRITE INFO: REPORT verdict = PASS when every spec is validatable; FAIL otherwise.
+WRITE INFO: A2 fragmentada by design: it declares WHERE things live; the packs are the
+data plugins the engine composes.
