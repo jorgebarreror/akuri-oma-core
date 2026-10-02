@@ -1,0 +1,10 @@
+---
+schemaVersion: 1
+barrel: engine-context
+tools:
+  run-context:
+    path: tools/run-context.py
+    runtime: python3
+catalog:
+  reference: ../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---

@@ -61,6 +61,8 @@ PSEUDOCODE_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode"
 # The bundled pack registry (data plugins): technologies, documentation, methodologies...
 PACKS_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-packs"
 METHODOLOGIES_DEFAULT = f"{PACKS_DEFAULT}/methodologies"
+# The engine's deterministic tools live here (moved out of A2 so A2 stays a pure registry).
+ENGINE_TOOLS = Path(__file__).resolve().parent / "tools"
 
 
 @dataclass(frozen=True)
@@ -417,7 +419,7 @@ def _oma_context(
     """Resolve the context and RUN it: compose the applicable RULES (by technology+applies-to+
     project, or from a declared instance) and apply its rule gates through the engine. One call =
     the precise context + its deterministic PASS/FAIL."""
-    runner = _ROOTS.a2 / "tools" / "run-context.py"
+    runner = ENGINE_TOOLS / "run-context.py"
     if not runner.exists():
         raise FileNotFoundError(f"context runner not found: {runner} (is A2 the specifications repo?)")
     if not target and instance:
@@ -533,7 +535,7 @@ def _oma_instances(
     """List the declared A3 INSTANCES (A2 `03-projects/<p>/02-instance-pool`): which instance
     exists (layer + technology), where it lives in A3 (repo-location, entry-point), its status and
     the RULESETs that govern it. A3 is thus addressed per instance, not as one opaque root."""
-    lister = _ROOTS.a2 / "tools" / "list-instances.py"
+    lister = ENGINE_TOOLS / "list-instances.py"
     if not lister.exists():
         raise FileNotFoundError(f"instance lister not found: {lister} (is A2 the specifications repo?)")
     argv = [sys.executable, str(lister), "--json"]
@@ -578,7 +580,7 @@ def _oma_select(
     """Select, from ALL the corpus, the RULES and DOCUMENTS that affect an action: the RULESET
     (rules that must hold), the CONSTRUCTOR (the how-to that builds it), the PATTERNS and the
     module's TOOLS. Everything that affects this action, nothing that does not."""
-    sel = _ROOTS.a2 / "tools" / "select-context.py"
+    sel = ENGINE_TOOLS / "select-context.py"
     if not sel.exists():
         raise FileNotFoundError(f"selector not found: {sel} (is A2 the specifications repo?)")
     argv = [sys.executable, str(sel), "--instance", instance, "--target-kind", target_kind, "--json"]
@@ -623,7 +625,7 @@ def _oma_construct(
     """Resolve the CONSTRUCTOR for the artifact and INVOKE it to build it (SELECT -> PLAN ->
     BUILD). If the brief is incomplete, returns the Socratic questions still unanswered. Returns
     the constructor's exit and output; the engine/gates then guarantee the form."""
-    runner = _ROOTS.a2 / "tools" / "build-context.py"
+    runner = ENGINE_TOOLS / "build-context.py"
     if not runner.exists():
         raise FileNotFoundError(f"builder not found: {runner} (is A2 the specifications repo?)")
     argv = [sys.executable, str(runner), "--instance", instance, "--target-kind", target_kind,
@@ -672,7 +674,7 @@ def _oma_plan(
     """Resolve the PANORAMA that heads the construction: the scoped BRIEF plus the GOVERNING SET
     (norms, rules, procedure/how-to, patterns, design system, containers, reusable, tests, tools).
     Returns the panorama text; the Socratic questions when the brief is incomplete."""
-    runner = _ROOTS.a2 / "tools" / "plan-context.py"
+    runner = ENGINE_TOOLS / "plan-context.py"
     if not runner.exists():
         raise FileNotFoundError(f"planner not found: {runner} (is A2 the specifications repo?)")
     out = "/tmp/oma-plan-context"
