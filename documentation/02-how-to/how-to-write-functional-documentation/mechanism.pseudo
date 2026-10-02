@@ -1,0 +1,74 @@
+# WRITE_FUNCTIONAL_DOCUMENTATION — how to write a functional documentation (epic + transversals)
+#
+# Entry: corpus-root, epic, project, transversals (list)
+# The SAME document drives construction (doc-plan) and audit (doc-audit).
+# Local rules of the project compose over the base norms; nothing is imposed.
+
+## CHAPTER 1: SCOPE THE EPIC
+
+### SECTION 01-LOCATE-CORPUS
+
+WRITE INFO: corpus-root is the project's documentation corpus
+  (e.g. <repo>/.akuri/docs). If it does not exist, CREATE it.
+
+INVOKE --tool=doc-discover --root=${corpus-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-LOAD-LOCAL-RULES
+
+INVOKE --tool=doc-check-epic --root=${corpus-root} --epic=${epic} --action=create --project=${project}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: local rules (rules.yaml + check-*.py) are loaded once and
+  applied to every transversal below.
+
+## CHAPTER 2: WRITE EACH TRANSVERSAL
+
+### SECTION 01-SCAFFOLD-TRANSVERSAL
+
+LOOP over transversals
+
+  INVOKE --tool=doc-build-transversal --root=${corpus-root} --epic=${epic} --transversal=${transversal} --action=create
+
+  IF result != PASS THEN STOP with REPORT=FAIL
+  ELSE CONTINUE
+
+### SECTION 02-FILL-LAYERS
+
+WRITE INFO: fill the sections in order: 01-DESCRIPCION (user-story,
+  use-case, ux-ui), 02-REGLAS (rule-ids, optional mechanism.pseudo),
+  03-PERSISTENCIA (entities), 04-BACKEND (module/use-cases/endpoints),
+  05-FRONTEND-LOGICA, 06-FRONTEND-VISUAL (sketch ADL), 07-EXPERIENCIAS-VISUALES,
+  08-TRAZABILIDAD.
+
+### SECTION 03-GATE-TRANSVERSAL
+
+  INVOKE --tool=doc-check-transversal --path=${corpus-root}/epics/${epic}/transversal-${transversal}.md
+
+  IF result != PASS THEN STOP with REPORT=FAIL
+  ELSE CONTINUE
+
+END
+
+## CHAPTER 3: GATE AND DELIVER
+
+### SECTION 01-GATE-EPIC
+
+INVOKE --tool=doc-check-epic --root=${corpus-root} --epic=${epic} --action=audit
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-EMIT-PANORAMA
+
+INVOKE --tool=doc-plan --root=${corpus-root} --epic=${epic}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: functional documentation PASS — every transversal covers every
+  layer, local rules hold, and the panorama heads construction and audit.

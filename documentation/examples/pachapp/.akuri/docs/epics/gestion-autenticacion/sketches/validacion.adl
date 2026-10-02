@@ -1,0 +1,16 @@
+# Page: validacion — session validation pattern (no dedicated screen).
+PAGE validacion
+  USES | layout=shell
+  THEME | ds=pachapp | mode=light
+  AREA body
+    SECTION session-guard
+      STATE | name=anon|validating|refreshing|authenticated|revoked
+      CONTENT redirect-target | bind=data.guard.home | tag=route
+    END
+    SECTION readiness
+      CONTENT notice | bind=data.readiness.missing | tag=p
+      COMPONENT goto-profile | use=link | bind=data.readiness.action
+      STATE | name=ready|incomplete|adult-declared
+    END
+  END
+END

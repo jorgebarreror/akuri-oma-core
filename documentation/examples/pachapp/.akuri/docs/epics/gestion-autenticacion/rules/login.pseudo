@@ -1,0 +1,38 @@
+# LOGIN_FLOW_RULES — reglas de flujo del login (transversal login)
+#
+# Entry: phone, intent, credential
+# Estas reglas complementan el cuerpo del transversal; se validan con el engine.
+
+## CHAPTER 1: AUTHENTICATE
+
+### SECTION 01-PHONE
+
+WRITE INFO: phone login responde 200 { registrationRequired, phoneSignup }
+  sin tokens cuando el número no tiene cuenta y el código es correcto.
+
+INVOKE --tool=check-otp-admission --phone=${phone}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-GOOGLE
+
+WRITE INFO: google login verifica ID tokens web válidos; correo ocupado responde
+  409 EMAIL_ACCOUNT_EXISTS sin datos.
+
+### SECTION 03-PASSKEY
+
+WRITE INFO: passkeys WebAuthn con credenciales discoverable solo web.
+
+## CHAPTER 2: SESSION
+
+### SECTION 01-ROTATION
+
+WRITE INFO: refresh tokens se rotan en familias; reusar uno rotado revoca la familia.
+
+INVOKE --tool=check-refresh-family --token=${credential}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: login PASS — teléfono, google y passkey conformes.

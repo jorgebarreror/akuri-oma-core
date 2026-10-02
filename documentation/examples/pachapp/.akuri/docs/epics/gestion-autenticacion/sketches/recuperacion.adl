@@ -1,0 +1,24 @@
+# Page: recuperacion — fills layout 'auth'.
+PAGE recuperacion
+  USES | layout=auth
+  THEME | ds=pachapp | mode=light
+  AREA body
+    SECTION options
+      CONTENT headline | bind=data.intro.title | tag=h1
+      COMPONENT via-email | use=button-secondary | label=Recuperar con correo verificado
+      COMPONENT via-phone | use=button-secondary | label=Recuperar con teléfono
+      STATE | name=checking|available|none
+    END
+    SECTION verify
+      CONTENT code-input | bind=data.otp | tag=input
+      COMPONENT verify | use=button-primary | bind=data.actions.verify
+      COMPONENT resend | use=link | bind=data.actions.resend
+      STATE | name=idle|sending|incorrect|exhausted
+    END
+    SECTION limited-session
+      CONTENT notice | bind=data.limited.notice | tag=p
+      COMPONENT change-phone | use=button-secondary | bind=data.limited.changePhone
+      STATE | name=limited|pending-24h|recovered
+    END
+  END
+END

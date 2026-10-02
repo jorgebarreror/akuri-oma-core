@@ -1,0 +1,22 @@
+# Barrel — akuri-oma-documentation
+
+Resolves the deterministic tools of the documentation pack by TOOL_ID.
+A tool is invoked by its id and returns PASS/FAIL (exit 0/1) or a JSON report.
+Every tool lives in `tools/` (shared gates) or in a `02-mechanisms/<kind>/<name>/tools/`
+(constructor-local tools). Tools are named `doc-*`.
+
+| TOOL_ID | Script | Purpose |
+|---|---|---|
+| `doc-discover` | `tools/discover-corpus.py` | Lists epics/transversals and the project's local rules under a corpus root |
+| `doc-check-epic` | `tools/check-epic.py` | Gate: epic folder structure + index + every transversal passes |
+| `doc-check-transversal` | `tools/check-transversal.py` | Gate: a transversal document against base norms + local rules |
+| `doc-plan` | `tools/plan-transversal.py` | Builds the construction panorama (layer by layer) from a transversal |
+| `doc-build-epic` | `tools/build-epic.py` | Scaffolds an epic folder + index + transversal templates |
+| `doc-build-transversal` | `tools/build-transversal.py` | Scaffolds a transversal document from the pack template |
+| `doc-audit` | `tools/audit-doc.py` | Audits doc<->code references against an A3 repo |
+
+Entry points: the pack's MCP (`mcp/server.py`) invokes these by id; the A1 gates
+(`check-corpus`, `check-document`, `check-steps`) validate the pack's own conformance.
+The pseudocode engine (`akuri-pseudocode`) and the ADL engine (`akuri-adl`) are consumed,
+never reimplemented: `doc-check-transversal` shells out to `adl check` for the visual
+sketch and to `oma check-syntax` for the rules mechanism.
