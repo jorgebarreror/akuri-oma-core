@@ -1,0 +1,16 @@
+---
+schemaVersion: 1
+pack: next
+technology: next
+version: 1.1.0
+kind: technology
+description: Akuri-OMA technology pack (next) — rules, rulesets, constructors (how-to), patterns and design system, with their deterministic gates.
+barrel: barrel.yaml
+design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan
+rulesets: rulesets/
+patterns: "*pattern*"
+constructor-page: 02-mechanisms/page/next-akuri-oma-page
+constructor-page-spec: 02-mechanisms/spec/next-akuri-page-spec
+constructor-layout: 02-mechanisms/page/next-akuri-oma-page
+constructor-module: 02-mechanisms/module/next-akuri-oma-module
+---

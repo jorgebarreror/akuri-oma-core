@@ -1,0 +1,14 @@
+# GATE_NEXT_AKURI_UX_UI_PAGE — deterministic gate for a page's UX/UI binding.
+#
+# Entry: page-root (the page dir).
+
+## CHAPTER 1: GATE THE UX/UI
+
+### SECTION 01-STRUCTURE
+
+INVOKE --tool=run-uxui --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: UX/UI gate PASS — design-system binding present, no raw layout tags.

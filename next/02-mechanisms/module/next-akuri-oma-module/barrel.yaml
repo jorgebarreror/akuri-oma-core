@@ -1,0 +1,56 @@
+---
+schemaVersion: 1
+barrel: next-akuri-oma-module
+tools:
+  check-path-exists:
+    path: tools/01-audit-support/check-path-exists.py
+    runtime: python3
+  check-not-empty:
+    path: tools/01-audit-support/check-not-empty.py
+    runtime: python3
+  check-reserved-names:
+    path: tools/01-audit-shape/check-reserved-names.py
+    runtime: python3
+  check-segment-shape:
+    path: tools/02-audit-segment/check-segment-shape.py
+    runtime: python3
+  check-route-files:
+    path: tools/02-audit-routes/check-route-files.py
+    runtime: python3
+  check-naming-consistency:
+    path: tools/02-audit-routes/check-naming-consistency.py
+    runtime: python3
+  check-pages-wired:
+    path: tools/03-audit-pages/check-pages-wired.py
+    runtime: python3
+  check-page-anatomy:
+    path: tools/03-audit-pages/check-page-anatomy.py
+    runtime: python3
+  check-no-escape-imports:
+    path: tools/04-audit-shared/check-no-escape-imports.py
+    runtime: python3
+  check-shared-barrel:
+    path: tools/04-audit-shared/check-shared-barrel.py
+    runtime: python3
+  check-layout-embedding:
+    path: tools/05-audit-layouts/check-layout-embedding.py
+    runtime: python3
+  check-layout-no-data:
+    path: tools/05-audit-layouts/check-layout-no-data.py
+    runtime: python3
+  check-readme:
+    path: tools/06-audit-docs/check-readme.py
+    runtime: python3
+  check-info-canonical:
+    path: tools/06-audit-docs/check-info-canonical.py
+    runtime: python3
+  check-test-runner:
+    path: tools/08-run-unit-tests/check-test-runner.py
+    runtime: python3
+  run-module-gate:
+    path: tools/04-run-gate/run-module.py
+    runtime: python3
+  run-final-gate:
+    path: tools/07-run-final-gate/run-final-gate.py
+    runtime: python3
+---

@@ -1,0 +1,5 @@
+{
+  "note": "App Router reserved file names. They are lowercase and case-sensitive; a file must not be a near-miss (Page.tsx, Layout.tsx).",
+  "reserved": ["page", "layout", "route", "loading", "error", "not-found", "template", "default", "global-error"],
+  "extensions": [".tsx", ".ts", ".jsx", ".js"]
+}

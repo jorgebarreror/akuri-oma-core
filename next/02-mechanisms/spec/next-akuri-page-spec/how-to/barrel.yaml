@@ -1,0 +1,5 @@
+---
+barrel: next-akuri-page-spec-how-to
+tools:
+  build-page-spec: how-to-specify-page/tools/build-page-spec.py
+---

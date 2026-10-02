@@ -1,0 +1,88 @@
+/* design-system components — styles for the React components, token-driven.
+ * Each class reads its component slot tokens (tokens/composites/components/*). */
+
+/* ── Button ─────────────────────────────────────────────── */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-component-button-gap);
+  font-family: var(--ds-component-button-font);
+  font-size: var(--ds-component-button-size);
+  font-weight: var(--ds-font-weight-semibold);
+  border-radius: var(--ds-component-button-radius);
+  padding: var(--ds-component-button-padding-y) var(--ds-component-button-padding-x);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.ds-button--primary { background: var(--ds-component-button-primary-bg); color: var(--ds-component-button-primary-on); border-color: var(--ds-component-button-primary-border); }
+.ds-button--primary:hover { background: var(--ds-component-button-primary-hover); color: var(--ds-component-button-primary-hover-on); }
+.ds-button--secondary { background: var(--ds-component-button-secondary-bg); color: var(--ds-component-button-secondary-on); border-color: var(--ds-component-button-secondary-border); }
+.ds-button--secondary:hover { background: var(--ds-component-button-secondary-hover); }
+.ds-button--danger { background: var(--ds-component-button-danger-bg); color: var(--ds-component-button-danger-on); }
+
+/* ── Badge ──────────────────────────────────────────────── */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  border-radius: var(--ds-component-badge-radius);
+  font-size: var(--ds-component-badge-size);
+  font-weight: var(--ds-font-weight-medium);
+  padding: var(--ds-component-badge-padding-y) var(--ds-component-badge-padding-x);
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.ds-badge--neutral { background: var(--ds-status-surface-neutral); color: var(--ds-status-surface-neutral-on); border-color: var(--ds-border-subtle); }
+.ds-badge--brand { background: var(--ds-color-brand-primary); color: var(--ds-color-white); }
+.ds-badge--success { background: var(--ds-status-surface-success); color: var(--ds-status-surface-success-on); }
+.ds-badge--warning { background: var(--ds-status-surface-warning); color: var(--ds-status-surface-warning-on); }
+.ds-badge--danger { background: var(--ds-status-surface-danger); color: var(--ds-status-surface-danger-on); }
+.ds-badge--info { background: var(--ds-status-surface-info); color: var(--ds-status-surface-info-on); }
+.ds-badge--sand { background: var(--ds-color-brand-accent); color: var(--ds-color-brand-dark); }
+.ds-badge__dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: currentColor; }
+
+/* ── Surface ────────────────────────────────────────────── */
+.ds-surface { background: var(--ds-surface-elevated); color: var(--ds-surface-elevated-on); border: 1px solid var(--ds-border-subtle); border-radius: var(--ds-radius-md); }
+
+/* ── Card ───────────────────────────────────────────────── */
+.ds-card { background: var(--ds-component-card-bg); color: var(--ds-component-card-on); border: 1px solid var(--ds-component-card-border); border-radius: var(--ds-component-card-radius); padding: var(--ds-component-card-padding); box-shadow: var(--ds-component-card-shadow); }
+
+/* ── Icon ───────────────────────────────────────────────── */
+.ds-icon { display: inline-flex; align-items: center; justify-content: center; width: 1em; height: 1em; line-height: 1; }
+
+/* ── Empty state ────────────────────────────────────────── */
+.ds-empty-state { text-align: center; padding: var(--ds-component-empty-padding-y) var(--ds-component-empty-padding-x); color: var(--ds-text-muted); }
+.ds-empty-state__icon { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 9999px; background: var(--ds-component-empty-icon-bg); color: var(--ds-component-empty-icon-on); margin-bottom: var(--ds-space-3); }
+
+/* ── KPI card ───────────────────────────────────────────── */
+.ds-kpi-card { background: var(--ds-component-kpi-bg); color: var(--ds-component-kpi-on); border: 1px solid var(--ds-component-kpi-border); border-radius: var(--ds-component-kpi-radius); padding: var(--ds-component-kpi-padding); }
+.ds-kpi-card__value { font-size: var(--ds-component-kpi-value-size); font-weight: var(--ds-font-weight-bold); }
+.ds-kpi-card__label { font-size: var(--ds-component-kpi-label-size); color: var(--ds-text-muted); }
+
+/* ── Alert ──────────────────────────────────────────────── */
+.ds-alert { display: flex; align-items: flex-start; gap: var(--ds-space-3); border-radius: var(--ds-component-alert-radius); padding: var(--ds-component-alert-padding); }
+.ds-alert--info { background: var(--ds-status-surface-info); color: var(--ds-status-surface-info-on); border: 1px solid var(--ds-status-surface-info); }
+.ds-alert--success { background: var(--ds-status-surface-success); color: var(--ds-status-surface-success-on); border: 1px solid var(--ds-status-surface-success); }
+.ds-alert--warning { background: var(--ds-status-surface-warning); color: var(--ds-status-surface-warning-on); border: 1px solid var(--ds-status-surface-warning); }
+.ds-alert--danger { background: var(--ds-status-surface-danger); color: var(--ds-status-surface-danger-on); border: 1px solid var(--ds-status-surface-danger); }
+.ds-alert__body { flex: 1; }
+.ds-alert__close { background: none; border: none; cursor: pointer; color: inherit; padding: var(--ds-space-1); border-radius: var(--ds-radius-sm); }
+
+/* ── Notification ───────────────────────────────────────── */
+.ds-notification { border-radius: var(--ds-component-notification-radius); padding: var(--ds-component-notification-padding-y) var(--ds-component-notification-padding-x); cursor: pointer; }
+.ds-notification--info { background: var(--ds-component-notification-info-bg); color: var(--ds-component-notification-info-on); }
+.ds-notification--success { background: var(--ds-component-notification-success-bg); color: var(--ds-component-notification-success-on); }
+.ds-notification--warning { background: var(--ds-component-notification-warning-bg); color: var(--ds-component-notification-warning-on); }
+.ds-notification--danger { background: var(--ds-component-notification-danger-bg); color: var(--ds-component-notification-danger-on); }
+
+/* ── Toast ──────────────────────────────────────────────── */
+.ds-toast { border-radius: var(--ds-component-toast-radius); padding: var(--ds-component-toast-padding-y) var(--ds-component-toast-padding-x); box-shadow: var(--ds-component-toast-shadow); }
+.ds-toast--info { background: var(--ds-component-toast-info-bg); color: var(--ds-component-toast-info-on); }
+.ds-toast--success { background: var(--ds-component-toast-success-bg); color: var(--ds-component-toast-success-on); }
+.ds-toast--warning { background: var(--ds-component-toast-warning-bg); color: var(--ds-component-toast-warning-on); }
+.ds-toast--danger { background: var(--ds-component-toast-danger-bg); color: var(--ds-component-toast-danger-on); }
+
+/* ── Modal ──────────────────────────────────────────────── */
+.ds-modal__backdrop { position: fixed; inset: 0; background: var(--ds-component-modal-overlay-bg); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.ds-modal { background: var(--ds-component-modal-bg); color: var(--ds-component-modal-on); border: 1px solid var(--ds-component-modal-border); border-radius: var(--ds-component-modal-radius); box-shadow: var(--ds-component-modal-shadow); padding: var(--ds-component-modal-padding); display: flex; flex-direction: column; gap: var(--ds-component-modal-gap); }

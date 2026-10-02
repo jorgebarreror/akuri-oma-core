@@ -1,0 +1,5 @@
+---
+barrel: next-akuri-html-to-page-how-to
+tools:
+  run-html-to-page: ../tools/03-run-gate/run-html-to-page.py
+---

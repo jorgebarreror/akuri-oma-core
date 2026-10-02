@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-akuri-oma-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic mechanism to audit and fix an Akuri-OMA Next.js page or layout.",
+  "type": "module"
+}

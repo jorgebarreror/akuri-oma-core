@@ -1,0 +1,16 @@
+# GATE_NEXT_AKURI_OMA_MODULE — deterministic gate for a Next.js feature module.
+#
+# Entry: module-root (the route segment dir under app/).
+# The module SHAPE is audited here; the DEEP anatomy of each page is delegated to
+# next-akuri-oma-page.
+
+## CHAPTER 1: GATE THE MODULE SHAPE
+
+### SECTION 01-SHAPE
+
+INVOKE --tool=run-module-gate --module-root=${module-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: module shape PASS — reserved App Router names canonical, features over types.

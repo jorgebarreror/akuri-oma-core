@@ -1,0 +1,15 @@
+# GATE_NEXT_DESIGN_SYSTEM — deterministic gate for the embedded Akuri-OMA design system.
+#
+# Entry: ds-root (the design-system mechanism dir).
+# The DS is embedded in the instance: primitives (design/) + UX layer (ux/).
+
+## CHAPTER 1: GATE THE DS
+
+### SECTION 01-CONFORMANCE
+
+INVOKE --tool=check-design-system --root=${ds-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: DS PASS — every component exports and reads tokens only.

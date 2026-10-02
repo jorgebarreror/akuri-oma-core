@@ -1,0 +1,7 @@
+---
+barrel: next-akuri-page-spec.tools
+tools:
+  check-page-spec:
+    path: check-page-spec.py
+    runtime: python3
+---

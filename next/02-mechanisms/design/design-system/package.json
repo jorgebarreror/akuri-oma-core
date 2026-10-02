@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The embedded Akuri-OMA design system for Next.js: token tiers, ds-* primitives and the ux layer.",
+  "type": "module"
+}

@@ -1,0 +1,22 @@
+# GATE_NEXT_AKURI_OMA_PAGE — deterministic gate for a canonical Akuri-OMA Next.js page.
+#
+# Entry: page-root (absolute page dir), module, page (slug), project.
+# ÁREA A (structure) and ÁREA B (design) never merge: run-page gates both.
+
+## CHAPTER 1: LOCATE, GATE, BUILD
+
+### SECTION 01-LOCATE
+
+INVOKE --tool=check-locate-page --page-root=${page-root} --kind=page
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-GATE-STRUCTURE-AND-DESIGN
+
+INVOKE --tool=run-page-gate --page-root=${page-root} --domain=both
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: page gate PASS — ÁREA A (structure) + ÁREA B (design) compliant.

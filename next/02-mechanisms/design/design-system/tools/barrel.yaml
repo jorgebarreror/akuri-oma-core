@@ -1,0 +1,7 @@
+---
+barrel: next-design-system.tools
+tools:
+  check-design-system:
+    path: check-design-system.py
+    runtime: python3
+---

@@ -1,0 +1,13 @@
+---
+barrel: next-akuri-html-to-page.tools
+tools:
+  check-input:
+    path: 01-locate-input/check-input.py
+    runtime: python3
+  check-proposal:
+    path: 02-audit/check-proposal.py
+    runtime: python3
+  run-html-to-page:
+    path: 03-run-gate/run-html-to-page.py
+    runtime: python3
+---

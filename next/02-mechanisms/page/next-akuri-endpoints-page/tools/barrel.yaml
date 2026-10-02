@@ -1,0 +1,13 @@
+---
+barrel: next-akuri-endpoints-page.tools
+tools:
+  check-locate-page:
+    path: 01-locate-page/check-locate-page.py
+    runtime: python3
+  check-endpoint-contract:
+    path: 02-audit/check-endpoint-contract.py
+    runtime: python3
+  run-endpoints:
+    path: 03-run-gate/run-endpoints.py
+    runtime: python3
+---

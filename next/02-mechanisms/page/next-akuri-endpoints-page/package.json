@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-akuri-endpoints-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic mechanism to audit a Next.js page's endpoints against its page-spec.",
+  "type": "module"
+}

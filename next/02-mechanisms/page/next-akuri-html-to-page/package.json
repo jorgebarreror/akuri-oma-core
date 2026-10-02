@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-akuri-html-to-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic mechanism to convert an approved HTML page into an Akuri-OMA Next.js page.",
+  "type": "module"
+}

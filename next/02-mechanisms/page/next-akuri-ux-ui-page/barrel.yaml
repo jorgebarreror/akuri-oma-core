@@ -1,0 +1,14 @@
+---
+schemaVersion: 1
+barrel: next-akuri-ux-ui-page
+tools:
+  check-locate-page:
+    path: tools/01-locate-page/check-locate-page.py
+    runtime: python3
+  check-uxui-structure:
+    path: tools/02-audit/check-uxui-structure.py
+    runtime: python3
+  run-uxui:
+    path: tools/03-run-gate/run-uxui.py
+    runtime: python3
+---

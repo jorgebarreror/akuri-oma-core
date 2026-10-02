@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-akuri-ux-ui-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic mechanism to audit the UX/UI binding of a Next.js page.",
+  "type": "module"
+}

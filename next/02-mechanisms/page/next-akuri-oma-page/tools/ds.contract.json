@@ -1,0 +1,39 @@
+{
+  "designSystemName": "Akuri-OMA Design System (React)",
+  "version": "1.0.0",
+  "tokens": {
+    "namespaceAllowed": ["--ds-", "--color-"],
+    "colorLiteralForbidden": true,
+    "hexPatternForbidden": "#[0-9a-fA-F]{3,8}",
+    "colorLiteralPatternsForbidden": ["rgb(", "rgba(", "hsl(", "oklch("],
+    "colorExemptions": ["#FFFFFF", "#000000", "transparent", "currentColor", "inherit"]
+  },
+  "components": {
+    "container": {
+      "component": "DsContainer",
+      "kindProp": "kind",
+      "kinds": ["page", "container", "row", "card", "section", "subsection", "content"],
+      "pagePerPage": 1,
+      "containerMinPerPage": 1,
+      "sectionMinPerContainer": 1,
+      "grouperKinds": ["row", "card"],
+      "subsectionMaxDepth": 4
+    },
+    "requiredChain": ["DsContainer[kind=page]", "DsContainer[kind=container]", "DsContainer[kind=section]"],
+    "componentPrefix": "Ds",
+    "forbiddenManualLayout": ["<main", "<section", "<aside", "<article"]
+  },
+  "images": {
+    "component": "next/image",
+    "forbiddenTag": "<img"
+  },
+  "darkMode": {
+    "themeHook": "[data-theme-mode=\"dark\"]",
+    "requiredColorMix": "color-mix("
+  },
+  "layoutContract": {
+    "layoutFile": "layout.tsx",
+    "pageFile": "page.tsx",
+    "routeFile": "route.ts"
+  }
+}
