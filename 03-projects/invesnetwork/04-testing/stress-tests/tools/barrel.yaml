@@ -1,9 +1,0 @@
----
-barrel: invesnetwork-stress-tests
-tools:
-  check-stress-suite: tools/check-stress-suite.py
-lib:
-  common: tools/lib/common.py
-catalog:
-  methodology: ../../../../akuri-oma-system/02-how-to/how-to-write-a-document/how-to-write-a-document.md
----
