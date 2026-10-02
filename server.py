@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -193,8 +194,34 @@ def _run(script: Path, *args: str) -> dict:
 
 
 # --------------------------------------------------------------------------- tools
+def _component_kind(root: Path) -> dict | None:
+    """Read a component's manifest (manifest.yaml / pack.yaml) if present.
+
+    Light top-level key parser (no yaml dependency): the engine already reads pack.yaml
+    with a line parser; manifests keep the identity keys at the top level.
+    """
+    for mf in ("manifest.yaml", "pack.yaml"):
+        p = root / mf
+        if not p.exists():
+            continue
+        d: dict[str, str] = {}
+        for line in p.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^(kind|name|pack|version):\s*(.+)$", line)
+            if m:
+                d[m.group(1)] = m.group(2).strip().strip("'\"")
+        return {"file": mf, "kind": d.get("kind", "unknown"),
+                "name": d.get("name") or d.get("pack"), "version": d.get("version")}
+    return None
+
+
 def _oma_roots() -> dict:
     """Return the declared Akuri-OMA roots (the single source of truth)."""
+    components = {}
+    for name, root in (("a1", _ROOTS.a1), ("a2", _ROOTS.a2),
+                       ("pseudocode", _ROOTS.pseudocode), ("methodologies", _ROOTS.methodologies)):
+        c = _component_kind(root)
+        if c:
+            components[name] = c
     return {
         "a1": str(_ROOTS.a1),
         "a2": str(_ROOTS.a2),
@@ -203,9 +230,11 @@ def _oma_roots() -> dict:
         "a3-cifraflow": str(_ROOTS.a3_cifraflow),
         "pseudocode": str(_ROOTS.pseudocode),
         "methodologies": str(_ROOTS.methodologies),
+        "components": components,
         "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3. "
         "pseudocode is the engine that owns the language; A1 consumes it. methodologies is "
-        "the general methodologies pack (akuri-packs/methodologies).",
+        "the general methodologies pack (akuri-packs/methodologies). Every component "
+        "self-describes with a manifest (component model, A1 metamodel SECTION 07).",
     }
 
 
