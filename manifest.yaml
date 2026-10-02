@@ -1,0 +1,17 @@
+---
+schemaVersion: 1
+kind: registry
+name: akuri-oma-specifications
+version: 1.0.0
+description: The Akuri-OMA registry — the global cross-project index. Resolves every
+  name to a location (project -> repo + .akuri root; technology -> pack + version;
+  methodology -> the methodologies pack). Content lives in the packs and each project's
+  .akuri; A2 declares WHERE.
+sections:
+  methodologies: 01-methodologies/
+  technologies: 02-technologies/
+  projects: 03-projects/
+capabilities:
+  - resolve-project
+  - resolve-technology
+  - resolve-methodology
