@@ -6,9 +6,11 @@ agent harness.
 
 Single source of truth (the Akuri-OMA trilogy):
   A1 = methodology root   -> .../akuri-oma-system          (governs: directives, how-tos, pseudocode)
-  A2 = specifications root -> .../akuri-oma-specifications (declares: 01-methodologies,
-                             02-technologies, 03-projects — RULES/RULESETs + gates)
+  A2 = specifications root -> .../akuri-oma-specifications (declares: 01-methodologies
+                             (pointer), 02-technologies, 03-projects — RULES/RULESETs + gates)
   A3 = code roots         -> .../invesnetwork-monorepo     (is-the-truth)
+  PACKS = pack registry   -> .../akuri-packs (data plugins: technologies, documentation,
+                             methodologies; the engine composes them local-first)
 Roots are declared at startup (env or CLI), never invented by the model. The rules:
   cadena A1 gobierna -> A2 declara -> A3 construye/verifica; desync -> fix A2, never bend A3.
 
@@ -40,7 +42,7 @@ except Exception:
 
 server = MCPServer("akuri-oma")
 
-RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow", "pseudocode"]
+RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow", "pseudocode", "methodologies"]
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
@@ -55,6 +57,9 @@ A3_AKURIMARKET_DEFAULT = (
 A3_CIFRAFLOW_DEFAULT = "/mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo"
 # The pseudocode engine owns the language (grammar + vocabulary + checker); A1 consumes it.
 PSEUDOCODE_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode"
+# The bundled pack registry (data plugins): technologies, documentation, methodologies...
+PACKS_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-packs"
+METHODOLOGIES_DEFAULT = f"{PACKS_DEFAULT}/methodologies"
 
 
 @dataclass(frozen=True)
@@ -65,6 +70,7 @@ class Roots:
     a3_akurimarket: Path
     a3_cifraflow: Path
     pseudocode: Path
+    methodologies: Path
 
     def base(self, root: str) -> Path:
         """The declared base directory for a root name. Fails loud on an unknown root."""
@@ -75,6 +81,7 @@ class Roots:
             "a3-akurimarket": self.a3_akurimarket,
             "a3-cifraflow": self.a3_cifraflow,
             "pseudocode": self.pseudocode,
+            "methodologies": self.methodologies,
         }
         if root not in bases:
             raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
@@ -105,6 +112,7 @@ def make_roots() -> Roots:
                 os.environ.get("AKURI_OMA_ENGINE", PSEUDOCODE_DEFAULT),
             )
         ),
+        methodologies=Path(os.environ.get("AKURI_OMA_METHODOLOGIES_ROOT", METHODOLOGIES_DEFAULT)),
     )
 
 
@@ -194,9 +202,20 @@ def _oma_roots() -> dict:
         "a3-akurimarket": str(_ROOTS.a3_akurimarket),
         "a3-cifraflow": str(_ROOTS.a3_cifraflow),
         "pseudocode": str(_ROOTS.pseudocode),
+        "methodologies": str(_ROOTS.methodologies),
         "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3. "
-        "pseudocode is the engine that owns the language; A1 consumes it.",
+        "pseudocode is the engine that owns the language; A1 consumes it. methodologies is "
+        "the general methodologies pack (akuri-packs/methodologies).",
     }
+
+
+def _scan_bases(root: str) -> list[Path]:
+    """The directories to scan for a root. For `a2`, also scan the methodologies pack (the
+    general orchestrators/gates live in the pack, not in A2 anymore — A2 is the registry)."""
+    base = _ROOTS.resolve(root, ".")
+    if root == "a2":
+        return [base, _ROOTS.methodologies]
+    return [base]
 
 
 def _oma_discover(
@@ -204,8 +223,9 @@ def _oma_discover(
         RootName,
         Field(
             description="Which declared root to scan. Values: a1 (methodology), a2 "
-            "(per-project specs), a3-invesnetwork / a3-akurimarket (real codebases), "
-            "pseudocode (the language engine). Use oma_roots to see the paths."
+            "(per-project specs + the methodologies pack), a3-invesnetwork / a3-akurimarket "
+            "(real codebases), pseudocode (the language engine), methodologies (the pack). "
+            "Use oma_roots to see the paths."
         ),
     ],
     kind: Annotated[
@@ -217,14 +237,15 @@ def _oma_discover(
     ] = "check",
 ) -> list[dict]:
     """List every deterministic script of a kind under a root — the exact paths oma_check/oma_build can run."""
-    base = _ROOTS.resolve(root, ".")
+    bases = _scan_bases(root)
     pattern = "check*.py" if kind == "check" else "build*.py"
     scripts = []
-    for p in sorted(base.rglob(pattern)):
-        if ".git" in p.parts:
-            continue
-        rel = p.relative_to(base)
-        scripts.append({"path": str(p), "relative": str(rel), "root": root, "deterministic": True})
+    for base in bases:
+        for p in sorted(base.rglob(pattern)):
+            if ".git" in p.parts:
+                continue
+            rel = p.relative_to(base)
+            scripts.append({"path": str(p), "relative": str(rel), "root": root, "deterministic": True})
     return scripts
 
 
@@ -237,20 +258,21 @@ def _oma_orchestrators(
         ),
     ],
 ) -> list[dict]:
-    """List the declared Socratic orchestrators under a project spec (folders named 'orchestrate-*')."""
-    base = _ROOTS.resolve(root, ".")
+    """List the declared Socratic orchestrators (folders named 'orchestrate-*') under a root."""
+    bases = _scan_bases(root)
     found = []
-    for d in sorted(base.rglob("orchestrate-*")):
-        if not d.is_dir() or ".git" in d.parts:
-            continue
-        check = d / "deterministic" / "check.py"
-        found.append(
-            {
-                "orchestrator": d.name,
-                "folder": str(d),
-                "deterministic_check": str(check) if check.exists() else None,
-            }
-        )
+    for base in bases:
+        for d in sorted(base.rglob("orchestrate-*")):
+            if not d.is_dir() or ".git" in d.parts:
+                continue
+            check = d / "deterministic" / "check.py"
+            found.append(
+                {
+                    "orchestrator": d.name,
+                    "folder": str(d),
+                    "deterministic_check": str(check) if check.exists() else None,
+                }
+            )
     return found
 
 
@@ -503,8 +525,9 @@ server.add_tool(
     name="oma_instances",
     description=(
         "List the declared A3 instances (which instance exists per layer/technology, its A3 "
-        "location and the RULESETs that govern it) from A2's `03-projects/<p>/02-instance-pool`. "
-        "Use it to learn what exists in A3 and what rules apply, per instance."
+        "location and the RULESETs that govern it). LOCAL-FIRST: reads the project's colocated "
+        "`<repo>/.akuri/02-instance-pool` when the A2 pointer declares it, else A2's "
+        "`03-projects/<p>/02-instance-pool`. Use it to learn what exists in A3 and what rules apply."
     ),
 )
 
@@ -647,6 +670,37 @@ server.add_tool(
         "tests + tools). Ask the Socratic questions when the brief is incomplete."
     ),
 )
+
+
+# --------------------------------------------------------------------------- documentation pack (doc_*)
+# ONE access point (Option A): the akuri-packs/documentation gates are exposed here so the per-pack
+# MCP servers can be retired from the client config. The packs stay as DATA discovered by the
+# engine (search_dirs / pack.yaml / .akuri local-first). Imported, never duplicated: the real
+# gates in tools/ remain the source of truth.
+import importlib.util  # noqa: E402
+
+_DOC_PACK = Path("/mnt/PROJECTS/00-AKURI-OMA/akuri-packs/documentation")
+_DOC_SPEC = importlib.util.spec_from_file_location(
+    "akuri_oma_documentation_server", str(_DOC_PACK / "mcp" / "server.py")
+)
+_DOC_MOD = importlib.util.module_from_spec(_DOC_SPEC)
+assert _DOC_SPEC.loader is not None
+_DOC_SPEC.loader.exec_module(_DOC_MOD)
+
+server.add_tool(_DOC_MOD.doc_version, name="doc_version",
+                description="The akuri-packs/documentation pack manifest and version.")
+server.add_tool(_DOC_MOD.doc_roots, name="doc_roots",
+                description="Declared roots: pack, tools, corpus, and the ADL/pseudocode engines.")
+server.add_tool(_DOC_MOD.doc_discover, name="doc_discover",
+                description="Discover epics, transversals and the project's local rules under a corpus.")
+server.add_tool(_DOC_MOD.doc_check, name="doc_check",
+                description="Run the deterministic gate (epic or transversal) over a functional document -> PASS/FAIL.")
+server.add_tool(_DOC_MOD.doc_plan, name="doc_plan",
+                description="Build the construction panorama (per layer) from a transversal document.")
+server.add_tool(_DOC_MOD.doc_build, name="doc_build",
+                description="Scaffold an epic (index + transversals) or a transversal from the templates.")
+server.add_tool(_DOC_MOD.doc_audit, name="doc_audit",
+                description="Audit a transversal's routes/models references against an A3 repo.")
 
 
 def main() -> None:

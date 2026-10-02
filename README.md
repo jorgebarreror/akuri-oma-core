@@ -13,25 +13,28 @@ guarantees).
 | Root | Meaning | Default |
 |---|---|---|
 | `a1` | methodology (governs: directives, how-tos, pseudocode) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-system` |
-| `a2` | specifications (declares: `01-methodologies`, `02-technologies`, `03-projects` — RULES/RULESETs + gates) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications` |
+| `a2` | specifications (declares: `01-methodologies` pointer, `02-technologies`, `03-projects` — RULES/RULESETs + gates) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications` |
+| `methodologies` | the general methodologies pack (data plugin) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-packs/methodologies` |
 | `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
 | `a3-akurimarket` | real akuri-market code (is-the-truth) | `/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
 
 Chain: **A1 governs → A2 declares → A3 builds/verifies.** On mismatch fix A2, never bend A3.
 Override any root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A3_INVESNETWORK`,
-`AKURI_OMA_A3_AKURIMARKET` (loaded from `.env` beside `server.py`).
+`AKURI_OMA_A3_AKURIMARKET`, `AKURI_OMA_METHODOLOGIES_ROOT` (loaded from `.env` beside `server.py`).
 
 ## The new A2 structure (what changed)
 
-A2 is now **`akuri-oma-specifications`**, split into three sections:
+A2 is now **`akuri-oma-specifications`**, split into three sections (all **pointers/registries**;
+the content lives in `akuri-packs/` data plugins discovered local-first):
 
-- **`01-methodologies/`** — general, technology-agnostic specifications (cybersecurity, risk,
-  architecture-patterns, design-patterns, ux-ui-patterns), each conformed as validatable
-  **RULES/RULESETs** with gates.
-- **`02-technologies/`** — how we use a specific technology (Angular, NestJS, git). Each technology
-  owns its RULES (atomic + gate) and RULESETs (named selections); technologies never mix.
-- **`03-projects/`** — per-project specifications: which instances exist in A3 and the project's
-  extra rules/overrides, **composed by reference** (never repeated).
+- **`01-methodologies/`** — pointer to the **methodologies pack** (`akuri-packs/methodologies`):
+  general, technology-agnostic specifications (cybersecurity, risk, architecture-patterns,
+  design-patterns, ux-ui-patterns), each conformed as validatable **RULES/RULESETs** with gates.
+- **`02-technologies/`** — registry: which pack + version standardizes a technology (Angular,
+  NestJS, git). Each pack owns its RULES (atomic + gate) and RULESETs (named selections).
+- **`03-projects/`** — per-project pointers: which instances exist in A3 and the project's
+  extra rules/overrides, **composed by reference** (never repeated), resolved from the project's
+  `.akuri/` when declared.
 
 A **RULE** is the pair `declaration + gate` (`check-<rule>.py`, three flavors `--action=create|audit|fix`).
 A **RULESET** is a named selection of rules (not a procedure). The **resolver** composes a context
