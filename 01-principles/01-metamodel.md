@@ -111,6 +111,9 @@ WRITE INFO: each concept lives at a level:
   | override | first-class artifact that directs a strict rule within a declared scope | any level |
   | stack | declared engineering elements (element-ids) + their technologies/versions | L3 |
   | instance | one concrete deployment of a technology in a project | L4 |
+  | akuri | the colocated folder (`<repo>/.akuri/`) that hosts a project's documentation AND the data of the methodology tools (manifest, tech-stack, instance-pool, rules, rulesets, tools, docs); discovered LOCAL-FIRST by the external artifacts | L2..L5, area A3 |
+  | colocated-corpus | the principle that a project's docs/declarations live inside the project (`.akuri/`), versioned with its code, not in an external folder | L1 (see SECTION 06) |
+  | local-first | the resolution order every external artifact uses: the project's `.akuri/<section>` before A2 | L1 (see SECTION 06) |
 
 ### SECTION 05-THE-OPERATIONAL-AREAS
 
@@ -122,8 +125,8 @@ WRITE INFO: the three operational areas are:
   | Area | Name | Office | May Contain | Example (real) |
   |------|------|--------|-------------|----------------|
   | A1 | Methodology | governs | the immutable L1 principles + support (how-tos, definitions) | `akuri-oma-system/` |
-  | A2 | Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (instances) | `akuri-oma-specifications/` |
-  | A3 | Execution | builds / is-the-truth | the real code, its L5 internal rules, and the built reality | `invesnetwork-monorepo/` |
+  | A2 | Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (per-project POINTERS) | `akuri-oma-specifications/` |
+  | A3 | Execution | builds / is-the-truth | the real code, its L5 internal rules, the built reality, and its colocated `.akuri/` (project corpus + declarations) | `invesnetwork-monorepo/` |
 
 WRITE INFO: A1 Methodology is the system itself: how we do things. It holds the
 principles and the support corpus. It governs; it never declares a concrete project
@@ -131,9 +134,12 @@ or builds code.
 
 WRITE INFO: A2 Specifications declares the specifications: the guide of how to do
 things and how to ensure building/auditing/fixing satisfies the rules. Three sections:
-`01-methodologies` (general, technology-agnostic), `02-technologies` (how we use a
-technology), `03-projects` (per-project instance specs). It declares; it never builds
-code and never invents methodology.
+`01-methodologies` (POINTER to the methodologies pack), `02-technologies` (how we use
+a technology; POINTERS to the technology packs), `03-projects` (per-project POINTERS).
+A2 queda **fragmentada**: it no longer holds the general methodologies nor the
+per-project corpora; it only declares WHERE things live (`repo-location` +
+`akuri-root` for projects, `pack` + `path` for packs) and the global spec registry. It
+declares; it never builds code and never invents methodology.
 
 WRITE INFO: A3 Execution is one area per real codebase: the built reality. It builds
 and is the source of truth for what actually exists. It hosts the instance's L5 rules
@@ -143,6 +149,33 @@ WRITE RULE: the focus rule — every artifact belongs to exactly one arena and i
 authored/verified there: A1 ends at the methodology; A2 declares, it does not build;
 A3 is the real code and does not re-declare planning. — MUST
 
+### SECTION 06-THE-COLOCATED-CORPUS (`.akuri`)
+
+WRITE INFO: a project MAY keep its documentation AND the data of the Akuri-OMA tools
+colocated inside its own A3 repo, under a `.akuri/` folder. That folder interacts with
+every other layer and with the external artifacts:
+
+| `.akuri/` holds | Level of its content | Consumed by |
+|---|---|---|
+| `00-manifest/` | L2 | A2 pointer (registry) · engine |
+| `01-tech-stack/` | L3 | `oma_select` / `oma_context` |
+| `02-instance-pool/` | L4 | `oma_instances` |
+| `rules/` `rulesets/` | L2..L5 | `oma_context` / `oma_select` |
+| `tools/` | L2..L5 | `oma_check` / `oma_build` |
+| `docs/epics/` (functional documentation) | L2 | the documentation pack (`doc_*`) |
+| `03-real-value/` `04-testing/` | L2 | technical documentation · gates |
+
+WRITE RULE: LOCAL-FIRST — every external artifact (the engine, the packs, the
+documentation gates) MUST discover a project's colocated `.akuri/` before falling back
+to A2-held declarations. The A2 pointer resolves `<repo-location>/<akuri-root>`. A
+project without a declared pointer falls back to A2. — MUST
+
+WRITE RULE: A2 ↔ `.akuri` coherence — when a project colocalizes its corpus, A2 keeps
+only the pointer (`repo-location` + `akuri-root`) and the global spec corpus
+(`01-methodologies`, `02-technologies`); the per-project declarations and docs live in
+A3 `.akuri/` and are the source of truth for that project. A stale A2 pointer is
+corrected to match it, never by bending the project. — MUST
+
 WRITE RULE: coherence A2 ↔ A3 — A2's declarations MUST match A3's reality (versions,
 instance locations, module organization). The real application (A3) is the source of
 truth; a stale A2 declaration is corrected to match it, never adjusted by bending A3.
@@ -151,9 +184,10 @@ a scoped override. — MUST
 
 WRITE INFO: the three arenas are NOT three levels — they are the physical homes of
 those levels. A1 hosts L1 (and the tech-neutral support); A2 hosts the L2..L4
-specifications (methodologies, technologies, projects); A3 hosts L5 and the code. The
-arena is the folder boundary; the level is the authority of what lives inside it. Both
-axes always apply.
+specifications (methodologies, technologies, project POINTERS); A3 hosts L5, the code
+and, when a project colocalizes, its `.akuri/` (which physically hosts L2..L4 content
+discovered LOCAL-FIRST). The arena is the folder boundary; the level is the authority
+of what lives inside it. Both axes always apply.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

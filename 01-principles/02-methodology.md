@@ -67,6 +67,13 @@ WRITE INFO: a project that already exists is reverse-engineered: build these doc
 bottom-up from the real code, so declarations match reality. The real application is
 the source of truth; a stale declaration is corrected to match it.
 
+WRITE INFO: the pipeline artifacts are COCOLOCABLE. A project MAY author them inside
+its own A3 repo under `.akuri/` (same names: `00-manifest/`, `01-tech-stack/`,
+`02-instance-pool/`, `04-rules/`, `05-features/`, plus `rules/`, `rulesets/`, `tools/`
+and `docs/epics/` for the functional documentation). A2 then keeps only the pointer
+(`repo-location` + `akuri-root`) in `03-projects/<p>/`. External artifacts resolve
+LOCAL-FIRST (see `01-metamodel.md` SECTION 06).
+
 ### SECTION 02-THE-PROCESS
 
 WRITE INFO: a task is executed in six steps:

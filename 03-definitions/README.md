@@ -50,13 +50,14 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 ### SECTION 01-QUICK-REFERENCE
 
 WRITE INFO: the lexicon is kept minimal: only the terms that carry weight in the core
-principles and the it-forms (`akuri-oma`, `architecture`, `audit-pipeline`,
-`build-pipeline`, `directive`, `engineering`, `engineering-tool`, `feature`,
-`fix-pipeline`, `functionality`, `gate`, `how-to`, `instance-pool`,
-`level-of-authority`, `manifest`, `operational-area`, `orchestrator`, `override`,
-`rule`, `ruleset`, `strict-by-default`, `test`, `workflow`). Terms that were pruned
-(environments, naming-convention, layer, element-id, boilerplate, etc.) were moved to
-the legacy corpus; their meaning lives in the principles, not in separate files.
+principles and the it-forms (`akuri`, `akuri-oma`, `architecture`, `audit-pipeline`,
+`build-pipeline`, `colocated-corpus`, `directive`, `engineering`, `engineering-tool`,
+`feature`, `fix-pipeline`, `functionality`, `gate`, `how-to`, `instance-pool`,
+`level-of-authority`, `local-first`, `manifest`, `operational-area`, `orchestrator`,
+`override`, `pack`, `rule`, `ruleset`, `strict-by-default`, `test`, `workflow`). Terms that
+were pruned (environments, naming-convention, layer, element-id, boilerplate, etc.)
+were moved to the legacy corpus; their meaning lives in the principles, not in
+separate files.
 
 WRITE RULE: add a term here only when it carries real weight across the corpus;
 otherwise fold it into a principle or a how-to. One term, one sense, unambiguous. — MUST
@@ -64,10 +65,12 @@ otherwise fold it into a principle or a how-to. One term, one sense, unambiguous
 WRITE INFO: quick reference (alphabetical):
   | Term | Quick meaning |
   |------|---------------|
+  | `akuri` | the colocated folder (`<repo>/.akuri/`) hosting a project's documentation AND the data of the methodology tools; discovered LOCAL-FIRST |
   | `akuri-oma` | the methodology: generate software from rules applied hierarchically |
   | `architecture` | WHERE + HOW (placement + structure); never judges "works" |
   | `audit-pipeline` | ladder of deterministic rules that VERIFY |
   | `build-pipeline` | ladder of rule-bricks that ASSEMBLE |
+  | `colocated-corpus` | the principle that a project's docs/declarations live inside the project (`.akuri/`), versioned with its code, not in an external folder |
   | `directive` | a conceptual normative statement (A1); no gate; enforced by rules in A2 |
   | `engineering` | whether it works and how pieces glue |
   | `engineering-tool` | a capability the system uses to build/verify (MCP server, memory, code-intelligence, CLI, agent); declared per project, distinct from product technologies |
@@ -78,10 +81,12 @@ WRITE INFO: quick reference (alphabetical):
   | `how-to` | the L4 citizen that CONSTRUCTS ONE artifact, atomically; runs within the directives and rules that govern it |
   | `instance-pool` | ONE declared instance of a technology (L4) |
   | `level-of-authority` | the decision scope of a rule (L1..L5) |
+  | `local-first` | the resolution order every external artifact uses: the project's `.akuri/<section>` before A2 |
   | `manifest` | the project's purpose + scope (source of truth) |
   | `operational-area` | the physical arena of work (A1 Methodology · A2 Specification · A3 Execution) |
   | `orchestrator` | the L4 citizen that ASSEMBLES: verifies preconditions, invokes how-tos in order, bundles governing directives/rules per step; NEVER uses a rule directly |
   | `override` | scoped, audited direction of a strict rule |
+  | `pack` | a self-contained knowledge artifact (`akuri-packs/<slug>/`) standardizing ONE domain — a technology, documentation, design or methodology (rules, rulesets, constructors, patterns, gates) — with its `pack.yaml`; DATA for the engine, never a decision-maker |
   | `rule` | atomic invariant with a deterministic gate (create/audit/fix); MUST wherever it applies |
   | `ruleset` | a named selection of rules: the gates for validity; not a procedure |
   | `strict-by-default` | rules strict unless a valid override |
@@ -89,6 +94,12 @@ WRITE INFO: quick reference (alphabetical):
   | `workflow` | the state of data and its transformations (a dimension, not a layer) |
 
 ### SECTION 02-DEFINITIONS
+
+WRITE DEF: akuri — the colocated folder inside an A3 repo (`<repo>/.akuri/`) that
+hosts a project's documentation AND the data of the methodology tools (manifest,
+tech-stack, instance-pool, rules, rulesets, tools, functional docs). A2 declares only
+the pointer (`repo-location` + `akuri-root`); every external artifact discovers the
+folder LOCAL-FIRST and adapts to it. See `../01-principles/01-metamodel.md` SECTION 06.
 
 WRITE DEF: akuri-oma — the methodology: generate software from rules applied
 hierarchically by level.
@@ -132,6 +143,11 @@ ports/use-cases/controllers/adapters, connect, test. Each step proposes
 (probabilistically) and is gated by its deterministic checker. Its materialization
 lives per technology. It is the construction face of the same bricks that the audit
 pipeline verifies. Companion terms: `audit-pipeline`, `fix-pipeline`, `rule`.
+
+WRITE DEF: colocated-corpus — the principle that a project's documentation and the
+data of the methodology tools live inside the project (under `.akuri/`), versioned
+with its code and its branches, rather than in an external folder. A2 stays as the
+declarative registry: it resolves the project's location and its `.akuri/` root.
 
 WRITE DEF: directive — a conceptual normative statement at exactly one level: it
 states what must (or must not) happen and obliges, but it is conceptual and carries
@@ -224,6 +240,11 @@ instances of the same technology are independent cores.
 WRITE DEF: level-of-authority — the decision scope of a rule, materialized as a
 physical place; a rule lives at the exact level it governs.
 
+WRITE DEF: local-first — the resolution order every external artifact follows when a
+project colocalizes its corpus: prefer the project's `<repo>/.akuri/<section>` and
+fall back to A2-held declarations only when the local section does not exist. A
+project without a declared pointer in A2 uses A2 directly.
+
 WRITE DEF: manifest — the starting artifact of a project: its purpose + scope; the
 source of truth for everything built.
 
@@ -281,6 +302,18 @@ ROLE inside L4, not a level.
 WRITE DEF: override — a first-class artifact that directs a strict rule: names the
 base rule, declares its scope, cites its reason, never rescinds the rule globally;
 the more specific rule prevails within its declared scope.
+
+WRITE DEF: pack — a self-contained knowledge artifact that standardizes ONE domain
+(a technology, or documentation, or design, or methodology) and ships the
+deterministic machinery for it: `pack.yaml` (manifest + version + capabilities),
+`barrel.yaml` (its tools by name), rules/rulesets, constructors (how-tos), patterns
+and gates. A pack is DATA discovered by the engine as a plugin (auto-detected by its
+`pack.yaml`), never a decision-maker and never an MCP server. A2 declares which pack
++ version a technology uses (`02-technologies/<tech>/pack.yaml`) and points to the
+general methodologies pack (`01-methodologies/pack.yaml`). Concretely packs live at
+`akuri-packs/<slug>/` (`angular`, `nest`, `dataconnect`, `flutter`, `next`,
+`starlight`, `design`, `documentation`, `methodologies`). Companion terms: `rule`,
+`ruleset`, `how-to`, `engineering-tool`.
 
 WRITE DEF: rule — an atomic, deterministic invariant: the enforcement of a directive
 (or of a technology requirement), with its gate (create/audit/fix) and MUST wherever

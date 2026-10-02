@@ -26,6 +26,13 @@ conceptual decision scope of a rule) and the three operational areas (A1 Methodo
 levels keep ideas ordered; the areas keep the work focused. Both always apply. See
 `01-metamodel.md` SECTION 05.
 
+WRITE INFO: A2 may be **fragmented**: a project MAY keep its documentation and the
+data of the methodology tools colocated inside its own A3 repo under a `.akuri/`
+folder (manifest, tech-stack, instance-pool, rules, rulesets, tools, docs). A2 then
+declares only the POINTER (`repo-location` + `akuri-root`). Every external artifact
+(the engine, the packs, the documentation gates) discovers the project's `.akuri/`
+LOCAL-FIRST and adapts to it. See `01-metamodel.md` SECTION 06.
+
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
