@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _packs import REPO, pack_dir, search_dirs  # noqa: E402
+from _akuri import candidates, instance_file  # noqa: E402
 
 
 def frontmatter(text):
@@ -60,8 +61,8 @@ def instance_rules(instance_id):
     if len(parts) != 3:
         return None
     project, layer, stem = parts
-    path = REPO / "03-projects" / project / "02-instance-pool" / layer / f"{stem}.md"
-    if not path.exists():
+    path = instance_file(project, layer, stem)
+    if path is None:
         return None
     rulesets = parse_list(frontmatter(path.read_text(encoding="utf-8")).get("ruleset", ""))
     rules = []
@@ -135,10 +136,11 @@ def main() -> int:
     elif args.technology and args.applies_to:
         tech = args.technology
         rules = []
-        rules += gather_rulesets(REPO / "01-methodologies", tech, args.applies_to)
+        rules += gather_rulesets(pack_dir("methodologies"), tech, args.applies_to)
         rules += gather_rulesets(pack_dir(tech) / "rulesets", tech, args.applies_to)
         if args.project:
-            rules += gather_rulesets(REPO / "03-projects" / args.project / "rulesets", tech, args.applies_to)
+            for rs_dir in candidates(args.project, "rulesets"):
+                rules += gather_rulesets(rs_dir, tech, args.applies_to)
     else:
         print("FAIL: provide --instance, or --technology + --applies-to")
         return 2

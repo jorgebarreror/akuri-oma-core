@@ -18,6 +18,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+from _akuri import candidates  # noqa: E402
 
 
 def frontmatter(text):
@@ -49,7 +51,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
-    pools = ([REPO / "03-projects" / args.project / "02-instance-pool"]
+    pools = (candidates(args.project, "02-instance-pool")
              if args.project else sorted((REPO / "03-projects").glob("*/02-instance-pool")))
 
     rows = []
@@ -77,7 +79,7 @@ def main() -> int:
                 "entry_point": f.get("entry-point"),
                 "status": f.get("status"),
                 "ruleset": parse_list(f.get("ruleset", "")),
-                "file": str(path.relative_to(REPO)),
+                "file": str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path),
             })
 
     if args.json:

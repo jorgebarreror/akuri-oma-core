@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _packs import REPO, pack_dir, search_dirs  # noqa: E402
+from _akuri import instance_file  # noqa: E402
 
 
 def frontmatter(text):
@@ -33,13 +34,14 @@ def instance_row(instance_id):
     if len(parts) != 3:
         return None
     project, layer, stem = parts
-    path = REPO / "03-projects" / project / "02-instance-pool" / layer / f"{stem}.md"
-    if not path.exists():
+    path = instance_file(project, layer, stem)
+    if path is None:
         return None
     f = frontmatter(path.read_text(encoding="utf-8"))
     return {"id": instance_id, "project": project, "layer": layer, "technology": f.get("technology"),
             "target": f.get("path"), "repo_location": f.get("repo-location"),
-            "file": str(path.relative_to(REPO)), "ruleset": parse_list(f.get("ruleset", ""))}
+            "file": str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path),
+            "ruleset": parse_list(f.get("ruleset", ""))}
 
 
 def rules_of_ruleset(rid):

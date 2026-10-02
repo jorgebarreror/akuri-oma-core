@@ -1,0 +1,13 @@
+---
+schemaVersion: 1
+barrel: a2-context
+tools:
+  run-context:
+    path: tools/run-context.py
+    runtime: python3
+  check-corpus:
+    path: tools/check-corpus.py
+    runtime: python3
+catalog:
+  reference: ../akuri-pseudocode/04-how-to/create-a-mechanism.md
+---
