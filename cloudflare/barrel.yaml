@@ -1,0 +1,24 @@
+---
+schemaVersion: 1
+barrel: cloudflare
+tools:
+  worker-static-assets:
+    path: rules/deploy/worker-static-assets/deterministic/check-worker-static-assets.py
+    runtime: python3
+  two-environments:
+    path: rules/deploy/two-environments/deterministic/check-two-environments.py
+    runtime: python3
+  r2-driver:
+    path: rules/storage/r2-driver/deterministic/check-r2-driver.py
+    runtime: python3
+rules:
+  worker-static-assets:
+    gate: worker-static-assets
+    actions: [create, audit, fix]
+  two-environments:
+    gate: two-environments
+    actions: [create, audit, fix]
+  r2-driver:
+    gate: r2-driver
+    actions: [create, audit, fix]
+---

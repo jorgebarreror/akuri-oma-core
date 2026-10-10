@@ -47,4 +47,14 @@ packs:
     kind: methodology
     technology: methodologies
     version: 0.1.0
+  neon:
+    path: neon
+    kind: technology
+    technology: neon
+    version: 1.0.0
+  cloudflare:
+    path: cloudflare
+    kind: technology
+    technology: cloudflare
+    version: 1.0.0
 ---
