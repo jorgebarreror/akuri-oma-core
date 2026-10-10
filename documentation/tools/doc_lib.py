@@ -16,7 +16,17 @@ from pathlib import Path
 BASE_FIELDS = ["file", "doc-type", "level", "area", "position", "title", "summary"]
 TRANSVERSAL_EXTRA = ["epic", "transversal", "project", "layers", "flows", "routes", "models"]
 EPIC_EXTRA = ["epic", "project", "corpus-root", "transversals"]
-SECTIONS = [
+SECTIONS_EN = [
+    "01-DESCRIPTION",
+    "02-RULES",
+    "03-PERSISTENCE",
+    "04-BACKEND",
+    "05-FRONTEND-LOGIC",
+    "06-FRONTEND-VISUAL",
+    "07-VISUAL-EXPERIENCES",
+    "08-TRACEABILITY",
+]
+SECTIONS_ES = [
     "01-DESCRIPCION",
     "02-REGLAS",
     "03-PERSISTENCIA",
@@ -26,7 +36,18 @@ SECTIONS = [
     "07-EXPERIENCIAS-VISUALES",
     "08-TRAZABILIDAD",
 ]
+# Bilingual: a transversal may use the English set OR the Spanish set, in order.
+SECTIONS = SECTIONS_EN
 DESC_KEYS = ["user-story", "use-case", "ux-ui"]
+
+
+def section_at(present: list[str], positions: dict, ordinal: int) -> str:
+    """Return the content of the section at the given ORDINAL position (0-based),
+    language-agnostic (English or Spanish heading names)."""
+    if ordinal >= len(present):
+        return ""
+    sid = present[ordinal]
+    return positions.get(sid, "")
 
 
 def parse_frontmatter(text: str) -> dict:

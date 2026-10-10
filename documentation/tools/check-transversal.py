@@ -23,6 +23,8 @@ from doc_lib import (  # noqa: E402
     BASE_FIELDS,
     DESC_KEYS,
     SECTIONS,
+    SECTIONS_EN,
+    SECTIONS_ES,
     TRANSVERSAL_EXTRA,
     find_local_rules,
     load_rules_yaml,
@@ -34,6 +36,7 @@ from doc_lib import (  # noqa: E402
     run_adl_check,
     run_local_checks,
     run_pseudo_check,
+    section_at,
     section_positions,
 )
 
@@ -68,26 +71,26 @@ def main() -> int:
             if f not in fm:
                 fails.append(f"N01: missing TRANSVERSAL frontmatter field '{f}'")
 
-    # N03 integral coverage, in order
+    # N03 integral coverage, in order (bilingual: English set or Spanish set)
     present = ordered_sections(text)
-    expected = list(SECTIONS)
-    if present[: len(expected)] != expected:
+    expected = list(SECTIONS_EN)
+    if present[: len(expected)] != expected and present[: len(expected)] != list(SECTIONS_ES):
         fails.append(
-            f"N03: sections must appear in order {expected}; got {present[:len(expected)]}"
+            f"N03: sections must appear in order {expected} (or Spanish {SECTIONS_ES}); got {present[:len(expected)]}"
         )
     positions = section_positions(text)
 
-    # N04 description triad
-    desc = positions.get("01-DESCRIPCION", "")
+    # N04 description triad (section at ordinal 0)
+    desc = section_at(present, positions, 0)
     for key in DESC_KEYS:
         if not re.search(rf"(?i){re.escape(key)}", desc):
-            fails.append(f"N04: 01-DESCRIPCION missing '{key}'")
+            fails.append(f"N04: 01-DESCRIPTION missing '{key}'")
 
-    # N05 rules machine-checkable
-    rules_sec = positions.get("02-REGLAS", "")
+    # N05 rules machine-checkable (ordinal 1)
+    rules_sec = section_at(present, positions, 1)
     ids = re.findall(r"(?im)^\s*[-*]\s*\**\s*`?([A-Za-z0-9_.-]+?\.R\d{2})`?", rules_sec)
     if not ids:
-        warns.append("N05: no rule-ids found in 02-REGLAS (expected <epic>.<transversal>.R<NN>)")
+        warns.append("N05: no rule-ids found in 02-RULES (expected <epic>.<transversal>.R<NN>)")
     seen = set()
     for rid in ids:
         if rid in seen:
@@ -103,20 +106,20 @@ def main() -> int:
             if not ok:
                 fails.append(f"N05: mechanism {mech.name} FAIL: {msg}")
 
-    # N06 persistence concrete
-    persist = positions.get("03-PERSISTENCIA", "")
+    # N06 persistence concrete (ordinal 2)
+    persist = section_at(present, positions, 2)
     for model in _fm_list(fm, "models"):
         if not re.search(rf"(?i)\b{re.escape(model)}\b", persist):
-            fails.append(f"N06: model '{model}' declared in frontmatter but absent in 03-PERSISTENCIA")
+            fails.append(f"N06: model '{model}' declared in frontmatter but absent in 03-PERSISTENCE")
 
-    # N07 backend concrete
-    backend = positions.get("04-BACKEND", "")
+    # N07 backend concrete (ordinal 3)
+    backend = section_at(present, positions, 3)
     for route in _fm_list(fm, "routes"):
         if not re.search(re.escape(route), backend):
             fails.append(f"N07: route '{route}' declared in frontmatter but absent in 04-BACKEND")
 
-    # N08 ADL sketch
-    visual = positions.get("06-FRONTEND-VISUAL", "")
+    # N08 ADL sketch (ordinal 5)
+    visual = section_at(present, positions, 5)
     m = re.search(r"(?im)^\s*(?:[-*]\s*\**\s*)?sketch:\s*\**\s*(.+)$", visual)
     if not m:
         fails.append("N08: 06-FRONTEND-VISUAL must declare 'sketch: <path>'")
@@ -131,10 +134,10 @@ def main() -> int:
             else:
                 warns.append(f"N08: ADL sketch validated ({sketch.name})")
 
-    # N09 traceability + layers
-    trace = positions.get("08-TRAZABILIDAD", "")
+    # N09 traceability + layers (ordinal 7)
+    trace = section_at(present, positions, 7)
     if "bottom-up" not in trace.lower() and "inverse" not in trace.lower():
-        warns.append("N09: 08-TRAZABILIDAD should contain a bottom-up/inverse trace")
+        warns.append("N09: 08-TRACEABILITY should contain a bottom-up/inverse trace")
     covered = set(present)
     for layer in _fm_list(fm, "layers"):
         if not any(layer in sid.lower() for sid in covered):
