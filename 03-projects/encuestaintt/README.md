@@ -51,11 +51,12 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 ### SECTION 01-LOCAL-CORPUS
 
 WRITE INFO: inside `EncuestaINTTT/.akuri/`:
-  `00-manifest/` (manifest, source-layout, supradomains, data-model), `01-tech-stack/`
-  (nextjs, react, tailwind-shadcn, zustand, nextjs-api, prisma, postgresql, redis, nginx, pm2,
-  docker-compose, turnstile), `02-instance-pool/` (frontend, backend, persistence, documentation),
-  `03-real-value/` (backend capabilities), `04-testing/` (load and resilience), `rules/`,
-  `rulesets/`, `tools/`, `docs/` (functional corpus).
+  `00-manifest/` (manifest, source-layout, supradomains, data-model and the analytics-platform
+  decoupling strategy), `01-tech-stack/` (nextjs, react, tailwind-shadcn, zustand, nextjs-api,
+  nestjs, angular, orval, prisma, postgresql, redis, nginx, pm2, docker, docker-compose,
+  turnstile), `02-instance-pool/` (capture frontend/backend/persistence, documentation, and the
+  planned analytics back-office + Angular console), `03-real-value/` (backend capabilities),
+  `04-testing/` (load and resilience), `rules/`, `rulesets/`, `tools/`, `docs/` (functional corpus).
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
