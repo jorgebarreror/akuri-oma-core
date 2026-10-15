@@ -1,0 +1,36 @@
+---
+schemaVersion: 1
+barrel: postgres
+tools:
+  postgres-datasource-provider:
+    path: rules/schema/postgres-datasource-provider/deterministic/check-postgres-datasource-provider.py
+    runtime: python3
+  postgres-connection-url:
+    path: rules/connection/postgres-connection-url/deterministic/check-postgres-connection-url.py
+    runtime: python3
+  postgres-direct-url-for-migrate:
+    path: rules/migration/postgres-direct-url-for-migrate/deterministic/check-postgres-direct-url-for-migrate.py
+    runtime: python3
+  postgres-version-pinned:
+    path: rules/engine/postgres-version-pinned/deterministic/check-postgres-version-pinned.py
+    runtime: python3
+  postgres-least-privilege-role:
+    path: rules/security/postgres-least-privilege-role/deterministic/check-postgres-least-privilege-role.py
+    runtime: python3
+rules:
+  postgres-datasource-provider:
+    gate: postgres-datasource-provider
+    actions: [create, audit, fix]
+  postgres-connection-url:
+    gate: postgres-connection-url
+    actions: [create, audit, fix]
+  postgres-direct-url-for-migrate:
+    gate: postgres-direct-url-for-migrate
+    actions: [create, audit, fix]
+  postgres-version-pinned:
+    gate: postgres-version-pinned
+    actions: [create, audit, fix]
+  postgres-least-privilege-role:
+    gate: postgres-least-privilege-role
+    actions: [create, audit, fix]
+---

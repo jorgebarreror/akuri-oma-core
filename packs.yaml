@@ -57,4 +57,29 @@ packs:
     kind: technology
     technology: cloudflare
     version: 1.0.0
+  prisma:
+    path: prisma
+    kind: technology
+    technology: prisma
+    version: 1.0.0
+  postgres:
+    path: postgres
+    kind: technology
+    technology: postgres
+    version: 1.0.0
+  supabase:
+    path: supabase
+    kind: technology
+    technology: supabase
+    version: 1.0.0
+  mysql:
+    path: mysql
+    kind: technology
+    technology: mysql
+    version: 1.0.0
+  mariadb:
+    path: mariadb
+    kind: technology
+    technology: mariadb
+    version: 1.0.0
 ---

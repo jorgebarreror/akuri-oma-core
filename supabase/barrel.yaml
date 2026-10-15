@@ -1,0 +1,30 @@
+---
+schemaVersion: 1
+barrel: supabase
+tools:
+  supabase-datasource-provider:
+    path: rules/schema/supabase-datasource-provider/deterministic/check-supabase-datasource-provider.py
+    runtime: python3
+  supabase-direct-connection-for-migrate:
+    path: rules/migration/supabase-direct-connection-for-migrate/deterministic/check-supabase-direct-connection-for-migrate.py
+    runtime: python3
+  supabase-rls-managed-outside-prisma:
+    path: rules/security/supabase-rls-managed-outside-prisma/deterministic/check-supabase-rls-managed-outside-prisma.py
+    runtime: python3
+  supabase-env-keys:
+    path: rules/security/supabase-env-keys/deterministic/check-supabase-env-keys.py
+    runtime: python3
+rules:
+  supabase-datasource-provider:
+    gate: supabase-datasource-provider
+    actions: [create, audit, fix]
+  supabase-direct-connection-for-migrate:
+    gate: supabase-direct-connection-for-migrate
+    actions: [create, audit, fix]
+  supabase-rls-managed-outside-prisma:
+    gate: supabase-rls-managed-outside-prisma
+    actions: [create, audit, fix]
+  supabase-env-keys:
+    gate: supabase-env-keys
+    actions: [create, audit, fix]
+---

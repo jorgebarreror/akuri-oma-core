@@ -1,0 +1,13 @@
+---
+schemaVersion: 1
+barrel: prisma-troubleshooting
+technology: prisma
+map:
+  prepared-statement-s2: pgbouncer-transaction-pooler
+  P6004: pgbouncer-transaction-pooler
+  P6008: pgbouncer-transaction-pooler
+  P3005: migrations-exist
+  P3009: migrations-exist
+  P6009: bounded-queries
+detectors: [pgbouncer-transaction-pooler, bounded-queries, migrations-exist]
+---
