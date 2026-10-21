@@ -1,0 +1,6 @@
+---
+schemaVersion: 1
+technology: prisma
+pack: prisma
+path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/orm/prisma
+---
