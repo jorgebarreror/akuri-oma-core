@@ -1,0 +1,42 @@
+---
+schemaVersion: 1
+barrel: mariadb
+tools:
+  mariadb-datasource-provider:
+    path: rules/schema/mariadb-datasource-provider/deterministic/check-mariadb-datasource-provider.py
+    runtime: python3
+  mariadb-connection-url:
+    path: rules/connection/mariadb-connection-url/deterministic/check-mariadb-connection-url.py
+    runtime: python3
+  mariadb-utf8mb4-charset:
+    path: rules/schema/mariadb-utf8mb4-charset/deterministic/check-mariadb-utf8mb4-charset.py
+    runtime: python3
+  mariadb-version-pinned:
+    path: rules/engine/mariadb-version-pinned/deterministic/check-mariadb-version-pinned.py
+    runtime: python3
+  mariadb-innodb-engine:
+    path: rules/schema/mariadb-innodb-engine/deterministic/check-mariadb-innodb-engine.py
+    runtime: python3
+  mariadb-snake-case:
+    path: rules/schema/mariadb-snake-case/deterministic/check-mariadb-snake-case.py
+    runtime: python3
+rules:
+  mariadb-datasource-provider:
+    gate: mariadb-datasource-provider
+    actions: [create, audit, fix]
+  mariadb-connection-url:
+    gate: mariadb-connection-url
+    actions: [create, audit, fix]
+  mariadb-utf8mb4-charset:
+    gate: mariadb-utf8mb4-charset
+    actions: [create, audit, fix]
+  mariadb-version-pinned:
+    gate: mariadb-version-pinned
+    actions: [create, audit, fix]
+  mariadb-innodb-engine:
+    gate: mariadb-innodb-engine
+    actions: [create, audit, fix]
+  mariadb-snake-case:
+    gate: mariadb-snake-case
+    actions: [create, audit, fix]
+---

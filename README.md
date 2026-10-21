@@ -2,10 +2,11 @@
 schemaVersion: 1
 barrel: packs
 title: Akuri Packs
-summary: The bundled plugin registry of Akuri-OMA knowledge packs — one folder per
-  pack (a technology, documentation or design), each self-described by its own
-  pack.yaml and discovered by the engine via `search_dirs()`. Packs are DATA for
-  the single engine access point (akuri-oma-mcp); they are never MCP servers and
+summary: The bundled plugin registry of Akuri-OMA knowledge packs, grouped by domain
+  (frontend, backend, languages, methodologies, persistence, data-access, orm, data,
+  infrastructure). Each pack is self-described by its own pack.yaml and discovered by
+  the engine through packs.yaml plus recursive pack.yaml discovery. Packs are DATA
+  for the single engine access point (akuri-oma-mcp); they are never MCP servers and
   never decision-makers. External packs can be added through AKURI_PACKS_PATH.
 ---
 
@@ -15,37 +16,42 @@ summary: The bundled plugin registry of Akuri-OMA knowledge packs — one folder
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: this repo holds every bundled Akuri-OMA pack as a subfolder. A pack
-standardizes ONE domain (a technology, documentation or design) and ships its
-deterministic machinery: `pack.yaml` (manifest + version + capabilities),
-`barrel.yaml` (tools by name), rules/rulesets, constructors (how-tos), patterns and
-gates. The engine discovers packs by globbing `*/pack.yaml` — adding a pack is
-adding a folder, with zero engine changes (plugin model).
+WRITE INFO: this repo holds every bundled Akuri-OMA pack, grouped by DOMAIN. A pack
+standardizes ONE domain (a language, technology, methodology, documentation or data
+access) and ships its deterministic machinery: `pack.yaml` (manifest + version +
+capabilities), `barrel.yaml` (tools by name), rules/rulesets, constructors (how-tos),
+patterns and gates.
+
+WRITE INFO: the engine resolves a pack in this order: A2 pointer
+(`02-technologies/<tech>/pack.yaml`), `packs.yaml` registry entry, recursive
+`pack.yaml` whose `technology` matches, flat fallback. Adding a pack means adding a
+folder AND its `packs.yaml` entry; the A2 pointer is required only when the pack is a
+technology referenced by an instance.
 
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
-WRITE INFO: read in USE_MODE=INFORM to know which pack standardizes a technology;
-in USE_MODE=AUDIT to verify every pack conforms (own pack.yaml + A2 registry +
-barrel consistency).
+WRITE INFO: INFORM to know which pack standardizes a domain; AUDIT to verify every
+pack conforms (own pack.yaml + registry entry + A2 pointer + barrel consistency).
 
 ## CHAPTER 2: CONTEXT — TECH & PATTERNS
 
 ### SECTION 01-TECHNOLOGIES
 
-WRITE INFO: TECH=YAML (pack.yaml · barrel.yaml) · TECH=PYTHON (gates) ·
+WRITE INFO: TECH=YAML (pack.yaml · barrel.yaml · packs.yaml) · TECH=PYTHON (gates) ·
 TECH=ADL · TECH=PSEUDO.
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
-WRITE INFO: ARCH_PATTERN=PLUGIN_REGISTRY (discovery by pack.yaml);
-ARCH_PATTERN=SINGLE_ACCESS_POINT (the engine composes every pack).
+WRITE INFO: ARCH_PATTERN=DOMAIN_GROUPED_REGISTRY (one folder per domain, one pack per
+domain concern); ARCH_PATTERN=SINGLE_ACCESS_POINT (the engine composes every pack).
 
 ### SECTION 03-DESIGN-PATTERNS
 
 WRITE INFO: DESIGN_PATTERN=SELF_DESCRIBED (pack.yaml is the contract);
-DESIGN_PATTERN=DATA_NOT_SERVER (packs are never MCP servers).
+DESIGN_PATTERN=REGISTRY_PLUS_RECURSIVE_DISCOVERY (packs.yaml is the index; recursive
+discovery supports external roots).
 
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
@@ -55,21 +61,33 @@ WRITE INFO: VISUAL_PATTERN=SNAKE_CASE (pack slugs).
 
 ### SECTION 01-THE-REGISTRY
 
-WRITE INFO: the bundled packs are:
+WRITE INFO: the bundled packs are grouped as follows:
 
-| Pack | Kind | Technology | Version |
-|---|---|---|---|
-| `angular/` | technology | angular | 1.3.0 |
-| `nest/` | technology | nest | 1.0.0 |
-| `dataconnect/` | technology | dataconnect | 1.0.0 |
-| `flutter/` | technology | flutter | 1.0.0 |
-| `next/` | technology | next | 1.1.0 |
-| `starlight/` | technology | starlight | 1.0.0 |
-| `design/` | technology | design | 0.1.0 |
-| `documentation/` | documentation | documentation | 0.1.0 |
+| Group | Pack path | Kind | Technology | Version |
+|---|---|---|---|---|
+| frontend | `frontend/angular/` | technology | angular | 1.3.0 |
+| frontend | `frontend/next/` | technology | next | 1.1.0 |
+| frontend | `frontend/flutter/` | technology | flutter | 1.0.0 |
+| frontend | `frontend/starlight/` | technology | starlight | 1.0.0 |
+| frontend | `frontend/design/` | technology | design | 0.1.0 |
+| backend | `backend/nest/` | technology | nest | 1.0.0 |
+| languages | `languages/php/` | language | php | 1.0.0 |
+| methodologies | `methodologies/mvc/` | methodology | mvc | 1.0.0 |
+| methodologies | `methodologies/documentation/` | documentation | documentation | 0.1.0 |
+| methodologies | `methodologies/general/` | methodology | methodologies | 0.1.0 |
+| persistence | `persistence/mariadb/` | technology | mariadb | 1.1.0 |
+| persistence | `persistence/mysql/` | technology | mysql | 1.0.0 |
+| persistence | `persistence/postgres/` | technology | postgres | 1.1.0 |
+| persistence | `persistence/neon/` | technology | neon | 1.0.0 |
+| data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
+| orm | `orm/prisma/` | technology | prisma | 1.0.0 |
+| data | `data/dataconnect/` | technology | dataconnect | 1.0.0 |
+| data | `data/supabase/` | technology | supabase | 1.0.0 |
+| infrastructure | `infrastructure/cloudflare/` | technology | cloudflare | 1.0.0 |
 
-WRITE INFO: the version truth is each pack's own `pack.yaml`. A2's
-`02-technologies/<tech>/pack.yaml` declares WHICH pack + version a technology uses.
+WRITE INFO: the version truth is each pack's own `pack.yaml`. `packs.yaml` is the
+bundled index; A2's `02-technologies/<tech>/pack.yaml` declares WHICH pack a
+technology uses and takes precedence.
 
 ### SECTION 02-THE-CONTRACT
 
@@ -78,23 +96,30 @@ technology, version, barrel, and its constructors/rulesets; a `barrel.yaml` mapp
 its tools; and MUST NOT run its own MCP server as an access point (the engine is the
 single access point). — MUST
 
-WRITE RULE: adding a pack = adding a folder with `pack.yaml`; the engine discovers it
-automatically. Removing a pack = removing the folder AND its A2 declaration. — MUST
+WRITE RULE: adding a pack = adding a folder with `pack.yaml` AND a `packs.yaml` entry;
+a technology pack additionally declares its A2 pointer. Removing a pack = removing
+the folder, its registry entry and its A2 declaration. — MUST
+
+WRITE RULE: grouped folders MUST stay one level below the domain root
+(`<domain>/<pack>/`); a pack MUST NOT be nested inside another pack. — MUST
 
 ### SECTION 03-EXTERNAL-PACKS
 
 WRITE INFO: the engine honors `AKURI_PACKS_PATH` (colon-separated roots). A root is
-added as another pack source, so packs can be installed outside this repo.
+added as another pack source. External roots may be flat or grouped; the engine
+discovers them recursively when no registry entry exists.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
 ### SECTION 01-EVALUATION
 
-WRITE INFO: verify with the engine: `python3 <specs>/tools/select-context.py
---instance <p>/<layer>/<stem>` resolves the pack's rules/rulesets; `search_dirs()`
-lists every `akuri-packs/*/pack.yaml`.
+WRITE INFO: verify with the engine:
+  - `python3 tools/check-packs.py` validates the registry (path, id, technology, version).
+  - `python3 -c "import _packs; print(_packs.pack_dir('<tech>'))"` resolves the pack.
+  - `python3 -c "import _packs; print(_packs.search_dirs())"` lists every pack folder.
+  - `packs.yaml` entries resolve to an existing `pack.yaml` whose `technology` matches.
 
 ### SECTION 02-CLOSING
 
 WRITE INFO: packs are knowledge data; the methodology (A1) governs, A2 declares which
-pack+version a technology uses, the engine composes and gates.
+pack a technology uses, the engine composes and gates.

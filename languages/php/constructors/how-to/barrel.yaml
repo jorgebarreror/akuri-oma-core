@@ -1,0 +1,13 @@
+---
+barrel: php.how-to
+how-to:
+  create-controller:
+    doc: controller/how-to-create-controller.md
+    build: controller/tools/build-controller.py
+  create-service:
+    doc: service/how-to-create-service.md
+    build: service/tools/build-service.py
+  create-view:
+    doc: view/how-to-create-view.md
+    build: view/tools/build-view.py
+---

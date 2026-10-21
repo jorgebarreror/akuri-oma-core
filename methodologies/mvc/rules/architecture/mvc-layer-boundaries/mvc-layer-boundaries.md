@@ -1,0 +1,64 @@
+---
+file: mvc-layer-boundaries.md
+doc-type: RULE
+level: L4
+area: A2
+position: 1
+title: RULE_MVC_LAYER_BOUNDARIES
+summary: Core framework code depends on nothing above it; controllers, services and views depend inward.
+category: architecture
+scope: the Core framework folder.
+gate: deterministic/check-mvc-layer-boundaries.py
+actions: create, audit, fix
+---
+
+# RULE — mvc-layer-boundaries
+
+## CHAPTER 1: PURPOSE & USE MODES
+
+### SECTION 01-PURPOSE
+
+WRITE INFO: upward dependencies make the framework untestable and create cycles.
+
+### SECTION 02-USE-MODES
+
+WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
+
+## CHAPTER 2: CONTEXT — TECH & PATTERNS
+
+### SECTION 01-TECHNOLOGIES
+
+WRITE INFO: TECHNOLOGY=mvc (methodology); the default gate layout is a PHP MVC
+repository, with directory overrides available.
+
+### SECTION 02-ARCHITECTURE-PATTERNS
+
+WRITE INFO: ARCH_PATTERN=LAYERED_BOUNDARIES.
+
+### SECTION 03-DESIGN-PATTERNS
+
+WRITE INFO: DESIGN_PATTERN=NO_UPWARD_DEPENDENCY.
+
+### SECTION 04-VISUAL-DESIGN-PATTERNS
+
+WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
+
+## CHAPTER 3: THE-RULE
+
+### SECTION 01-THE-INVARIANT
+
+WRITE RULE: Core MUST NOT reference Controllers, Services, Middlewares or Views. — MUST
+
+### SECTION 02-THE-GATE
+
+WRITE INFO: `deterministic/check-mvc-layer-boundaries.py` scans the Core folder for upward namespace references.
+
+## CHAPTER 4: EVALUATION & CLOSING
+
+### SECTION 01-EVALUATION
+
+WRITE INFO: the rule holds when the gate returns exit 0.
+
+### SECTION 02-REPORT
+
+WRITE INFO: REPORT verdict = PASS | FAIL.

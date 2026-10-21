@@ -3,83 +3,98 @@ schemaVersion: 1
 barrel: packs
 packs:
   angular:
-    path: angular
+    path: frontend/angular
     kind: technology
     technology: angular
     version: 1.3.0
   nest:
-    path: nest
+    path: backend/nest
     kind: technology
     technology: nest
     version: 1.0.0
   dataconnect:
-    path: dataconnect
+    path: data/dataconnect
     kind: technology
     technology: dataconnect
     version: 1.0.0
   flutter:
-    path: flutter
+    path: frontend/flutter
     kind: technology
     technology: flutter
     version: 1.0.0
   next:
-    path: next
+    path: frontend/next
     kind: technology
     technology: next
     version: 1.1.0
   starlight:
-    path: starlight
+    path: frontend/starlight
     kind: technology
     technology: starlight
     version: 1.0.0
   design:
-    path: design
+    path: frontend/design
     kind: technology
     technology: design
     version: 0.1.0
   documentation:
-    path: documentation
+    path: methodologies/documentation
     kind: documentation
     technology: documentation
     version: 0.1.0
   methodologies:
-    path: methodologies
+    path: methodologies/general
     kind: methodology
     technology: methodologies
     version: 0.1.0
   neon:
-    path: neon
+    path: persistence/neon
     kind: technology
     technology: neon
     version: 1.0.0
   cloudflare:
-    path: cloudflare
+    path: infrastructure/cloudflare
     kind: technology
     technology: cloudflare
     version: 1.0.0
   prisma:
-    path: prisma
+    path: orm/prisma
     kind: technology
     technology: prisma
     version: 1.0.0
   postgres:
-    path: postgres
+    path: persistence/postgres
     kind: technology
     technology: postgres
-    version: 1.0.0
+    version: 1.1.0
   supabase:
-    path: supabase
+    path: data/supabase
     kind: technology
     technology: supabase
     version: 1.0.0
   mysql:
-    path: mysql
+    path: persistence/mysql
     kind: technology
     technology: mysql
     version: 1.0.0
   mariadb:
-    path: mariadb
+    path: persistence/mariadb
     kind: technology
     technology: mariadb
+    version: 1.1.0
+  php:
+    path: languages/php
+    kind: language
+    technology: php
+    version: 1.0.0
+  mvc:
+    path: methodologies/mvc
+    kind: methodology
+    technology: mvc
+    version: 1.0.0
+  pdo:
+    path: data-access/pdo
+    kind: technology
+    technology: pdo
     version: 1.0.0
 ---

@@ -1,0 +1,17 @@
+---
+schemaVersion: 1
+pack: php
+technology: php
+version: 1.0.0
+language-version: "8.2"
+kind: language
+description: Akuri-OMA language pack (php 8.2) — PHP language rules, server-rendered
+  MVC constructors, security gates, patterns and rulesets for vanilla PHP applications.
+barrel: barrel.yaml
+rulesets: rulesets/
+patterns: "*pattern*"
+constructors: constructors/how-to/barrel.yaml
+constructor-controller: constructors/controller
+constructor-service: constructors/service
+constructor-view: constructors/view
+---

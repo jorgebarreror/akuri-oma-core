@@ -1,0 +1,42 @@
+---
+schemaVersion: 1
+barrel: pdo
+tools:
+  pdo-connection-from-env:
+    path: rules/connection/pdo-connection-from-env/deterministic/check-pdo-connection-from-env.py
+    runtime: python3
+  pdo-prepared-statements:
+    path: rules/query/pdo-prepared-statements/deterministic/check-pdo-prepared-statements.py
+    runtime: python3
+  pdo-error-mode-exception:
+    path: rules/connection/pdo-error-mode-exception/deterministic/check-pdo-error-mode-exception.py
+    runtime: python3
+  pdo-transaction-pairing:
+    path: rules/transaction/pdo-transaction-pairing/deterministic/check-pdo-transaction-pairing.py
+    runtime: python3
+  pdo-last-insert-id-helper:
+    path: rules/portability/pdo-last-insert-id-helper/deterministic/check-pdo-last-insert-id-helper.py
+    runtime: python3
+  pdo-portable-sql:
+    path: rules/portability/pdo-portable-sql/deterministic/check-pdo-portable-sql.py
+    runtime: python3
+rules:
+  pdo-connection-from-env:
+    gate: pdo-connection-from-env
+    actions: [create, audit, fix]
+  pdo-prepared-statements:
+    gate: pdo-prepared-statements
+    actions: [create, audit, fix]
+  pdo-error-mode-exception:
+    gate: pdo-error-mode-exception
+    actions: [create, audit, fix]
+  pdo-transaction-pairing:
+    gate: pdo-transaction-pairing
+    actions: [create, audit, fix]
+  pdo-last-insert-id-helper:
+    gate: pdo-last-insert-id-helper
+    actions: [create, audit, fix]
+  pdo-portable-sql:
+    gate: pdo-portable-sql
+    actions: [create, audit, fix]
+---

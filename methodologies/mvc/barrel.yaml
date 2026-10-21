@@ -1,0 +1,36 @@
+---
+schemaVersion: 1
+barrel: mvc
+tools:
+  mvc-front-controller-single:
+    path: rules/structure/mvc-front-controller-single/deterministic/check-mvc-front-controller-single.py
+    runtime: python3
+  mvc-thin-controller:
+    path: rules/architecture/mvc-thin-controller/deterministic/check-mvc-thin-controller.py
+    runtime: python3
+  mvc-service-layer:
+    path: rules/architecture/mvc-service-layer/deterministic/check-mvc-service-layer.py
+    runtime: python3
+  mvc-view-no-logic:
+    path: rules/architecture/mvc-view-no-logic/deterministic/check-mvc-view-no-logic.py
+    runtime: python3
+  mvc-layer-boundaries:
+    path: rules/architecture/mvc-layer-boundaries/deterministic/check-mvc-layer-boundaries.py
+    runtime: python3
+rules:
+  mvc-front-controller-single:
+    gate: mvc-front-controller-single
+    actions: [create, audit, fix]
+  mvc-thin-controller:
+    gate: mvc-thin-controller
+    actions: [create, audit, fix]
+  mvc-service-layer:
+    gate: mvc-service-layer
+    actions: [create, audit, fix]
+  mvc-view-no-logic:
+    gate: mvc-view-no-logic
+    actions: [create, audit, fix]
+  mvc-layer-boundaries:
+    gate: mvc-layer-boundaries
+    actions: [create, audit, fix]
+---

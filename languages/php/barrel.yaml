@@ -1,0 +1,54 @@
+---
+schemaVersion: 1
+barrel: php
+tools:
+  php-psr4-autoload:
+    path: rules/structure/php-psr4-autoload/deterministic/check-php-psr4-autoload.py
+    runtime: python3
+  php-single-class-per-file:
+    path: rules/structure/php-single-class-per-file/deterministic/check-php-single-class-per-file.py
+    runtime: python3
+  php-request-abstraction:
+    path: rules/security/php-request-abstraction/deterministic/check-php-request-abstraction.py
+    runtime: python3
+  php-secrets-from-env:
+    path: rules/security/php-secrets-from-env/deterministic/check-php-secrets-from-env.py
+    runtime: python3
+  php-debug-off:
+    path: rules/security/php-debug-off/deterministic/check-php-debug-off.py
+    runtime: python3
+  php-csrf-on-post:
+    path: rules/security/php-csrf-on-post/deterministic/check-php-csrf-on-post.py
+    runtime: python3
+  php-session-hardening:
+    path: rules/security/php-session-hardening/deterministic/check-php-session-hardening.py
+    runtime: python3
+  php-upload-mime:
+    path: rules/security/php-upload-mime/deterministic/check-php-upload-mime.py
+    runtime: python3
+rules:
+  php-psr4-autoload:
+    gate: php-psr4-autoload
+    actions: [create, audit, fix]
+  php-single-class-per-file:
+    gate: php-single-class-per-file
+    actions: [create, audit, fix]
+  php-request-abstraction:
+    gate: php-request-abstraction
+    actions: [create, audit, fix]
+  php-secrets-from-env:
+    gate: php-secrets-from-env
+    actions: [create, audit, fix]
+  php-debug-off:
+    gate: php-debug-off
+    actions: [create, audit, fix]
+  php-csrf-on-post:
+    gate: php-csrf-on-post
+    actions: [create, audit, fix]
+  php-session-hardening:
+    gate: php-session-hardening
+    actions: [create, audit, fix]
+  php-upload-mime:
+    gate: php-upload-mime
+    actions: [create, audit, fix]
+---

@@ -1,0 +1,13 @@
+---
+schemaVersion: 1
+pack: mvc
+technology: mvc
+version: 1.0.0
+kind: methodology
+description: Akuri-OMA methodology pack (MVC) — front controller, thin controllers,
+  service layer, view-only rendering and layer boundaries, with deterministic gates
+  and rulesets. Language-neutral by contract; the gates default to a PHP MVC layout.
+barrel: barrel.yaml
+rulesets: rulesets/
+patterns: "*pattern*"
+---
