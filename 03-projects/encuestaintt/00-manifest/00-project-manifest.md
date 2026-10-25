@@ -10,7 +10,7 @@ summary: Pointer (A2) for the EncuestaINTTT project. A2 only declares WHERE the 
   the Akuri-OMA tools live COLOCATED in the repo at `.akuri/`.
 category: 00-manifest
 scope: the A2 pointer for EncuestaINTTT
-repo-location: /mnt/PROJECTS/GOINTERACTION/INTT/ENCUESTA/03-REPO/EncuestaINTTT
+repo-location: /mnt/PROJECTS/GOINTERACTION/INTT/ENCUESTA/03-REPO/vision0
 akuri-root: .akuri
 ---
 
@@ -21,8 +21,8 @@ akuri-root: .akuri
 ### SECTION 01-PURPOSE
 
 WRITE INFO: A2 keeps ONLY this pointer. Everything else — the manifest content, tech-stack,
-instance-pool, real-value docs, testing, rules, rulesets, tools and the functional documentation —
-lives inside the project at `EncuestaINTTT/.akuri/` and is versioned with the code.
+instance-pool, rules, rulesets and the functional documentation —
+lives inside the project at `vision0/.akuri/` and is versioned with the code.
 
 ### SECTION 02-USE-MODES
 
@@ -53,8 +53,9 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 WRITE INFO: the engine resolves the local corpus as `<repo-location>/<akuri-root>`:
   - instances: `<akuri>/02-instance-pool/`
   - rules/rulesets: `<akuri>/rules/` and `<akuri>/rulesets/`
-  - docs: `<akuri>/docs/` (épicas)
-  - manifest content, real-value, testing, tools: `<akuri>/…`
+  - docs: `<akuri>/docs/` (épicas `acceso-staff` y `analitica-reporteria`)
+  - tech-stack: `<akuri>/01-tech-stack/stack.yaml`
+  - manifest content, rules, docs: `<akuri>/…`
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

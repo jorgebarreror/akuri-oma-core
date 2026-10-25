@@ -61,7 +61,7 @@ WRITE INFO: the three sections are:
 
 WRITE INFO: a project does NOT repeat configuration; it composes a RULESET by
 reference: methodology rulesets (agnostic) + technology rulesets (specific) +
-project overrides. The resolver turns that selection into the pseudocode that applies
+project local rules. The resolver turns that selection into the pseudocode that applies
 the gates.
 
 WRITE RULE: a specification is either a RULE (atomic + gate) or a RULESET (named

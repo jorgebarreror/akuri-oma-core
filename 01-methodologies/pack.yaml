@@ -1,6 +1,6 @@
 ---
 schemaVersion: 1
-pack: methodologies
+pack: methodologies-general
 kind: methodology
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/methodologies
+path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/methodologies/general
 ---

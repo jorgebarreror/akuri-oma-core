@@ -6,7 +6,7 @@ area: A2
 position: 3
 title: PROJECTS
 summary: Per-project instance specifications — the mechanism to know, for each
-  project, which instances exist in A3 and which specific rules/overrides apply, so
+  project, which instances exist in A3 and which specific rules/local rules apply, so
   the configuration is declared once and composed by reference, never repeated.
 ---
 
@@ -17,7 +17,7 @@ summary: Per-project instance specifications — the mechanism to know, for each
 ### SECTION 01-PURPOSE
 
 WRITE INFO: per-project specifications. For each project they answer: which instances
-exist in A3, where they live, and which specific rules/overrides apply — without
+exist in A3, where they live, and which specific rules/local rules apply — without
 repeating the configuration every time.
 
 ### SECTION 02-USE-MODES
@@ -37,7 +37,7 @@ WRITE INFO: ARCH_PATTERN=PROJECT_FOLDERS (one project per folder).
 
 ### SECTION 03-DESIGN-PATTERNS
 
-WRITE INFO: DESIGN_PATTERN=COMPOSE_BY_REFERENCE (project ruleset = methodologies + technologies + overrides).
+WRITE INFO: DESIGN_PATTERN=COMPOSE_BY_REFERENCE (project ruleset = methodologies + technologies + local rules).
 
 ### SECTION 04-VISUAL-DESIGN-PATTERNS
 
@@ -53,7 +53,7 @@ A3, their entry points). "Declared = built": the declaration matches A3's realit
 ### SECTION 02-COMPOSITION
 
 WRITE INFO: the project composes its specifications by reference: methodology rulesets
-(agnostic) + technology rulesets (specific) + project overrides. Example: in an Angular
+(agnostic) + technology rulesets (specific) + project local rules. Example: in an Angular
 implementation it is known once where the api-sdk and the design-system live, and that
 location is passed to the gates/templates instead of being repeated.
 

@@ -17,7 +17,7 @@ summary: EncuestaINTTT project pointer (A2). The project's declarations and docu
 ### SECTION 01-PURPOSE
 
 WRITE INFO: the specifications of the EncuestaINTTT project live in the project itself:
-`EncuestaINTTT/.akuri/`. This folder is a thin pointer that declares `repo-location` and
+`vision0/.akuri/`. This folder is a thin pointer that declares `repo-location` and
 `akuri-root` so the engine and the documentation pack can discover the local corpus. A2 declara
 DÓNDE; el proyecto documenta y declara EN LOCAL.
 
@@ -50,21 +50,24 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 
 ### SECTION 01-LOCAL-CORPUS
 
-WRITE INFO: inside `EncuestaINTTT/.akuri/`:
-  `00-manifest/` (manifest, source-layout, supradomains, data-model and the analytics-platform
-  decoupling strategy), `01-tech-stack/` (nextjs, react, tailwind-shadcn, zustand, nextjs-api,
-  nestjs, angular, orval, prisma, postgresql, redis, nginx, pm2, docker, docker-compose,
-  turnstile), `02-instance-pool/` (capture frontend/backend/persistence, documentation, and the
-  planned analytics back-office + Angular console), `03-real-value/` (backend capabilities),
-  `04-testing/` (load and resilience), `rules/`, `rulesets/`, `tools/`, `docs/` (functional corpus).
+WRITE INFO: inside `vision0/.akuri/`:
+  `00-manifest/` (manifest and the deviations record), `01-tech-stack/` (`stack.yaml` with
+  the composed packs and the declared elements; the technology knowledge lives in
+  `akuri-packs/`), `02-instance-pool/` (capture frontend/backend/persistence and the planned
+  analytics back-office + Angular console), `rules/`, `rulesets/`, `docs/` (functional corpus
+  for `acceso-staff` and `analitica-reporteria`). The extended L2 specs and the retired
+  artifacts are archived in `.deprecated/.akuri/`.
+
+WRITE INFO: the `creador-cuestionarios` epic belongs to the `encuesta-platform` project and
+lives in `vision0/apps/.akuri/docs/epics/creador-cuestionarios/`; it is not part of this
+project's corpus.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
 ### SECTION 01-EVALUATION
 
-WRITE INFO: verify local-first with the documentation pack gates over `EncuestaINTTT/.akuri/docs`
-and with the project's own deterministic tools (`check-no-console-log.py`,
-`04-testing/load-and-resilience/deterministic/check.py`).
+WRITE INFO: verify local-first with the documentation pack gates over `vision0/.akuri/docs`
+and with the local rule gates (`check-no-console-log.py`, etc.).
 
 ### SECTION 02-CLOSING
 
