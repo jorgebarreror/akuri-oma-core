@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_SPECIFY_PAGE
-summary: en: Canonical method to write a COMPLETE PAGE SPECIFICATION (a page-spec) for
+summary: >-
+  en: Canonical method to write a COMPLETE PAGE SPECIFICATION (a page-spec) for
   a Next.js page BEFORE it is built — the machine-checkable contract that the page
   constructor (next-akuri-oma-page) consumes and the next-page ruleset audits.
 ---

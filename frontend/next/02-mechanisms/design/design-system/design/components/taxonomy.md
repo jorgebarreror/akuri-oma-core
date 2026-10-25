@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: TAXONOMY
-summary: The DS components live grouped by functional block (`components/<block>/<name>`):
+summary: >-
+  The DS components live grouped by functional block (`components/<block>/<name>`):
   layout · actions · display · feedback · form · navigation.
 category: components
 scope: the design-system components specification

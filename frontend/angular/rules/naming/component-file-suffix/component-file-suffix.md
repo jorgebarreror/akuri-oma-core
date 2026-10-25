@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: COMPONENT_FILE_SUFFIX
-summary: In Angular, a file that declares a component (@Component) carries its
+summary: >-
+  In Angular, a file that declares a component (@Component) carries its
   TYPE suffix in the name: .component.ts / .container.ts (DS) or the OMA role suffix
   .page.ts | .layout.ts | .section.ts | .integrator.ts.
 category: naming

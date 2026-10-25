@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 14
 title: REPORT_AUDIT
-summary: Produces the audit report of a module run: a dated snapshot folder
+summary: >-
+  Produces the audit report of a module run: a dated snapshot folder
   docs/audits/audit-<YYYYMMDD-HHMMSS>/ with the audit.summary.md summary.
   It is the STEP 09 of the orchestrator and runs ALWAYS, even when the gate
   FAILs. Use modes: INFORM, CONSTRUCT, AUDIT, FIX.

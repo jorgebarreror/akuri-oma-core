@@ -8,4 +8,3 @@ description: Akuri-OMA technology pack (nest) — rules, rulesets, constructors 
 barrel: barrel.yaml
 rulesets: rulesets/
 patterns: "*pattern*"
----

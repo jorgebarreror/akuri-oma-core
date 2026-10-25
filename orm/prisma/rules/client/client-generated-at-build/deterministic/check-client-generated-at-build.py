@@ -1,49 +1,92 @@
 #!/usr/bin/env python3
 """GATE for rule: client-generated-at-build (Prisma).
 
-The Prisma client must be generated during the BUILD, so the deployed artifact
-already contains it. Look for `prisma generate` in a build context: Dockerfiles,
-CI configs, or a package.json build/prepare/postinstall script. If no build context
-exists at all the rule is NOT APPLICABLE and PASSES.
+`prisma generate` must run in a build context, so the deployed artifact already
+carries the generated client. A build context is either:
 
-- --action=audit : FAIL if a build context exists but none runs `prisma generate`.
+  (a) a package.json script named build, prebuild, prepare, postinstall or
+      prestart, or
+  (b) a Dockerfile RUN instruction inside a build stage (an intermediate stage,
+      or a stage whose name contains "build").
+
+A `prisma generate` in `dev`, `test` or any other script does NOT count.
+
+- --action=audit : FAIL if no build context runs `prisma generate`.
 - --action=create/fix : report the offenders; FAIL if unresolved.
 """
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
-SKIP_DIRS = ("node_modules", "dist", ".git", ".next", ".cache")
-BUILD_FILES = (
-    "Dockerfile",
-    "dockerfile",
-    ".gitlab-ci.yml",
-    ".gitlab-ci.yaml",
-    ".github/workflows",
-    "Makefile",
-)
-BUILD_SCRIPT_KEYS = ("build", "prepare", "postinstall", "prebuild", "prisma")
+SKIP_DIRS = ("node_modules", "dist", ".git", ".next", ".cache", "coverage")
+BUILD_SCRIPTS = ("build", "prebuild", "prepare", "postinstall", "prestart")
+GENERATE = re.compile(r"prisma\s+generate")
+FROM = re.compile(r"^FROM\s+(?:--platform=\S+\s+)?\S+(?:\s+[Aa][Ss]\s+(\S+))?\s*$")
+RUN = re.compile(r"^RUN\b", re.IGNORECASE)
 
 
-def dockerfiles(root: Path):
-    return [p for p in root.rglob("Dockerfile*") if not any(s in p.parts for s in SKIP_DIRS)]
+def skipped(path: Path, root: Path) -> bool:
+    return any(part in SKIP_DIRS for part in path.relative_to(root).parts)
 
 
-def build_texts(root: Path):
-    out = []
-    for p in dockerfiles(root):
-        out.append((p, p.read_text(encoding="utf-8", errors="ignore")))
-    for rel in (".gitlab-ci.yml", ".gitlab-ci.yaml", "Makefile"):
-        p = root / rel
-        if p.exists():
-            out.append((p, p.read_text(encoding="utf-8", errors="ignore")))
-    gh = root / ".github" / "workflows"
-    if gh.is_dir():
-        for p in gh.rglob("*.y*ml"):
-            out.append((p, p.read_text(encoding="utf-8", errors="ignore")))
+def instructions(text: str):
+    """Dockerfile instructions with backslash continuations joined."""
+    out, buf = [], ""
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if not buf and (not line.strip() or line.lstrip().startswith("#")):
+            continue
+        continued = line.endswith("\\")
+        buf += " " + (line[:-1] if continued else line)
+        if not continued:
+            out.append(" ".join(buf.split()))
+            buf = ""
+    if buf:
+        out.append(" ".join(buf.split()))
     return out
+
+
+def stages(text: str):
+    """Stages in order; each holds its name (lowercased) and its instructions."""
+    out = []
+    for ins in instructions(text):
+        match = FROM.match(ins)
+        if match:
+            out.append({"name": (match.group(1) or "").lower(), "lines": []})
+        elif out:
+            out[-1]["lines"].append(ins)
+    return out
+
+
+def build_contexts(root: Path):
+    """Yield (label, text) for every Dockerfile build stage and build script."""
+    for pkg in sorted(root.rglob("package.json")):
+        if skipped(pkg, root):
+            continue
+        try:
+            scripts = json.loads(pkg.read_text(encoding="utf-8")).get("scripts", {})
+        except (json.JSONDecodeError, OSError):
+            continue
+        if not isinstance(scripts, dict):
+            continue
+        for name in BUILD_SCRIPTS:
+            command = scripts.get(name)
+            if isinstance(command, str):
+                yield f"{pkg} scripts.{name}", command
+
+    for dockerfile in sorted(root.rglob("Dockerfile*")):
+        if skipped(dockerfile, root):
+            continue
+        parsed = stages(dockerfile.read_text(encoding="utf-8", errors="ignore"))
+        last = len(parsed) - 1
+        for index, stage in enumerate(parsed):
+            if index != last or "build" in stage["name"]:
+                yield f"{dockerfile} stage '{stage['name'] or index}'", "\n".join(
+                    line for line in stage["lines"] if RUN.match(line)
+                )
 
 
 def main() -> int:
@@ -57,27 +100,13 @@ def main() -> int:
         print(f"FAIL: path not found: {args.path}")
         return 1
 
-    contexts = build_texts(root)
-    pkg = root / "package.json"
-    pkg_generate = False
-    if pkg.exists():
-        contexts.append((pkg, pkg.read_text(encoding="utf-8", errors="ignore")))
-        try:
-            scripts = json.loads(pkg.read_text(encoding="utf-8")).get("scripts", {})
-            pkg_generate = any("prisma generate" in str(v) for k, v in scripts.items() if k in BUILD_SCRIPT_KEYS)
-        except json.JSONDecodeError:
-            scripts = {}
-
-    if not contexts:
-        print("PASS: no build context found; rule not applicable")
-        return 0
-
-    for p, text in contexts:
-        if "prisma generate" in text:
-            print(f"PASS: 'prisma generate' found in build context {p}")
+    for label, text in build_contexts(root):
+        if GENERATE.search(text):
+            print(f"PASS: 'prisma generate' in build context {label}")
             return 0
 
-    print("FAIL: no build context runs 'prisma generate' (generated at runtime is forbidden)")
+    print("FAIL: no build script and no build-stage Dockerfile RUN runs 'prisma generate'"
+          " (generate in dev/test/deploy is forbidden)")
     return 1
 
 

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 11
 title: PAGE_DATA_TOOLS
-summary: en: The dev-only Data Tools — a page announces its data logic (identity,
+summary: >-
+  en: The dev-only Data Tools — a page announces its data logic (identity,
   models, endpoints, working memory, flow) through the DATA_TOOLS_SERVICE seam; the
   FAB shows it in a modal and a generator persists a derived `docs/data-tools/` index.
   es: Las Data Tools (solo-dev) — la página anuncia su lógica de datos por el seam

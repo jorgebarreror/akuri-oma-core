@@ -1,0 +1,7 @@
+{
+  "name": "a3-db-push-in-dev",
+  "scripts": {
+    "dev": "prisma db push --watch",
+    "db:push": "prisma db push"
+  }
+}

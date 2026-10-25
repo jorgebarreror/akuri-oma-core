@@ -8,4 +8,3 @@ description: Akuri-OMA technology pack (prisma) — provider-agnostic Prisma ORM
 barrel: barrel.yaml
 rulesets: rulesets/
 troubleshooting: 02-mechanisms/troubleshooting/prisma-troubleshooting
----

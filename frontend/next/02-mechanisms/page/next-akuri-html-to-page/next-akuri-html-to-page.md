@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_HTML_TO_PAGE
-summary: en: Convert an approved HTML page into an Akuri-OMA Next.js page — the
+summary: >-
+  en: Convert an approved HTML page into an Akuri-OMA Next.js page — the
   deterministic flow (ingest · analyze · proposal · build · gate).
 ---
 

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """GATE for rule: migrations-exist (Prisma).
 
-`prisma/migrations/` must exist and hold at least one migration folder, each with a
-`migration.sql`. Evolve the schema through Prisma Migrate, never by ad-hoc DDL.
+The migration directory is fixed next to the schema: `<schema-dir>/migrations`.
+There is no recursive fallback: a `migrations/` folder elsewhere is not audited and
+does not satisfy the rule. It must hold at least one migration folder with a
+`migration.sql`. If no `schema.prisma` exists the rule cannot be applied and FAILS.
 
-- --action=audit : FAIL if the migrations folder is absent or has no migration.
+- --action=audit : FAIL if no schema, or the schema's migrations folder is absent
+  or has no migration.
 - --action=create/fix : report the offenders; FAIL if none resolved.
 """
 
@@ -15,12 +18,14 @@ from pathlib import Path
 SKIP_DIRS = ("node_modules", "dist", ".git", ".next")
 
 
-def migrations_dir(root: Path):
-    p = root / "prisma" / "migrations"
-    if p.is_dir():
-        return p
-    found = [d for d in root.rglob("migrations") if (d / "migration_lock.toml").exists() or any((c / "migration.sql").exists() for c in d.iterdir() if c.is_dir())]
-    return found[0] if found else (root / "prisma" / "migrations")
+def schema_dirs(root: Path):
+    out = []
+    for schema in sorted(root.rglob("schema.prisma")):
+        if any(part in SKIP_DIRS for part in schema.relative_to(root).parts):
+            continue
+        if schema.parent not in out:
+            out.append(schema.parent)
+    return out
 
 
 def count_migrations(base: Path) -> int:
@@ -30,7 +35,7 @@ def count_migrations(base: Path) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="prisma/migrations exists with migration.sql")
+    ap = argparse.ArgumentParser(description="<schema-dir>/migrations exists with migration.sql")
     ap.add_argument("--action", default="audit", choices=["create", "audit", "fix"])
     ap.add_argument("--path", default=".")
     args = ap.parse_args()
@@ -39,12 +44,23 @@ def main() -> int:
     if not root.exists():
         print(f"FAIL: path not found: {args.path}")
         return 1
-    base = migrations_dir(root)
-    n = count_migrations(base)
-    if n == 0:
-        print(f"FAIL: no prisma migration found under {base}")
+    schemas = schema_dirs(root)
+    if not schemas:
+        print("FAIL: no schema.prisma")
         return 1
-    print(f"PASS: {n} prisma migration(s) with migration.sql")
+
+    total, offenders = 0, []
+    for schema_dir in schemas:
+        base = schema_dir / "migrations"
+        n = count_migrations(base)
+        total += n
+        if n == 0:
+            offenders.append(base)
+    if offenders:
+        for base in offenders:
+            print(f"FAIL: no prisma migration found under {base}")
+        return 1
+    print(f"PASS: {total} prisma migration(s) with migration.sql")
     return 0
 
 

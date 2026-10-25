@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Local design-time recipes of the `angular-akuri-oma-module` toolset. Each
+summary: >-
+  en: Local design-time recipes of the `angular-akuri-oma-module` toolset. Each
 ---
 
 # how-to — angular-akuri-oma-module

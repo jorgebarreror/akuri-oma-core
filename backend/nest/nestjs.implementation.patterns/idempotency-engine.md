@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: IDEMPOTENCY_ENGINE
-summary: Mutations are re-sent: retries, double-clicks, network replays. Without dedupe the
+summary: >-
+  Mutations are re-sent: retries, double-clicks, network replays. Without dedupe the
 category: nestjs.implementation.patterns
 ---
 

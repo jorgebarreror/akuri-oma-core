@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 13
 title: PAGE_SECTION_LAYOUT
-summary: en: Every page manages its BODY sections (position + visibility) with ONE
+summary: >-
+  en: Every page manages its BODY sections (position + visibility) with ONE
   official tool — the page register()s a catalog + integrators + default layout in
   SectionLayoutService, the shell ds-section-layout renders it (blocks + rows/cols on
   desktop, tabs or a menu on mobile) and the designer ds-section-designer reorders/

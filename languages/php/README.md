@@ -21,9 +21,10 @@ the language-level invariants (PSR-4 autoloading, one class per file, request
 abstraction, secrets, debug display, CSRF, session hardening, upload validation) and
 the **PHP constructors** that materialize MVC artifacts (controller, service, view).
 
-WRITE INFO: the methodology (MVC, hexagonal, etc.) is a separate pack. This pack does
-not own the architecture boundaries; it only guarantees that the PHP artifacts follow
-the language and security contract.
+WRITE INFO: the MVC concept is reference, not a pack
+(`methodologies/general/architecture-patterns/structural/mvc.md`). This pack ships its
+PHP enforcement as the `php-mvc` ruleset; other methodologies (hexagonal, etc.) remain
+conceptual and are not composed.
 
 ### SECTION 02-USE-MODES
 
@@ -66,12 +67,20 @@ WRITE INFO: security rules:
   - `php-session-hardening`
   - `php-upload-mime`
 
+WRITE INFO: MVC architecture rules:
+  - `mvc-front-controller-single`
+  - `mvc-thin-controller`
+  - `mvc-service-layer`
+  - `mvc-view-no-logic`
+  - `mvc-layer-boundaries`
+
 ### SECTION 02-RULESETS
 
 WRITE INFO: select by reference:
   - `php-core.ruleset.md` — structure + request abstraction.
   - `php-security.ruleset.md` — secrets, debug, CSRF, session, uploads.
   - `php-repository.ruleset.md` — all baseline + security rules.
+  - `php-mvc.ruleset.md` — MVC architecture boundaries.
 
 ### SECTION 03-CONSTRUCTORS
 

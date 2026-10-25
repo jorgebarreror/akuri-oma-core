@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 14
 title: LAYOUT_PREFERENCE
-summary: en: A per-USER UI preference (e.g. the icon-sidebar order) has ONE shape, a
+summary: >-
+  en: A per-USER UI preference (e.g. the icon-sidebar order) has ONE shape, a
   declared default + reset, a LOCAL mirror (SettingsService, instant boot/offline) and a
   BACKEND source of truth (the per-user preferences `extras`, cross-device). es: Una
   preferencia de UI por USUARIO (p.ej. el orden del icon-sidebar) tiene UNA forma, un

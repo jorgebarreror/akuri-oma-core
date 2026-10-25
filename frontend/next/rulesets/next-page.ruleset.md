@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_NEXT_PAGE
-summary: The named selection of gates a Next.js page must satisfy to be valid. It is NOT
+summary: >-
+  The named selection of gates a Next.js page must satisfy to be valid. It is NOT
   a procedure: it only declares which rules (gates) apply.
 technology: next
 applies-to: page

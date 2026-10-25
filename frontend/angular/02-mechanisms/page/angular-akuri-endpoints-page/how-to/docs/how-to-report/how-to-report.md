@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_REPORT
-summary: en: Canonical recipe to REPORT a Stage-1 endpoint-evaluation run from its collected
+summary: >-
+  en: Canonical recipe to REPORT a Stage-1 endpoint-evaluation run from its collected
 ---
 
 # How-to: report an endpoint evaluation (Stage 1)

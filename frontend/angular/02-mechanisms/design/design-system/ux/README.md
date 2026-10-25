@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: La capa UX (`shared/ux`) contiene componentes **de aplicación**: piezas reutilizables
+summary: >-
+  La capa UX (`shared/ux`) contiene componentes **de aplicación**: piezas reutilizables
 ---
 
 # UX Layer — componentes de aplicación (estándar)

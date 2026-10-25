@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_ANGULAR_PAGE
-summary: The named selection of gates an Angular page must satisfy to be valid.
+summary: >-
+  The named selection of gates an Angular page must satisfy to be valid.
   It is NOT a procedure: it only declares which rules (gates) apply.
 technology: angular
 applies-to: page

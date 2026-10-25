@@ -9,5 +9,3 @@ barrel: barrel.yaml
 rulesets: rulesets/
 patterns: "*pattern*"
 constructor-design: tools
----
-

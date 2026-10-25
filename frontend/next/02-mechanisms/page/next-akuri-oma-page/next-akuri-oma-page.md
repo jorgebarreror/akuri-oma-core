@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_PAGE
-summary: en: Deterministic mechanism to audit and fix an Akuri-OMA Next.js page or
+summary: >-
+  en: Deterministic mechanism to audit and fix an Akuri-OMA Next.js page or
   layout: the OMA container spine, the data/state boundary, the design contract and the
   spec drift — two independent areas, each with its own gate.
 ---

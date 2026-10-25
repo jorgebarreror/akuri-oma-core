@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic builders (`--action create|audit|fix`) + shared libs for the HTML→OMA
+summary: >-
+  en: Deterministic builders (`--action create|audit|fix`) + shared libs for the HTML→OMA
 ---
 
 # how-to — angular-akuri-html-to-page

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: DUAL_STATE
-summary: Business records carry two independent statuses that are often conflated:
+summary: >-
+  Business records carry two independent statuses that are often conflated:
 category: nestjs.implementation.patterns
 ---
 

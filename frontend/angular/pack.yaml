@@ -4,6 +4,8 @@ pack: angular
 technology: angular
 version: 1.3.0
 kind: technology
+family: frontend-framework
+exclusive: true
 description: Akuri-OMA technology pack (angular) — rules, rulesets, constructors (how-to), patterns and design system, with their deterministic gates.
 barrel: barrel.yaml
 design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan
@@ -14,4 +16,3 @@ constructor-page-spec: 02-mechanisms/spec/angular-akuri-page-spec
 constructor-page-from-spec: 02-mechanisms/page/angular-akuri-spec-to-page
 constructor-layout: 02-mechanisms/page/angular-akuri-oma-page
 constructor-module: 02-mechanisms/module/angular-akuri-oma-module
----

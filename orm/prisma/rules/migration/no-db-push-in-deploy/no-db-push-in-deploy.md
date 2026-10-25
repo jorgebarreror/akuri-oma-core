@@ -8,7 +8,7 @@ title: PRISMA_NO_DB_PUSH_IN_DEPLOY
 summary: The deploy path uses `prisma migrate deploy`, never `prisma db push`; `push`
   is a prototyping tool and leaves no versioned history.
 category: migration
-scope: Deploy contexts of a Prisma repository (Dockerfile, CI, compose, scripts, package.json).
+scope: Deploy contexts of a Prisma repository (package.json deploy/start/migrate/release/prestart/heroku-postbuild scripts, Dockerfile RUN lines, .github/workflows/**).
 gate: deterministic/check-no-db-push-in-deploy.py
 actions: create, audit, fix
 ---
@@ -48,13 +48,16 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-INVARIANT
 
-WRITE RULE: no Dockerfile, CI config, compose file, Makefile or shell script
-invokes `prisma db push`. — MUST
+WRITE RULE: no deploy context invokes `prisma db push`. Deploy contexts are
+`package.json` scripts whose name matches `deploy|start|migrate|release|prestart|heroku-postbuild`,
+Dockerfile `RUN` lines, and files under `.github/workflows/**`. A `db push` in a script
+named `db:push` or `dev` is NOT a deploy context and MUST NOT fail. — MUST
 
 ### SECTION 02-THE-GATE
 
 WRITE INFO: the gate is `deterministic/check-no-db-push-in-deploy.py`; `--action=audit`
-fails listing every file that contains `prisma db push`.
+parses the scripts of every `package.json`, the Dockerfile `RUN` instructions and the
+workflow files, and fails listing every deploy context that contains `prisma db push`.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

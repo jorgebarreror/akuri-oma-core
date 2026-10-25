@@ -42,7 +42,7 @@ packs:
     kind: documentation
     technology: documentation
     version: 0.1.0
-  methodologies:
+  methodologies-general:
     path: methodologies/general
     kind: methodology
     technology: methodologies
@@ -86,12 +86,7 @@ packs:
     path: languages/php
     kind: language
     technology: php
-    version: 1.0.0
-  mvc:
-    path: methodologies/mvc
-    kind: methodology
-    technology: mvc
-    version: 1.0.0
+    version: 1.1.0
   pdo:
     path: data-access/pdo
     kind: technology

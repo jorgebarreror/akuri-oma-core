@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """GATE for rule: migration-naming (Prisma).
 
-Every folder under prisma/migrations/ (except migration_lock.toml) must match
-`^[0-9]{1,14}_[a-z0-9_]+$` (a numeric prefix, canonically a 14-digit timestamp) and
-contain a migration.sql.
+The migration directory is fixed next to the schema: `<schema-dir>/migrations`.
+There is no recursive fallback: a `migrations/` folder elsewhere is not audited.
+Every folder there must match `^[0-9]{1,14}_[a-z0-9_]+$` (a numeric prefix,
+canonically a 14-digit timestamp) and contain a migration.sql. If no
+`schema.prisma` exists the rule cannot be applied and FAILS.
 
-- --action=audit : FAIL listing folders that violate the pattern or lack migration.sql.
+- --action=audit : FAIL listing folders that violate the pattern, lack
+  migration.sql, or when the schema's migrations directory is absent.
 - --action=create/fix : report the offenders; FAIL if any remain.
 """
 
@@ -18,14 +21,14 @@ NAME = re.compile(r"^[0-9]{1,14}_[a-z0-9_]+$")
 SKIP_DIRS = ("node_modules", "dist", ".git", ".next")
 
 
-def migrations_dir(root: Path):
-    p = root / "prisma" / "migrations"
-    if p.is_dir():
-        return p
-    for d in root.rglob("migrations"):
-        if any(c.is_dir() for c in d.iterdir()):
-            return d
-    return p
+def schema_dirs(root: Path):
+    out = []
+    for schema in sorted(root.rglob("schema.prisma")):
+        if any(part in SKIP_DIRS for part in schema.relative_to(root).parts):
+            continue
+        if schema.parent not in out:
+            out.append(schema.parent)
+    return out
 
 
 def main() -> int:
@@ -38,19 +41,24 @@ def main() -> int:
     if not root.exists():
         print(f"FAIL: path not found: {args.path}")
         return 1
-    base = migrations_dir(root)
-    if not base.is_dir():
-        print(f"FAIL: no migrations directory under {args.path}")
+    schemas = schema_dirs(root)
+    if not schemas:
+        print("FAIL: no schema.prisma")
         return 1
 
     offenders = []
-    for d in sorted(base.iterdir()):
-        if not d.is_dir():
+    for schema_dir in schemas:
+        base = schema_dir / "migrations"
+        if not base.is_dir():
+            offenders.append(f"{base}: missing migrations directory")
             continue
-        if not NAME.match(d.name):
-            offenders.append(f"{d}: folder name not <timestamp>_<snake_name>")
-        if not (d / "migration.sql").exists():
-            offenders.append(f"{d}: missing migration.sql")
+        for d in sorted(base.iterdir()):
+            if not d.is_dir():
+                continue
+            if not NAME.match(d.name):
+                offenders.append(f"{d}: folder name not <timestamp>_<snake_name>")
+            if not (d / "migration.sql").exists():
+                offenders.append(f"{d}: missing migration.sql")
 
     if offenders:
         for o in offenders:

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_DOCUMENT_MODULE
-summary: en: Canonical documentation set for an Angular module. Docs are the memory of
+summary: >-
+  en: Canonical documentation set for an Angular module. Docs are the memory of
 ---
 
 # How-to: document a module

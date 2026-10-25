@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_MARIADB_REPOSITORY
-summary: The named selection of MariaDB gates a repository must satisfy to be valid.
+summary: >-
+  The named selection of MariaDB gates a repository must satisfy to be valid.
   It is NOT a procedure: it only declares which rules (gates) apply.
 technology: mariadb
 applies-to: repository

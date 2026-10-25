@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Strangler how-to to refactor an Akuri-OMA Angular page (legacy → clean
+summary: >-
+  en: Strangler how-to to refactor an Akuri-OMA Angular page (legacy → clean
   slate → migrate) without a big-bang rewrite.
 ---
 

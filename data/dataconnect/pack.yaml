@@ -7,4 +7,3 @@ kind: technology
 description: Akuri-OMA technology pack for Firebase Data Connect — rules, rulesets and gates.
 barrel: barrel.yaml
 rulesets: rulesets/
----

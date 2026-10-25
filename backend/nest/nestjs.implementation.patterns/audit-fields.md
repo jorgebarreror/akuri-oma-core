@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: AUDIT_FIELDS
-summary: Without mandatory audit fields every record silently loses its own history: who
+summary: >-
+  Without mandatory audit fields every record silently loses its own history: who
 category: nestjs.implementation.patterns
 ---
 

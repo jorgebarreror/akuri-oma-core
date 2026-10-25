@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 4
 title: CREATE_CONTRACTS
-summary: Constructs the domain ports and shared contracts of a module: the
+summary: >-
+  Constructs the domain ports and shared contracts of a module: the
   repository interface with the entity CRUD operations and the shared value
   objects referenced by the module. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: TRANSACTIONAL_OUTBOX
-summary: An operation often must do two things that cannot be atomic across systems:
+summary: >-
+  An operation often must do two things that cannot be atomic across systems:
 category: nestjs-arcitecture-patterns
 ---
 

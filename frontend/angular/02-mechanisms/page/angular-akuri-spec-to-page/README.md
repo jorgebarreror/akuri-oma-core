@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to BUILD a complete, functional Angular page from
+summary: >-
+  en: Deterministic mechanism to BUILD a complete, functional Angular page from
   a pages-plan page-spec (spec.md + adl + data), pegged to the backend and gated.
 ---
 

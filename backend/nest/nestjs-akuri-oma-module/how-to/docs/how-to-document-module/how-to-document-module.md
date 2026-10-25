@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 12
 title: DOCUMENT_MODULE
-summary: Constructs the module documentation artifacts: the MODULE.md
+summary: >-
+  Constructs the module documentation artifacts: the MODULE.md
   architecture sheet and the API.md contract sheet, generated from the built
   artifacts and their barrels. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

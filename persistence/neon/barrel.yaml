@@ -2,12 +2,6 @@
 schemaVersion: 1
 barrel: neon
 tools:
-  model-has-id:
-    path: rules/schema/model-has-id/deterministic/check-model-has-id.py
-    runtime: python3
-  snake-case-map:
-    path: rules/schema/snake-case-map/deterministic/check-snake-case-map.py
-    runtime: python3
   prisma-migrations:
     path: rules/migration/prisma-migrations/deterministic/check-prisma-migrations.py
     runtime: python3

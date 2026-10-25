@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_SPEC_TO_PAGE
-summary: en: Canonical recipe to build a COMPLETE, functional Angular page from the
+summary: >-
+  en: Canonical recipe to build a COMPLETE, functional Angular page from the
   pages-plan artifacts (page-spec + ADL + data), pegged to the backend and gated.
 ---
 

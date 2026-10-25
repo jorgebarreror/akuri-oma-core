@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_NEON_SCHEMA
-summary: The named selection of gates a Neon/Prisma schema must satisfy to be valid. It
+summary: >-
+  The named selection of gates a Neon/Prisma schema must satisfy to be valid. It
   is NOT a procedure: it only declares which rules (gates) apply.
 technology: neon
 applies-to: schema

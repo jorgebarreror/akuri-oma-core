@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to audit the UX/UI of a Next.js page — the page binds
+summary: >-
+  en: Deterministic mechanism to audit the UX/UI of a Next.js page — the page binds
   the design system and uses no raw layout tags.
 ---
 

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 11
 title: CREATE_PORTS_ADAPTERS
-summary: Constructs the infrastructure adapter that implements the entity
+summary: >-
+  Constructs the infrastructure adapter that implements the entity
   repository port: the repository persistence class and the module wiring that
   binds the port to its adapter. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

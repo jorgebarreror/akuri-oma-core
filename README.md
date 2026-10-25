@@ -71,8 +71,7 @@ WRITE INFO: the bundled packs are grouped as follows:
 | frontend | `frontend/starlight/` | technology | starlight | 1.0.0 |
 | frontend | `frontend/design/` | technology | design | 0.1.0 |
 | backend | `backend/nest/` | technology | nest | 1.0.0 |
-| languages | `languages/php/` | language | php | 1.0.0 |
-| methodologies | `methodologies/mvc/` | methodology | mvc | 1.0.0 |
+| languages | `languages/php/` | language | php | 1.1.0 |
 | methodologies | `methodologies/documentation/` | documentation | documentation | 0.1.0 |
 | methodologies | `methodologies/general/` | methodology | methodologies | 0.1.0 |
 | persistence | `persistence/mariadb/` | technology | mariadb | 1.1.0 |
@@ -121,5 +120,5 @@ WRITE INFO: verify with the engine:
 
 ### SECTION 02-CLOSING
 
-WRITE INFO: packs are knowledge data; the methodology (A1) governs, A2 declares which
+WRITE INFO: packs are knowledge data; A1 directives govern, A2 declares which
 pack a technology uses, the engine composes and gates.

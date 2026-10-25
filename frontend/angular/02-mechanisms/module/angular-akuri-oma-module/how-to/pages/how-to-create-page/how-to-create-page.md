@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_PAGE
-summary: en: Canonical recipe for a PAGE inside a module. The page is the fundamental
+summary: >-
+  en: Canonical recipe for a PAGE inside a module. The page is the fundamental
 ---
 
 # How-to: create a page

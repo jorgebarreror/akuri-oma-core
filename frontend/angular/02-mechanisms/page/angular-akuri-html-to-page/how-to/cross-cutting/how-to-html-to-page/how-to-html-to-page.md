@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_HTML_TO_PAGE
-summary: en: Canonical recipe to convert an HTML/CSS/JS page into a page that the mechanism
+summary: >-
+  en: Canonical recipe to convert an HTML/CSS/JS page into a page that the mechanism
 ---
 
 # How-to: HTML → página Akuri-OMA

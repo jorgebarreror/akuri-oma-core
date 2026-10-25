@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: 04_COHERENCE
-summary: - `pageMetadata.layout = main-layout`, `route = /main-layout/analytics/resumen`.
+summary: >-
+  - `pageMetadata.layout = main-layout`, `route = /main-layout/analytics/resumen`.
 category: info
 scope: the info specification
 ---

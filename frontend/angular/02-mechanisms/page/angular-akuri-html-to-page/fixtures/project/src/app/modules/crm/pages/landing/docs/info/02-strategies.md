@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: 02_STRATEGIES
-summary: - Arquitectura Akuri-OMA: orquestador → integrator → secciones → business/state.
+summary: >-
+  - Arquitectura Akuri-OMA: orquestador → integrator → secciones → business/state.
 category: info
 scope: the info specification
 ---

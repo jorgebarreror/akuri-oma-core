@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 3
 title: CREATE_DOMAIN_ERRORS
-summary: Constructs the domain error class of an entity with a custom code,
+summary: >-
+  Constructs the domain error class of an entity with a custom code,
   message template and optional metadata type. One error class per entity, error
   codes derived from the entity kebab name. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_ENDPOINTS
-summary: en: Audit the endpoints of a Next.js page — the declared requests reach the data
+summary: >-
+  en: Audit the endpoints of a Next.js page — the declared requests reach the data
   layer, the sole backend contact.
 ---
 

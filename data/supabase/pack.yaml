@@ -7,4 +7,3 @@ kind: technology
 description: Akuri-OMA technology pack (supabase) — rules, rulesets and gates for the Supabase PRODUCT (hosted Postgres). Covers the Prisma datasource provider, the direct/session connection required by migrations, Row Level Security kept in SQL under supabase/migrations/, and the service_role key coming from the environment. Composes BY REFERENCE with the `prisma` ORM pack; it never duplicates ORM-generic rules.
 barrel: barrel.yaml
 rulesets: rulesets/
----

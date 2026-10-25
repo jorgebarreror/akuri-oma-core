@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: UX_PATTERNS
-summary: Psychology-based patterns that steer behavior (persuasive design), grouped
+summary: >-
+  Psychology-based patterns that steer behavior (persuasive design), grouped
   by category (cognition, game mechanics, perception and memory, feedback, social).
   Source: ui-patterns.com.
 ---

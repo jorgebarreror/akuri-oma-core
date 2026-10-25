@@ -8,7 +8,7 @@ title: PRISMA_MIGRATION_NAMING
 summary: Each Prisma migration folder follows `<timestamp>_<snake_name>` and holds a
   `migration.sql`, keeping histories ordered and diffable.
 category: migration
-scope: The `prisma/migrations/` tree of a Prisma repository.
+scope: The `<schema-dir>/migrations/` tree next to a Prisma schema.
 gate: deterministic/check-migration-naming.py
 actions: create, audit, fix
 ---
@@ -48,13 +48,17 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-INVARIANT
 
-WRITE RULE: each folder in `prisma/migrations/` (except `migration_lock.toml`) matches
-`^[0-9]{1,14}_[a-z0-9_]+$` and contains `migration.sql`. — MUST
+WRITE RULE: each folder in `<schema-dir>/migrations/` (the directory fixed next to
+`schema.prisma`, with no recursive fallback; except `migration_lock.toml`) matches
+`^[0-9]{1,14}_[a-z0-9_]+$` and contains `migration.sql`. A `migrations/` folder
+elsewhere is NOT audited. If no `schema.prisma` is found the rule FAILS. — MUST
 
 ### SECTION 02-THE-GATE
 
 WRITE INFO: the gate is `deterministic/check-migration-naming.py`; `--action=audit`
-fails listing every folder that violates the pattern or lacks `migration.sql`.
+fails when there is no `schema.prisma`, when the migrations directory next to the
+schema is absent, or listing every folder that violates the pattern or lacks
+`migration.sql`.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

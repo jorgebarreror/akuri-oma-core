@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_PAGE_SECTION_LAYOUT
-summary: en: Recipe to give a page the OFFICIAL section-layout tool — register the
+summary: >-
+  en: Recipe to give a page the OFFICIAL section-layout tool — register the
   catalog + defaults, render the body with ds-section-layout and expose
   ds-section-designer. es: Receta para dar a una página la herramienta oficial de
   section-layout.

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: RULESET_PRISMA_CLIENT
-summary: The named selection of gates a Prisma client build/deploy must satisfy to be
+summary: >-
+  The named selection of gates a Prisma client build/deploy must satisfy to be
   valid. It is NOT a procedure: it only declares which rules (gates) apply.
 technology: prisma
 applies-to: deploy

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: MODULE_PHILOSOPHY
-summary: In a large single-repo Angular app, "module" is ambiguous: it can mean a lazy-loaded
+summary: >-
+  In a large single-repo Angular app, "module" is ambiguous: it can mean a lazy-loaded
 category: module
 ---
 

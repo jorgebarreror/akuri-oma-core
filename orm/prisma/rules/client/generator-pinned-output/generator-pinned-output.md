@@ -5,10 +5,10 @@ level: L3
 area: A2
 position: 5
 title: PRISMA_GENERATOR_PINNED_OUTPUT
-summary: The Prisma generator declares `provider` and `output`, and the CLI/client
-  versions are pinned in `package.json`, so the generated client is reproducible.
+summary: The Prisma generator declares `provider` and `output`, and the manifest
+  that owns the schema pins `prisma` and `@prisma/client` to exact versions.
 category: client
-scope: A Prisma repository (`schema.prisma` + `package.json`).
+scope: A Prisma repository (`schema.prisma` + the package.json that owns it).
 gate: deterministic/check-generator-pinned-output.py
 actions: create, audit, fix
 ---
@@ -19,8 +19,10 @@ actions: create, audit, fix
 
 ### SECTION 01-PURPOSE
 
-WRITE RULE: the `generator client` block MUST declare `provider` and `output`, and
-`package.json` MUST pin `prisma` and `@prisma/client`. — MUST
+WRITE RULE: the `generator` block MUST declare `provider` and `output`, and the
+manifest that owns the schema (the nearest `package.json` that declares `prisma` or
+`@prisma/client`, walking up from the schema directory) MUST pin `prisma` and
+`@prisma/client` to exact versions (no `^`, `~`, `*`, `latest` or `workspace:`). — MUST
 
 ### SECTION 02-USE-MODES
 
@@ -48,13 +50,17 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-INVARIANT
 
-WRITE RULE: `generator client` declares `provider`; `output` is declared (or the client
-is committed); `package.json` lists `prisma` and `@prisma/client` with a pinned range. — MUST
+WRITE RULE: `generator` declares `provider` and `output`; the manifest that owns
+the schema pins `prisma` and `@prisma/client` to exact versions. — MUST
 
 ### SECTION 02-THE-GATE
 
-WRITE INFO: the gate is `deterministic/check-generator-pinned-output.py`;
-`--action=audit` fails when the generator is missing, or the client dependency is absent.
+WRITE INFO: the gate is `deterministic/check-generator-pinned-output.py`. It prefers
+`<path>/prisma/schema.prisma` (else the first `**/schema.prisma` within depth 5),
+resolves the manifest by walking up from the schema directory to the nearest
+`package.json` that declares prisma, and `--action=audit` fails when the schema is
+absent, no manifest declares prisma, the generator lacks `provider` or `output`, or
+either prisma version is not exact.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

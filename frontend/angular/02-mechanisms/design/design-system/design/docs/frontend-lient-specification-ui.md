@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: FRONTEND_LIENT_SPECIFICATION_UI
-summary: **Document:** UX-PROMPT-001
+summary: >-
+  **Document:** UX-PROMPT-001
 category: docs
 scope: the docs specification
 ---

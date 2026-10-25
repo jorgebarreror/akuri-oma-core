@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_NEXT_PAGE_SPEC
-summary: The named selection of gates a page-spec (the declared page contract) must
+summary: >-
+  The named selection of gates a page-spec (the declared page contract) must
   satisfy to be valid in Next.js. It is NOT a procedure: it only declares which rules apply.
 technology: next
 applies-to: page-spec

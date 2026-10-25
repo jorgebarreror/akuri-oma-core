@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: SECURITY_INVESTIGATION_PROPOSE
-summary: The probabilistic proposal layer of the security-investigation orchestrator:
+summary: >-
+  The probabilistic proposal layer of the security-investigation orchestrator:
   records what was proposed, by which evidence, and at which residual uncertainty.
 category: cybersecurity
 scope: the security-investigation orchestrator.

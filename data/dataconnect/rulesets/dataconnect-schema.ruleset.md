@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_DATACONNECT_SCHEMA
-summary: The named selection of gates a Data Connect schema must satisfy to be valid. It
+summary: >-
+  The named selection of gates a Data Connect schema must satisfy to be valid. It
   is NOT a procedure: it only declares which rules (gates) apply.
 technology: dataconnect
 applies-to: schema

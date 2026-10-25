@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: PAGE_SPEC_DECLARED
-summary: In Angular, every page MUST be specified BEFORE it is built by a single
+summary: >-
+  In Angular, every page MUST be specified BEFORE it is built by a single
   COMPLETE page-spec (identity · classification VL/FL · structure · logic · lifecycle ·
   requests · models · errors · descriptor · @akuri-page · acceptance), validated by a
   deterministic gate. Declared = built: nothing is inferred.

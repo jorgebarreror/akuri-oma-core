@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: SCHEMA_TABLE_HAS_KEY
-summary: In Data Connect, every `@table` type declares a primary key: an `id` field or
+summary: >-
+  In Data Connect, every `@table` type declares a primary key: an `id` field or
   a composite `key: [...]`.
 category: schema
 scope: Data Connect schema files (`schema/**/*.gql`).

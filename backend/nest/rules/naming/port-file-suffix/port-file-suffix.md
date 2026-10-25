@@ -10,6 +10,7 @@ category: naming
 scope: NestJS source files.
 gate: deterministic/check-port-file-suffix.py
 actions: create, audit, fix
+basis: methodologies/general/architecture-patterns/structural/hexagonal.md
 ---
 
 # RULE — port-file-suffix (NestJS)

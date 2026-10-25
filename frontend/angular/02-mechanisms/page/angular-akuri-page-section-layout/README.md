@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: How-to to give a page the OFFICIAL section-layout tool — register its
+summary: >-
+  en: How-to to give a page the OFFICIAL section-layout tool — register its
   catalog + defaults, render the body with ds-section-layout and expose
   ds-section-designer. es: Guía para dar a una página la herramienta oficial de
   section-layout.

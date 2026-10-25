@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_CLOUDFLARE_DEPLOY
-summary: The named selection of gates a Cloudflare deployment must satisfy to be
+summary: >-
+  The named selection of gates a Cloudflare deployment must satisfy to be
   valid. It is NOT a procedure: it only declares which rules (gates) apply.
 technology: cloudflare
 applies-to: deploy

@@ -6,7 +6,7 @@ area: A2
 position: 8
 title: PRISMA_MIGRATIONS_EXIST
 summary: Schema changes are applied through Prisma Migrate; the migration history
-  lives under `prisma/migrations` and is versioned.
+  lives next to the schema, under `<schema-dir>/migrations`, and is versioned.
 category: migration
 scope: A repository containing a Prisma schema.
 gate: deterministic/check-migrations-exist.py
@@ -19,8 +19,10 @@ actions: create, audit, fix
 
 ### SECTION 01-PURPOSE
 
-WRITE RULE: the schema is evolved through Prisma Migrate; `prisma/migrations/` MUST
-exist and contain at least one migration folder with a `migration.sql`. — MUST
+WRITE RULE: the schema is evolved through Prisma Migrate; `<schema-dir>/migrations`
+(the directory fixed next to `schema.prisma`, with no recursive fallback) MUST exist
+and contain at least one migration folder with a `migration.sql`. If no
+`schema.prisma` is found the rule FAILS. — MUST
 
 ### SECTION 02-USE-MODES
 
@@ -48,13 +50,15 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-INVARIANT
 
-WRITE RULE: `prisma/migrations/` exists, is versioned, and holds one folder per
-applied migration (each with a `migration.sql`). — MUST
+WRITE RULE: `<schema-dir>/migrations` exists, is versioned, and holds one folder per
+applied migration (each with a `migration.sql`); a `migrations/` folder elsewhere is
+NOT audited. — MUST
 
 ### SECTION 02-THE-GATE
 
 WRITE INFO: the gate is `deterministic/check-migrations-exist.py`; `--action=audit`
-fails when the migrations folder is absent or empty.
+fails when there is no `schema.prisma`, or when the migrations folder next to the
+schema is absent or empty.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

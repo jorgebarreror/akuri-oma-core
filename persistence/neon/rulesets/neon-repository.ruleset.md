@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: RULESET_NEON_REPOSITORY
-summary: The named selection of gates a Neon/Prisma repository must satisfy to be
+summary: >-
+  The named selection of gates a Neon/Prisma repository must satisfy to be
   valid. It is NOT a procedure: it only declares which rules (gates) apply.
 technology: neon
 applies-to: repository

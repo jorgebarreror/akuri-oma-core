@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: DESIGN_SYSTEM
-summary: en: The embedded Akuri-OMA design system for Next.js — token tiers (primitives
+summary: >-
+  en: The embedded Akuri-OMA design system for Next.js — token tiers (primitives
   + composites), the ds-* primitives and the ux layer, all token-driven and swappable.
 ---
 

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_ROUTES
-summary: en: Canonical recipe for the routes file of an Angular module. The module owns
+summary: >-
+  en: Canonical recipe for the routes file of an Angular module. The module owns
 ---
 
 # How-to: create the module routes file

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: PROPOSAL
-summary: - Página: **Resumen** (`app-resumen`)
+summary: >-
+  - Página: **Resumen** (`app-resumen`)
 category: proposal
 scope: the proposal specification
 ---

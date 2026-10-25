@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 10
 title: CREATE_ENDPOINT
-summary: Constructs the HTTP endpoint of a module: a controller with one method
+summary: >-
+  Constructs the HTTP endpoint of a module: a controller with one method
   per CRUD verb and the request/response DTOs. One controller per entity,
   routes derived from the module name. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: **English is ALWAYS the language of documentation** (code comments, module docs,
+summary: >-
+  **English is ALWAYS the language of documentation** (code comments, module docs,
 ---
 
 # AKURI-OMA NestJS Architecture Patterns — Catalog

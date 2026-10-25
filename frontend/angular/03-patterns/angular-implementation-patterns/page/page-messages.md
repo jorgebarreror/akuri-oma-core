@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 12
 title: PAGE_MESSAGES
-summary: en: How a page handles messages — the surface (toast | banner) is a page
+summary: >-
+  en: How a page handles messages — the surface (toast | banner) is a page
   DECISION, intentional and DECLARED in the page descriptor; a bus routes producers
   to it and success is always a toast. es: Cómo una página maneja mensajes — la
   superficie (toast | banner) es una decisión DECLARADA de la página.

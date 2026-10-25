@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to audit and fix an Akuri-OMA Next.js page or layout.
+summary: >-
+  en: Deterministic mechanism to audit and fix an Akuri-OMA Next.js page or layout.
 ---
 
 # next-akuri-oma-page

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CONFORM_DESIGN_SYSTEM
-summary: en: Canonical recipe to make a page/section conform to the design system (ÅREA
+summary: >-
+  en: Canonical recipe to make a page/section conform to the design system (ÅREA
 ---
 
 # How-to: conform to the design system

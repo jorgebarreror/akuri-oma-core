@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 3
 title: DOC_VOCABULARY
-summary: The official words of the functional-documentation language: layers, section
+summary: >-
+  The official words of the functional-documentation language: layers, section
   ids, frontmatter contract, slugs and the ADL/pseudocode integration points.
 ---
 

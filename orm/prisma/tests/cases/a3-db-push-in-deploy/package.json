@@ -1,0 +1,6 @@
+{
+  "name": "a3-db-push-in-deploy",
+  "scripts": {
+    "deploy": "prisma db push && node dist/main"
+  }
+}

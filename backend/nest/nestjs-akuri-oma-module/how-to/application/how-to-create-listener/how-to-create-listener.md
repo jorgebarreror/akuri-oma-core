@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 7
 title: CREATE_LISTENER
-summary: Constructs the outbox message listener of a module that routes each
+summary: >-
+  Constructs the outbox message listener of a module that routes each
   domain event to its application command. One listener per module, events
   mapped by name to use cases. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

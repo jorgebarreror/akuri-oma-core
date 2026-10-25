@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: TAXONOMY
-summary: Los componentes del DS viven agrupados por bloque funcional (`components/<bloque>/<nombre>/`):
+summary: >-
+  Los componentes del DS viven agrupados por bloque funcional (`components/<bloque>/<nombre>/`):
 category: components
 scope: the components specification
 ---

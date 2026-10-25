@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: RULESET_DATACONNECT_CONNECTOR
-summary: The named selection of gates a Data Connect connector must satisfy to be valid.
+summary: >-
+  The named selection of gates a Data Connect connector must satisfy to be valid.
   It is NOT a procedure: it only declares which rules (gates) apply.
 technology: dataconnect
 applies-to: connector

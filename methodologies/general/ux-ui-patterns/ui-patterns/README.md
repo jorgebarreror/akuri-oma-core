@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: UI_PATTERNS
-summary: Recurring user-interface solutions, grouped by category (getting input,
+summary: >-
+  Recurring user-interface solutions, grouped by category (getting input,
   navigation, dealing with data, social, miscellaneous, onboarding). Source:
   ui-patterns.com.
 ---

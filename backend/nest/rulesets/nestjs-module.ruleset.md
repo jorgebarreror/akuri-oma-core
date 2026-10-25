@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_NESTJS_MODULE
-summary: The named selection of gates a NestJS module must satisfy to be valid. It is
+summary: >-
+  The named selection of gates a NestJS module must satisfy to be valid. It is
   NOT a procedure: it only declares which rules (gates) apply.
 technology: nestjs
 applies-to: module

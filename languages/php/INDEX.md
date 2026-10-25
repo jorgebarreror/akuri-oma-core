@@ -1,0 +1,26 @@
+# Index — languages/php/
+
+- 01-principles/php-8.2.md
+- 01-principles/security.md
+- 03-patterns/php-service-boundaries.md
+- README.md
+- constructors/how-to/controller/how-to-create-controller.md
+- constructors/how-to/service/how-to-create-service.md
+- constructors/how-to/view/how-to-create-view.md
+- rules/architecture/mvc-layer-boundaries/mvc-layer-boundaries.md
+- rules/architecture/mvc-service-layer/mvc-service-layer.md
+- rules/architecture/mvc-thin-controller/mvc-thin-controller.md
+- rules/architecture/mvc-view-no-logic/mvc-view-no-logic.md
+- rules/security/php-csrf-on-post/php-csrf-on-post.md
+- rules/security/php-debug-off/php-debug-off.md
+- rules/security/php-request-abstraction/php-request-abstraction.md
+- rules/security/php-secrets-from-env/php-secrets-from-env.md
+- rules/security/php-session-hardening/php-session-hardening.md
+- rules/security/php-upload-mime/php-upload-mime.md
+- rules/structure/mvc-front-controller-single/mvc-front-controller-single.md
+- rules/structure/php-psr4-autoload/php-psr4-autoload.md
+- rules/structure/php-single-class-per-file/php-single-class-per-file.md
+- rulesets/php-core.ruleset.md
+- rulesets/php-mvc.ruleset.md
+- rulesets/php-repository.ruleset.md
+- rulesets/php-security.ruleset.md

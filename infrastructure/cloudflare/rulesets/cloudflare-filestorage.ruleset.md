@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: RULESET_CLOUDFLARE_FILESTORAGE
-summary: The named selection of gates a Cloudflare file-storage layer must satisfy to
+summary: >-
+  The named selection of gates a Cloudflare file-storage layer must satisfy to
   be valid. It is NOT a procedure: it only declares which rules (gates) apply.
 technology: cloudflare
 applies-to: filestorage

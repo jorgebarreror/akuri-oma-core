@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_REPORT_RUN
-summary: en: Writes a dated snapshot of an HTML→OMA conversion under
+summary: >-
+  en: Writes a dated snapshot of an HTML→OMA conversion under
 ---
 
 # How-to: report a conversion run

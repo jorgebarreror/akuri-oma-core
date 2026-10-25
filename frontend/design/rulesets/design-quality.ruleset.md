@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_DESIGN_QUALITY
-summary: The named selection of gates any UI artifact must satisfy for design quality.
+summary: >-
+  The named selection of gates any UI artifact must satisfy for design quality.
   It is NOT a procedure: it only declares which rules (gates) apply.
 technology: design
 applies-to: page

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: PROPOSAL
-summary: - Página: **Landing** (`app-landing`)
+summary: >-
+  - Página: **Landing** (`app-landing`)
 category: proposal
 scope: the proposal specification
 ---

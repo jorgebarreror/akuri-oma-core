@@ -56,7 +56,9 @@ WRITE RULE: a pooled connection URL (`:6543` or a `pooler` host) carries
 
 WRITE INFO: the gate is `deterministic/check-pgbouncer-transaction-pooler.py`;
 `--action=audit` fails when a pooled URL lacks `pgbouncer=true` or when no `directUrl`
-is declared while a pooler is detected.
+is declared while a pooler is detected. Every printed line is redacted: URL
+credentials become `://***:***@`, long tokens are masked, and any residual
+credential pattern is replaced with `[redacted]`.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

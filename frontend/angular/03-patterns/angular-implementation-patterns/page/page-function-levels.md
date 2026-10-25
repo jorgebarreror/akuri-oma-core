@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 7
 title: PAGE_FUNCTION_LEVELS
-summary: The functional-complexity levels (FL0–FL4) of an Akuri-OMA page and the two-axis
+summary: >-
+  The functional-complexity levels (FL0–FL4) of an Akuri-OMA page and the two-axis
   model (FL × VL): the content and the interactions are governed by the logic in business/
   and the backend; the level is declared, never inferred.
 category: page

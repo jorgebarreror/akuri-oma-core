@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 9
 title: CREATE_TEST
-summary: Constructs the application unit test of a module with one test per
+summary: >-
+  Constructs the application unit test of a module with one test per
   entity use case, mocking the ports, and the test runs green under the module
   test runner. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

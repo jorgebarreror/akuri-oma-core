@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: AUDIT_NESTJS_AKURI_SWAGGER
-summary: Orchestrated audit of the Swagger/OpenAPI contract of a NestJS backend
+summary: >-
+  Orchestrated audit of the Swagger/OpenAPI contract of a NestJS backend
   in an akuri-oma monorepo. 09 STEPS run in order, never skip, never reverse.
   Each STEP invokes single-purpose DETERMINISTIC TOOLS by TOOL_ID through the
   BARREL and closes with a REPORT. Use modes: INFORM, CONSTRUCT, AUDIT.

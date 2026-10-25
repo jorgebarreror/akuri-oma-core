@@ -7,4 +7,3 @@ kind: technology
 description: Akuri-OMA technology pack (starlight) — rules, rulesets, constructors and patterns with their deterministic gates. Seeded with basic content and extractability rules.
 barrel: barrel.yaml
 rulesets: rulesets/
----

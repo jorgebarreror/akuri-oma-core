@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to build, audit and fix an **Angular module** in
+summary: >-
+  en: Deterministic mechanism to build, audit and fix an **Angular module** in
 ---
 
 # angular-akuri-oma-module

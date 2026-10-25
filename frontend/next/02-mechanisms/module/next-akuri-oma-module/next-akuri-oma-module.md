@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_MODULE
-summary: en: Deterministic mechanism to audit a Next.js feature module (route segment):
+summary: >-
+  en: Deterministic mechanism to audit a Next.js feature module (route segment):
   its reserved App Router file names and its shape.
 ---
 

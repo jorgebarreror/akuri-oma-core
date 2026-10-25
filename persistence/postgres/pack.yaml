@@ -4,10 +4,11 @@ pack: postgres
 technology: postgres
 version: 1.1.0
 kind: technology
-description: Akuri-OMA technology pack (postgres) — the PostgreSQL database PRODUCT
-  rules: UTF8, identity keys, jsonb payloads, snake_case identifiers, version pin,
-  least-privilege role and connection hygiene. Access is composed by reference with
-  the `pdo` pack or the `prisma` pack; the product never duplicates access rules.
+description: >-
+  Akuri-OMA technology pack (postgres) — the PostgreSQL database PRODUCT
+  rules: UTF8, identity keys, jsonb payloads, snake_case identifiers, version
+  pin, least-privilege role and connection hygiene. Access is composed by
+  reference with the `pdo` pack or the `prisma` pack; the product never
+  duplicates access rules.
 barrel: barrel.yaml
 rulesets: rulesets/
----

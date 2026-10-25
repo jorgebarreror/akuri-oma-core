@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: AKURI_OMA_DOCUMENTATION
-summary: Documentation pack that OWNS the functional-documentation language (epics and
+summary: >-
+  Documentation pack that OWNS the functional-documentation language (epics and
   transversal docs with integral coverage of description, rules, persistence, backend,
   frontend logic/visual and visual experiences), its hard norms, deterministic gates and
   MCP. Corpus-agnostic and local-rules-driven: the epic corpus and each project's local

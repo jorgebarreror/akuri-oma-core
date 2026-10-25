@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: FORMS.SPEC
-summary: Los formularios son **ciudadanos de primera clase**: el patrón más repetido y con más errores del producto.
+summary: >-
+  Los formularios son **ciudadanos de primera clase**: el patrón más repetido y con más errores del producto.
 category: docs
 scope: the docs specification
 ---

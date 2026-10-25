@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 13
 title: CREATE_MODULE
-summary: Constructs the NestJS module scaffold of a business module: the folder
+summary: >-
+  Constructs the NestJS module scaffold of a business module: the folder
   structure, the module.ts wiring and the enums of the module name. It is the
   first step of any module construction. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

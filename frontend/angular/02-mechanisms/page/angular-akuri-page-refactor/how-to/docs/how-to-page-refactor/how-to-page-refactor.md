@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_PAGE_REFACTOR
-summary: en: Strangler recipe to refactor a page whose structure was conceived at
+summary: >-
+  en: Strangler recipe to refactor a page whose structure was conceived at
   different times — freeze the current page as legacy, create a clean-slate page at
   the original path, and migrate one element at a time. es: Receta strangler para
   refactorizar una página sin big-bang.

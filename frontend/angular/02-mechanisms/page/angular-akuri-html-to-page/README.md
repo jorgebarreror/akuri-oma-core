@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism that turns an input **HTML/CSS/JS page** into a canonical
+summary: >-
+  en: Deterministic mechanism that turns an input **HTML/CSS/JS page** into a canonical
 ---
 
 # angular-akuri-html-to-page

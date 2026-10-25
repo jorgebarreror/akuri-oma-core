@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: UPLOAD_STRATEGY
-summary: Uploads must be safe, deterministic and auditable: any client could push arbitrary bytes with
+summary: >-
+  Uploads must be safe, deterministic and auditable: any client could push arbitrary bytes with
 category: nestjs-arcitecture-patterns
 ---
 

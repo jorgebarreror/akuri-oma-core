@@ -2,7 +2,7 @@
 schemaVersion: 1
 pack: php
 technology: php
-version: 1.0.0
+version: 1.1.0
 language-version: "8.2"
 kind: language
 description: Akuri-OMA language pack (php 8.2) — PHP language rules, server-rendered
@@ -14,4 +14,3 @@ constructors: constructors/how-to/barrel.yaml
 constructor-controller: constructors/controller
 constructor-service: constructors/service
 constructor-view: constructors/view
----

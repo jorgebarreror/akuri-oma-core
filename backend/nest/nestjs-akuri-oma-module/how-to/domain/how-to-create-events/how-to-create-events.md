@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 5
 title: CREATE_EVENTS
-summary: Constructs the domain events of a module: one domain-event class per
+summary: >-
+  Constructs the domain events of a module: one domain-event class per
   entity workflow transition, with the event name derived from entity and
   transition, and optional outbox emission from the entity. Use modes: INFORM,
   CONSTRUCT, AUDIT.

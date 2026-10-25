@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_ANGULAR_INSTANCE
-summary: The named selection of gates a whole Angular instance must satisfy to be valid — the
+summary: >-
+  The named selection of gates a whole Angular instance must satisfy to be valid — the
   mechanisms the Akuri-OMA boilerplate contemplates. It is NOT a procedure: it only declares
   which rules (gates) apply.
 technology: angular

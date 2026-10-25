@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to audit a Next.js page's ENDPOINTS — every request
+summary: >-
+  en: Deterministic mechanism to audit a Next.js page's ENDPOINTS — every request
   declared in the page-spec reaches the page data layer.
 ---
 

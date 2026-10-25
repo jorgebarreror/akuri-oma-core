@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_LAYOUT
-summary: en: Canonical recipe for a LAYOUT. A layout is a **page-with-layout**: the ONLY
+summary: >-
+  en: Canonical recipe for a LAYOUT. A layout is a **page-with-layout**: the ONLY
 ---
 
 # How-to: create a layout

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_UX_UI
-summary: en: Audit the UX/UI binding of a Next.js page — design-system components and the
+summary: >-
+  en: Audit the UX/UI binding of a Next.js page — design-system components and the
   OMA container spine, never raw layout tags.
 ---
 

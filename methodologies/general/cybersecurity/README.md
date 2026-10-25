@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: CYBERSECURITY
-summary: Cybersecurity specification for applications on the Firebase + Google Cloud
+summary: >-
+  Cybersecurity specification for applications on the Firebase + Google Cloud
   stack: the security baseline, controls and hard rules every project must inherit.
 category: cybersecurity
 scope: every Akuri-OMA project on the Firebase + Google Cloud stack.

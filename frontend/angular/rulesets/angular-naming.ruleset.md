@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_ANGULAR_NAMING
-summary: The named selection of gates the naming of files and folders must satisfy in an
+summary: >-
+  The named selection of gates the naming of files and folders must satisfy in an
   Angular repo. It is NOT a procedure: it only declares which rules (gates) apply.
 technology: angular
 applies-to: repo

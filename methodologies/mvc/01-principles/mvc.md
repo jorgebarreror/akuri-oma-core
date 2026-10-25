@@ -82,7 +82,8 @@ Views.
 
 ### SECTION 01-EVALUATION
 
-WRITE INFO: the principles hold when `mvc-repository.ruleset.md` passes. The strict
+WRITE INFO: the principles hold when `languages/php/rulesets/php-mvc.ruleset.md` passes;
+enforcement moved to the PHP pack. The strict
 `mvc-thin-controller` rule is the architecture debt indicator.
 
 ### SECTION 02-REPORT

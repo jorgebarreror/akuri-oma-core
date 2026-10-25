@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: ANGULAR_AKURI_OMA_PAGE
-summary: Severity: `ABORT` stops the run (gate FAIL) · `CRITICAL` finding (gate FAIL) ·
+summary: >-
+  Severity: `ABORT` stops the run (gate FAIL) · `CRITICAL` finding (gate FAIL) ·
 category: angular-akuri-oma-page
 scope: the angular-akuri-oma-page specification
 ---

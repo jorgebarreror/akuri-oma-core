@@ -5,7 +5,8 @@ level: L2
 area: A2
 position: 1
 title: SECURITY_INVESTIGATION
-summary: The security-investigation orchestrator: an artifact-by-artifact run
+summary: >-
+  The security-investigation orchestrator: an artifact-by-artifact run
   that evaluates existing and potential cybersecurity risks for any project on
   the Firebase + Google Cloud stack.
 scope: every project on the Firebase + Google Cloud stack.

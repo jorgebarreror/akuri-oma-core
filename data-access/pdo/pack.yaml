@@ -10,4 +10,3 @@ description: Akuri-OMA data-access pack (PDO) — connection from the environmen
 barrel: barrel.yaml
 rulesets: rulesets/
 patterns: "*pattern*"
----

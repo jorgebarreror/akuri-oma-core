@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_PAGE
-summary: en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
+summary: >-
+  en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
 ---
 
 # How-to: create a page

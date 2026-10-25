@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 8
 title: CREATE_SERVICE
-summary: Constructs the application service of a module that exposes the
+summary: >-
+  Constructs the application service of a module that exposes the
   entity use cases to the interface layer. One service per entity, methods
   delegating one-to-one to the use cases. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

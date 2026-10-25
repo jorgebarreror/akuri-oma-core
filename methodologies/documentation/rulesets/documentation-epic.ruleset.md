@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_DOCUMENTATION_EPIC
-summary: The named selection of gates an epic must satisfy to be valid (index + every
+summary: >-
+  The named selection of gates an epic must satisfy to be valid (index + every
   transversal). It is NOT a procedure: it only declares which rules (gates) apply.
 technology: documentation
 applies-to: epic

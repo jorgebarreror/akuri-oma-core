@@ -5,8 +5,8 @@ level: L3
 area: A2
 position: 12
 title: PRISMA_BOUNDED_QUERIES
-summary: No unbounded `findMany()`; every list read bounds its result with
-  `take`/`select` or a `cursor`, avoiding the P6009 query-response-size error.
+summary: Every top-level `findMany()` MUST bound rows with a top-level `take` or
+  `cursor`; `select` limits columns, not rows, and nested keys do not count.
 category: runtime
 scope: TypeScript/JavaScript data-access code in a Prisma repository.
 gate: deterministic/check-bounded-queries.py
@@ -19,8 +19,9 @@ actions: create, audit, fix
 
 ### SECTION 01-PURPOSE
 
-WRITE RULE: every `findMany(` call MUST bound its result with `take:`, `select:` or a
-`cursor:`; an unbounded find can exceed the query response size. — MUST
+WRITE RULE: every `findMany(` call MUST bound its rows with a top-level `take:` or
+`cursor:` in its argument object. `select:` limits columns, not rows, so it does not
+satisfy the rule, and a nested `take:`/`cursor:`/`select:` does not count. — MUST
 
 ### SECTION 02-USE-MODES
 
@@ -48,12 +49,14 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-INVARIANT
 
-WRITE RULE: no `findMany(` call omits `take`, `select` and `cursor` together. — MUST
+WRITE RULE: no top-level `findMany(` call omits `take` and `cursor` at depth 1 of
+its argument object; only depth-1 keys count. — MUST
 
 ### SECTION 02-THE-GATE
 
 WRITE INFO: the gate is `deterministic/check-bounded-queries.py`; `--action=audit`
-fails listing every unbounded `findMany(` call site.
+fails listing `<file>:<line>` for every `findMany(` call whose argument object has
+no depth-1 `take:` or `cursor:` (comments and string literals ignored, best effort).
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

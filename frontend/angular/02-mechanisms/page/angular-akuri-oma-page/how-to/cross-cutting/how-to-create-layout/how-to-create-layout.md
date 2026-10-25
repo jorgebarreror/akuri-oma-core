@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_LAYOUT
-summary: en: Canonical recipe for a GLOBAL LAYOUT. Layouts are the only artifacts allowed
+summary: >-
+  en: Canonical recipe for a GLOBAL LAYOUT. Layouts are the only artifacts allowed
 ---
 
 # How-to: create a layout

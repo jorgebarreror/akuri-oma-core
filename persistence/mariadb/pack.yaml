@@ -12,4 +12,3 @@ description: Akuri-OMA technology pack (mariadb) — the MariaDB database PRODUC
   data-access pack; this pack does not own the access technology.
 barrel: barrel.yaml
 rulesets: rulesets/
----

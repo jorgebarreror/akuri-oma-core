@@ -11,6 +11,7 @@ category: architecture
 scope: NestJS domain-layer files (paths containing domain/).
 gate: deterministic/check-domain-pure.py
 actions: create, audit, fix
+basis: methodologies/general/architecture-patterns/structural/hexagonal.md
 ---
 
 # RULE — domain-pure (NestJS)

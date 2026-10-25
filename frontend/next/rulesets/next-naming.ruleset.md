@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RULESET_NEXT_NAMING
-summary: The named selection of gates the naming of files and folders must satisfy in a
+summary: >-
+  The named selection of gates the naming of files and folders must satisfy in a
   Next.js repo. It is NOT a procedure: it only declares which rules (gates) apply.
 technology: next
 applies-to: repo

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: AUDIT_ANGULAR_AKURI_OMA_MODULE
-summary: Orchestrated artifact-by-artifact audit of an Angular module in an
+summary: >-
+  Orchestrated artifact-by-artifact audit of an Angular module in an
   akuri-oma monorepo. 10 STEPS run in order, never skip, never reverse. Each
   STEP invokes single-purpose DETERMINISTIC TOOLS by TOOL_ID through the BARREL
   and closes with a REPORT. Use modes: INFORM, CONSTRUCT, AUDIT.

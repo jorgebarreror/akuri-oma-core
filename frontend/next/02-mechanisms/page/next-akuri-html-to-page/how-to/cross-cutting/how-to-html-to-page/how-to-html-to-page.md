@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_HTML_TO_PAGE_RECIPE
-summary: en: The recipe to convert an approved HTML into a Next.js OMA page (S1–S5):
+summary: >-
+  en: The recipe to convert an approved HTML into a Next.js OMA page (S1–S5):
   ingest, analyze, propose, build, gate.
 ---
 

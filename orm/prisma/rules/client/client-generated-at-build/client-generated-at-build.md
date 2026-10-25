@@ -5,10 +5,11 @@ level: L3
 area: A2
 position: 6
 title: PRISMA_CLIENT_GENERATED_AT_BUILD
-summary: `prisma generate` runs in the build, never at runtime/deploy; the shipped
+summary: >-
+  `prisma generate` runs in the build, never at runtime/deploy; the shipped
   artifact already carries the generated client.
 category: client
-scope: A Prisma repository with a build pipeline (Dockerfile, CI, package.json).
+scope: A Prisma repository with a package.json build script or a Dockerfile.
 gate: deterministic/check-client-generated-at-build.py
 actions: create, audit, fix
 ---
@@ -48,13 +49,17 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-INVARIANT
 
-WRITE RULE: at least one build context (Dockerfile, CI config or a `package.json`
-build/prepare/postinstall script) runs `prisma generate`. — MUST
+WRITE RULE: `prisma generate` runs in a build context, meaning either a `package.json`
+script named `build`, `prebuild`, `prepare`, `postinstall` or `prestart`, or a
+Dockerfile `RUN` inside a build stage (an intermediate stage, or a stage whose name
+contains `build`). A `prisma generate` in `dev`, `test` or any other script does NOT
+count. — MUST
 
 ### SECTION 02-THE-GATE
 
 WRITE INFO: the gate is `deterministic/check-client-generated-at-build.py`;
-`--action=audit` fails when no build context runs `prisma generate`.
+`--action=audit` fails when neither a build script nor a build-stage Dockerfile `RUN`
+runs `prisma generate`; it no longer scans CI configs or the whole `package.json`.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

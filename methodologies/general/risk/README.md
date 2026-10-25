@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: RISK_MANAGEMENT
-summary: Risk-management specification for applications on the Firebase + Google
+summary: >-
+  Risk-management specification for applications on the Firebase + Google
   Cloud stack: how risk is identified, assessed, owned, responded-to, and tracked.
 category: risk
 scope: every Akuri-OMA project on the Firebase + Google Cloud stack.

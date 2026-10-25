@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to convert an approved HTML page into an Akuri-OMA
+summary: >-
+  en: Deterministic mechanism to convert an approved HTML page into an Akuri-OMA
   Next.js page — ingest the origin, emit the integration plan, build, gate.
 ---
 

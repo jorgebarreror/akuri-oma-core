@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 4
 title: PATTERN_MODULE_PHILOSOPHY
-summary: The module philosophy — a segment is a bounded feature: everything it needs
+summary: >-
+  The module philosophy — a segment is a bounded feature: everything it needs
   colocated, nothing imported across modules, shared code behind a alias.
 category: architecture
 ---

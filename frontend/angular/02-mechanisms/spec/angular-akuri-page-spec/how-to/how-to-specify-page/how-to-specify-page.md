@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_SPECIFY_PAGE_STEPS
-summary: en: Step-by-step recipe (S1–S8) to write a COMPLETE page-spec for an Angular
+summary: >-
+  en: Step-by-step recipe (S1–S8) to write a COMPLETE page-spec for an Angular
   page and validate it with the deterministic checker.
 ---
 

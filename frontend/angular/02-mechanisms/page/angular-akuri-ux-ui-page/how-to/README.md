@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Recipes of the UX/UI-evaluation (Stage 2) toolset. Each how-to folder
+summary: >-
+  en: Recipes of the UX/UI-evaluation (Stage 2) toolset. Each how-to folder
 ---
 
 # how-to — angular-akuri-ux-ui-page

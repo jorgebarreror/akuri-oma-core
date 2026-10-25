@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: DESIGN_STANDARD
-summary: UI must be expressed in STANDARD terms: the canonical/--ds-* token vocabulary
+summary: >-
+  UI must be expressed in STANDARD terms: the canonical/--ds-* token vocabulary
   and the design system's utilities — never the raw Tailwind palette. Literal colors
   live only in the single source of truth.
 category: design

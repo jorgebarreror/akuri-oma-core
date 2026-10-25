@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: CREATE_ENUMS
-summary: Constructs the workflow-status enum of an entity and, optionally, a
+summary: >-
+  Constructs the workflow-status enum of an entity and, optionally, a
   plain enum. One artifact per entity, UPPER_SNAKE string values, names derived
   from the entity kebab name. Use modes: INFORM, CONSTRUCT, AUDIT.
 entry:

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_MODULE
-summary: en: This guide shows the canonical way to bootstrap a NEW Angular module under
+summary: >-
+  en: This guide shows the canonical way to bootstrap a NEW Angular module under
 ---
 
 # How-to: create an Angular module

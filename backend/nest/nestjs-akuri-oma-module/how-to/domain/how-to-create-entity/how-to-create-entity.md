@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 2
 title: CREATE_ENTITY
-summary: Constructs the domain entity class of a module with id, camelCase
+summary: >-
+  Constructs the domain entity class of a module with id, camelCase
   fields, typed relations and a lifecycle-createInput factory. Values are never
   magic strings; UPPER_SNAKE enums and imported types are referenced. Use modes:
   INFORM, CONSTRUCT, AUDIT.

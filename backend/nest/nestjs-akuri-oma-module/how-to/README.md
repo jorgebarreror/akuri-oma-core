@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 0
 title: HOW_TO_CATALOG
-summary: Barrel index of the local how-to set of the nestjs-akuri-oma-module
+summary: >-
+  Barrel index of the local how-to set of the nestjs-akuri-oma-module
   tool. Resolves each TOOL_ID to its deterministic tool in the tools/ folder and
   lists the verification check per artifact. Each tool does ONE thing in three
   flavors: --action create | audit | fix. Use modes: INFORM, CONSTRUCT, AUDIT, FIX.

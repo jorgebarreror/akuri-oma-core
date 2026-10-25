@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to audit a Next.js feature module (route segment) —
+summary: >-
+  en: Deterministic mechanism to audit a Next.js feature module (route segment) —
   its shape and its reserved App Router file names.
 ---
 

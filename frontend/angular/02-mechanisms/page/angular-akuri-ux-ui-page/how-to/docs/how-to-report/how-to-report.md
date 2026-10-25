@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_REPORT
-summary: en: Canonical recipe to REPORT a Stage-2 UX/UI-evaluation run from its collected
+summary: >-
+  en: Canonical recipe to REPORT a Stage-2 UX/UI-evaluation run from its collected
 ---
 
 # How-to: report a Ux/Ui evaluation (Stage 2)

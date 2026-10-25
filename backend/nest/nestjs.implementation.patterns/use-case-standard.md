@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: USE_CASE_STANDARD
-summary: Without a canonical use-case layout, every developer invents a different split:
+summary: >-
+  Without a canonical use-case layout, every developer invents a different split:
 category: nestjs.implementation.patterns
 ---
 

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: 00_SUMMARY
-summary: - Entrada: `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
+summary: >-
+  - Entrada: `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
 category: report-20260922-000549
 scope: the report-20260922-000549 specification
 ---

@@ -5,6 +5,10 @@ A transaction pooler (PgBouncer, e.g. Supabase on port 6543) does not support
 prepared statements; without `pgbouncer=true` Prisma raises: prepared statement
 "s2" does not exist. Migrations must also bypass the pooler through a `directUrl`.
 
+Detection is unchanged, but every printed line is redacted: credentials in URLs
+become `://***:***@`, long tokens are masked, and a final assertion replaces any
+line that still looks like it carries credentials with `[redacted]`.
+
 - --action=audit : FAIL if a pooled connection URL lacks `pgbouncer=true`, or if a
   pooler is detected but `schema.prisma` declares no `directUrl`.
 - --action=create/fix : report the offenders; FAIL if any remain.
@@ -20,6 +24,22 @@ POOLER = re.compile(r"(:6543\b)|(pooler)")
 DIRECT_URL = re.compile(r"directUrl\s*=\s*env\s*\(")
 SKIP_DIRS = ("node_modules", "dist", ".git", ".next", "coverage")
 SCAN_SUFFIX = (".ts", ".js", ".mjs", ".cjs", ".py", ".prisma", ".sh", ".yml", ".yaml", ".json", ".env", ".example")
+
+CRED_URL = re.compile(r"://(?!\*\*\*:)[^/\s:@]+:[^/\s@]+@")
+LONG_TOKEN = re.compile(r"[A-Za-z0-9_\-]{20,}")
+
+
+def redact(line: str) -> str:
+    line = CRED_URL.sub("://***:***@", line)
+    line = LONG_TOKEN.sub("***", line)
+    return line
+
+
+def safe_print(line: str) -> None:
+    line = redact(line)
+    if CRED_URL.search(line):
+        line = "[redacted]"
+    print(line)
 
 
 def candidate_files(root: Path):
@@ -40,7 +60,7 @@ def main() -> int:
 
     root = Path(args.path)
     if not root.exists():
-        print(f"FAIL: path not found: {args.path}")
+        safe_print(f"FAIL: path not found: {args.path}")
         return 1
 
     offenders = []
@@ -55,7 +75,8 @@ def main() -> int:
             if POOLER.search(url):
                 pooler_seen = True
                 if "pgbouncer=true" not in url:
-                    offenders.append(f"{p}: pooled URL missing 'pgbouncer=true' ({url[:48]}...)")
+                    display = redact(url)
+                    offenders.append(f"{p}: pooled URL missing 'pgbouncer=true' ({display[:48]}...)")
 
     if pooler_seen:
         schemas = [s for s in root.rglob("schema.prisma") if not any(x in s.parts for x in SKIP_DIRS)]
@@ -64,13 +85,13 @@ def main() -> int:
 
     if offenders:
         for o in offenders:
-            print(f"FAIL: {o}")
-        print(f"FAIL: {len(offenders)} pooled-connection offense(s)")
+            safe_print(f"FAIL: {o}")
+        safe_print(f"FAIL: {len(offenders)} pooled-connection offense(s)")
         return 1
     if not pooler_seen:
-        print("PASS: no transaction pooler detected; rule not applicable")
+        safe_print("PASS: no transaction pooler detected; rule not applicable")
         return 0
-    print("PASS: pooled connection sets pgbouncer=true and declares directUrl")
+    safe_print("PASS: pooled connection sets pgbouncer=true and declares directUrl")
     return 0
 
 

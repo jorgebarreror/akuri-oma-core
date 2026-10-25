@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_REPORT_AUDIT
-summary: en: Canonical recipe to REPORT a module audit from its `results.json`. Every
+summary: >-
+  en: Canonical recipe to REPORT a module audit from its `results.json`. Every
 ---
 
 # How-to: report an audit

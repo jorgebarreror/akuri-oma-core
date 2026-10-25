@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: 03_CAPABILITIES
-summary: Secciones desplegadas:
+summary: >-
+  Secciones desplegadas:
 category: info
 scope: the info specification
 ---

@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_SPECIFY_PAGE_RECIPE
-summary: en: The recipe to scaffold and fill a Next.js page-spec (S1–S5): copy the
+summary: >-
+  en: The recipe to scaffold and fill a Next.js page-spec (S1–S5): copy the
   template, derive the design half from ADL, declare identity/logic/lifecycle,
   validate with the gate.
 ---

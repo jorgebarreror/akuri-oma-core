@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 6
 title: CREATE_USE_CASES
-summary: Constructs the application use cases of a module: CRUD operations
+summary: >-
+  Constructs the application use cases of a module: CRUD operations
   (find, create, update, delete, list) or the lifecycle command with a base
   abstract class and one command per workflow transition. Use modes: INFORM,
   CONSTRUCT, AUDIT.

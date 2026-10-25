@@ -1,0 +1,6 @@
+{
+  "name": "a1-dev-script-only",
+  "scripts": {
+    "dev": "prisma generate --watch"
+  }
+}

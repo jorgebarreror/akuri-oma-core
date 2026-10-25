@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: README
-summary: en: Deterministic mechanism to SPECIFY a page BEFORE building it — the
+summary: >-
+  en: Deterministic mechanism to SPECIFY a page BEFORE building it — the
   page-spec contract consumed by the page constructor and audited by the ruleset.
 ---
 

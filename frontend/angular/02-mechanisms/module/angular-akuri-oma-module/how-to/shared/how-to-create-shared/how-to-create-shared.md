@@ -5,7 +5,8 @@ level: L3
 area: A2
 position: 1
 title: HOW_TO_CREATE_SHARED
-summary: en: Canonical recipe for `shared/` inside a module. Module-scoped shared
+summary: >-
+  en: Canonical recipe for `shared/` inside a module. Module-scoped shared
 ---
 
 # How-to: create module shared elements
