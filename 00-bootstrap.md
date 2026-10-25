@@ -90,5 +90,6 @@ Start with this file. Before building: the A2 pointer plus the pack bound in
 
 ## 7. Agent limits
 
-Build and verify at compile level; never start or probe the running application. One module or
+Build and verify at compile/build level and with the isolated automated test suites; never
+start or probe the operator's app. The operator runs the final e2e and approves. One module or
 work item at a time. Never commit. A red gate stops the step.

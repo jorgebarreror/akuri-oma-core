@@ -174,6 +174,10 @@ WRITE RULE: the agent MUST clean up any temporary module/artifact it used for
 verification (sandbox modules, wiring edits) before finishing, leaving the workspace
 as found except the intended change. — MUST
 
+WRITE RULE: the agent MAY run the project's isolated automated test harness (own
+disposable database, own ports, headless browser) to iterate the tests; the operator
+runs the final e2e and approves. — MAY
+
 WRITE RULE: the agent MUST NOT create commits; it proposes the message and keeps
 functionality and refactoring in separate changes. — MUST NOT
 

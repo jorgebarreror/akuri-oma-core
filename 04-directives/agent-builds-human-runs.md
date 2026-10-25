@@ -5,8 +5,9 @@ level: L1
 area: A1
 position: 1
 title: DIRECTIVE_AGENT_BUILDS_HUMAN_RUNS
-summary: The agent builds and verifies at compile/build level; the human runs and
-  probes the running application. The agent never starts or binds the app.
+summary: The agent builds and verifies at compile/build level and with the project's
+  isolated automated test harness; the human runs the final e2e and the application.
+  The agent never starts or probes the operator's app.
 category: transversal
 scope: every change an AI agent makes to a machine, and every verification action it may take.
 ---
@@ -18,8 +19,8 @@ scope: every change an AI agent makes to a machine, and every verification actio
 ### SECTION 01-PURPOSE
 
 WRITE INFO: this directive protects the boundary between the agent and the operator:
-the agent builds and verifies at compile/build level, the human runs and probes the
-running application.
+the agent builds and verifies at compile/build level and with the project's isolated
+automated test harness, the human runs the final e2e and the application.
 
 WRITE INFO: this is a DIRECTIVE (conceptual): its enforcement — the RULE with its
 gate (create/audit/fix) — is implemented in A2, where the directive is applied.
@@ -78,8 +79,9 @@ probing. — MUST
 ### SECTION 01-EVALUATION
 
 WRITE INFO: the directive holds when the agent's verification is limited to the
-declared compile/build gate (or the artifact's co-located checker) and no runtime
-start, bind, or probe occurred.
+declared compile/build gate (or the artifact's co-located checker) and the isolated
+automated test harness, no operator app was started or probed, and the operator ran
+the final e2e and approved.
 
 ### SECTION 02-REPORT
 
