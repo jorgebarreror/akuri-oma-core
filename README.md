@@ -5,7 +5,7 @@ level: L1
 area: A1
 position: 8
 title: AKURI_OMA_SYSTEM_INDEX
-summary: Index of the lean base of the Akuri-OMA methodology — the two axes
+summary: Index of the lean base of Akuri-OMA — the two axes
   (authority levels L1..L5 + operational areas A1..A3), the repository structure,
   the idea in one paragraph, and the reading order.
 ---
@@ -16,7 +16,7 @@ summary: Index of the lean base of the Akuri-OMA methodology — the two axes
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: this repository is the lean base of the Akuri-OMA methodology: generate
+WRITE INFO: this repository is the lean base of Akuri-OMA: generate
 software from rules applied hierarchically by level. It is technology-neutral and
 immutable at L1.
 
@@ -61,7 +61,7 @@ WRITE INFO: Akuri-OMA works on two axes that always apply together:
 WRITE INFO: the three operational areas are:
   | Area | Office | Is | Example |
   |------|--------|-----|---------|
-  | A1 Methodology | governs | the system itself (this repo): principles + support corpus | `akuri-oma-system/` |
+  | A1 Directives | governs | the system itself (this repo): principles + support corpus | `akuri-oma-system/` |
   | A2 Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (instances) | `akuri-oma-specifications/` |
   | A3 Execution | builds / is-the-truth | one area per real codebase: the code + its L5 rules | `invesnetwork-monorepo/` |
 
@@ -74,15 +74,14 @@ match A3, never by bending A3. — MUST
 WRITE INFO: the repository structure is:
   ```
   akuri-oma-system/
-  ├── 01-principles/     L1 — the immutable core (the 11 rules, metamodel, methodology, rules, features, overrides)
+  ├── 01-principles/     L1 — the immutable core (the 11 rules, metamodel, process, rules, features)
   ├── 02-how-to/         support — form-mechanisms to produce each artifact (template + deterministic + probabilistic)
   ├── 03-definitions/    support — the reduced lexicon
   ├── 04-directives/    L1 — the conceptual directives, one compact document per directive
   ├── 05-pseudocode/     support — consumes the pseudocode engine (akuri-pseudocode)
   ├── 06-adl/            support — consumes the design language (akuri-adl)
   ├── 07-cibersecurity/  L1 — reserved (cybersecurity concerns; empty placeholder)
-  ├── 08-risk-management/ L1 — reserved (risk management; empty placeholder)
-  └── 99-AGREEMENTS/     L1 — the closed decisions log of the structural proposal
+  └── 08-risk-management/ L1 — reserved (risk management; empty placeholder)
   ```
 
 WRITE INFO: support also carries the two language ENGINES A1 consumes:
@@ -101,9 +100,10 @@ trace), all using the same functionalities.
 ### SECTION 04-READING-ORDER
 
 WRITE INFO: reading order:
-  1. `01-principles/00-akuri-oma-system.md` — the heart (11 unbreakable rules).
-  2. `01-principles/01-metamodel.md` — the 5 levels and 3 operational areas (the two axes).
-  3. The rest on demand (rule 10: gather only what governs the task).
+  1. `00-bootstrap.md` — the only document loaded at session start (what it is, the rules, the delegation map).
+  2. `01-principles/00-akuri-oma-system.md` — the heart (11 unbreakable rules).
+  3. `01-principles/01-metamodel.md` — the 5 levels and 3 operational areas (the two axes).
+  4. The rest on demand (rule 10: gather only what governs the task).
 
 ### SECTION 05-SUPPORT-VS-LEGACY
 

@@ -5,7 +5,7 @@ level: L1
 area: A1
 position: 6
 title: AKURI_OMA_PRINCIPLES_INDEX
-summary: Index of the immutable core (L1): the six documents of 01-principles, their
+summary: Index of the immutable core (L1): the five documents of 01-principles, their
   reading order, and the support corpus that refines them.
 ---
 
@@ -15,7 +15,7 @@ summary: Index of the immutable core (L1): the six documents of 01-principles, t
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: this folder is the immutable core of the methodology, tier
+WRITE INFO: this folder is the immutable core of the system, tier
 tech-neutral (L1), technology-agnostic. Nothing project-specific lives here. It
 binds every level, file, and instruction.
 
@@ -47,17 +47,16 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ## CHAPTER 3: STEPS
 
-### SECTION 01-THE-SIX-DOCUMENTS
+### SECTION 01-THE-FIVE-DOCUMENTS
 
-WRITE INFO: the six documents of the core are:
+WRITE INFO: the five documents of the core are:
   | Doc | Purpose |
   |-----|---------|
   | `00-akuri-oma-system.md` | The 11 unbreakable rules (the heart) |
   | `01-metamodel.md` | The 5 levels of authority + core concepts + rules A–E |
-  | `02-methodology.md` | The authoring pipeline (manifest → stack → instances → deployment → rules → features) + the task process |
+  | `02-process.md` | The authoring pipeline (manifest → stack → instances → deployment → rules → features) + the task process |
   | `03-rules.md` | The bricks: how things are done (probabilistic proposes, deterministic guarantees) |
   | `04-features.md` | The mechanism to describe features + functionalities (the two-document style) |
-  | `05-overrides.md` | The scoped, audited escape hatch |
 
 ### SECTION 02-READING-ORDER
 
@@ -86,5 +85,5 @@ its frontmatter, and no lower level contradicts the core.
 
 ### SECTION 02-REPORT
 
-WRITE INFO: REPORT verdict = PASS when the six documents resolve and the support
+WRITE INFO: REPORT verdict = PASS when the five documents resolve and the support
 corpus is declared; FAIL otherwise, naming the missing document.

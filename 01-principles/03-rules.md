@@ -17,7 +17,7 @@ summary: What a rule is (a single atomic invariant), how it is stored, how rules
 ### SECTION 01-PURPOSE
 
 WRITE INFO: This document states HOW things are done, by rule. Rules are one of the
-three L4 citizens (Rule · How-To · Orchestrator) — see `02-methodology.md` SECTION 04.
+three L4 citizens (Rule · How-To · Orchestrator) — see `02-process.md` SECTION 04.
 
 ### SECTION 02-USE-MODES
 
@@ -64,7 +64,7 @@ WRITE RULE: the frontier of offices — a rule is NEVER used directly by an
 orchestrator. The flow is strictly `orchestrator → invokes → how-to → runs-within →
 rule`. An orchestrator bundles the governing rules per step (the step RUNS WITHIN
 them); it never calls a rule's gate as a step of its own. The only checker an
-orchestrator owns is its own `deterministic/check.py`. See `02-methodology.md`
+orchestrator owns is its own `deterministic/check.py`. See `02-process.md`
 SECTION 04 and the glossary terms `how-to` / `orchestrator`. — MUST
 
 WRITE RULE: each rule declares its level of authority (L1..L5) and its scope. — MUST
@@ -83,7 +83,7 @@ WRITE INFO: rules may coexist and contradict each other (e.g. `UPPER_SNAKE` vs
 What never competes is the level of authority.
 
 WRITE RULE: when invoked within a how-to/orchestrator, the governing rules are
-BUNDLED with the step (rule 9 / `02-methodology.md` SECTION 04): a construction step
+BUNDLED with the step (rule 9 / `02-process.md` SECTION 04): a construction step
 runs inside the module/instance invariants. — MUST
 
 ### SECTION 02-STORAGE
@@ -136,7 +136,7 @@ runs later, in the audit pipeline, as an auditor over the whole built tree, and
 reports exit 0/1 per rule. The orchestrator reports steps; the audit reports rules. A
 step that only verifies without constructing is not a how-to — it is the
 orchestrator's own gate or an audit-pipeline step (auditing IS verifying rules; a
-verification with no rule has no criterion). See `02-methodology.md` SECTION 04.
+verification with no rule has no criterion). See `02-process.md` SECTION 04.
 
 ### SECTION 04-FIRST-RULE-OF-A-TECHNOLOGY
 
@@ -173,6 +173,12 @@ runtime probing. — MUST
 WRITE RULE: the agent MUST clean up any temporary module/artifact it used for
 verification (sandbox modules, wiring edits) before finishing, leaving the workspace
 as found except the intended change. — MUST
+
+WRITE RULE: the agent MUST NOT create commits; it proposes the message and keeps
+functionality and refactoring in separate changes. — MUST NOT
+
+WRITE RULE: the author of a change MUST NOT be its reviewer; review runs in a clean
+context, by another provider or session. — MUST
 
 ### SECTION 06-THE-RULESET
 
@@ -213,4 +219,6 @@ naming the rule.
 
 WRITE INFO: Heart `00-akuri-oma-system.md` (rules 8, 9) · Metamodel `01-metamodel.md`
 SECTION 02–03 · Guideline (form-template) `../02-how-to/how-to-write-a-document/` ·
-Glossary `../03-definitions/README.md` (terms `rule`, `override`).
+Glossary `../03-definitions/README.md` (term `rule`).
+
+WRITE INFO: a project records local deviations in its own `.akuri/`; L1 and L2 admit none.

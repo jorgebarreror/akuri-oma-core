@@ -50,12 +50,13 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 ### SECTION 01-QUICK-REFERENCE
 
 WRITE INFO: the lexicon is kept minimal: only the terms that carry weight in the core
-principles and the it-forms (`akuri`, `akuri-oma`, `architecture`, `audit-pipeline`,
-`build-pipeline`, `colocated-corpus`, `component`, `directive`, `engineering`,
-`engineering-tool`, `feature`, `fix-pipeline`, `functionality`, `gate`, `how-to`,
-`instance-pool`, `level-of-authority`, `local-first`, `manifest`, `operational-area`,
-`orchestrator`, `override`, `pack`, `rule`, `ruleset`, `strict-by-default`, `test`,
-`workflow`). Terms that
+principles and the it-forms (`acceptance criteria`, `akuri`, `akuri-oma`,
+`architecture`, `audit-pipeline`, `backlog`, `build-pipeline`, `colocated-corpus`,
+`component`, `directive`, `engineering`, `engineering-tool`, `feature`,
+`fix-pipeline`, `functionality`, `gate`, `how-to`, `instance-pool`,
+`level-of-authority`, `local-first`, `manifest`, `operational-area`, `orchestrator`,
+`local deviation`, `pack`, `rule`, `ruleset`, `story`, `strict-by-default`, `test`,
+`walking skeleton`, `workflow`). Terms that
 were pruned (environments, naming-convention, layer, element-id, boilerplate, etc.)
 were moved to the legacy corpus; their meaning lives in the principles, not in
 separate files.
@@ -66,13 +67,15 @@ otherwise fold it into a principle or a how-to. One term, one sense, unambiguous
 WRITE INFO: quick reference (alphabetical):
   | Term | Quick meaning |
   |------|---------------|
-  | `akuri` | the colocated folder (`<repo>/.akuri/`) hosting a project's documentation AND the data of the methodology tools; discovered LOCAL-FIRST |
-  | `akuri-oma` | the methodology: generate software from rules applied hierarchically |
+  | `acceptance criteria` | the 2–3 Given/When/Then conditions, as data, that make one story done and map to tests or manual verification |
+  | `akuri` | the colocated folder (`<repo>/.akuri/`) hosting a project's documentation AND the data of the Akuri-OMA tools; discovered LOCAL-FIRST |
+  | `akuri-oma` | the system: generate software from rules applied hierarchically |
   | `architecture` | WHERE + HOW (placement + structure); never judges "works" |
   | `audit-pipeline` | ladder of deterministic rules that VERIFY |
+  | `backlog` | the persistent, ordered list of one-line vertical stories; never the in-flight sheet |
   | `build-pipeline` | ladder of rule-bricks that ASSEMBLE |
   | `colocated-corpus` | the principle that a project's docs/declarations live inside the project (`.akuri/`), versioned with its code, not in an external folder |
-  | `component` | a self-describing unit the engine interacts with (methodology, registry, engine, knowledge pack, project) exposing a manifest (`schemaVersion · kind · version · capabilities`); discovered by ONE engine |
+  | `component` | a self-describing unit the engine interacts with (directives, registry, engine, knowledge pack, project) exposing a manifest (`schemaVersion · kind · version · capabilities`); discovered by ONE engine |
   | `directive` | a conceptual normative statement (A1); no gate; enforced by rules in A2 |
   | `engineering` | whether it works and how pieces glue |
   | `engineering-tool` | a capability the system uses to build/verify (MCP server, memory, code-intelligence, CLI, agent); declared per project, distinct from product technologies |
@@ -85,25 +88,37 @@ WRITE INFO: quick reference (alphabetical):
   | `level-of-authority` | the decision scope of a rule (L1..L5) |
   | `local-first` | the resolution order every external artifact uses: the project's `.akuri/<section>` before A2 |
   | `manifest` | the project's purpose + scope (source of truth) |
-  | `operational-area` | the physical arena of work (A1 Methodology · A2 Registry/Index · A3 Execution) |
+  | `operational-area` | the physical arena of work (A1 Directives · A2 Registry/Index · A3 Execution) |
+  | `directives` | A1: the governance area (principles, directives and support corpus). It governs; it never declares a project and never builds. |
+  | `methodology` | An A2 specification of HOW to do something in a domain (a pack of kind methodology). It never names A1; if a text says "the methodology" about A1, it is wrong. |
   | `orchestrator` | the L4 citizen that ASSEMBLES: verifies preconditions, invokes how-tos in order, bundles governing directives/rules per step; NEVER uses a rule directly |
-  | `override` | scoped, audited direction of a strict rule |
+  | `local deviation` | a punctual, project-scoped record in `.akuri/` that relaxes a rule of L3–L5 only; never contradicts L1 or L2; never lives in A1 or A2. It covers **non-conformity imposed by an external contract** (e.g. a client system exports a file named in snake_case while the project rule is kebab-case), so it MUST name what imposes it (`imposed_by`); if it cannot, the rule is failing and must be fixed or amended, never deviated. The audit reports it as declared, never silently. |
+  | `blueprint` | the only thing planned ahead: manifest (intent), technology packs, general guidelines and each feature's boundaries. Everything below it is built story by story; specifying it in advance is what produces over-engineering. |
+  | `foundation` | the empty skeleton of each declared technology plus an empty database — the physical start of A3. It carries no feature code; everything added after it is justified by a story. |
   | `pack` | a self-contained knowledge artifact (`akuri-packs/<slug>/`) standardizing ONE domain — a technology, documentation, design or methodology (rules, rulesets, constructors, patterns, gates) — with its `pack.yaml`; DATA for the engine, never a decision-maker |
   | `rule` | atomic invariant with a deterministic gate (create/audit/fix); MUST wherever it applies |
   | `ruleset` | a named selection of rules: the gates for validity; not a procedure |
-  | `strict-by-default` | rules strict unless a valid override |
+  | `story` | a one-line increment of value with a real actor, refined just in time; never a technical task |
+  | `strict-by-default` | rules strict unless a valid local deviation (L3–L5 only) |
   | `test` | deterministic behavior-gate: verifies predictable results for given inputs |
+  | `walking skeleton` | the first greenfield story: the smallest slice usable end to end |
   | `workflow` | the state of data and its transformations (a dimension, not a layer) |
 
 ### SECTION 02-DEFINITIONS
 
+WRITE DEF: acceptance criteria — the 2–3 conditions, written as Given/When/Then and
+carried as data (not prose), that make one story done. They describe what the user
+sees or gets, never how it is implemented; more than three means the story is split.
+Each criterion is covered by a test or declared as manual verification before the code
+is written. Companion terms: `story`, `test`.
+
 WRITE DEF: akuri — the colocated folder inside an A3 repo (`<repo>/.akuri/`) that
-hosts a project's documentation AND the data of the methodology tools (manifest,
+hosts a project's documentation AND the data of the Akuri-OMA tools (manifest,
 tech-stack, instance-pool, rules, rulesets, tools, functional docs). A2 declares only
 the pointer (`repo-location` + `akuri-root`); every external artifact discovers the
 folder LOCAL-FIRST and adapts to it. See `../01-principles/01-metamodel.md` SECTION 06.
 
-WRITE DEF: akuri-oma — the methodology: generate software from rules applied
+WRITE DEF: akuri-oma — the system: generate software from rules applied
 hierarchically by level.
 
 WRITE DEF: architecture — WHERE each thing lives, and HOW it is structured; it never
@@ -125,7 +140,7 @@ terms: `build-pipeline`, `fix-pipeline`, `directive`, `rule`, `feature`.
     and its own gate verifies the individual artifact; the rule reports in the audit.
     Orchestrators report steps, the audit reports rules. A step that only verifies
     without constructing is not a how-to: it is the orchestrator's own gate or an
-    audit-pipeline step. See `01-principles/02-methodology.md` SECTION 04 and
+    audit-pipeline step. See `01-principles/02-process.md` SECTION 04 and
     `01-principles/03-rules.md` SECTION 03.
   - audit snapshot — a point-in-time, immutable record of an audit run. It is created
     once at the moment of the run and NEVER edited afterwards; each run lands in a NEW
@@ -139,6 +154,13 @@ terms: `build-pipeline`, `fix-pipeline`, `directive`, `rule`, `feature`.
     re-audit passes. A snapshot never documents completed remediation; completed
     remediation lives in the new remediation report, never by editing the snapshot.
 
+WRITE DEF: backlog — the persistent, ordered list of one-line vertical stories for a
+capability, with the state of each (done / partial / pending) and its evidence. It is
+a list, not a plan: a story carries no criteria until it is refined just in time, and
+it is never the in-flight sheet. The order is the data; there are no numeric
+priorities. The in-flight sheet and its gates belong to the work-layer methodology in
+A2. Companion terms: `story`, `acceptance criteria`, `feature`.
+
 WRITE DEF: build-pipeline — the ordered ladder of rule-bricks (assembly) that turn a
 feature's WHAT into a conforming artifact: analyze domain, scaffold, generate
 ports/use-cases/controllers/adapters, connect, test. Each step proposes
@@ -147,17 +169,17 @@ lives per technology. It is the construction face of the same bricks that the au
 pipeline verifies. Companion terms: `audit-pipeline`, `fix-pipeline`, `rule`.
 
 WRITE DEF: colocated-corpus — the principle that a project's documentation and the
-data of the methodology tools live inside the project (under `.akuri/`), versioned
+data of the Akuri-OMA tools live inside the project (under `.akuri/`), versioned
 with its code and its branches, rather than in an external folder. A2 stays as the
 declarative registry: it resolves the project's location and its `.akuri/` root.
 
 WRITE DEF: component — a self-describing unit the engine interacts with, exposing a
 manifest (`manifest.yaml` or `pack.yaml`) with `schemaVersion`, `kind`, `version` and
-`capabilities`. Kinds: `methodology` (A1), `registry` (A2), `engine` (adl, pseudocode,
+`capabilities`. Kinds: `directives` (A1), `registry` (A2), `engine` (adl, pseudocode,
 the engine itself), knowledge `pack` (technology/documentation/design/methodologies),
 and `project` (A3 `.akuri/`). ONE engine discovers and composes every component;
 adding one is adding a self-describing folder, with zero engine code. Nature is NOT
-flattened: only knowledge packs are DATA; methodology governs, engines execute. See
+flattened: only knowledge packs are DATA; directives govern, engines execute. See
 `../01-principles/01-metamodel.md` SECTION 07. Companion terms: `pack`,
 `operational-area`, `engineering-tool`.
 
@@ -242,7 +264,7 @@ probabilistic proposer (`probabilistic/propose.md`) + a deterministic checkpoint
     is a new registry entry (fields + checker), never a new how-to. Either way, ONE
     how-to produces ONE artifact, atomically and predictably.
   - Companion terms: `rule`, `ruleset`, `orchestrator`, `build-pipeline`,
-    `audit-pipeline`. See `01-principles/02-methodology.md` SECTION 04 and
+    `audit-pipeline`. See `01-principles/02-process.md` SECTION 04 and
     `01-principles/03-rules.md` SECTION 01.
 
 WRITE DEF: instance-pool — the L4 collection of ONE declared instance of a technology:
@@ -262,7 +284,7 @@ source of truth for everything built.
 
 WRITE DEF: operational-area — the physical arena where the system operates — the
 second axis (A1..A3), orthogonal to the authority levels (L1..L5 decision scope).
-Exactly three: A1 Methodology (governs), A2 Registry/Index (declares WHERE everything
+Exactly three: A1 Directives (governs), A2 Registry/Index (declares WHERE everything
 lives — projects, packs, technologies — cross-project scope), A3 Execution (builds /
 is-the-truth, per codebase, with its `.akuri/` as per-project scope). Every artifact
 lives in exactly one arena AND carries exactly one level.
@@ -309,12 +331,12 @@ ROLE inside L4, not a level.
     and the live orchestrator `src/modules/00-audit/audit.module.orchestrator.md`
     (invesnetwork-backend).
   - Companion terms: `how-to`, `rule`, `build-pipeline`, `audit-pipeline`. See
-    `01-principles/02-methodology.md` SECTION 04 and `01-principles/03-rules.md`
+    `01-principles/02-process.md` SECTION 04 and `01-principles/03-rules.md`
     SECTION 01.
 
-WRITE DEF: override — a first-class artifact that directs a strict rule: names the
-base rule, declares its scope, cites its reason, never rescinds the rule globally;
-the more specific rule prevails within its declared scope.
+WRITE DEF: local deviation — a punctual, project-scoped record in the project's
+`.akuri/` that relaxes a rule of L3–L5 only: names the base rule, declares its scope,
+cites its reason, never contradicts L1 or L2, and never lives in A1 or A2.
 
 WRITE DEF: pack — a self-contained knowledge artifact that standardizes ONE domain
 (a technology, or documentation, or design, or methodology) and ships the
@@ -336,7 +358,7 @@ where it is applied (A2, per technology), by proximity.
     assemble. It is never used directly by an orchestrator: the orchestrator BUNDLES
     the rule with the invoked how-to, and the step RUNS WITHIN the invariant.
     Companion terms: `directive`, `gate`, `ruleset`, `how-to`, `orchestrator`, and
-    `01-principles/02-methodology.md` SECTION 04.
+    `01-principles/02-process.md` SECTION 04.
 
 WRITE DEF: ruleset — a NAMED selection of rules: the body of gates that an artifact
 of a given kind must satisfy to be valid. It is NOT a procedure: it only declares
@@ -346,13 +368,25 @@ mixes technologies: an Angular ruleset and a React ruleset are separate and disj
   - Applying a ruleset is the job of a procedure: iterate its rules and invoke each
     gate, `INVOKE --rule=<RULE_ID> --action=<create|audit|fix>`.
 
-WRITE DEF: strict-by-default — every rule defaults to strict; relaxed only by a valid,
-scoped override.
+WRITE DEF: story (user story) — a one-line increment of value: "as a real actor, I
+want an action, so that a benefit". It delivers value on its own, cuts through every
+layer, and is refined just in time into acceptance criteria and a plan. Its actor is
+never the developer, the system or the database: infrastructure is built inside the
+first story that needs it. Work without user value is a `task`, not a story. Companion
+terms: `backlog`, `acceptance criteria`, `walking skeleton`, `feature`.
+
+WRITE DEF: strict-by-default — every rule defaults to strict; relaxed only by a valid
+local deviation scoped to L3–L5.
 
 WRITE DEF: test — a deterministic behavior-gate: the suite that verifies the system
 produces predictable results for given inputs. It is the guarantee of BEHAVIOR,
 distinct from architecture (structure-checkers) and engineering
 (connection-checkers). See `../01-principles/00-akuri-oma-system.md` rule 9.
+
+WRITE DEF: walking skeleton — the first story of a greenfield project: the smallest
+slice usable end to end, through every layer, rather than the most important feature.
+It proves the foundation works before the backlog grows. Companion terms: `story`,
+`foundation`, `backlog`.
 
 WRITE DEF: workflow — the state of data, and every transformation of it, over time; a
 state/dimension, not a layer.

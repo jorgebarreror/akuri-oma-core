@@ -1,16 +1,17 @@
 ---
-file: 02-methodology.md
-doc-type: METHODOLOGY
+file: 02-process.md
+doc-type: PROCESS
 level: L1
 area: A1
 position: 2
-title: AKURI_OMA_METHODOLOGY
+title: AKURI_OMA_PROCESS
 summary: The authoring pipeline (manifest → tech-stack → instances → deployment →
-  rules → features), the task process, and the three L4 citizens (Rule, How-To,
-  Orchestrator) with their frontier of offices.
+  rules → features), the task process, the delivery flow (base statement → backlog →
+  story → pair), and the three L4 citizens (Rule, How-To, Orchestrator) with their
+  frontier of offices.
 ---
 
-# Methodology — The Authoring Pipeline
+# Process — The Authoring Pipeline
 
 ## CHAPTER 1: PURPOSE & USE MODES
 
@@ -62,6 +63,10 @@ WRITE INFO: the pipeline is:
   | 4 | Deployment | per-environment docs | L2 `03-deployment/<env>/<env>.md` |
   | 5 | Rules | the bricks that determine how things are done | L1–L5 `04-rules/<rule>.md` |
   | 6 | Features | the mechanism that describes WHAT is built (requirement + vertical trace) | L2 `05-features/<feature>/{README.md,vertical.md}` |
+
+WRITE INFO: steps 1-5 are the blueprint: intent, technology, instances, environment and rules. Step 6 is NOT a planning step: the feature corpus grows one vertical slice at a time and MUST NOT be specified ahead. See `00-akuri-oma-system.md` SECTION 02-DELIVERY-PARADIGM.
+
+WRITE INFO: the blueprint also includes the foundation: one empty skeleton per declared technology and an empty database, with no feature code. It is the physical start of A3, not a feature.
 
 WRITE INFO: a project that already exists is reverse-engineered: build these docs
 bottom-up from the real code, so declarations match reality. The real application is
@@ -192,7 +197,76 @@ WRITE RULE: everything in English: code, comments, and docs; bilingual text only
 WRITE RULE: duplicated or contradictory docs are invalid; one source of truth per topic. — MUST
 
 WRITE RULE: declared reality MUST match built reality; a mismatch is a model bug,
-fixed in the docs — unless genuinely exceptional, then via an override. — MUST
+fixed in the docs — a project records only L3–L5 punctual local deviations in its
+own `.akuri/`, never contradicting L1 or L2. — MUST
+
+### SECTION 08-THE-DELIVERY-FLOW
+
+WRITE INFO: an idea reaches code through three phases. Each phase answers one
+question, produces the next phase's input, and closes with human approval:
+  | Phase | Question | Produces | Never |
+  |-------|----------|----------|-------|
+  | Backlog | what | a short, ordered list of one-line vertical stories | criteria, estimates, technical stories |
+  | Story | what exactly | 2–3 acceptance criteria as data, a plan of ≤5 steps, and the out-of-scope fence | code, file paths, architecture |
+  | Pair | how | one test → red → minimum code → green, then the turn is yielded | commits, invented scope, an edited test |
+
+WRITE RULE: each phase MUST stop for human approval before the next one starts; the
+agent never advances a phase on its own. Ambiguity is asked, never filled. — MUST
+
+WRITE RULE: a story MUST deliver value on its own and cut through every layer; its
+actor MUST be a real user, never the developer, the system or the database;
+infrastructure is built inside the first story that needs it. — MUST
+
+WRITE RULE: the first story of a greenfield project MUST be the walking skeleton —
+the smallest slice usable end to end. — MUST
+
+WRITE INFO: refinement is just in time: only the story in hand gets acceptance
+criteria and a plan; the rest of the backlog stays one line. The work artifacts
+(backlog list, ephemeral in-flight sheet), their fields, thresholds and gates are
+specified by the work-layer methodology (an A2 specification); this section states the
+flow, that methodology guarantees it. The agent's boundaries during the flow are
+`03-rules.md` SECTION 05.
+
+WRITE RULE: the test list (names and level) MUST be approved before any code is
+written; an acceptance criterion that cannot be automated is declared as manual
+verification at that same moment, never at the end. — MUST
+
+WRITE INFO: the simplest thing that meets the criteria wins. A pattern, abstraction
+or refactor is only proposed on a concrete signal already present in the code, and the
+human decides; it is never provisioned for the future.
+
+### SECTION 09-FROM-A-BASE-STATEMENT-TO-A-BACKLOG
+
+WRITE INFO: the input of the flow is a base statement: an idea in the user's words.
+The intake turns it into a backlog of one-line stories and designs nothing.
+
+WRITE RULE: the agent MUST ask what it does not know, one question at a time, each
+with a proposed answer; it MUST NOT invent a requirement, a rule or a scope to fill a
+silence. — MUST
+
+WRITE RULE: the questions MUST be about what is expensive to change — who the users
+are and whether they are separated (multi-tenant), who may do what (roles and
+permissions), whether work must survive offline or synchronize, and whether language
+or currency varies — and the agent MUST NOT design those answers at intake; the story
+that needs them decides them. — MUST
+
+WRITE RULE: for a new project the intake MUST fix only the stack; architecture,
+models and layers are not discussed at intake. — MUST
+
+WRITE RULE: the base statement MUST be sliced by value into vertical stories, each one
+line ("as a real actor, I want an action, so that a benefit"), and never by layer: a
+model, a table, a schema or an endpoint is not a story. — MUST
+
+WRITE RULE: the order MUST be a declared list; priority numbers, estimates and
+acceptance criteria MUST NOT be written at intake — criteria arrive only when the
+story is refined. — MUST
+
+WRITE RULE: a dependency MUST be declared only when a story makes no sense without
+another: the order is the data, the dependency is the constraint. — MUST
+
+WRITE INFO: the list is deliberately short: adding a story later is cheaper than
+maintaining one nobody needs. A question the human cannot answer blocks that story —
+it stays pending with its question recorded and never enters refinement open.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
@@ -210,5 +284,5 @@ guarantee mechanism hold; FAIL otherwise, naming the violated rule.
 ### SECTION 03-REFERENCES
 
 WRITE INFO: Heart `00-akuri-oma-system.md` · Metamodel `01-metamodel.md` · Rules
-`03-rules.md` · Features `04-features.md` · Overrides `05-overrides.md` · Guidelines
+`03-rules.md` · Features `04-features.md` · Guidelines
 (form-templates) `../02-how-to/`.

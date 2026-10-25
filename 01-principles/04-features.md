@@ -17,7 +17,7 @@ summary: How to describe a feature and the functionalities that compose it — t
 ### SECTION 01-PURPOSE
 
 WRITE INFO: This document states HOW to describe a feature and the functionalities
-that compose it. It refines the methodology (`02-methodology.md`) and the rules
+that compose it. It refines the process (`02-process.md`) and the rules
 (`03-rules.md`).
 
 ### SECTION 02-USE-MODES
@@ -64,7 +64,7 @@ single-layer piece; belongs to exactly one feature.
 WRITE INFO: a feature is a folder — not five prose documents. The folder captures the
 ONE thing the construction machinery (how-tos + orchestrator) cannot derive: the
 requirement and its vertical trace. It does NOT describe HOW to build — that is the
-per-technology orchestrator's job (see `02-methodology.md` SECTION 04). It describes
+per-technology orchestrator's job (see `02-process.md` SECTION 04). It describes
 WHAT and WHERE.
 
 WRITE INFO: the folder holds two files:
@@ -119,8 +119,8 @@ complete; FAIL otherwise, naming the missing functionality or the orphan element
 
 ### SECTION 03-REFERENCES
 
-WRITE INFO: Methodology `02-methodology.md` SECTION 01 · Rules `03-rules.md` ·
-Overrides `05-overrides.md` · Authoring — a feature enters as a folder under the
+WRITE INFO: Process `02-process.md` SECTION 01 · Rules `03-rules.md` ·
+Authoring — a feature enters as a folder under the
 project's `05-features/`; the per-technology how-tos and orchestrators execute it
 (there is no global feature how-to) · Glossary `../03-definitions/README.md` (terms
 `feature`, `functionality`).

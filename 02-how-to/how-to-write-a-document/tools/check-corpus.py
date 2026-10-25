@@ -21,6 +21,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Declared exemptions from the document grammar.
+# 00-bootstrap.md is a generated digest for the session start, not a methodology chapter:
+# applying the CHAPTER/SECTION grammar would defeat its purpose (a compact prompt).
+EXEMPT = {"00-bootstrap.md"}
+
 TOOLS = Path(__file__).resolve().parent
 # tools -> how-to folder -> 02-how-to -> akuri-oma-system
 REPO_ROOT = TOOLS.parents[2]
@@ -75,6 +80,9 @@ def main() -> int:
         docs = [p for p in docs if not any(x in str(p.relative_to(root)) for x in args.exclude)]
     failures = 0
     for doc in docs:
+        if doc.name in EXEMPT:
+            print(f"SKIP {doc.relative_to(root)} (declared exemption: digest)")
+            continue
         c_fm = run(CHECK_DOCUMENT, "--path", str(doc))
         c_st = run(CHECK_STEPS, "--path", str(doc))
         c_sy = run_engine(doc)

@@ -3,7 +3,7 @@ file: 00-akuri-oma-system.md
 doc-type: PRINCIPLES
 level: L1
 area: A1
-position: 0
+position: 1
 title: AKURI_OMA_UNBREAKABLE_RULES
 summary: The heart of the system. The eleven unbreakable rules that bind every
   level, file and instruction; nothing below contradicts them.
@@ -15,19 +15,19 @@ summary: The heart of the system. The eleven unbreakable rules that bind every
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: Akuri-OMA is a methodology to generate software. It speaks a lean
+WRITE INFO: Akuri-OMA is a system of directives that generates software. It speaks a lean
 language: small, precisely-defined words combined by rules applied hierarchically
 by level. It governs client–server web applications and the vertical chain
 `persistence → backend → frontend → back`.
 
 WRITE INFO: It operates on two axes: the five authority levels (L1..L5, the
-conceptual decision scope of a rule) and the three operational areas (A1 Methodology
+conceptual decision scope of a rule) and the three operational areas (A1 Directives
 → A2 Specifications → A3 Execution, the physical arena where the system works). The
 levels keep ideas ordered; the areas keep the work focused. Both always apply. See
 `01-metamodel.md` SECTION 05.
 
 WRITE INFO: A2 may be **fragmented**: a project MAY keep its documentation and the
-data of the methodology tools colocated inside its own A3 repo under a `.akuri/`
+data of the Akuri-OMA tools colocated inside its own A3 repo under a `.akuri/`
 folder (manifest, tech-stack, instance-pool, rules, rulesets, tools, docs). A2 then
 declares only the POINTER (`repo-location` + `akuri-root`). Every external artifact
 (the engine, the packs, the documentation gates) discovers the project's `.akuri/`
@@ -64,7 +64,7 @@ VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-THE-ELEVEN-RULES
 
-WRITE RULE: 1. Methodology. Akuri-OMA generates software from rules applied hierarchically by level. — MUST
+WRITE RULE: 1. Generation. Akuri-OMA generates software from rules applied hierarchically by level. — MUST
 
 WRITE RULE: 2. Naming = contract. Names have coherent, consistent meaning; a name states what its holder is. — MUST
 
@@ -94,6 +94,20 @@ WRITE INFO: the language of rule 11 is realized by two engines A1 CONSUMES and n
 governs: `akuri-pseudocode` owns the process language (the STEPS of every document) and
 `akuri-adl` owns the design language (a page's structure and its renderer-agnostic Design
 Plan). Both are normative outside A1; A1 only references them (`05-pseudocode/`, `06-adl/`).
+
+### SECTION 02-DELIVERY-PARADIGM
+
+WRITE RULE: the delivery paradigm is pair programming: the agent drives, the human navigates, and the unit is one user story specified just in time. — MUST
+
+WRITE RULE: ambiguity is resolved by asking; an agent never fills a gap with unrequested elements. — MUST
+
+WRITE INFO: the initial blueprint is the only thing planned ahead: the manifest (intent), the technology packs, the general guidelines, each feature's boundaries, and the **foundation** — one empty skeleton per declared technology plus an empty database. No feature code.
+
+WRITE INFO: three paradigms, complementary, not competing: **spec-driven** for the general vision (the blueprint), **vertical slice** for each functionality (a thin cut through every layer the user can exercise), and **pair programming** for the human–machine interaction (the agent drives, the human navigates).
+
+WRITE RULE: a feature's implementation MUST NOT be specified before its story is taken; the corpus grows one vertical slice at a time. — MUST
+
+WRITE RULE: every element added after the foundation MUST be justified by the acceptance criteria of the story in hand; an element nobody asked for is a defect, not a provision. — MUST
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

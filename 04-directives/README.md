@@ -16,7 +16,7 @@ summary: Index of the conceptual directives — one compact document per directi
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: this folder holds the conceptual directives of the methodology: one
+WRITE INFO: this folder holds the conceptual directives of the system: one
 compact document per directive. Each directive states its scope and its normative
 statements (MUST / MUST NOT / MAY), as a descriptive document that obliges — but it
 is conceptual.

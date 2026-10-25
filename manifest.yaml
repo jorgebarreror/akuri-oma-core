@@ -1,9 +1,9 @@
 ---
 schemaVersion: 1
-kind: methodology
+kind: directives
 name: akuri-oma-system
 version: 1.0.0
-description: The Akuri-OMA methodology — the L1 governance root (principles, directives,
+description: Akuri-OMA — the L1 governance root (principles, directives,
   how-tos, lexicon). Consumed by the engine as the normative corpus; governs the engine
   and is never composed as a knowledge pack.
 components:
