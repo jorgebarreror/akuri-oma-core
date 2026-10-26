@@ -21,8 +21,8 @@ akuri-root: .akuri
 ### SECTION 01-PURPOSE
 
 WRITE INFO: A2 keeps ONLY this pointer. Everything else — manifest content, tech-stack,
-instance pool, rules, rulesets, tools, deployment and the functional documentation —
-lives inside the project at `sidel-intt/.akuri/` and is versioned with the code.
+instance pool and the functional documentation — lives inside the project at
+`sidel-intt/.akuri/` and is versioned with the code.
 
 ### SECTION 02-USE-MODES
 
@@ -32,7 +32,9 @@ WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
 ### SECTION 01-TECHNOLOGIES
 
-WRITE INFO: TECH=PHP · TECH=MARIADB · TECH=APACHE · TECH=YAML · TECH=PYTHON · TECH=MARKDOWN.
+WRITE INFO: TECH=PHP 8.2 · TECH=NODE/TYPESCRIPT (NestJS 12, Angular 22, Prisma 7) ·
+TECH=POSTGRESQL 16 · TECH=APACHE · TECH=NGINX · TECH=MINIO/S3 · TECH=YAML ·
+TECH=MARKDOWN.
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
@@ -51,19 +53,19 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 ### SECTION 01-RESOLUTION
 
 WRITE INFO: the engine resolves the local corpus as `<repo-location>/<akuri-root>`:
+  - manifest: `.akuri/00-manifest/`
+  - tech-stack: `.akuri/01-tech-stack/stack.yaml`
   - instances: `.akuri/02-instance-pool/`
-  - rulesets: `.akuri/rulesets/`
-  - rules and gates: `.akuri/04-rules/`
-  - documentation rules: `.akuri/rules/`
-  - deployment: `.akuri/03-deployment/`
-  - features: `.akuri/05-features/`
+  - documentation: `.akuri/docs/`
+  - handover: `.akuri/handover.md`
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
 ### SECTION 01-EVALUATION
 
 WRITE INFO: verify with `oma_instances(project="sidel-intt")` (reads local first) and
-with the rule gates under `.akuri/04-rules/**/deterministic/`.
+with the instance commands: PHP `tests/verify_*.php`, `npm run test:e2e` and `npm run
+build` in `app/api`, and `npm test` and `npm run build` in `app/sidel`.
 
 ### SECTION 02-CLOSING
 
