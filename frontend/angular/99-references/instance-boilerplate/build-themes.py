@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build-themes.py — generate app "theme" configs from the design-system catalog.
 
-Source : /mnt/PROJECTS/00-AKURI-OMA/sandbox/akuri-design-data/design-systems/<id>/
+Source : <--catalog DIR or $AKURI_DESIGN_CATALOG>/<id>/ (no default path)
 Output : <boilerplate>/public/assets/themes/{registry.json,<id>.json}
 
 A theme = the branding data the app loads at runtime to switch design systems WITHOUT
@@ -18,10 +18,11 @@ import argparse
 import colorsys
 import json
 import math
+import os
 import pathlib
 import re
 
-DEFAULT_CATALOG = "/mnt/PROJECTS/00-AKURI-OMA/sandbox/akuri-design-data/design-systems"
+DEFAULT_CATALOG = os.environ.get("AKURI_DESIGN_CATALOG", "")
 DEFAULT_OUT = pathlib.Path(__file__).resolve().parent / "files" / "public" / "assets" / "themes"
 
 # Google-Fonts families we can auto-load (normalized). Extend as needed.
@@ -194,6 +195,8 @@ def build_theme(slug: str, ds_dir: pathlib.Path) -> dict | None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", default=DEFAULT_CATALOG)
+    if not args.catalog:
+        ap.error("pass --catalog DIR or set AKURI_DESIGN_CATALOG")
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     args = ap.parse_args()
     cat = pathlib.Path(args.catalog)
