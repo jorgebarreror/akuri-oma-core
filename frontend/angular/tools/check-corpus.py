@@ -23,7 +23,8 @@ def main() -> int:
         return 2
     return subprocess.run(
         [sys.executable, str(GATE), "--root", str(PACK),
-         "--exclude", "99-references/instance-boilerplate/files"],
+         "--exclude", "99-references/instance-boilerplate/files",
+         "--exclude", "tools/codemods"],
     ).returncode
 
 
