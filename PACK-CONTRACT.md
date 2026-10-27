@@ -93,6 +93,11 @@ Un proyecto compone packs en `.akuri/01-tech-stack` con lista ordenada
 (`packs: [{id, version}]`). Dos packs de la misma `family` con `exclusive: true` componen un
 **error**. Un `rule-id` duplicado entre packs componibles es **error**, salvo `overrides:`.
 
+El motor no compone un pack no declarado: `resolve-context`/`select-context`/`plan-context`
+fallan si la tecnología usada resuelve a un pack que el proyecto no declara, o si la versión
+declarada no coincide con la del catálogo. `check-stack` (expuesto como `oma_stack`) valida la
+declaración completa.
+
 ## 9. Gate
 
 `tools/check-packs.py` valida este contrato.
