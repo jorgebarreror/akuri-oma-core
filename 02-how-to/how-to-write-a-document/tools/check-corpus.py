@@ -24,7 +24,9 @@ from pathlib import Path
 # Declared exemptions from the document grammar.
 # 00-bootstrap.md is a generated digest for the session start, not a methodology chapter:
 # applying the CHAPTER/SECTION grammar would defeat its purpose (a compact prompt).
-EXEMPT = {"00-bootstrap.md"}
+# INDEX.md is a generated navigation file (tools/check-packs.py --fix-index), not a
+# methodology document: it is a flat list of paths, so the doc-type contract does not apply.
+EXEMPT = {"00-bootstrap.md", "INDEX.md"}
 
 TOOLS = Path(__file__).resolve().parent
 # tools -> how-to folder -> 02-how-to -> akuri-oma-system
