@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "akuri-workflow",
+  "label": "Akuri Workflow",
+  "kind": "skills",
+  "skills": [
+    "akuri-backlog",
+    "akuri-ficha",
+    "akuri-story-verify",
+    "akuri-manual-protocol"
+  ]
+}
