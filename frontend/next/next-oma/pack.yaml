@@ -1,11 +1,18 @@
 ---
 schemaVersion: 1
-pack: next
+pack: next-oma
 technology: next
-version: 1.1.0
-kind: technology
 family: next
-description: Akuri-OMA technology pack (next) — rules, rulesets, constructors (how-to), patterns and design system, with their deterministic gates.
+variant: oma
+version: 2.0.0
+kind: technology
+exclusive: true
+drift: [classic]
+includes: [next-base]
+description: >-
+  Akuri-OMA Next.js — App Router segments with page anatomy (data/contract/mock,
+  state hook, sections), the @akuri-page declaration, spec-first pages, design-system
+  tokens and their deterministic gates. Never mixed with next-classic.
 barrel: barrel.yaml
 design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan
 rulesets: rulesets/

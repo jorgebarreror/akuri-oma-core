@@ -1,4 +1,4 @@
-# Index — frontend/next/
+# Index — frontend/next/next-oma/
 
 - 01-principles/01-project-structure.md
 - 01-principles/02-routing.md
@@ -48,28 +48,19 @@
 - 99-references/instance-boilerplate/README.md
 - 99-references/instance-boilerplate/files/src/app/modules/README.md
 - README.md
-- rules/app/no-direct-browser-apis/no-direct-browser-apis.md
-- rules/app/single-notification-channel/single-notification-channel.md
 - rules/architecture/business-layer-structure/business-layer-structure.md
-- rules/architecture/client-component-directive/client-component-directive.md
 - rules/architecture/logic-no-design-import/logic-no-design-import.md
 - rules/architecture/mock-switch-isolated/mock-switch-isolated.md
 - rules/architecture/no-client-fetch-in-page/no-client-fetch-in-page.md
 - rules/architecture/page-descriptor-declared/page-descriptor-declared.md
 - rules/architecture/state-contract-required/state-contract-required.md
 - rules/design/ds-tokens-only/ds-tokens-only.md
-- rules/design/no-raw-img/no-raw-img.md
-- rules/instance/instance-conformance/instance-conformance.md
-- rules/naming/folder-feature-not-type/folder-feature-not-type.md
-- rules/naming/next-component-filename-pascal-case/next-component-filename-pascal-case.md
-- rules/naming/next-module-filename-kebab-case/next-module-filename-kebab-case.md
+- rules/drift/no-classic-client-page/no-classic-client-page.md
 - rules/spec/page-spec-declared/page-spec-declared.md
 - rules/structure/area-role-named/area-role-named.md
 - rules/structure/container-kind-declared/container-kind-declared.md
 - rules/structure/page-conformance-declared/page-conformance-declared.md
 - rules/structure/page-container-single/page-container-single.md
-- rules/structure/route-file-suffix/route-file-suffix.md
 - rulesets/next-instance.ruleset.md
-- rulesets/next-naming.ruleset.md
 - rulesets/next-page-spec.ruleset.md
 - rulesets/next-page.ruleset.md

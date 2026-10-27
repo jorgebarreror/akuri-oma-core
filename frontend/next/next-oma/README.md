@@ -4,13 +4,17 @@ doc-type: README
 level: L3
 area: A2
 position: 1
-title: TECH_NEXT
-summary: How we use Next.js — its technology-scoped specifications and modules
-  (page/module how-tos, design-system, implementation patterns). Never mixed with
-  another technology.
+title: NEXT_OMA
+summary: >-
+  The Akuri-OMA Next.js variant — page anatomy, @akuri-page, spec-first pages,
+  design-system tokens and their mechanisms/patterns. Never mixed with next-classic.
 ---
 
-# 02 Technologies / Next.js
+# Next.js OMA
+
+Neutral conventions come from [`next-base`](../next-base/README.md) by `includes`;
+the variant rejects `classic` shapes (`drift`). A project declares exactly one variant
+of the family `next`.
 
 ## CHAPTER 1: PURPOSE & USE MODES
 

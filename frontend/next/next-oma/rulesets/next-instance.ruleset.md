@@ -10,7 +10,7 @@ summary: >-
   It is NOT a procedure: it only declares which rules (gates) apply.
 technology: next
 applies-to: repo
-rules: [instance-conformance, no-direct-browser-apis, single-notification-channel]
+rules: [instance-conformance, no-direct-browser-apis, single-notification-channel, no-classic-client-page]
 ---
 
 # RULESET — next-instance
@@ -52,6 +52,7 @@ WRITE INFO: this ruleset selects, by reference, the gates:
   - `instance-conformance` — a Next.js instance follows the App Router shape.
   - `no-direct-browser-apis` — server components never touch browser globals.
   - `single-notification-channel` — one themed notification channel; no native dialogs.
+  - `no-classic-client-page` — drift: an OMA page is not a bare client route.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
