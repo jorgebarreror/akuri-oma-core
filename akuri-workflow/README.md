@@ -76,7 +76,7 @@ See `PROVENANCE.md` for the upstream mapping.
 
 ## Pilot notes (2026-10-27)
 
-The four skills were exercised end to end on `sandbox/pilot-tasks` (US-1 closed
+The four skills were exercised end to end on `work/pilot-tasks` (US-1 closed
 with evidence, protocol and history). The run drove the current design:
 
 - **One backlog per epic/domain** in the OMA document format (`doc-type:
