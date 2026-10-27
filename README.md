@@ -64,27 +64,31 @@ WRITE INFO: the bundled packs are grouped as follows:
 
 | Group | Pack path | Kind | Technology | Version |
 |---|---|---|---|---|
-| frontend | `frontend/angular/` | technology | angular | 1.3.0 |
-| infrastructure | `infrastructure/cloudflare/` | technology | cloudflare | 1.0.0 |
+| backend | `backend/nest/nest-base/` | technology | nest | 0.1.0 |
+| backend | `backend/nest/nest-classic/` | technology | nest | 0.2.0 |
+| backend | `backend/nest/nest-oma/` | technology | nest | 1.0.1 |
+| data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
 | data | `data/dataconnect/` | technology | dataconnect | 1.0.0 |
+| data | `data/supabase/` | technology | supabase | 1.0.0 |
+| frontend | `frontend/angular/angular-base/` | technology | angular | 0.1.0 |
+| frontend | `frontend/angular/angular-classic/` | technology | angular | 0.1.0 |
+| frontend | `frontend/angular/angular-oma/` | technology | angular | 2.0.0 |
 | frontend | `frontend/design/` | technology | design | 0.1.0 |
-| methodologies | `methodologies/documentation/` | documentation | documentation | 0.1.0 |
 | frontend | `frontend/flutter/` | technology | flutter | 1.0.0 |
-| vcs | `vcs/git/` | technology | git | 0.1.0 |
+| frontend | `frontend/next/next-base/` | technology | next | 0.1.0 |
+| frontend | `frontend/next/next-classic/` | technology | next | 0.1.0 |
+| frontend | `frontend/next/next-oma/` | technology | next | 2.0.0 |
+| frontend | `frontend/starlight/` | technology | starlight | 1.0.0 |
+| infrastructure | `infrastructure/cloudflare/` | technology | cloudflare | 1.0.0 |
+| languages | `languages/php/` | language | php | 1.1.0 |
+| methodologies | `methodologies/documentation/` | documentation | documentation | 0.1.0 |
+| methodologies | `methodologies/general/` | methodology | methodologies | 0.1.1 |
+| orm | `orm/prisma/` | technology | prisma | 1.0.0 |
 | persistence | `persistence/mariadb/` | technology | mariadb | 1.1.0 |
-| methodologies | `methodologies/general/` | methodology | methodologies | 0.1.0 |
 | persistence | `persistence/mysql/` | technology | mysql | 1.0.0 |
 | persistence | `persistence/neon/` | technology | neon | 1.0.0 |
-| backend | `backend/nest/nest-base/` | technology | nest | 0.1.0 |
-| backend | `backend/nest/nest-classic/` | technology | nest | 0.1.0 |
-| backend | `backend/nest/nest-oma/` | technology | nest | 1.0.0 |
-| frontend | `frontend/next/` | technology | next | 1.1.0 |
-| data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
-| languages | `languages/php/` | language | php | 1.1.0 |
 | persistence | `persistence/postgres/` | technology | postgres | 1.1.0 |
-| orm | `orm/prisma/` | technology | prisma | 1.0.0 |
-| frontend | `frontend/starlight/` | technology | starlight | 1.0.0 |
-| data | `data/supabase/` | technology | supabase | 1.0.0 |
+| vcs | `vcs/git/` | technology | git | 0.1.0 |
 
 WRITE INFO: the version truth is each pack's own `pack.yaml`; `packs.yaml` is the
 generated index. A project declares the packs it needs in

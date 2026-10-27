@@ -2,12 +2,38 @@ schemaVersion: 1
 barrel: packs
 generated-by: tools/build-packs-index.py
 packs:
-  angular:
-    path: frontend/angular
+  angular-base:
+    path: frontend/angular/angular-base
     kind: technology
     technology: angular
     family: angular
-    version: 1.3.0
+    version: 0.1.0
+    variant: base
+    selectable: false
+    aliases:
+    - angular
+  angular-classic:
+    path: frontend/angular/angular-classic
+    kind: technology
+    technology: angular
+    family: angular
+    version: 0.1.0
+    variant: classic
+    includes:
+    - angular-base
+    drift:
+    - oma
+  angular-oma:
+    path: frontend/angular/angular-oma
+    kind: technology
+    technology: angular
+    family: angular
+    version: 2.0.0
+    variant: oma
+    includes:
+    - angular-base
+    drift:
+    - classic
   cloudflare:
     path: infrastructure/cloudflare
     kind: technology
@@ -57,7 +83,7 @@ packs:
     kind: methodology
     technology: methodologies
     family: methodologies
-    version: 0.1.0
+    version: 0.1.1
   mysql:
     path: persistence/mysql
     kind: technology
@@ -87,7 +113,7 @@ packs:
     kind: technology
     technology: nest
     family: nest
-    version: 0.1.0
+    version: 0.2.0
     variant: classic
     includes:
     - nest-base
@@ -99,19 +125,45 @@ packs:
     kind: technology
     technology: nest
     family: nest
-    version: 1.0.0
+    version: 1.0.1
     variant: oma
     includes:
     - nest-base
     drift:
     - classic
     - hexagonal-global
-  next:
-    path: frontend/next
+  next-base:
+    path: frontend/next/next-base
     kind: technology
     technology: next
     family: next
-    version: 1.1.0
+    version: 0.1.0
+    variant: base
+    selectable: false
+    aliases:
+    - next
+  next-classic:
+    path: frontend/next/next-classic
+    kind: technology
+    technology: next
+    family: next
+    version: 0.1.0
+    variant: classic
+    includes:
+    - next-base
+    drift:
+    - oma
+  next-oma:
+    path: frontend/next/next-oma
+    kind: technology
+    technology: next
+    family: next
+    version: 2.0.0
+    variant: oma
+    includes:
+    - next-base
+    drift:
+    - classic
   pdo:
     path: data-access/pdo
     kind: technology
