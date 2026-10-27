@@ -186,8 +186,8 @@ flattened: only knowledge packs are DATA; directives govern, engines execute. Se
 WRITE DEF: directive — a conceptual normative statement at exactly one level: it
 states what must (or must not) happen and obliges, but it is conceptual and carries
 NO deterministic gate. It lives in A1 (`04-directives/<directive>.md`). Its
-enforcement — the RULE with its gate — lives in A2, where the directive is applied;
-a directive may be enforced by one or more rules.
+enforcement — the RULE with its gate — lives in the pack that applies it; a directive
+may be enforced by one or more rules.
 
 WRITE DEF: engineering — does-it-work: the concrete logic and wiring that connect
 placed elements to their declared dependencies. Its deterministic gate is a
@@ -207,6 +207,11 @@ cross-project engineering infrastructure, not a product element.
     persistence/backend/frontend technologies (those belong to the tech-stack, L3).
   - See `02-how-to/how-to-write-a-document/` (generic form-mechanism; doc-type not yet
     registered) and `01-principles/01-metamodel.md` SECTION 05.
+
+WRITE DEF: family (pack) — the substrate a set of packs standardizes (`nest`, `angular`,
+`git`). It groups mutually exclusive **variants** of the same technology. A project
+declares exactly one selectable pack per family it uses; the family itself has no
+version. Aliases (`nestjs`) name the family, never a variant.
 
 WRITE DEF: feature — an engineering statement of WHAT the system must do: a capability
 the user or system acquires; realized by workflows, and decomposed into
@@ -274,10 +279,9 @@ instances of the same technology are independent cores.
 WRITE DEF: level-of-authority — the decision scope of a rule, materialized as a
 physical place; a rule lives at the exact level it governs.
 
-WRITE DEF: local-first — the resolution order every external artifact follows when a
-project colocalizes its corpus: prefer the project's `<repo>/.akuri/<section>` and
-fall back to A2-held declarations only when the local section does not exist. A
-project without a declared pointer in A2 uses A2 directly.
+WRITE DEF: local-first — the resolution order every external artifact follows: read
+the project's `<repo>/<akuri-root>/<section>`. A2 keeps only the registry entry
+(`repo-location` + `akuri-root`); there is no A2 content to fall back to.
 
 WRITE DEF: manifest — the starting artifact of a project: its purpose + scope; the
 source of truth for everything built.
@@ -338,22 +342,22 @@ WRITE DEF: local deviation — a punctual, project-scoped record in the project'
 `.akuri/` that relaxes a rule of L3–L5 only: names the base rule, declares its scope,
 cites its reason, never contradicts L1 or L2, and never lives in A1 or A2.
 
-WRITE DEF: pack — a self-contained knowledge artifact that standardizes ONE domain
-(a technology, or documentation, or design, or methodology) and ships the
-deterministic machinery for it: `pack.yaml` (manifest + version + capabilities),
-`barrel.yaml` (its tools by name), rules/rulesets, constructors (how-tos), patterns
-and gates. A pack is DATA discovered by the engine as a plugin (auto-detected by its
-`pack.yaml`), never a decision-maker and never an MCP server. The library is frozen:
-a project declares the packs it uses in its own `.akuri/01-tech-stack/stack.yaml`
-(`packs: [{id, version}]`) and the engine resolves them through the generated
-catalogue (`oma/packs/packs.yaml`). Packs live at `oma/packs/<group>/<slug>/`
-(`frontend/angular`, `backend/nest`, `persistence/postgres`, `vcs/git`, …). Companion
-terms: `rule`, `ruleset`, `how-to`, `engineering-tool`.
+WRITE DEF: pack — a frozen, verifiable decision about HOW a domain is done: one
+**variant** of a substrate (a technology, a practice or a medium) expressed as rules
+with gates, rulesets, constructors and patterns, self-described by `pack.yaml`. It
+exists for **consistency**: the same rules always, never a different style. It does
+not teach the substrate (the model or a skill knows it); it fixes the variant and
+detects drift. The library is frozen and versioned; a project declares the packs it
+uses in `.akuri/01-tech-stack/stack.yaml` and the engine resolves technology/alias →
+**family** → the declared variant. There is no default: an undeclared family stops the
+engine. The library is open to new variants; the cycle is detect → declare → use, and
+build the variant when it does not exist. Packs live at `oma/packs/<group>/<slug>/`; `packs.yaml` is generated.
+Companion terms: `family`, `variant`, `rule`, `ruleset`, `how-to`.
 
 WRITE DEF: rule — an atomic, deterministic invariant: the enforcement of a directive
 (or of a technology requirement), with its gate (create/audit/fix) and MUST wherever
-it applies. A rule that is not MUST, or that has no gate, is not a rule. It lives
-where it is applied (A2, per technology), by proximity.
+it applies. A rule that is not MUST, or that has no gate, is not a rule. It lives in
+its pack, next to its gate (never in A2).
   - The frontier of offices: a rule GOVERNS, it does not construct and does not
     assemble. It is never used directly by an orchestrator: the orchestrator BUNDLES
     the rule with the invoked how-to, and the step RUNS WITHIN the invariant.
@@ -387,6 +391,13 @@ WRITE DEF: walking skeleton — the first story of a greenfield project: the sma
 slice usable end to end, through every layer, rather than the most important feature.
 It proves the foundation works before the backlog grows. Companion terms: `story`,
 `foundation`, `backlog`.
+
+WRITE DEF: variant (pack) — one concrete, frozen way of doing a substrate (`classic`,
+`oma`, `hexagonal-global`, or a house hybrid). It is the pack's identity:
+`pack` names the variant, `technology`/`family` name the substrate. Two variants of a
+family are incompatible; the pack's `drift` rules detect the other one. A family may
+have as many variants as real styles; if the style does not exist in the library, it is
+detected, declared and **built** as a new variant pack (never improvised per project).
 
 WRITE DEF: workflow — the state of data, and every transformation of it, over time; a
 state/dimension, not a layer.
