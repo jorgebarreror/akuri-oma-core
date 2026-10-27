@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic gate for the manual test protocol of one Akuri-OMA story.
 
-Reads `<repo>/.akuri/en-curso.md`, resolves the manual protocol artifact
+Reads `<repo>/.akuri/on-course.md`, resolves the manual protocol artifact
 (`layers.manual.artifact`, or `--protocol`), and validates that the protocol
 exists, declares its metadata, covers every manual acceptance criterion, and has
 the required structure. With `--signed`, it also requires the navigator's
@@ -131,14 +131,14 @@ def main() -> int:
         return 2
 
     repo = Path(args.repo).resolve()
-    ficha = repo / ".akuri" / "en-curso.md"
+    ficha = repo / ".akuri" / "on-course.md"
     if not ficha.is_file():
-        print(f"FAIL M01: no en-curso.md at {ficha}")
+        print(f"FAIL M01: no on-course.md at {ficha}")
         return 2
 
     story, _ = split_frontmatter(ficha.read_text(encoding="utf-8"))
     if not isinstance(story, dict):
-        print("FAIL M01: en-curso.md frontmatter is not a mapping")
+        print("FAIL M01: on-course.md frontmatter is not a mapping")
         return 1
 
     acs = manual_acs(story)

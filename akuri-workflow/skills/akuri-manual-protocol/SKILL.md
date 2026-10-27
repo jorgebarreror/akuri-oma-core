@@ -1,6 +1,6 @@
 ---
 name: akuri-manual-protocol
-description: Write the manual test protocol and administer it step by step to the navigator. Use when an acceptance criterion cannot be automated, when the ficha declares manual_verification or layers.manual, or when the navigator must verify a story in the running application. Builds a protocol from the acceptance criteria, seed and environment, then walks the navigator one step at a time, records the observed result and evidence, stops on failure, and writes the signature back into the ficha. The agent builds and never starts or probes the application: agent builds, the human runs. Redacts secrets and PII. Never commits. Triggers: prueba manual, manual test, protocolo de prueba, guion de prueba, verificación manual, paso a paso, navigator, QA manual, manual verification.
+description: Write the manual test protocol and administer it step by step to the navigator. Use when an acceptance criterion cannot be automated, when the ficha declares manual_verification or layers.manual, or when the navigator must verify a story in the running application. Builds a protocol from the acceptance criteria, seed and environment, then walks the navigator one step at a time, records the observed result and evidence, stops on failure, writes the signature back into the ficha, and copies the signed protocol plus the audited manual test into the history entry. The agent builds and never starts or probes the application: agent builds, the human runs. Redacts secrets and PII. Never commits. Triggers: prueba manual, manual test, protocolo de prueba, guion de prueba, verificación manual, paso a paso, navigator, QA manual, manual verification.
 triggers:
   - prueba manual
   - manual test
@@ -35,7 +35,7 @@ navigator executes, you record. Start only when the navigator invokes this skill
 
 ## Inputs
 
-From `.akuri/en-curso.md`:
+From `.akuri/on-course.md`:
 
 - `manual_verification[]` — the ACs to verify by hand.
 - `layers.manual.artifact` — the protocol path (default `.akuri/work/manual/<id>.md`).
@@ -88,6 +88,9 @@ seed: <command and expected counts>
 
 Rules:
 
+- The protocol lives under `.akuri/work/manual/`, an exempt work artifact: it is
+  not product scope. Declare it in `scope.paths` anyway when the ficha has a
+  manual AC, so the changeset is explicit.
 - One step = one action and one observable expected result, mapped to an AC.
 - The expected result is copied from the acceptance criterion; do not soften it.
 - Define the seed and the exact environment so the run is reproducible.
@@ -121,14 +124,41 @@ It checks M01-M09: the protocol exists, its metadata and ACs match the ficha,
 every manual AC is exercised by a step, the required sections exist, each step
 has action/expected/evidence, and the signature is complete.
 
-After the signature is recorded, run the story closing gate:
+After the signature is recorded, close the manual part of the history entry
+`.akuri/history/<epic>/<id>-<slug>/`:
+
+1. copy the signed protocol to `protocol.md`;
+2. write `manual-test.md`, the audited proof that the protocol was fulfilled:
+
+```markdown
+---
+item: US-1
+ac: [AC-2]
+protocol: protocol.md
+who: <navigator>
+when: <ISO date>
+environment: <build and environment>
+result: PASS | FAIL | NOT-RUN
+---
+
+# Manual test audit — US-1
+
+## Steps observed
+- Step 1 — <observed result, verbatim or summarized with the evidence>
+
+## Verdict
+<the protocol was fulfilled or not, and why>
+```
+
+Then run the story closing gates:
 
 ```bash
+python3 .akuri/tools/check.py --repo . history
 python3 .akuri/tools/check.py --repo . done
 ```
 
-D02 requires each manual AC to be covered; D06 requires a signed approval. A
-manual AC without a signature is not done.
+D02 requires each manual AC to be covered; D06 requires a signed approval; D10
+requires the complete history entry. A manual AC without a signature is not done.
 
 ## Do not
 
@@ -143,6 +173,7 @@ manual AC without a signature is not done.
 PROTOCOL: <path> — <n> step(s), ACs <list>
 RUN: <step> PASS/FAIL | <observed vs expected>
 SIGNATURE: <who> <when> <environment>
+HISTORY: protocol.md + manual-test.md
 DONE: PASS | FAIL (<codes>)
 FINDINGS: <list or none>
 ```

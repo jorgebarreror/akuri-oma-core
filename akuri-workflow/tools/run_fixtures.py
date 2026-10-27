@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the manual-protocol gate against every fixture and compare the verdict.
 
-Each fixture is a mini repo root with `.akuri/en-curso.md` and a protocol, plus
+Each fixture is a mini repo root with `.akuri/on-course.md` and a protocol, plus
 `expected.json`:
 
     {"cases": [{"args": [], "exit": 0}, {"args": ["--signed"], "exit": 1}]}

@@ -1,7 +1,7 @@
 // akuri-workflow — a skills capability on the `ctx.skills` seam.
 //
 // Four manual skills that drive the Akuri-OMA work layer: backlog -> ficha
-// (en-curso) -> story verification -> manual protocol. The capability ships the
+// (on-course) -> story verification -> manual protocol. The capability ships the
 // SKILL.md documents; the studio catalog reads them from the capability store,
 // and this plugin exposes the same entries at runtime.
 //
