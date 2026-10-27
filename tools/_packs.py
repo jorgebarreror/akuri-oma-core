@@ -108,7 +108,12 @@ def _registry_entries(root: Path) -> list[dict]:
                 "key": key,
                 "path": path,
                 "technology": value.get("technology") or key,
+                "family": value.get("family") or value.get("technology") or key,
+                "variant": value.get("variant"),
                 "version": value.get("version"),
+                "selectable": value.get("selectable", True),
+                "includes": value.get("includes") or [],
+                "drift": value.get("drift") or [],
                 "aliases": [str(a).strip() for a in aliases if str(a).strip()],
             })
     return out
@@ -151,12 +156,37 @@ def catalogue_entries() -> list[dict]:
 
 
 def find_pack(name: str) -> dict | None:
-    """Resolve a name to a catalogue entry by id, technology facet or alias."""
-    for entry in catalogue_entries():
-        names = {entry["key"], entry["technology"], *entry.get("aliases", [])}
-        if name in names:
-            return entry
-    return None
+    """Resolve an exact pack id first; otherwise a unique id/technology/alias match."""
+    entries = catalogue_entries()
+    exact = [e for e in entries if e["key"] == name]
+    if len(exact) == 1:
+        return exact[0]
+    matches = [
+        e for e in entries
+        if name in {e["key"], e["technology"], *e.get("aliases", [])}
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def family_of(name: str) -> str:
+    """The family a technology/alias/id names. Empty when unknown or ambiguous."""
+    entries = [
+        e for e in catalogue_entries()
+        if name in {e["key"], e["technology"], *e.get("aliases", [])}
+    ]
+    families = {e.get("family", "") for e in entries if e.get("family")}
+    return families.pop() if len(families) == 1 else ""
+
+
+def family_candidates(name: str) -> list[dict]:
+    """Every SELECTABLE pack of the family that `name` names."""
+    family = family_of(name)
+    if not family:
+        return []
+    return [
+        e for e in catalogue_entries()
+        if e.get("family") == family and e.get("selectable", True) is not False
+    ]
 
 
 def declared_packs(project: str) -> dict[str, str] | None:
@@ -178,41 +208,101 @@ def declared_packs(project: str) -> dict[str, str] | None:
     return out
 
 
-def _check_declared(technology: str, project: str, entry: dict | None) -> None:
-    declared = declared_packs(project)
-    if declared is None:
-        return  # the project declares no stack: resolution falls back to the catalogue
-    if entry is None:
-        return  # the technology has no pack; nothing to declare
-    key = entry["key"]
-    if key not in declared:
-        raise PackResolutionError(
-            "{} resolves to pack '{}', not declared in project '{}' (declared: {})".format(
-                technology, key, project, ", ".join(sorted(declared)) or "none"
-            )
-        )
-    want = declared[key]
+def _check_version(entry: dict, project: str, declared: dict[str, str]) -> None:
+    want = declared.get(entry["key"], "")
     got = str(entry.get("version", "")).strip()
     if want and got and want != got:
         raise PackResolutionError(
             "pack '{}' declared as {} in project '{}' but the library has {}".format(
-                key, want, project, got
+                entry["key"], want, project, got
             )
         )
 
 
-def pack_dir(technology: str, project: str = "", require_declared: bool = False) -> Path:
-    """Locate a pack by id, technology facet or alias through the generated catalogue.
+def pack_chain(name: str, project: str = "", require_declared: bool = False) -> list[Path]:
+    """The selected pack plus its `includes` (base packs), recursively.
 
-    With `require_declared` and a project that declares `packs:` in its
-    `.akuri/01-tech-stack/stack.yaml`, the pack must be declared and the version must
-    match; otherwise PackResolutionError. Falls back to recursive/flat discovery only
-    for roots without a catalogue. A2 is never consulted."""
-    entry = find_pack(technology)
-    if project and require_declared:
-        _check_declared(technology, project, entry)
+    Composition follows the chain: the variant first, then the shared base. Only the
+    selected pack is declared by the project; bases are `selectable: false`.
+    """
+    selected = pack_dir(name, project=project, require_declared=require_declared).resolve()
+    by_path = {Path(e["path"]).resolve(): e for e in catalogue_entries()}
+    out = [selected]
+    seen = {selected}
+    entry = by_path.get(selected)
+
+    def add(current: dict) -> None:
+        for inc in current.get("includes") or []:
+            target = find_pack(str(inc))
+            if not target:
+                continue
+            path = Path(target["path"]).resolve()
+            if path in seen:
+                continue
+            seen.add(path)
+            out.append(path)
+            add(target)
+
     if entry:
+        add(entry)
+    return out
+
+
+def pack_dir(technology: str, project: str = "", require_declared: bool = False) -> Path:
+    """Locate the pack to compose.
+
+    Resolution is two-step: a technology/alias names a FAMILY, and the project's
+    `.akuri/01-tech-stack/stack.yaml` names exactly one selectable variant of it.
+    With a project, the declaration is mandatory (no default): an undeclared family,
+    two variants or a version mismatch raise PackResolutionError. Without a project,
+    a family with one selectable variant resolves; an ambiguous family raises.
+    A2 is never consulted."""
+    exact = next((e for e in catalogue_entries() if e["key"] == technology), None)
+    declared = declared_packs(project) if project else None
+    if project and exact and str(exact.get("variant", "")).strip():
+        # an explicit variant id was requested
+        if require_declared and (declared is None or exact["key"] not in declared):
+            raise PackResolutionError(
+                "pack '{}' is not declared in project '{}' (declared: {})".format(
+                    exact["key"], project, ", ".join(sorted(declared or {})) or "none"
+                )
+            )
+        if require_declared and declared:
+            _check_version(exact, project, declared)
+        return exact["path"]
+
+    candidates = [e for e in family_candidates(technology) if e.get("selectable", True) is not False]
+    if project and require_declared:
+        if declared is None:
+            raise PackResolutionError(
+                "project '{}' declares no 01-tech-stack/stack.yaml; declare its packs before composing".format(project)
+            )
+        declared_here = [e for e in candidates if e["key"] in declared]
+        if not declared_here:
+            family = family_of(technology)
+            raise PackResolutionError(
+                "no variant of family '{}' is declared in project '{}' (declared: {})".format(
+                    family or technology, project, ", ".join(sorted(declared)) or "none"
+                )
+            )
+        if len(declared_here) > 1:
+            raise PackResolutionError(
+                "project '{}' declares more than one variant of family '{}' ({})".format(
+                    project, family_of(technology), ", ".join(e["key"] for e in declared_here)
+                )
+            )
+        entry = declared_here[0]
+        _check_version(entry, project, declared)
         return entry["path"]
+
+    if len(candidates) == 1:
+        return candidates[0]["path"]
+    if len(candidates) > 1:
+        raise PackResolutionError(
+            "family '{}' has several variants ({}); declare one in a project or pass a pack id".format(
+                family_of(technology), ", ".join(e["key"] for e in candidates)
+            )
+        )
 
     for root in _pack_roots():
         for manifest in sorted(root.glob("**/pack.yaml")):

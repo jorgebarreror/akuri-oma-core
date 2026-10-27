@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _akuri import project_akuri_root  # noqa: E402
-from _packs import find_pack  # noqa: E402
+from _packs import family_candidates, family_of, find_pack  # noqa: E402
 
 try:
     import yaml
@@ -63,6 +63,8 @@ def main() -> int:
     fails: list[str] = []
     infos: list[str] = []
     declared: dict[str, str] = {}
+    declared_by_family: dict[str, list[str]] = {}
+    elements: set[str] = set()
 
     stack = root / "01-tech-stack" / "stack.yaml"
     if not stack.is_file():
@@ -93,20 +95,45 @@ def main() -> int:
                 entry = find_pack(pack_id)
                 if not entry:
                     fails.append(f"S02 declared pack '{pack_id}' is not in the catalogue")
-                elif str(entry.get("version", "")).strip() != version:
+                    continue
+                if entry.get("selectable", True) is False:
+                    fails.append(f"S06 pack '{pack_id}' is a base (selectable: false) and cannot be declared")
+                if str(entry.get("version", "")).strip() != version:
                     fails.append(
                         f"S02 declared '{pack_id}' {version} != library {entry.get('version')}"
                     )
+                family = str(entry.get("family", "")).strip()
+                if family and entry.get("selectable", True) is not False:
+                    declared_by_family.setdefault(family, []).append(pack_id)
+        for elem in (data.get("elements") or []) if isinstance(data, dict) else []:
+            if isinstance(elem, dict) and str(elem.get("technology", "")).strip():
+                elements.add(str(elem["technology"]).strip())
+
+    for family, ids in sorted(declared_by_family.items()):
+        if len(ids) > 1:
+            fails.append(f"S05 family '{family}' declares more than one variant: {', '.join(sorted(ids))}")
 
     for tech in sorted(technologies(root)):
-        entry = find_pack(tech)
-        if not entry:
+        family = family_of(tech)
+        if not family:
             infos.append(tech)
             continue
-        if declared and entry["key"] not in declared:
+        candidates = family_candidates(tech)
+        if declared and not any(e["key"] in declared for e in candidates):
             fails.append(
-                f"S03 instance technology '{tech}' resolves to pack '{entry['key']}', "
-                f"not declared in stack.yaml"
+                f"S03 instance technology '{tech}' belongs to family '{family}', "
+                f"which is not declared in stack.yaml"
+            )
+
+    for tech in sorted(elements - technologies(root)):
+        family = family_of(tech)
+        if not family:
+            continue
+        candidates = family_candidates(tech)
+        if declared and not any(e["key"] in declared for e in candidates):
+            fails.append(
+                f"S07 stack element technology '{tech}' belongs to family '{family}', "
+                f"which is not declared in stack.yaml"
             )
 
     status = "FAIL" if fails else "PASS"
@@ -115,7 +142,8 @@ def main() -> int:
                           "declared": declared, "fails": fails, "no_pack": infos}, indent=2))
     else:
         print(f"{status} check-stack — {args.project}: {len(declared)} declared, "
-              f"{len(infos)} technology(ies) without a pack")
+              f"{len(infos)} technology(ies) without a pack, "
+              f"{len(declared_by_family)} family(ies) declared")
         for fail in fails:
             print(f"  {fail}")
         if infos:

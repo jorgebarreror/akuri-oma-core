@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _akuri import instance_file  # noqa: E402
-from _packs import REPO, PackResolutionError, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, pack_chain, pack_dir, search_dirs  # noqa: E402
 
 QUESTIONS = {
     "where": "¿Dónde va? (proyecto/instancia, p. ej. invesnetwork/frontend/invesnetwork-platform)",
@@ -98,9 +98,10 @@ def rules_of_ruleset(rid):
     return []
 
 
-def find_constructor(pack, target_kind):
+def find_constructor(packs, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
+    for pack in packs:
+      for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -116,13 +117,14 @@ def find_constructor(pack, target_kind):
     return None, None, None
 
 
-def find_patterns(pack):
+def find_patterns(packs):
     out = []
-    for d in sorted(pack.glob("*pattern*")):
-        if d.is_dir():
-            for p in sorted(d.rglob("*.md")):
-                if p.name != "README.md":
-                    out.append(os.path.relpath(p, REPO))
+    for pack in packs:
+        for d in sorted(pack.glob("*pattern*")):
+            if d.is_dir():
+                for p in sorted(d.rglob("*.md")):
+                    if p.name != "README.md":
+                        out.append(os.path.relpath(p, REPO))
     return out
 
 
@@ -159,12 +161,12 @@ def main() -> int:
             seen.add(r)
             ordered.append(r)
     try:
-        pack = pack_dir(tech, project=row["project"], require_declared=True)
+        packs = pack_chain(tech, project=row["project"], require_declared=True)
     except PackResolutionError as exc:
         print(f"FAIL: {exc}")
         return 1
-    module, ctor_doc, ctor_build = find_constructor(pack, args.target_kind)
-    patterns = find_patterns(pack)
+    module, ctor_doc, ctor_build = find_constructor(packs, args.target_kind)
+    patterns = find_patterns(packs)
 
     base = Path(args.out)
     md = base.with_suffix(".md")

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _packs import REPO, PackResolutionError, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, pack_chain, pack_dir, search_dirs  # noqa: E402
 from _akuri import instance_file  # noqa: E402
 
 
@@ -66,9 +66,10 @@ def rule_doc(rule):
     return {"id": rule, "doc": None, "gate": None}
 
 
-def find_constructor(pack, target_kind):
+def find_constructor(packs, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
+    for pack in packs:
+      for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -84,13 +85,14 @@ def find_constructor(pack, target_kind):
     return None
 
 
-def find_patterns(pack):
+def find_patterns(packs):
     out = []
-    for d in sorted(pack.glob("*pattern*")):
-        if d.is_dir():
-            for p in sorted(d.rglob("*.md")):
-                if p.name != "README.md":
-                    out.append(str(p))
+    for pack in packs:
+        for d in sorted(pack.glob("*pattern*")):
+            if d.is_dir():
+                for p in sorted(d.rglob("*.md")):
+                    if p.name != "README.md":
+                        out.append(str(p))
     return out
 
 
@@ -116,16 +118,18 @@ def main() -> int:
                 rules.append(r)
 
     try:
-        pack = pack_dir(tech, project=row["project"], require_declared=True)
+        packs = pack_chain(tech, project=row["project"], require_declared=True)
     except PackResolutionError as exc:
         print(f"FAIL: {exc}")
         return 1
+    pack = packs[0]
 
     selection = {"action": f"create {args.target_kind}", "instance": row,
                  "rules": [rule_doc(r) for r in rules],
-                 "constructor": find_constructor(pack, args.target_kind),
-                 "patterns": find_patterns(pack),
-                 "pack": str(pack)}
+                 "constructor": find_constructor(packs, args.target_kind),
+                 "patterns": find_patterns(packs),
+                 "pack": str(pack),
+                 "includes": [str(p) for p in packs[1:]]}
     if args.json:
         print(json.dumps(selection, indent=2))
     else:
