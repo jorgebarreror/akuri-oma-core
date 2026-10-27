@@ -1,0 +1,29 @@
+---
+schemaVersion: 1
+barrel: nest-base
+tools:
+  controller-file-suffix:
+    path: rules/naming/controller-file-suffix/deterministic/check-controller-file-suffix.py
+    runtime: python3
+  service-file-suffix:
+    path: rules/naming/service-file-suffix/deterministic/check-service-file-suffix.py
+    runtime: python3
+  module-file-suffix:
+    path: rules/structure/module-file-suffix/deterministic/check-module-file-suffix.py
+    runtime: python3
+  one-class-per-file:
+    path: rules/structure/one-class-per-file/deterministic/check-one-class-per-file.py
+    runtime: python3
+rules:
+  controller-file-suffix:
+    gate: controller-file-suffix
+    actions: [create, audit, fix]
+  service-file-suffix:
+    gate: service-file-suffix
+    actions: [create, audit, fix]
+  module-file-suffix:
+    gate: module-file-suffix
+    actions: [create, audit, fix]
+  one-class-per-file:
+    gate: one-class-per-file
+    actions: [create, audit, fix]

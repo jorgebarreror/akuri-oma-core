@@ -35,10 +35,10 @@ except ImportError:
     sys.exit(1)
 
 SKIP_DIRS = {"node_modules", ".git", "examples", "dist", "build", "__pycache__", ".venv"}
-REQUIRED = ["schemaVersion", "pack", "technology", "version", "kind", "description", "barrel"]
+REQUIRED = ["schemaVersion", "pack", "technology", "family", "version", "kind", "description", "barrel"]
 OPTIONAL = {"rulesets", "patterns", "constructors", "troubleshooting", "mcp",
             "design-language", "rules-engine", "product-version", "language-version",
-            "aliases", "family", "variant", "exclusive", "includes"}
+            "aliases", "variant", "exclusive", "includes", "selectable", "drift"}
 BLACKLIST = {"design", "documentation", "methodologies", "next", "data", "general"}
 PACK_ID = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 MD_LINK = re.compile(r"[A-Za-z0-9_./-]+\.md")
@@ -423,6 +423,75 @@ def main():
     k11["cap"] = MD_CAP
     k11["capped_count"] = len(k11["capped"])
 
+    def rel_id(rel: str) -> str:
+        return str(manifests.get(rel, {}).get("pack", ""))
+
+    # ---- K16/K17/K18: family, base/variant and includes coherence ----
+    id_to_rel_local = {}
+    family_members = defaultdict(list)
+    for rel, man in manifests.items():
+        pid = str(man.get("pack", "")).strip()
+        if pid:
+            id_to_rel_local[pid] = rel
+        fam = str(man.get("family", "")).strip()
+        if fam:
+            family_members[fam].append(rel)
+
+    alias_family = {}
+    for rel, man in manifests.items():
+        fam = str(man.get("family", "")).strip()
+        aliases = man.get("aliases") or []
+        if isinstance(aliases, str):
+            aliases = [aliases]
+        for alias in aliases:
+            alias = str(alias).strip()
+            if not alias:
+                continue
+            if alias in alias_family and alias_family[alias] != fam:
+                res.add("K17", rel, f"alias '{alias}' already names family '{alias_family[alias]}'")
+            alias_family[alias] = fam
+
+    for rel, man in manifests.items():
+        fam = str(man.get("family", "")).strip()
+        selectable = man.get("selectable", True)
+        if not isinstance(selectable, bool):
+            res.add("K16", rel, "selectable must be a boolean")
+            selectable = True
+        if selectable is False:
+            if man.get("exclusive"):
+                res.add("K16", rel, "a non-selectable base cannot be exclusive")
+            included_by = [
+                other for other, m in manifests.items()
+                if rel_id(rel) in [str(x) for x in (m.get("includes") or [])]
+            ]
+            if not included_by:
+                res.add("K16", rel, "non-selectable pack is not included by any pack", warn=True)
+        includes = man.get("includes") or []
+        if isinstance(includes, str):
+            includes = [includes]
+        for inc in includes:
+            target = id_to_rel_local.get(str(inc))
+            if not target:
+                res.add("K17", rel, f"includes unknown pack '{inc}'")
+                continue
+            target_manifest = manifests.get(target, {})
+            if (str(target_manifest.get("family", "")).strip() == fam
+                    and target_manifest.get("selectable", True) is not False):
+                res.add("K17", rel, f"includes '{inc}', a selectable pack of the same family")
+        if selectable and len(family_members.get(fam, [])) > 1:
+            if not man.get("variant"):
+                res.add("K16", rel, "selectable pack in a multi-variant family must declare variant")
+            drift = man.get("drift") or []
+            if isinstance(drift, str):
+                drift = [drift]
+            if not drift:
+                res.add("K18", rel, "selectable pack in a multi-variant family declares no drift", warn=True)
+            elif not any(
+                frontmatter(p)[1].get("category") == "drift"
+                for p in (root / rel / "rules").rglob("*.md")
+            ):
+                res.add("K18", rel, "no rule with category 'drift'", warn=True)
+
     groups = defaultdict(list)
     for rel, ids in rule_ids_by_pack.items():
         for rid in ids:
@@ -452,8 +521,13 @@ def main():
                 if isinstance(fm, dict) and str(fm.get("overrides", "")) == rid:
                     allowed = True
         if not allowed:
-            res.add("K12", ", ".join(sorted(owners)),
-                    f"rule-id '{rid}' duplicated across {len(owners)} packs")
+            if len(families) == 1 and None not in families:
+                res.add("K12", ", ".join(sorted(owners)),
+                        f"rule-id '{rid}' duplicated across {len(owners)} packs of one family")
+            else:
+                res.add("K12", ", ".join(sorted(owners)),
+                        f"rule-id '{rid}' duplicated across families (extract a shared base)",
+                        warn=True)
 
     # ---- methodologies are reference, not composable artifacts (§10) ----
     for rel, docs_ in rule_docs.items():

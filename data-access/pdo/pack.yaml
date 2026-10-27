@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: pdo
 technology: pdo
+family: pdo
 version: 1.0.0
 kind: technology
 description: Akuri-OMA data-access pack (PDO) — connection from the environment,

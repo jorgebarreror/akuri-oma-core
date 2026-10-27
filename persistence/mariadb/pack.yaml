@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: mariadb
 technology: mariadb
+family: mariadb
 version: 1.1.0
 product-version: "10"
 kind: technology

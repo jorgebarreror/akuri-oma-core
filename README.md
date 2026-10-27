@@ -75,7 +75,9 @@ WRITE INFO: the bundled packs are grouped as follows:
 | methodologies | `methodologies/general/` | methodology | methodologies | 0.1.0 |
 | persistence | `persistence/mysql/` | technology | mysql | 1.0.0 |
 | persistence | `persistence/neon/` | technology | neon | 1.0.0 |
-| backend | `backend/nest/` | technology | nest | 1.0.0 |
+| backend | `backend/nest/nest-base/` | technology | nest | 0.1.0 |
+| backend | `backend/nest/nest-classic/` | technology | nest | 0.1.0 |
+| backend | `backend/nest/nest-oma/` | technology | nest | 1.0.0 |
 | frontend | `frontend/next/` | technology | next | 1.1.0 |
 | data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
 | languages | `languages/php/` | language | php | 1.1.0 |
@@ -100,7 +102,7 @@ a technology pack additionally declares its A2 pointer. Removing a pack = removi
 the folder, its registry entry and its A2 declaration. — MUST
 
 WRITE RULE: grouped folders MUST stay one level below the domain root
-(`<domain>/<pack>/`); a pack MUST NOT be nested inside another pack. — MUST
+(`<domain>/<family>/<pack>/`); a pack MUST NOT be nested inside another pack, but a family folder without `pack.yaml` may group its variants. — MUST
 
 ### SECTION 03-EXTERNAL-PACKS
 

@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: documentation
 technology: documentation
+family: documentation
 version: 0.1.0
 kind: documentation
 description: >-

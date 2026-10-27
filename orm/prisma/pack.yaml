@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: prisma
 technology: prisma
+family: prisma
 version: 1.0.0
 kind: technology
 description: Akuri-OMA technology pack (prisma) — provider-agnostic Prisma ORM rules, rulesets and gates for the schema of record, client generation and migration mechanics. Database PRODUCTS (postgres, mysql, mariadb, neon, supabase) are separate packs and compose with this one by reference; this pack never names a provider.

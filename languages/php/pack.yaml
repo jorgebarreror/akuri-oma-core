@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: php
 technology: php
+family: php
 version: 1.1.0
 language-version: "8.2"
 kind: language

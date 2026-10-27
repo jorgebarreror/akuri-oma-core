@@ -4,8 +4,7 @@ pack: next
 technology: next
 version: 1.1.0
 kind: technology
-family: frontend-framework
-exclusive: true
+family: next
 description: Akuri-OMA technology pack (next) — rules, rulesets, constructors (how-to), patterns and design system, with their deterministic gates.
 barrel: barrel.yaml
 design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan

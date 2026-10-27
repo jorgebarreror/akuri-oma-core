@@ -1,0 +1,29 @@
+---
+schemaVersion: 1
+barrel: nest-classic
+tools:
+  classic-module-layout:
+    path: rules/structure/classic-module-layout/deterministic/check-classic-module-layout.py
+    runtime: python3
+  classic-service-owns-data:
+    path: rules/architecture/classic-service-owns-data/deterministic/check-classic-service-owns-data.py
+    runtime: python3
+  no-layered-folders:
+    path: rules/drift/no-layered-folders/deterministic/check-no-layered-folders.py
+    runtime: python3
+  no-global-layers:
+    path: rules/drift/no-global-layers/deterministic/check-no-global-layers.py
+    runtime: python3
+rules:
+  classic-module-layout:
+    gate: classic-module-layout
+    actions: [create, audit, fix]
+  classic-service-owns-data:
+    gate: classic-service-owns-data
+    actions: [create, audit, fix]
+  no-layered-folders:
+    gate: no-layered-folders
+    actions: [create, audit, fix]
+  no-global-layers:
+    gate: no-global-layers
+    actions: [create, audit, fix]

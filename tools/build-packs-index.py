@@ -73,8 +73,21 @@ def build() -> dict:
             "path": str(manifest_path.parent.relative_to(ROOT)),
             "kind": kind,
             "technology": technology,
+            "family": str(manifest.get("family", technology)).strip(),
             "version": version,
         }
+        for key in ("variant",):
+            if str(manifest.get(key, "")).strip():
+                entry[key] = str(manifest[key]).strip()
+        if manifest.get("selectable") is False:
+            entry["selectable"] = False
+        for key in ("includes", "drift"):
+            value = manifest.get(key) or []
+            if isinstance(value, str):
+                value = [value]
+            value = [str(v).strip() for v in value if str(v).strip()]
+            if value:
+                entry[key] = value
         aliases = manifest.get("aliases") or []
         if isinstance(aliases, str):
             aliases = [aliases]

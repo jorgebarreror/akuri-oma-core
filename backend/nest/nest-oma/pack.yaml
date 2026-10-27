@@ -1,0 +1,19 @@
+---
+schemaVersion: 1
+pack: nest-oma
+technology: nest
+family: nest
+variant: oma
+exclusive: true
+drift: [classic, hexagonal-global]
+includes: [nest-base]
+version: 1.0.0
+kind: technology
+description: >-
+  Akuri-OMA NestJS variant — hexagonal per module (the Akuri-OMA style used by
+  invesnetwork and sidel): domain/application/infrastructure/interface inside each
+  feature, with the project constructor and drift gates.
+barrel: barrel.yaml
+constructor-module: module
+rulesets: rulesets/
+patterns: "*pattern*"

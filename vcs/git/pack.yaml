@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: git
 technology: git
+family: git
 version: 0.1.0
 kind: technology
 description: Akuri-OMA git pack — commit-message conventions with a deterministic gate (Conventional Commits 1.0.0) and a ruleset scoped to commits.

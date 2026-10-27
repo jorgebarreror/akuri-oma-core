@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: flutter
 technology: flutter
+family: flutter
 version: 1.0.0
 kind: technology
 description: Akuri-OMA technology pack (flutter) — rules, rulesets, constructors and patterns with their deterministic gates. Seeded with basic naming and architecture rules.

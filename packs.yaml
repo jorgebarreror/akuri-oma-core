@@ -6,36 +6,43 @@ packs:
     path: frontend/angular
     kind: technology
     technology: angular
+    family: angular
     version: 1.3.0
   cloudflare:
     path: infrastructure/cloudflare
     kind: technology
     technology: cloudflare
+    family: cloudflare
     version: 1.0.0
   dataconnect:
     path: data/dataconnect
     kind: technology
     technology: dataconnect
+    family: dataconnect
     version: 1.0.0
   design:
     path: frontend/design
     kind: technology
     technology: design
+    family: design
     version: 0.1.0
   documentation:
     path: methodologies/documentation
     kind: documentation
     technology: documentation
+    family: documentation
     version: 0.1.0
   flutter:
     path: frontend/flutter
     kind: technology
     technology: flutter
+    family: flutter
     version: 1.0.0
   git:
     path: vcs/git
     kind: technology
     technology: git
+    family: git
     version: 0.1.0
     aliases:
     - vcs
@@ -43,61 +50,101 @@ packs:
     path: persistence/mariadb
     kind: technology
     technology: mariadb
+    family: mariadb
     version: 1.1.0
   methodologies-general:
     path: methodologies/general
     kind: methodology
     technology: methodologies
+    family: methodologies
     version: 0.1.0
   mysql:
     path: persistence/mysql
     kind: technology
     technology: mysql
+    family: mysql
     version: 1.0.0
   neon:
     path: persistence/neon
     kind: technology
     technology: neon
+    family: neon
     version: 1.0.0
-  nest:
-    path: backend/nest
+    includes:
+    - prisma
+  nest-base:
+    path: backend/nest/nest-base
     kind: technology
     technology: nest
-    version: 1.0.0
+    family: nest
+    version: 0.1.0
+    variant: base
+    selectable: false
     aliases:
     - nestjs
+  nest-classic:
+    path: backend/nest/nest-classic
+    kind: technology
+    technology: nest
+    family: nest
+    version: 0.1.0
+    variant: classic
+    includes:
+    - nest-base
+    drift:
+    - oma
+    - hexagonal-global
+  nest-oma:
+    path: backend/nest/nest-oma
+    kind: technology
+    technology: nest
+    family: nest
+    version: 1.0.0
+    variant: oma
+    includes:
+    - nest-base
+    drift:
+    - classic
+    - hexagonal-global
   next:
     path: frontend/next
     kind: technology
     technology: next
+    family: next
     version: 1.1.0
   pdo:
     path: data-access/pdo
     kind: technology
     technology: pdo
+    family: pdo
     version: 1.0.0
   php:
     path: languages/php
     kind: language
     technology: php
+    family: php
     version: 1.1.0
   postgres:
     path: persistence/postgres
     kind: technology
     technology: postgres
+    family: postgres
     version: 1.1.0
   prisma:
     path: orm/prisma
     kind: technology
     technology: prisma
+    family: prisma
     version: 1.0.0
   starlight:
     path: frontend/starlight
     kind: technology
     technology: starlight
+    family: starlight
     version: 1.0.0
   supabase:
     path: data/supabase
     kind: technology
     technology: supabase
+    family: supabase
     version: 1.0.0

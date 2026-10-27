@@ -2,6 +2,7 @@
 schemaVersion: 1
 pack: cloudflare
 technology: cloudflare
+family: cloudflare
 version: 1.0.0
 kind: technology
 description: Akuri-OMA technology pack (cloudflare) — rules, rulesets and gates for deploying on Cloudflare. Covers Workers static-asset frontends, Workers Containers (backend), dev/prod environment isolation and R2 object storage.

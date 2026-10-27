@@ -1,0 +1,23 @@
+---
+schemaVersion: 1
+barrel: nest-oma
+tools:
+  domain-pure:
+    path: rules/architecture/domain-pure/deterministic/check-domain-pure.py
+    runtime: python3
+  port-file-suffix:
+    path: rules/naming/port-file-suffix/deterministic/check-port-file-suffix.py
+    runtime: python3
+  modular-layers-required:
+    path: rules/drift/modular-layers-required/deterministic/check-modular-layers-required.py
+    runtime: python3
+rules:
+  domain-pure:
+    gate: domain-pure
+    actions: [create, audit, fix]
+  port-file-suffix:
+    gate: port-file-suffix
+    actions: [create, audit, fix]
+  modular-layers-required:
+    gate: modular-layers-required
+    actions: [create, audit, fix]

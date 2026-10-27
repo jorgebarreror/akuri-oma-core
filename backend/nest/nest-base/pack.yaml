@@ -1,0 +1,14 @@
+---
+schemaVersion: 1
+pack: nest-base
+technology: nest
+family: nest
+variant: base
+version: 0.1.0
+kind: technology
+selectable: false
+description: Neutral NestJS conventions shared by every nest variant — file suffixes, one class per file (DTOs may group) and the shared Swagger constructor. Never declared by a project; incorporated through includes.
+barrel: barrel.yaml
+rulesets: rulesets/
+aliases: [nestjs]
+constructor-swagger: swagger
