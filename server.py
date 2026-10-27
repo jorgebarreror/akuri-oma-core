@@ -6,8 +6,8 @@ agent harness.
 
 Single source of truth (the Akuri-OMA trilogy):
   A1 = methodology root   -> .../oma/system                (governs: directives, how-tos, pseudocode)
-  A2 = specifications root -> .../oma/specifications       (declares: 01-methodologies
-                             (pointer), 02-technologies, 03-projects — RULES/RULESETs + gates)
+  A2 = registry            -> .../oma/specifications       (declares WHERE projects live
+                             + points to the generated pack catalogue)
   A3 = code roots         -> .../invesnetwork-monorepo     (is-the-truth)
   PACKS = pack registry   -> .../oma/packs (data plugins: technologies, documentation,
                              methodologies; the engine composes them local-first)
@@ -43,7 +43,7 @@ except Exception:
 
 server = MCPServer("akuri-oma")
 
-RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow", "pseudocode", "methodologies"]
+RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow", "pseudocode", "methodologies", "packs"]
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
@@ -76,6 +76,7 @@ class Roots:
     a3_cifraflow: Path
     pseudocode: Path
     methodologies: Path
+    packs: Path
 
     def base(self, root: str) -> Path:
         """The declared base directory for a root name. Fails loud on an unknown root."""
@@ -87,6 +88,7 @@ class Roots:
             "a3-cifraflow": self.a3_cifraflow,
             "pseudocode": self.pseudocode,
             "methodologies": self.methodologies,
+            "packs": self.packs,
         }
         if root not in bases:
             raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
@@ -118,12 +120,13 @@ def make_roots() -> Roots:
             )
         ),
         methodologies=Path(os.environ.get("AKURI_OMA_METHODOLOGIES_ROOT", METHODOLOGIES_DEFAULT)),
+        packs=Path(os.environ.get("AKURI_PACKS_ROOT", PACKS_DEFAULT)),
     )
 
 
 _ROOTS = make_roots()
 
-# project (A2 03-projects folder) -> declared A3 root name
+# project registry entry -> declared A3 root name
 A3_FOR_PROJECT = {
     "invesnetwork": "a3-invesnetwork",
     "akuri-market": "a3-akurimarket",
@@ -222,7 +225,8 @@ def _oma_roots() -> dict:
     """Return the declared Akuri-OMA roots (the single source of truth)."""
     components = {}
     for name, root in (("a1", _ROOTS.a1), ("a2", _ROOTS.a2),
-                       ("pseudocode", _ROOTS.pseudocode), ("methodologies", _ROOTS.methodologies)):
+                       ("pseudocode", _ROOTS.pseudocode), ("methodologies", _ROOTS.methodologies),
+                       ("packs", _ROOTS.packs)):
         c = _component_kind(root)
         if c:
             components[name] = c
@@ -234,10 +238,11 @@ def _oma_roots() -> dict:
         "a3-cifraflow": str(_ROOTS.a3_cifraflow),
         "pseudocode": str(_ROOTS.pseudocode),
         "methodologies": str(_ROOTS.methodologies),
+        "packs": str(_ROOTS.packs),
         "components": components,
         "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3. "
         "pseudocode is the engine that owns the language; A1 consumes it. methodologies is "
-        "the general methodologies pack (oma/packs/methodologies). Every component "
+        "the general methodologies pack (oma/packs/methodologies); packs is the frozen library "
         "self-describes with a manifest (component model, A1 metamodel SECTION 07).",
     }
 
@@ -256,8 +261,9 @@ def _oma_discover(
         RootName,
         Field(
             description="Which declared root to scan. Values: a1 (methodology), a2 "
-            "(per-project specs + the methodologies pack), a3-invesnetwork / a3-akurimarket "
-            "(real codebases), pseudocode (the language engine), methodologies (the pack). "
+            "(project registry + the methodologies pack), a3-invesnetwork / a3-akurimarket "
+            "(real codebases), pseudocode (the language engine), methodologies (the pack), "
+            "packs (the frozen library). "
             "Use oma_roots to see the paths."
         ),
     ],
@@ -407,7 +413,7 @@ def _oma_context(
     ] = "",
     project: Annotated[
         str,
-        Field(description="Optional project (A2 03-projects folder) whose extra rules join the composition. Empty = none."),
+        Field(description="Optional project (registry entry) whose local rules join the composition. Empty = none."),
     ] = "",
     instance: Annotated[
         str,
@@ -423,7 +429,7 @@ def _oma_context(
     the precise context + its deterministic PASS/FAIL."""
     runner = ENGINE_TOOLS / "run-context.py"
     if not runner.exists():
-        raise FileNotFoundError(f"context runner not found: {runner} (is A2 the specifications repo?)")
+        raise FileNotFoundError(f"context runner not found: {runner} (engine tools missing)")
     if not target and instance:
         parts = instance.split("/")
         if len(parts) != 3:
@@ -523,7 +529,7 @@ server.add_tool(
 def _oma_instances(
     project: Annotated[
         str,
-        Field(description="Project (A2 03-projects folder), e.g. 'invesnetwork'. Empty = all projects."),
+        Field(description="Project (registry entry), e.g. 'invesnetwork'. Empty = all projects."),
     ] = "",
     technology: Annotated[
         str,
@@ -534,12 +540,12 @@ def _oma_instances(
         Field(description="Filter by layer: backend | frontend | persistence | documentation. Empty = all."),
     ] = "",
 ) -> list[dict]:
-    """List the declared A3 INSTANCES (A2 `03-projects/<p>/02-instance-pool`): which instance
+    """List the declared A3 INSTANCES (each project's `.akuri/02-instance-pool`): which instance
     exists (layer + technology), where it lives in A3 (repo-location, entry-point), its status and
     the RULESETs that govern it. A3 is thus addressed per instance, not as one opaque root."""
     lister = ENGINE_TOOLS / "list-instances.py"
     if not lister.exists():
-        raise FileNotFoundError(f"instance lister not found: {lister} (is A2 the specifications repo?)")
+        raise FileNotFoundError(f"instance lister not found: {lister} (engine tools missing)")
     argv = [sys.executable, str(lister), "--json"]
     if project:
         argv += ["--project", project]
@@ -560,7 +566,7 @@ server.add_tool(
         "List the declared A3 instances (which instance exists per layer/technology, its A3 "
         "location and the RULESETs that govern it). LOCAL-FIRST: reads the project's colocated "
         "`<repo>/.akuri/02-instance-pool` when the A2 pointer declares it, else A2's "
-        "`03-projects/<p>/02-instance-pool`. Use it to learn what exists in A3 and what rules apply."
+        "`.akuri/02-instance-pool`. Use it to learn what exists in A3 and what rules apply."
     ),
 )
 
@@ -584,7 +590,7 @@ def _oma_select(
     module's TOOLS. Everything that affects this action, nothing that does not."""
     sel = ENGINE_TOOLS / "select-context.py"
     if not sel.exists():
-        raise FileNotFoundError(f"selector not found: {sel} (is A2 the specifications repo?)")
+        raise FileNotFoundError(f"selector not found: {sel} (engine tools missing)")
     argv = [sys.executable, str(sel), "--instance", instance, "--target-kind", target_kind, "--json"]
     if technology:
         argv += ["--technology", technology]
@@ -629,7 +635,7 @@ def _oma_construct(
     the constructor's exit and output; the engine/gates then guarantee the form."""
     runner = ENGINE_TOOLS / "build-context.py"
     if not runner.exists():
-        raise FileNotFoundError(f"builder not found: {runner} (is A2 the specifications repo?)")
+        raise FileNotFoundError(f"builder not found: {runner} (engine tools missing)")
     argv = [sys.executable, str(runner), "--instance", instance, "--target-kind", target_kind,
             "--brief", brief, "--action", action]
     proc = subprocess.run(argv, capture_output=True, text=True, timeout=180)
@@ -678,7 +684,7 @@ def _oma_plan(
     Returns the panorama text; the Socratic questions when the brief is incomplete."""
     runner = ENGINE_TOOLS / "plan-context.py"
     if not runner.exists():
-        raise FileNotFoundError(f"planner not found: {runner} (is A2 the specifications repo?)")
+        raise FileNotFoundError(f"planner not found: {runner} (engine tools missing)")
     out = "/tmp/oma-plan-context"
     argv = [sys.executable, str(runner), "--instance", instance, "--target-kind", target_kind,
             "--brief", brief, "--out", out, "--action", action]

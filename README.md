@@ -13,7 +13,8 @@ guarantees).
 | Root | Meaning | Default |
 |---|---|---|
 | `a1` | methodology (governs: directives, how-tos, pseudocode) | `/mnt/PROJECTS/00-AKURI-OMA/oma/system` |
-| `a2` | specifications (declares: `01-methodologies` pointer, `02-technologies`, `03-projects` — RULES/RULESETs + gates) | `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications` |
+| `a2` | registry (projects + pointer to the generated pack catalogue; no specifications) | `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications` |
+| `packs` | the frozen pack library (self-described by `pack.yaml`, indexed by the generated `packs.yaml`) | `/mnt/PROJECTS/00-AKURI-OMA/oma/packs` |
 | `methodologies` | the general methodologies pack (data plugin) | `/mnt/PROJECTS/00-AKURI-OMA/oma/packs/methodologies` |
 | `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
 | `a3-akurimarket` | real akuri-market code (is-the-truth) | `/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
@@ -24,17 +25,13 @@ Override any root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA
 
 ## The new A2 structure (what changed)
 
-A2 is now **`oma/specifications`**, split into three sections (all **pointers/registries**;
-the content lives in `oma/packs/` data plugins discovered local-first):
+A2 is now **`oma/specifications`**, a thin **registry**. It holds no specifications:
 
-- **`01-methodologies/`** — pointer to the **methodologies pack** (`oma/packs/methodologies`):
-  general, technology-agnostic specifications (cybersecurity, risk, architecture-patterns,
-  design-patterns, ux-ui-patterns), each conformed as validatable **RULES/RULESETs** with gates.
-- **`02-technologies/`** — registry: which pack + version standardizes a technology (Angular,
-  NestJS, git). Each pack owns its RULES (atomic + gate) and RULESETs (named selections).
-- **`03-projects/`** — per-project pointers: which instances exist in A3 and the project's
-  extra rules/overrides, **composed by reference** (never repeated), resolved from the project's
-  `.akuri/` when declared.
+- **`03-projects/projects.yaml`** — the project registry: `{name: {repo-location, akuri-root}}`.
+  Everything else (instances, rules, docs, packs selection) lives in the project's `.akuri/`.
+- **Pack catalogue** — `oma/packs/packs.yaml`, GENERATED from each pack's `pack.yaml` and
+  validated by `check-packs.py` (K05). The library is frozen; a project declares the two
+  or three packs it needs in `.akuri/01-tech-stack/stack.yaml` (`packs: [{id, version}]`).
 
 A **RULE** is the pair `declaration + gate` (`check-<rule>.py`, three flavors `--action=create|audit|fix`).
 A **RULESET** is a named selection of rules (not a procedure). The **resolver** composes a context
@@ -49,13 +46,13 @@ and the **engine** (`oma/languages/pseudocode`) applies it via `INVOKE --rule=�
 | `oma_orchestrators` | lists the declared Socratic `orchestrate-*` folders + their `check.py` |
 | `oma_check` | runs a deterministic `check.py` (a how-to gate, `check-document`, a rule `check-<rule>.py`, …) against an artifact → `{kind, pass, exit_code, output}` |
 | `oma_build` | runs a deterministic `build.py` with its declared flags → `{kind, pass, exit_code, output}` |
-| `oma_instances` | lists the declared A3 **instances** (layer/technology/location/status + the RULESETs that govern each) from A2 `03-projects/<p>/02-instance-pool` |
+| `oma_instances` | lists the declared A3 **instances** (layer/technology/location/status + the RULESETs that govern each) from each project's `.akuri/02-instance-pool` |
 | `oma_context` | **resolves a task context and RUNS it**: by `technology`+`applies_to`+`project`, or by `instance` (which also auto-resolves the A3 `target`); composes the RULESET and applies its rule gates through the engine → deterministic PASS/FAIL |
 
 ### `oma_context` — the headline
 
 ```jsonc
-// compose 02-technologies/angular rulesets + 03-projects/invesnetwork extra rules, run them
+// compose the angular pack rulesets + the project's local rules, run them
 {"technology":"angular","applies_to":"page","project":"invesnetwork","target":"/path/to/page","action":"audit"}
 // -> {"pass":false,"exit_code":1,"output":"… rule no-http-client-in-page FAIL (exit=1) …"}
 ```
@@ -86,10 +83,10 @@ written by hand.
  "cli":"--path {artifact} --vocab {root}/05-pseudocode/vocab.base.yaml"}
 // -> {"pass":true,"exit_code":0,"output":"PASS: all pseudocode lines follow the akuri-oma GRAMMAR."}
 
-// an A2 rule gate (three flavors)
-{"root":"a2",
- "checker":"02-technologies/angular/rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py",
- "artifact":"02-technologies/angular", "cli":"--action=audit --path {artifact}"}
+// a pack rule gate (three flavors)
+{"root":"packs",
+ "checker":"frontend/angular/rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py",
+ "artifact":"frontend/angular", "cli":"--action=audit --path {artifact}"}
 ```
 
 Every call returns the exact `args`/`cli` array it executed, so a verdict is always traceable to the

@@ -19,11 +19,13 @@ Exit: 0 planned; 2 intake incomplete; 1 unresolved.
 """
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _akuri import instance_file  # noqa: E402
 from _packs import REPO, pack_dir, search_dirs  # noqa: E402
 
 QUESTIONS = {
@@ -78,8 +80,8 @@ def instance_row(instance_id):
     if len(parts) != 3:
         return None
     project, layer, stem = parts
-    path = REPO / "03-projects" / project / "02-instance-pool" / layer / f"{stem}.md"
-    if not path.exists():
+    path = instance_file(project, layer, stem)
+    if not path:
         return None
     f = frontmatter(path.read_text(encoding="utf-8"))
     return {"project": project, "layer": layer, "technology": f.get("technology"),
@@ -120,7 +122,7 @@ def find_patterns(technology):
         if d.is_dir():
             for p in sorted(d.rglob("*.md")):
                 if p.name != "README.md":
-                    out.append(str(p.relative_to(REPO)))
+                    out.append(os.path.relpath(p, REPO))
     return out
 
 
@@ -184,9 +186,9 @@ def main() -> int:
         lines.append("- (no ruleset declared for this instance)")
     lines += ["", "### PROCEDIMIENTO (how-to — the constructor)"]
     if ctor_doc:
-        lines.append(f"- how-to: `{ctor_doc.relative_to(REPO)}`")
+        lines.append(f"- how-to: `{os.path.relpath(ctor_doc, REPO)}`")
         if ctor_build:
-            lines.append(f"- build:  `{ctor_build.relative_to(REPO)}`")
+            lines.append(f"- build:  `{os.path.relpath(ctor_build, REPO)}`")
     else:
         lines.append(f"- (no `create-{args.target_kind}` how-to found for {tech})")
     lines += ["", "### PATRONES"]
@@ -197,7 +199,7 @@ def main() -> int:
               "### TESTS", f"- {brief['testing']}", "",
               "### TOOLS / GATES (del módulo)"]
     if module:
-        tools = sorted(p.relative_to(REPO) for p in (module / "tools").rglob("*.ts"))
+        tools = sorted(os.path.relpath(p, REPO) for p in (module / "tools").rglob("*.ts"))
         lines += [f"- `{t}`" for t in tools[:20]] or ["- (none)"]
     else:
         lines.append("- (none)")
@@ -210,13 +212,19 @@ def main() -> int:
             encoding="utf-8")
         b = ["---", "schemaVersion: 1", "barrel: context", "tools:"]
         for r in ordered:
-            for p in REPO.glob(f"**/{r}.md"):
-                if "node_modules" in p.parts:
-                    continue
-                f = frontmatter(p.read_text(encoding="utf-8"))
-                if f.get("doc-type") == "RULE" and f.get("gate"):
-                    b += [f"  {r}:", f"    path: {(p.parent / f['gate']).resolve()}", "    runtime: python3"]
+            found = None
+            for base in search_dirs():
+                for p in base.glob(f"**/{r}.md"):
+                    if "node_modules" in p.parts:
+                        continue
+                    f = frontmatter(p.read_text(encoding="utf-8"))
+                    if f.get("doc-type") == "RULE" and f.get("gate"):
+                        found = (p.parent / f["gate"]).resolve()
+                        break
+                if found:
                     break
+            if found:
+                b += [f"  {r}:", f"    path: {found}", "    runtime: python3"]
         b.append("rules:")
         for r in ordered:
             b += [f"  {r}:", f"    gate: {r}", "    actions: [create, audit, fix]"]

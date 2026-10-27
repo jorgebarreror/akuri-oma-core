@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the declared A3 instances (A2 `03-projects/<p>/02-instance-pool`).
+"""List the declared A3 instances (each project's `.akuri/02-instance-pool`).
 
 Each instance doc (doc-type INSTANCE) declares, in its frontmatter, which instance
 exists (layer + technology), where it lives in A3 (repo-location, entry-point), its
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _akuri import REPO, candidates  # noqa: E402
+from _akuri import candidates, project_akuri_root, projects  # noqa: E402
 
 
 def frontmatter(text):
@@ -50,14 +50,17 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
-    pools = (candidates(args.project, "02-instance-pool")
-             if args.project else sorted((REPO / "03-projects").glob("*/02-instance-pool")))
+    targets = []
+    if args.project:
+        targets = [(args.project, pool) for pool in candidates(args.project, "02-instance-pool")]
+    else:
+        for project in sorted(projects()):
+            targets.extend((project, pool) for pool in candidates(project, "02-instance-pool"))
 
     rows = []
-    for pool in pools:
+    for project, pool in targets:
         if not pool.is_dir():
             continue
-        project = pool.parent.name
         for path in sorted(pool.rglob("*.md")):
             if path.name == "README.md":
                 continue
@@ -78,7 +81,7 @@ def main() -> int:
                 "entry_point": f.get("entry-point"),
                 "status": f.get("status"),
                 "ruleset": parse_list(f.get("ruleset", "")),
-                "file": str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path),
+                "file": str(path),
             })
 
     if args.json:
