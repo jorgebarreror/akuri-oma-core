@@ -1,38 +1,93 @@
 #!/usr/bin/env python3
-"""A2 corpus gate.
+"""Registry gate for A2 — the thin registry (projects + pack catalogue pointer).
 
-Runs the A1 document gates (frontmatter/doc-type contract, CHAPTER/SECTION
-structure, GRAMMAR) over this repository, so A2 conformance is enforceable and
-stays conformed — not merely achieved once.
+R01  projects.yaml exists and is a YAML mapping with a `projects` mapping
+R02  every project declares repo-location + akuri-root and the repo exists
+R03  every project's .akuri root exists (WARN: projects may not be adopted yet)
+R04  the pack catalogue (../packs/packs.yaml) exists and lists packs
 
-The A1 root is located from AKURI_OMA_A1 (default: the sibling akuri-oma-system).
-
-Usage:
-    python3 tools/check-corpus.py
-
-Exit:
-    0 -> PASS (every document conforms)
-    1 -> FAIL (at least one document failed a gate)
-    2 -> invalid entry condition (A1 gate not found)
+Usage: python3 tools/check-corpus.py [--root DIR] [--strict]
+Exit:  0 PASS ; 1 FAIL (R03 only fails with --strict)
 """
+from __future__ import annotations
 
-import os
-import subprocess
+import argparse
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-A1 = Path(os.environ.get("AKURI_OMA_A1", "/mnt/PROJECTS/00-AKURI-OMA/oma/system"))
-GATE = A1 / "02-how-to" / "how-to-write-a-document" / "tools" / "check-corpus.py"
+try:
+    import yaml
+except ImportError:
+    print("FAIL check-registry\nR00 PyYAML is required (pip install pyyaml)", file=sys.stderr)
+    sys.exit(1)
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> int:
-    if not GATE.exists():
-        print(f"FAIL: A1 gate not found: {GATE}")
-        print("      set AKURI_OMA_A1 to the akuri-oma-system root")
-        return 2
-    proc = subprocess.run([sys.executable, str(GATE), "--root", str(REPO)])
-    return proc.returncode
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", default=str(ROOT))
+    parser.add_argument("--strict", action="store_true")
+    args = parser.parse_args()
+
+    root = Path(args.root).resolve()
+    fails: list[str] = []
+    warns: list[str] = []
+    projects: dict = {}
+
+    registry = root / "03-projects" / "projects.yaml"
+    if not registry.is_file():
+        fails.append(f"R01 registry not found: {registry}")
+    else:
+        try:
+            data = yaml.safe_load(registry.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            data = None
+            fails.append(f"R01 registry is not YAML: {exc}")
+        if isinstance(data, dict) and isinstance(data.get("projects"), dict):
+            projects = data["projects"]
+        elif data is not None:
+            fails.append("R01 registry has no `projects` mapping")
+
+    for name, entry in sorted(projects.items()):
+        if not isinstance(entry, dict):
+            fails.append(f"R02 {name}: entry is not a mapping")
+            continue
+        repo = str(entry.get("repo-location", "")).strip()
+        akuri = str(entry.get("akuri-root", "")).strip()
+        if not repo or not akuri:
+            fails.append(f"R02 {name}: repo-location and akuri-root are required")
+            continue
+        repo_path = Path(repo)
+        if not repo_path.is_dir():
+            fails.append(f"R02 {name}: repo does not exist: {repo}")
+            continue
+        if not (repo_path / akuri).is_dir():
+            warns.append(f"R03 {name}: akuri root missing: {repo_path / akuri}")
+
+    catalogue = root.parent / "packs" / "packs.yaml"
+    if not catalogue.is_file():
+        fails.append(f"R04 pack catalogue not found: {catalogue}")
+    else:
+        try:
+            packs = (yaml.safe_load(catalogue.read_text(encoding="utf-8")) or {}).get("packs")
+        except yaml.YAMLError as exc:
+            packs = None
+            fails.append(f"R04 pack catalogue is not YAML: {exc}")
+        if not isinstance(packs, dict) or not packs:
+            fails.append("R04 pack catalogue has no packs")
+
+    if args.strict:
+        fails.extend(warns)
+        warns = []
+
+    status = "FAIL" if fails else "PASS"
+    print(f"{status} check-registry — {len(projects)} project(s), catalogue {'ok' if catalogue.is_file() else 'missing'}")
+    for fail in fails:
+        print(f"  {fail}")
+    for warn in warns:
+        print(f"  WARN {warn}")
+    return 1 if fails else 0
 
 
 if __name__ == "__main__":

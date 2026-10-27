@@ -1,6 +1,0 @@
----
-schemaVersion: 1
-technology: mariadb
-pack: mariadb
-path: /mnt/PROJECTS/00-AKURI-OMA/oma/packs/persistence/mariadb
----

@@ -4,67 +4,50 @@ doc-type: README
 level: L2
 area: A2
 position: 3
-title: PROJECTS
-summary: Per-project instance specifications — the mechanism to know, for each
-  project, which instances exist in A3 and which specific rules/local rules apply, so
-  the configuration is declared once and composed by reference, never repeated.
+title: PROJECTS_REGISTRY
+summary: The simple project registry — name, repo-location and akuri-root. It exists
+  so the system knows a project exists; all technical specifications live in the
+  project's own .akuri, and its packs are declared there.
 ---
 
-# 03 Projects
+# 03 Projects — the registry
 
 ## CHAPTER 1: PURPOSE & USE MODES
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: per-project specifications. For each project they answer: which instances
-exist in A3, where they live, and which specific rules/local rules apply — without
-repeating the configuration every time.
+WRITE INFO: `projects.yaml` is the whole registry: one entry per project with
+`repo-location` and `akuri-root`. A2 declares WHERE a project lives and stops there.
+Projects come and go; adding or removing an entry is the only maintenance.
+
+WRITE INFO: everything else lives in the project: manifest, tech-stack, instance-pool,
+rules, rulesets, docs and tools under `<repo-location>/<akuri-root>/`. The packs a
+project uses are declared in `<akuri-root>/01-tech-stack/stack.yaml` as
+`packs: [{id, version}]`.
 
 ### SECTION 02-USE-MODES
 
 WRITE INFO: USE_MODE is one of: INFORM | CONSTRUCT | AUDIT | FIX.
 
-## CHAPTER 2: CONTEXT — TECH & PATTERNS
+## CHAPTER 2: THE ENTRY
 
-### SECTION 01-TECHNOLOGIES
+```yaml
+projects:
+  <name>:
+    repo-location: /abs/path/to/repo
+    akuri-root: .akuri        # or app/.akuri, apps/.akuri
+```
 
-WRITE INFO: a project references the technologies it uses (by the `02-technologies`
-folders) and their declared versions; it does not re-state them.
+## CHAPTER 3: RESOLUTION
 
-### SECTION 02-ARCHITECTURE-PATTERNS
-
-WRITE INFO: ARCH_PATTERN=PROJECT_FOLDERS (one project per folder).
-
-### SECTION 03-DESIGN-PATTERNS
-
-WRITE INFO: DESIGN_PATTERN=COMPOSE_BY_REFERENCE (project ruleset = methodologies + technologies + local rules).
-
-### SECTION 04-VISUAL-DESIGN-PATTERNS
-
-WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
-
-## CHAPTER 3: STEPS
-
-### SECTION 01-INSTANCES
-
-WRITE INFO: a project declares its instances (which technologies, where they live in
-A3, their entry points). "Declared = built": the declaration matches A3's reality.
-
-### SECTION 02-COMPOSITION
-
-WRITE INFO: the project composes its specifications by reference: methodology rulesets
-(agnostic) + technology rulesets (specific) + project local rules. Example: in an Angular
-implementation it is known once where the api-sdk and the design-system live, and that
-location is passed to the gates/templates instead of being repeated.
+WRITE INFO: the engine resolves `<repo-location>/<akuri-root>` and reads the local
+corpus (instances, rules, docs). There is no fallback to A2 content because A2 has
+none.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
-### SECTION 01-EVALUATION
+WRITE INFO: `python3 tools/check-corpus.py` validates the registry: every repo
+exists (R02) and every `.akuri` root is present (R03, WARN). A stale entry is
+removed, not repaired.
 
-WRITE INFO: a project spec is valid when its instances match A3 and its ruleset is
-composed by reference, with no repeated configuration.
-
-### SECTION 02-REPORT
-
-WRITE INFO: REPORT verdict = PASS when declared = built and the ruleset composes by
-reference; FAIL otherwise.
+WRITE INFO: REPORT verdict = PASS | FAIL.

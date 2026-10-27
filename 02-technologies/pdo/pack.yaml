@@ -1,6 +1,0 @@
----
-schemaVersion: 1
-technology: pdo
-pack: pdo
-path: /mnt/PROJECTS/00-AKURI-OMA/oma/packs/data-access/pdo
----
