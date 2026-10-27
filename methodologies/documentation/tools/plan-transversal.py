@@ -5,6 +5,9 @@ Builds the construction panorama from a transversal document: what must be built
 layer by layer, so the same document heads construction. Emits the section coverage,
 the referenced routes/models/sketch/mechanism and a per-layer checklist.
 
+Bilingual: the transversal may use the English section set or the Spanish set; both
+map to the same layer plan.
+
 Usage:
     python3 tools/plan-transversal.py --path <transversal.md> [--json]
 
@@ -14,28 +17,32 @@ Exit:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from doc_lib import (  # noqa: E402
-    DESC_KEYS,
-    SECTIONS,
-    parse_frontmatter,
-    read_file,
-    section_positions,
-)
+from doc_lib import parse_frontmatter, read_file, section_positions  # noqa: E402
 
-LAYER_PLAN = {
-    "01-DESCRIPCION": ("descripcion", "acceptance: user story, use case and UX/UI experience agreed"),
-    "02-REGLAS": ("reglas", "rules encoded (backend validators + frontend guards), ids traced"),
-    "03-PERSISTENCIA": ("persistencia", "models/entities + fields + constraints + migration"),
-    "04-BACKEND": ("backend", "module + use-cases + endpoints + permissions"),
-    "05-FRONTEND-LOGICA": ("frontend-logica", "state/logic + guards + data flow"),
-    "06-FRONTEND-VISUAL": ("frontend-visual", "ADL sketch -> Design Plan -> components/layout"),
-    "07-EXPERIENCIAS-VISUALES": ("experiencias-visuales", "flows + states + responsive/UX"),
-    "08-TRAZABILIDAD": ("trazabilidad", "traceability test: every element maps to this transversal"),
-}
+# (layer, plan, accepted section ids in order)
+LAYER_PLAN = [
+    ("descripcion", "acceptance: user story, use case and UX/UI experience agreed",
+     ("01-DESCRIPCION", "01-DESCRIPTION")),
+    ("reglas", "rules encoded (backend validators + frontend guards), ids traced",
+     ("02-REGLAS", "02-RULES")),
+    ("persistencia", "models/entities + fields + constraints + migration",
+     ("03-PERSISTENCIA", "03-PERSISTENCE")),
+    ("backend", "module + use-cases + endpoints + permissions",
+     ("04-BACKEND",)),
+    ("frontend-logica", "state/logic + guards + data flow",
+     ("05-FRONTEND-LOGICA", "05-FRONTEND-LOGIC")),
+    ("frontend-visual", "ADL sketch -> Design Plan -> components/layout",
+     ("06-FRONTEND-VISUAL",)),
+    ("experiencias-visuales", "flows + states + responsive/UX",
+     ("07-EXPERIENCIAS-VISUALES", "07-VISUAL-EXPERIENCES")),
+    ("trazabilidad", "traceability test: every element maps to this transversal",
+     ("08-TRAZABILIDAD", "08-TRACEABILITY")),
+]
 
 
 def main() -> int:
@@ -53,8 +60,8 @@ def main() -> int:
     positions = section_positions(text)
 
     items = []
-    for sid in SECTIONS:
-        layer, plan = LAYER_PLAN[sid]
+    for layer, plan, sids in LAYER_PLAN:
+        sid = next((s for s in sids if s in positions), sids[0])
         present = sid in positions
         items.append({
             "section": sid, "layer": layer, "present": present,
@@ -63,12 +70,12 @@ def main() -> int:
 
     # references pulled from the doc
     refs = {}
-    rules = positions.get("02-REGLAS", "")
-    m = re_search(r"mechanism:\s*\**\s*(.+)", rules)
-    refs["mechanism"] = m if m else None
+    rules = positions.get("02-REGLAS") or positions.get("02-RULES") or ""
+    m = re.search(r"mechanism:\s*\**\s*(.+)", rules)
+    refs["mechanism"] = m.group(1).strip() if m else None
     visual = positions.get("06-FRONTEND-VISUAL", "")
-    m = re_search(r"sketch:\s*\**\s*(.+)", visual)
-    refs["sketch"] = m if m else None
+    m = re.search(r"sketch:\s*\**\s*(.+)", visual)
+    refs["sketch"] = m.group(1).strip() if m else None
     refs["routes"] = fm_list(fm, "routes")
     refs["models"] = fm_list(fm, "models")
 
@@ -91,14 +98,6 @@ def main() -> int:
     print(f"  refs: sketch={refs['sketch']} mechanism={refs['mechanism']}")
     print(f"        routes={refs['routes']} models={refs['models']}")
     return 0
-
-
-import re  # noqa: E402
-
-
-def re_search(pat: str, text: str):
-    m = re.search(pat, text)
-    return m.group(1).strip() if m else None
 
 
 def fm_list(fm: dict, key: str):
