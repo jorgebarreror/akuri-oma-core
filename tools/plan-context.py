@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _akuri import instance_file  # noqa: E402
-from _packs import REPO, PackResolutionError, pack_chain, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, find_constructor, pack_chain, search_dirs  # noqa: E402
 
 QUESTIONS = {
     "where": "¿Dónde va? (proyecto/instancia, p. ej. invesnetwork/frontend/invesnetwork-platform)",
@@ -98,25 +98,6 @@ def rules_of_ruleset(rid):
     return []
 
 
-def find_constructor(packs, target_kind):
-    pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for pack in packs:
-      for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
-        lines = barrel.read_text(encoding="utf-8").splitlines()
-        for i, ln in enumerate(lines):
-            if pattern.search(ln) and ln.rstrip().endswith(":"):
-                doc = build = None
-                for l2 in lines[i + 1:i + 4]:
-                    m = re.match(r"\s+doc:\s*(\S+)", l2)
-                    if m:
-                        doc = (barrel.parent / m.group(1)).resolve()
-                    m = re.match(r"\s+build:\s*(\S+)", l2)
-                    if m:
-                        build = (barrel.parent / m.group(1)).resolve()
-                return barrel.parent.parent, doc, build
-    return None, None, None
-
-
 def find_patterns(packs):
     out = []
     for pack in packs:
@@ -165,7 +146,10 @@ def main() -> int:
     except PackResolutionError as exc:
         print(f"FAIL: {exc}")
         return 1
-    module, ctor_doc, ctor_build = find_constructor(packs, args.target_kind)
+    ctor = find_constructor(packs, args.target_kind)
+    module = Path(ctor["module"]) if ctor else None
+    ctor_doc = ctor["howto"] if ctor else None
+    ctor_build = ctor["build"] if ctor else None
     patterns = find_patterns(packs)
 
     base = Path(args.out)

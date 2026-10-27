@@ -654,7 +654,7 @@ def _oma_construct(
     ],
     brief: Annotated[
         str,
-        Field(description="Path to the completed intake brief (YAML) with the answers and the construction params (page, layout, route, page_dir)."),
+        Field(description="Path to the completed intake brief (YAML) with the answers and the construction params the constructor declares in its entry.required block (hyphens as underscores, e.g. module_dir, entity)."),
     ],
     target_kind: Annotated[
         str,

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _packs import REPO, PackResolutionError, pack_chain, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, find_constructor, pack_chain, search_dirs  # noqa: E402
 from _akuri import instance_file  # noqa: E402
 
 
@@ -64,25 +64,6 @@ def rule_doc(rule):
                 return {"id": rule, "doc": str(p),
                         "gate": str((p.parent / gate).resolve()) if gate else None}
     return {"id": rule, "doc": None, "gate": None}
-
-
-def find_constructor(packs, target_kind):
-    pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for pack in packs:
-      for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
-        lines = barrel.read_text(encoding="utf-8").splitlines()
-        for i, ln in enumerate(lines):
-            if pattern.search(ln) and ln.rstrip().endswith(":"):
-                doc = build = None
-                for l2 in lines[i + 1:i + 4]:
-                    m = re.match(r"\s+doc:\s*(\S+)", l2)
-                    if m:
-                        doc = str((barrel.parent / m.group(1)).resolve())
-                    m = re.match(r"\s+build:\s*(\S+)", l2)
-                    if m:
-                        build = str((barrel.parent / m.group(1)).resolve())
-                return {"howto": doc, "build": build, "module": str(barrel.parent.parent)}
-    return None
 
 
 def find_patterns(packs):

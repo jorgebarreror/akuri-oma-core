@@ -86,8 +86,8 @@ written by hand.
 
 // a pack rule gate (three flavors)
 {"root":"packs",
- "checker":"frontend/angular/rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py",
- "artifact":"frontend/angular", "cli":"--action=audit --path {artifact}"}
+ "checker":"frontend/angular/angular-base/rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py",
+ "artifact":"frontend/angular/angular-oma", "cli":"--action=audit --path {artifact}"}
 ```
 
 Every call returns the exact `args`/`cli` array it executed, so a verdict is always traceable to the
@@ -107,7 +107,7 @@ The entrypoint binary is `.venv/bin/akuri-oma-mcp` (installed via `uv pip instal
 Smoke test (imports the server and resolves the declared roots/pack):
 
 ```bash
-uv run python -c "import sys; sys.path.insert(0,'tools'); import server,_packs; r=server._ROOTS; print('root', server.AKURI_ROOT); print('a1', r.a1); print('a2', r.a2); print('pseudocode', r.pseudocode); print('pack', _packs.pack_dir('frontend/angular'))"
+uv run python -c "import sys; sys.path.insert(0,'tools'); import server,_packs; r=server._ROOTS; print('root', server.AKURI_ROOT); print('a1', r.a1); print('a2', r.a2); print('pseudocode', r.pseudocode); print('pack', _packs.pack_dir('angular-oma'))"
 ```
 
 ## Connect from each host

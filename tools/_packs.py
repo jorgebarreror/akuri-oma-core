@@ -259,9 +259,9 @@ def pack_dir(technology: str, project: str = "", require_declared: bool = False)
     A2 is never consulted."""
     exact = next((e for e in catalogue_entries() if e["key"] == technology), None)
     declared = declared_packs(project) if project else None
-    if project and exact and str(exact.get("variant", "")).strip():
-        # an explicit variant id was requested
-        if require_declared and (declared is None or exact["key"] not in declared):
+    if exact and str(exact.get("variant", "")).strip():
+        # an explicit variant id was requested: it names one pack, never a family
+        if project and require_declared and (declared is None or exact["key"] not in declared):
             raise PackResolutionError(
                 "pack '{}' is not declared in project '{}' (declared: {})".format(
                     exact["key"], project, ", ".join(sorted(declared or {})) or "none"
@@ -320,6 +320,99 @@ def pack_dir(technology: str, project: str = "", require_declared: bool = False)
             return flat
 
     return PACKS_REPO / technology
+
+
+def _pack_manifest(pack: Path) -> dict:
+    """Full manifest of a pack (constructor pointers are top-level scalars)."""
+    path = pack / "pack.yaml"
+    if not path.is_file():
+        return {}
+    if yaml is not None:
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except yaml.YAMLError:
+            pass
+    return _read_manifest(path)
+
+
+def _barrel_entry(barrel: Path, module: Path, target_kind: str) -> dict | None:
+    """The `create-<kind>` entry of a how-to barrel: its doc and build script."""
+    if not barrel.is_file():
+        return None
+    pattern = re.compile(rf"create-{re.escape(target_kind)}")
+    lines = barrel.read_text(encoding="utf-8").splitlines()
+    for i, ln in enumerate(lines):
+        if pattern.search(ln) and ln.rstrip().endswith(":"):
+            doc = build = None
+            for l2 in lines[i + 1:i + 4]:
+                m = re.match(r"\s+doc:\s*(\S+)", l2)
+                if m:
+                    doc = (barrel.parent / m.group(1)).resolve()
+                m = re.match(r"\s+build:\s*(\S+)", l2)
+                if m:
+                    build = (barrel.parent / m.group(1)).resolve()
+            return {
+                "module": str(module),
+                "howto": str(doc) if doc else None,
+                "build": str(build) if build else None,
+            }
+    return None
+
+
+def find_constructor(packs: list[Path], target_kind: str) -> dict | None:
+    """Resolve a constructor for an artifact kind across a pack chain.
+
+    The pack declares `constructor-<kind>: <dir>` in its manifest; that dir holds
+    `how-to/barrel.yaml` (or `barrel.yaml`) with a `create-<kind>` entry naming its
+    doc and build script. When a pack carries no pointer, its tree is scanned for
+    the entry (base packs such as the shared Swagger mechanism). The first pack of
+    the chain that resolves wins, so a variant overrides its included base.
+    """
+    for pack in packs:
+        manifest = _pack_manifest(pack)
+        pointer = str(manifest.get(f"constructor-{target_kind}", "") or "").strip()
+        if pointer:
+            ctor = (pack / pointer).resolve()
+            for barrel in (ctor / "how-to" / "barrel.yaml", ctor / "barrel.yaml"):
+                entry = _barrel_entry(barrel, ctor, target_kind)
+                if entry:
+                    return entry
+        for barrel in sorted(pack.glob("**/how-to/barrel.yaml")):
+            if any(part in SKIP_PARTS for part in barrel.relative_to(pack).parts):
+                continue
+            entry = _barrel_entry(barrel, barrel.parent.parent, target_kind)
+            if entry:
+                return entry
+    return None
+
+
+def howto_entry(doc: Path | str | None) -> dict:
+    """The `entry:` block of a how-to document (its declared construction inputs)."""
+    if not doc:
+        return {}
+    path = Path(doc)
+    if not path.is_file():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    block = text[3:end].lstrip("\n")
+    if yaml is not None:
+        try:
+            data = yaml.safe_load(block) or {}
+            entry = data.get("entry") if isinstance(data, dict) else None
+            return entry if isinstance(entry, dict) else {}
+        except yaml.YAMLError:
+            return {}
+    m = re.search(r"^entry:\s*\n(?:.*\n)*?\s+required:\s*\[([^\]]*)\]", block, re.M)
+    if not m:
+        return {}
+    return {"required": [x.strip() for x in m.group(1).split(",") if x.strip()]}
 
 
 def search_dirs():
