@@ -53,7 +53,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH.
 WRITE INFO: inside `vision0/.akuri/`:
   `00-manifest/` (manifest and the deviations record), `01-tech-stack/` (`stack.yaml` with
   the composed packs and the declared elements; the technology knowledge lives in
-  `akuri-packs/`), `02-instance-pool/` (capture frontend/backend/persistence and the planned
+  `oma/packs/`), `02-instance-pool/` (capture frontend/backend/persistence and the planned
   analytics back-office + Angular console), `rules/`, `rulesets/`, `docs/` (functional corpus
   for `acceso-staff` and `analitica-reporteria`). The extended L2 specs and the retired
   artifacts are archived in `.deprecated/.akuri/`.

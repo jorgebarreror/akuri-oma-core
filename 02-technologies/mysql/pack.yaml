@@ -2,5 +2,5 @@
 schemaVersion: 1
 technology: mysql
 pack: mysql
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/persistence/mysql
+path: /mnt/PROJECTS/00-AKURI-OMA/oma/packs/persistence/mysql
 ---

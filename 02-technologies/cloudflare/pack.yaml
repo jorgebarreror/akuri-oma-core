@@ -2,5 +2,5 @@
 schemaVersion: 1
 technology: cloudflare
 pack: cloudflare
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/infrastructure/cloudflare
+path: /mnt/PROJECTS/00-AKURI-OMA/oma/packs/infrastructure/cloudflare
 ---

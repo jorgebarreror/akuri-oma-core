@@ -6,7 +6,7 @@ area: A2
 position: 1
 title: METHODOLOGIES_POINTER
 summary: A2 declares WHERE the general methodologies live; the content and its gates
-  live in the methodologies pack (`akuri-packs/methodologies/`), discovered by the
+  live in the methodologies pack (`oma/packs/methodologies/`), discovered by the
   engine as a data plugin. A2 keeps only this pointer, like 02-technologies and
   03-projects.
 ---
@@ -19,7 +19,7 @@ summary: A2 declares WHERE the general methodologies live; the content and its g
 
 WRITE INFO: this section is a POINTER. The general, technology-agnostic methodologies,
 pattern catalogs (architecture, design, ux-ui), strategies and conventions live in the
-methodologies pack: `path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/methodologies`
+methodologies pack: `path: /mnt/PROJECTS/00-AKURI-OMA/oma/packs/methodologies`
 (declared in `pack.yaml` here). The engine resolves them via `pack_dir("methodologies")`
 and discovers their gates/rulesets local-first through `search_dirs()`.
 
@@ -59,7 +59,7 @@ WRITE INFO: A2 declares, the pack holds:
 | `pack.yaml` | the declaration: pack, kind, path |
 | `README.md` | this pointer |
 
-WRITE INFO: the pack at `akuri-packs/methodologies/` holds the real content:
+WRITE INFO: the pack at `oma/packs/methodologies/` holds the real content:
 architecture-patterns, design-patterns, ux-ui-patterns, naming-conventions, risk,
 construction-intake, cybersecurity (orchestrator + rules/rulesets).
 

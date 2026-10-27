@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-A1 = Path(os.environ.get("AKURI_OMA_A1", "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-system"))
+A1 = Path(os.environ.get("AKURI_OMA_A1", "/mnt/PROJECTS/00-AKURI-OMA/oma/system"))
 GATE = A1 / "02-how-to" / "how-to-write-a-document" / "tools" / "check-corpus.py"
 
 

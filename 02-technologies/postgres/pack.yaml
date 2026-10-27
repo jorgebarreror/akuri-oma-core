@@ -2,5 +2,5 @@
 schemaVersion: 1
 technology: postgres
 pack: postgres
-path: /mnt/PROJECTS/00-AKURI-OMA/akuri-packs/persistence/postgres
+path: /mnt/PROJECTS/00-AKURI-OMA/oma/packs/persistence/postgres
 ---
