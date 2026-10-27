@@ -1,0 +1,25 @@
+---
+schemaVersion: 1
+pack: angular-oma
+technology: angular
+family: angular
+variant: oma
+version: 2.0.0
+kind: technology
+exclusive: true
+drift: [classic]
+includes: [angular-base]
+description: >-
+  Akuri-OMA Angular — page anatomy (orchestrator, integrators, sections, business
+  state/data/models), the page descriptor and @akuri-page contract, spec-first pages,
+  design-system tokens and their deterministic gates. Used by sidel, invesnetwork and
+  vision0.
+barrel: barrel.yaml
+design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan
+rulesets: rulesets/
+patterns: "*pattern*"
+constructor-page: 02-mechanisms/page/angular-akuri-oma-page
+constructor-page-spec: 02-mechanisms/spec/angular-akuri-page-spec
+constructor-page-from-spec: 02-mechanisms/page/angular-akuri-spec-to-page
+constructor-layout: 02-mechanisms/page/angular-akuri-oma-page
+constructor-module: 02-mechanisms/module/angular-akuri-oma-module

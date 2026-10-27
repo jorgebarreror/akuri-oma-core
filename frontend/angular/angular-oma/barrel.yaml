@@ -1,0 +1,131 @@
+---
+schemaVersion: 1
+barrel: angular-oma
+tools:
+  no-classic-feature-shell:
+    path: rules/drift/no-classic-feature-shell/deterministic/check-no-classic-feature-shell.py
+    runtime: python3
+  no-http-client-in-page:
+    path: rules/architecture/no-http-client-in-page/deterministic/check-no-http-client-in-page.py
+    runtime: python3
+  logic-no-design-import:
+    path: rules/architecture/logic-no-design-import/deterministic/check-logic-no-design-import.py
+    runtime: python3
+  business-layer-structure:
+    path: rules/architecture/business-layer-structure/deterministic/check-business-layer-structure.py
+    runtime: python3
+  state-contract-required:
+    path: rules/architecture/state-contract-required/deterministic/check-state-contract-required.py
+    runtime: python3
+  mock-switch-isolated:
+    path: rules/architecture/mock-switch-isolated/deterministic/check-mock-switch-isolated.py
+    runtime: python3
+  page-descriptor-declared:
+    path: rules/architecture/page-descriptor-declared/deterministic/check-page-descriptor-declared.py
+    runtime: python3
+  page-container-single:
+    path: rules/structure/page-container-single/deterministic/check-page-container-single.py
+    runtime: python3
+  container-kind-declared:
+    path: rules/structure/container-kind-declared/deterministic/check-container-kind-declared.py
+    runtime: python3
+  area-role-named:
+    path: rules/structure/area-role-named/deterministic/check-area-role-named.py
+    runtime: python3
+  page-composition:
+    path: rules/structure/page-composition/deterministic/check-page-composition.py
+    runtime: python3
+  page-section-layout:
+    path: rules/structure/page-section-layout/deterministic/check-page-section-layout.py
+    runtime: python3
+  page-architecture-declared:
+    path: rules/structure/page-architecture-declared/deterministic/check-page-architecture-declared.py
+    runtime: python3
+  page-conformance-declared:
+    path: rules/structure/page-conformance-declared/deterministic/check-page-conformance-declared.py
+    runtime: python3
+  ds-tokens-only:
+    path: rules/design/ds-tokens-only/deterministic/check-ds-tokens-only.py
+    runtime: python3
+  instance-conformance:
+    path: rules/instance/instance-conformance/deterministic/check-instance-conformance.py
+    runtime: python3
+  single-notification-channel:
+    path: rules/app/single-notification-channel/deterministic/check-single-notification-channel.py
+    runtime: python3
+  no-direct-browser-apis:
+    path: rules/app/no-direct-browser-apis/deterministic/check-no-direct-browser-apis.py
+    runtime: python3
+  page-spec-declared:
+    path: rules/spec/page-spec-declared/deterministic/check-page-spec-declared.py
+    runtime: python3
+  # ADL — the design language is OWNED by akuri-adl; the pack consumes it as a tool
+  # (INVOKE --tool=adl-check | adl-plan | adl-structure), like A1 consumes the
+  # pseudocode check-syntax. The engine is resolved by the bridge.
+  adl-check:
+    path: tools/adl-bridge.mjs
+    runtime: node
+    args: [check]
+  adl-plan:
+    path: tools/adl-bridge.mjs
+    runtime: node
+    args: [plan]
+  adl-structure:
+    path: tools/adl-to-structure.mjs
+    runtime: node
+rules:
+  no-http-client-in-page:
+    gate: no-http-client-in-page
+    actions: [create, audit, fix]
+  logic-no-design-import:
+    gate: logic-no-design-import
+    actions: [create, audit, fix]
+  business-layer-structure:
+    gate: business-layer-structure
+    actions: [create, audit, fix]
+  state-contract-required:
+    gate: state-contract-required
+    actions: [create, audit, fix]
+  mock-switch-isolated:
+    gate: mock-switch-isolated
+    actions: [create, audit, fix]
+  page-descriptor-declared:
+    gate: page-descriptor-declared
+    actions: [create, audit, fix]
+  page-container-single:
+    gate: page-container-single
+    actions: [create, audit, fix]
+  container-kind-declared:
+    gate: container-kind-declared
+    actions: [create, audit, fix]
+  area-role-named:
+    gate: area-role-named
+    actions: [create, audit, fix]
+  page-section-layout:
+    gate: page-section-layout
+    actions: [create, audit, fix]
+  page-architecture-declared:
+    gate: page-architecture-declared
+    actions: [create, audit, fix]
+  page-conformance-declared:
+    gate: page-conformance-declared
+    actions: [create, audit, fix]
+  ds-tokens-only:
+    gate: ds-tokens-only
+    actions: [create, audit, fix]
+  instance-conformance:
+    gate: instance-conformance
+    actions: [create, audit, fix]
+  single-notification-channel:
+    gate: single-notification-channel
+    actions: [create, audit, fix]
+  no-direct-browser-apis:
+    gate: no-direct-browser-apis
+    actions: [create, audit, fix]
+  no-classic-feature-shell:
+    gate: no-classic-feature-shell
+    actions: [create, audit, fix]
+  page-spec-declared:
+    gate: page-spec-declared
+    actions: [create, audit, fix]
+---

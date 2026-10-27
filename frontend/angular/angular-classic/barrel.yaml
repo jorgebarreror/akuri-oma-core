@@ -1,0 +1,24 @@
+---
+schemaVersion: 1
+barrel: angular-classic
+tools:
+  classic-feature-layout:
+    path: rules/structure/classic-feature-layout/deterministic/check-classic-feature-layout.py
+    runtime: python3
+  classic-service-owns-http:
+    path: rules/architecture/classic-service-owns-http/deterministic/check-classic-service-owns-http.py
+    runtime: python3
+  no-oma-anatomy:
+    path: rules/drift/no-oma-anatomy/deterministic/check-no-oma-anatomy.py
+    runtime: python3
+rules:
+  classic-feature-layout:
+    gate: classic-feature-layout
+    actions: [create, audit, fix]
+  classic-service-owns-http:
+    gate: classic-service-owns-http
+    actions: [create, audit, fix]
+  no-oma-anatomy:
+    gate: no-oma-anatomy
+    actions: [create, audit, fix]
+---
