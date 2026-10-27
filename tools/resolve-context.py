@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _packs import REPO, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, pack_dir, search_dirs  # noqa: E402
 from _akuri import candidates, instance_file  # noqa: E402
 
 
@@ -137,7 +137,12 @@ def main() -> int:
         tech = args.technology
         rules = []
         rules += gather_rulesets(pack_dir("methodologies"), tech, args.applies_to)
-        rules += gather_rulesets(pack_dir(tech) / "rulesets", tech, args.applies_to)
+        try:
+            pack = pack_dir(tech, project=args.project, require_declared=bool(args.project))
+        except PackResolutionError as exc:
+            print(f"FAIL: {exc}")
+            return 1
+        rules += gather_rulesets(pack / "rulesets", tech, args.applies_to)
         if args.project:
             for rs_dir in candidates(args.project, "rulesets"):
                 rules += gather_rulesets(rs_dir, tech, args.applies_to)

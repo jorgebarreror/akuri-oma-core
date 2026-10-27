@@ -46,6 +46,7 @@ and the **engine** (`oma/languages/pseudocode`) applies it via `INVOKE --rule=�
 | `oma_orchestrators` | lists the declared Socratic `orchestrate-*` folders + their `check.py` |
 | `oma_check` | runs a deterministic `check.py` (a how-to gate, `check-document`, a rule `check-<rule>.py`, …) against an artifact → `{kind, pass, exit_code, output}` |
 | `oma_build` | runs a deterministic `build.py` with its declared flags → `{kind, pass, exit_code, output}` |
+| `oma_stack` | validates the project's pack declaration (`01-tech-stack/stack.yaml`) against the frozen library: ids, versions and undeclared technologies |
 | `oma_instances` | lists the declared A3 **instances** (layer/technology/location/status + the RULESETs that govern each) from each project's `.akuri/02-instance-pool` |
 | `oma_context` | **resolves a task context and RUNS it**: by `technology`+`applies_to`+`project`, or by `instance` (which also auto-resolves the A3 `target`); composes the RULESET and applies its rule gates through the engine → deterministic PASS/FAIL |
 
@@ -57,7 +58,7 @@ and the **engine** (`oma/languages/pseudocode`) applies it via `INVOKE --rule=�
 // -> {"pass":false,"exit_code":1,"output":"… rule no-http-client-in-page FAIL (exit=1) …"}
 ```
 
-It drives `A2/tools/run-context.py` (resolve → emit self-contained `ctx.pseudo` + `ctx.barrel.yaml`
+It drives `oma/mcp/tools/run-context.py` (resolve → emit self-contained `ctx.pseudo` + `ctx.barrel.yaml`
 → engine). Engine root via `AKURI_OMA_ENGINE` (default `$AKURI_ROOT/oma/languages/pseudocode`).
 
 ## The invocation contract (declared, never guessed)

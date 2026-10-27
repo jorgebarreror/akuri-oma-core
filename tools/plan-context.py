@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _akuri import instance_file  # noqa: E402
-from _packs import REPO, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, pack_dir, search_dirs  # noqa: E402
 
 QUESTIONS = {
     "where": "¿Dónde va? (proyecto/instancia, p. ej. invesnetwork/frontend/invesnetwork-platform)",
@@ -98,9 +98,9 @@ def rules_of_ruleset(rid):
     return []
 
 
-def find_constructor(technology, target_kind):
+def find_constructor(pack, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted(pack_dir(technology).glob("*/how-to/barrel.yaml")):
+    for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -116,9 +116,9 @@ def find_constructor(technology, target_kind):
     return None, None, None
 
 
-def find_patterns(technology):
+def find_patterns(pack):
     out = []
-    for d in sorted(pack_dir(technology).glob("*pattern*")):
+    for d in sorted(pack.glob("*pattern*")):
         if d.is_dir():
             for p in sorted(d.rglob("*.md")):
                 if p.name != "README.md":
@@ -158,8 +158,13 @@ def main() -> int:
         if r not in seen:
             seen.add(r)
             ordered.append(r)
-    module, ctor_doc, ctor_build = find_constructor(tech, args.target_kind)
-    patterns = find_patterns(tech)
+    try:
+        pack = pack_dir(tech, project=row["project"], require_declared=True)
+    except PackResolutionError as exc:
+        print(f"FAIL: {exc}")
+        return 1
+    module, ctor_doc, ctor_build = find_constructor(pack, args.target_kind)
+    patterns = find_patterns(pack)
 
     base = Path(args.out)
     md = base.with_suffix(".md")

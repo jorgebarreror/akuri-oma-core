@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover
 REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications"))
 
 # Imported lazily to avoid a cycle: _akuri depends only on Path.
-from _akuri import all_akuri_roots  # noqa: E402
+from _akuri import all_akuri_roots, project_akuri_root  # noqa: E402
 
 PACKS_REPO = Path(os.environ.get("AKURI_PACKS_ROOT", REPO.parent / "packs"))
 
@@ -137,16 +137,84 @@ def _manifest_technology(manifest: Path) -> str:
     return str(data.get("technology") or data.get("pack") or "")
 
 
-def pack_dir(technology: str) -> Path:
+class PackResolutionError(RuntimeError):
+    """The technology is used by a project that did not declare the pack, or the
+    declared version does not match the catalogue."""
+
+
+def catalogue_entries() -> list[dict]:
+    """Every catalogue entry across the pack roots (bundled first)."""
+    out: list[dict] = []
+    for root in _pack_roots():
+        out.extend(_registry_entries(root))
+    return out
+
+
+def find_pack(name: str) -> dict | None:
+    """Resolve a name to a catalogue entry by id, technology facet or alias."""
+    for entry in catalogue_entries():
+        names = {entry["key"], entry["technology"], *entry.get("aliases", [])}
+        if name in names:
+            return entry
+    return None
+
+
+def declared_packs(project: str) -> dict[str, str] | None:
+    """The project's `01-tech-stack/stack.yaml` packs. None when it declares none."""
+    root = project_akuri_root(project)
+    if not root:
+        return None
+    stack = root / "01-tech-stack" / "stack.yaml"
+    if not stack.is_file() or yaml is None:
+        return None
+    try:
+        data = yaml.safe_load(stack.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError:
+        return None
+    out: dict[str, str] = {}
+    for item in data.get("packs") or []:
+        if isinstance(item, dict) and str(item.get("id", "")).strip():
+            out[str(item["id"]).strip()] = str(item.get("version", "")).strip()
+    return out
+
+
+def _check_declared(technology: str, project: str, entry: dict | None) -> None:
+    declared = declared_packs(project)
+    if declared is None:
+        return  # the project declares no stack: resolution falls back to the catalogue
+    if entry is None:
+        return  # the technology has no pack; nothing to declare
+    key = entry["key"]
+    if key not in declared:
+        raise PackResolutionError(
+            "{} resolves to pack '{}', not declared in project '{}' (declared: {})".format(
+                technology, key, project, ", ".join(sorted(declared)) or "none"
+            )
+        )
+    want = declared[key]
+    got = str(entry.get("version", "")).strip()
+    if want and got and want != got:
+        raise PackResolutionError(
+            "pack '{}' declared as {} in project '{}' but the library has {}".format(
+                key, want, project, got
+            )
+        )
+
+
+def pack_dir(technology: str, project: str = "", require_declared: bool = False) -> Path:
     """Locate a pack by id, technology facet or alias through the generated catalogue.
 
-    Falls back to recursive/flat discovery only for roots without a catalogue
-    (external libraries). A2 is never consulted."""
+    With `require_declared` and a project that declares `packs:` in its
+    `.akuri/01-tech-stack/stack.yaml`, the pack must be declared and the version must
+    match; otherwise PackResolutionError. Falls back to recursive/flat discovery only
+    for roots without a catalogue. A2 is never consulted."""
+    entry = find_pack(technology)
+    if project and require_declared:
+        _check_declared(technology, project, entry)
+    if entry:
+        return entry["path"]
+
     for root in _pack_roots():
-        for entry in _registry_entries(root):
-            names = {entry["key"], entry["technology"], *entry.get("aliases", [])}
-            if technology in names:
-                return entry["path"]
         for manifest in sorted(root.glob("**/pack.yaml")):
             if any(part in SKIP_PARTS for part in manifest.parts):
                 continue

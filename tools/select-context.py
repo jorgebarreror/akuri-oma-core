@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _packs import REPO, pack_dir, search_dirs  # noqa: E402
+from _packs import REPO, PackResolutionError, pack_dir, search_dirs  # noqa: E402
 from _akuri import instance_file  # noqa: E402
 
 
@@ -66,9 +66,9 @@ def rule_doc(rule):
     return {"id": rule, "doc": None, "gate": None}
 
 
-def find_constructor(technology, target_kind):
+def find_constructor(pack, target_kind):
     pattern = re.compile(rf"create-{re.escape(target_kind)}")
-    for barrel in sorted(pack_dir(technology).glob("*/how-to/barrel.yaml")):
+    for barrel in sorted(pack.glob("*/how-to/barrel.yaml")):
         lines = barrel.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if pattern.search(ln) and ln.rstrip().endswith(":"):
@@ -84,9 +84,9 @@ def find_constructor(technology, target_kind):
     return None
 
 
-def find_patterns(technology):
+def find_patterns(pack):
     out = []
-    for d in sorted(pack_dir(technology).glob("*pattern*")):
+    for d in sorted(pack.glob("*pattern*")):
         if d.is_dir():
             for p in sorted(d.rglob("*.md")):
                 if p.name != "README.md":
@@ -115,11 +115,17 @@ def main() -> int:
                 seen.add(r)
                 rules.append(r)
 
+    try:
+        pack = pack_dir(tech, project=row["project"], require_declared=True)
+    except PackResolutionError as exc:
+        print(f"FAIL: {exc}")
+        return 1
+
     selection = {"action": f"create {args.target_kind}", "instance": row,
                  "rules": [rule_doc(r) for r in rules],
-                 "constructor": find_constructor(tech, args.target_kind),
-                 "patterns": find_patterns(tech),
-                 "pack": str(pack_dir(tech))}
+                 "constructor": find_constructor(pack, args.target_kind),
+                 "patterns": find_patterns(pack),
+                 "pack": str(pack)}
     if args.json:
         print(json.dumps(selection, indent=2))
     else:

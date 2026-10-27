@@ -559,6 +559,41 @@ def _oma_instances(
     return json.loads(proc.stdout)
 
 
+def _oma_stack(
+    project: Annotated[
+        str,
+        Field(description="Project (registry entry), e.g. 'sidel-intt'."),
+    ],
+) -> dict:
+    """Validate a project's pack declaration: `.akuri/01-tech-stack/stack.yaml` must list
+    packs that exist in the frozen catalogue with the same version, and every technology
+    an instance uses that resolves to a pack must be declared. Returns the gate verdict."""
+    checker = ENGINE_TOOLS / "check-stack.py"
+    if not checker.exists():
+        raise FileNotFoundError(f"stack checker not found: {checker} (engine tools missing)")
+    argv = [sys.executable, str(checker), "--project", project, "--json"]
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=120)
+    return {
+        "project": project,
+        "pass": proc.returncode == 0,
+        "exit_code": proc.returncode,
+        "output": (proc.stdout + proc.stderr).strip(),
+        "args": argv,
+    }
+
+
+server.add_tool(
+    _oma_stack,
+    name="oma_stack",
+    description=(
+        "Validate a project's pack declaration against the frozen library. "
+        "`.akuri/01-tech-stack/stack.yaml` declares `packs: [{id, version}]`; the gate "
+        "fails when a declared pack is missing or version-drifted (S02), when an instance "
+        "uses an undeclared pack (S03), or when the stack is missing (S01). Use it before "
+        "oma_context to prove declared = used."
+    ),
+)
+
 server.add_tool(
     _oma_instances,
     name="oma_instances",
