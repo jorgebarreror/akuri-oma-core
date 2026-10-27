@@ -63,16 +63,20 @@ WRITE INFO: the intake answers the following, and each MUST be scoped:
   | `reusable` | ¿Hay elementos reutilizables, o hay que hacer componentes específicos? |
   | `testing` | ¿Cómo se hacen los tests unitarios e integrales? |
 
-WRITE INFO: and the CONSTRUCTION parameters the builder needs:
-  | Key | Question |
-  |-----|----------|
-  | `page` | ¿Nombre del artefacto (kebab-case)? |
-  | `layout` | ¿En qué layout se embebe? |
-  | `route` | ¿Cuál es su ruta? |
-  | `page_dir` | ¿En qué carpeta se construye (absoluta o relativa al target de la instancia)? |
+WRITE INFO: and the CONSTRUCTION parameters the resolved constructor needs. They are
+declared by the constructor's own `entry.required` block (see the pack how-to); the
+engine never guesses them. The brief supplies them under the same names, with hyphens
+written as underscores:
+
+  | Kind | Key | Question |
+  |------|-----|----------|
+  | page | `root` | ¿Carpeta padre del artefacto (absoluta o relativa al repo A3)? |
+  | page | `page` | ¿Nombre del artefacto (kebab-case)? |
+  | module | `module_dir` | ¿En qué carpeta se construye el módulo? |
+  | module | `entity` | ¿Nombre de la entidad (kebab-case)? |
 
 WRITE RULE: construction MUST NOT start until every question above is answered and
-scoped. — MUST
+scoped, and the constructor's `entry.required` inputs are present in the brief. — MUST
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
