@@ -1,0 +1,11 @@
+---
+barrel: nest-classic-module.how-to
+how-to:
+  cross-cutting/how-to-create-module:
+    doc: cross-cutting/how-to-create-module/how-to-create-module.md
+    build: cross-cutting/how-to-create-module/tools/build-module.ts
+tools:
+  build-module: cross-cutting/how-to-create-module/tools/build-module.ts
+  check-classic-module-layout: ../../rules/structure/classic-module-layout/deterministic/check-classic-module-layout.py
+  check-classic-service-owns-data: ../../rules/architecture/classic-service-owns-data/deterministic/check-classic-service-owns-data.py
+---

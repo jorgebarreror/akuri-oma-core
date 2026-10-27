@@ -1,5 +1,9 @@
 ---
 barrel: how-to
+how-to:
+  cross-cutting/how-to-create-module:
+    doc: cross-cutting/how-to-create-module/how-to-create-module.md
+    build: cross-cutting/how-to-create-module/tools/build-module.ts
 tools:
   build-enums: domain/how-to-create-enums/tools/build-enums.ts
   build-entity: domain/how-to-create-entity/tools/build-entity.ts

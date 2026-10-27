@@ -10,4 +10,7 @@ folders. An optional `*.port.ts` + `*.adapter.ts` seam is allowed as files.
 
 Ruleset: [`rulesets/classic-api.ruleset.md`](rulesets/classic-api.ruleset.md).
 
+- Module constructor: [`module/how-to/cross-cutting/how-to-create-module/how-to-create-module.md`](module/how-to/cross-cutting/how-to-create-module/how-to-create-module.md)
+  — scaffolds `module` + `controller` + `service` in one folder, verified by
+  `classic-module-layout` and `classic-service-owns-data`.
 - Shared Swagger constructor: [`swagger/`](swagger/README.md) (lives in `nest-base`).
