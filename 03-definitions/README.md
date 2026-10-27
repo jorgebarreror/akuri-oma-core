@@ -95,7 +95,7 @@ WRITE INFO: quick reference (alphabetical):
   | `local deviation` | a punctual, project-scoped record in `.akuri/` that relaxes a rule of L3–L5 only; never contradicts L1 or L2; never lives in A1 or A2. It covers **non-conformity imposed by an external contract** (e.g. a client system exports a file named in snake_case while the project rule is kebab-case), so it MUST name what imposes it (`imposed_by`); if it cannot, the rule is failing and must be fixed or amended, never deviated. The audit reports it as declared, never silently. |
   | `blueprint` | the only thing planned ahead: manifest (intent), technology packs, general guidelines and each feature's boundaries. Everything below it is built story by story; specifying it in advance is what produces over-engineering. |
   | `foundation` | the empty skeleton of each declared technology plus an empty database — the physical start of A3. It carries no feature code; everything added after it is justified by a story. |
-  | `pack` | a self-contained knowledge artifact (`akuri-packs/<slug>/`) standardizing ONE domain — a technology, documentation, design or methodology (rules, rulesets, constructors, patterns, gates) — with its `pack.yaml`; DATA for the engine, never a decision-maker |
+  | `pack` | a self-contained knowledge artifact (`oma/packs/<slug>/`) standardizing ONE domain — a technology, documentation, design or methodology (rules, rulesets, constructors, patterns, gates) — with its `pack.yaml`; DATA for the engine, never a decision-maker |
   | `rule` | atomic invariant with a deterministic gate (create/audit/fix); MUST wherever it applies |
   | `ruleset` | a named selection of rules: the gates for validity; not a procedure |
   | `story` | a one-line increment of value with a real actor, refined just in time; never a technical task |
@@ -346,7 +346,7 @@ and gates. A pack is DATA discovered by the engine as a plugin (auto-detected by
 `pack.yaml`), never a decision-maker and never an MCP server. A2 declares which pack
 + version a technology uses (`02-technologies/<tech>/pack.yaml`) and points to the
 general methodologies pack (`01-methodologies/pack.yaml`). Concretely packs live at
-`akuri-packs/<slug>/` (`angular`, `nest`, `dataconnect`, `flutter`, `next`,
+`oma/packs/<slug>/` (`angular`, `nest`, `dataconnect`, `flutter`, `next`,
 `starlight`, `design`, `documentation`, `methodologies`). Companion terms: `rule`,
 `ruleset`, `how-to`, `engineering-tool`.
 

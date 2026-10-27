@@ -231,6 +231,11 @@ WRITE RULE: the test list (names and level) MUST be approved before any code is
 written; an acceptance criterion that cannot be automated is declared as manual
 verification at that same moment, never at the end. — MUST
 
+WRITE RULE: once the story and its test list are approved, the agent MUST execute the
+approved plan without intermediate approvals; it stops only at a declared stop — an
+unplanned design decision, unrequested scope, a test change to pass, two attempts
+without green, or an exceeded budget — or at the end of the plan. — MUST
+
 WRITE INFO: the simplest thing that meets the criteria wins. A pattern, abstraction
 or refactor is only proposed on a concrete signal already present in the code, and the
 human decides; it is never provisioned for the future.

@@ -111,8 +111,8 @@ WRITE INFO: support (`02-how-to/`, `03-definitions/`) lives here, evolves, and n
 contradicts L1.
 
 WRITE INFO: the prior (verbose) guides, the expanded glossary, and superseded
-principles were moved to `../akuri-oma-system-legacy/` — preserved as reference, no
-longer part of the system.
+principles were moved to `../../sandbox/akuri-oma-system-legacy/` — preserved as
+reference, no longer part of the system.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
