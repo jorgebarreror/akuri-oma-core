@@ -5,11 +5,11 @@ Transport: stdio (JSON-RPC over stdin/stdout), so ANY MCP-capable host can mount
 agent harness.
 
 Single source of truth (the Akuri-OMA trilogy):
-  A1 = methodology root   -> .../akuri-oma-system          (governs: directives, how-tos, pseudocode)
-  A2 = specifications root -> .../akuri-oma-specifications (declares: 01-methodologies
+  A1 = methodology root   -> .../oma/system                (governs: directives, how-tos, pseudocode)
+  A2 = specifications root -> .../oma/specifications       (declares: 01-methodologies
                              (pointer), 02-technologies, 03-projects — RULES/RULESETs + gates)
   A3 = code roots         -> .../invesnetwork-monorepo     (is-the-truth)
-  PACKS = pack registry   -> .../akuri-packs (data plugins: technologies, documentation,
+  PACKS = pack registry   -> .../oma/packs (data plugins: technologies, documentation,
                              methodologies; the engine composes them local-first)
 Roots are declared at startup (env or CLI), never invented by the model. The rules:
   cadena A1 gobierna -> A2 declara -> A3 construye/verifica; desync -> fix A2, never bend A3.
@@ -47,19 +47,21 @@ RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflo
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
-A1_DEFAULT = "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-system"
-A2_DEFAULT = "/media/alfred/PROJECTS1/00-AKURI-OMA/akuri-oma-specifications"
+# One workshop root, declared once; every component path derives from it.
+AKURI_ROOT = os.environ.get("AKURI_ROOT", "/mnt/PROJECTS/00-AKURI-OMA")
+A1_DEFAULT = f"{AKURI_ROOT}/oma/system"
+A2_DEFAULT = f"{AKURI_ROOT}/oma/specifications"
 A3_INVESNETWORK_DEFAULT = (
-    "/media/alfred/PROJECTS1/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo"
+    "/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo"
 )
 A3_AKURIMARKET_DEFAULT = (
-    "/media/alfred/PROJECTS1/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo"
+    "/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo"
 )
 A3_CIFRAFLOW_DEFAULT = "/mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo"
 # The pseudocode engine owns the language (grammar + vocabulary + checker); A1 consumes it.
-PSEUDOCODE_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode"
+PSEUDOCODE_DEFAULT = f"{AKURI_ROOT}/languages/pseudocode"
 # The bundled pack registry (data plugins): technologies, documentation, methodologies...
-PACKS_DEFAULT = "/mnt/PROJECTS/00-AKURI-OMA/akuri-packs"
+PACKS_DEFAULT = f"{AKURI_ROOT}/oma/packs"
 METHODOLOGIES_DEFAULT = f"{PACKS_DEFAULT}/methodologies"
 # The engine's deterministic tools live here (moved out of A2 so A2 stays a pure registry).
 ENGINE_TOOLS = Path(__file__).resolve().parent / "tools"
@@ -235,7 +237,7 @@ def _oma_roots() -> dict:
         "components": components,
         "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3. "
         "pseudocode is the engine that owns the language; A1 consumes it. methodologies is "
-        "the general methodologies pack (akuri-packs/methodologies). Every component "
+        "the general methodologies pack (oma/packs/methodologies). Every component "
         "self-describes with a manifest (component model, A1 metamodel SECTION 07).",
     }
 
@@ -704,13 +706,13 @@ server.add_tool(
 
 
 # --------------------------------------------------------------------------- documentation pack (doc_*)
-# ONE access point (Option A): the akuri-packs/documentation gates are exposed here so the per-pack
+# ONE access point (Option A): the oma/packs/methodologies/documentation gates are exposed here so the per-pack
 # MCP servers can be retired from the client config. The packs stay as DATA discovered by the
 # engine (search_dirs / pack.yaml / .akuri local-first). Imported, never duplicated: the real
 # gates in tools/ remain the source of truth.
 import importlib.util  # noqa: E402
 
-_DOC_PACK = Path("/mnt/PROJECTS/00-AKURI-OMA/akuri-packs/documentation")
+_DOC_PACK = Path(f"{PACKS_DEFAULT}/methodologies/documentation")
 _DOC_SPEC = importlib.util.spec_from_file_location(
     "akuri_oma_documentation_server", str(_DOC_PACK / "mcp" / "server.py")
 )
@@ -719,7 +721,7 @@ assert _DOC_SPEC.loader is not None
 _DOC_SPEC.loader.exec_module(_DOC_MOD)
 
 server.add_tool(_DOC_MOD.doc_version, name="doc_version",
-                description="The akuri-packs/documentation pack manifest and version.")
+                description="The oma/packs/methodologies/documentation pack manifest and version.")
 server.add_tool(_DOC_MOD.doc_roots, name="doc_roots",
                 description="Declared roots: pack, tools, corpus, and the ADL/pseudocode engines.")
 server.add_tool(_DOC_MOD.doc_discover, name="doc_discover",

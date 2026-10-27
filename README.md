@@ -12,9 +12,9 @@ guarantees).
 
 | Root | Meaning | Default |
 |---|---|---|
-| `a1` | methodology (governs: directives, how-tos, pseudocode) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-system` |
-| `a2` | specifications (declares: `01-methodologies` pointer, `02-technologies`, `03-projects` — RULES/RULESETs + gates) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications` |
-| `methodologies` | the general methodologies pack (data plugin) | `/mnt/PROJECTS/00-AKURI-OMA/akuri-packs/methodologies` |
+| `a1` | methodology (governs: directives, how-tos, pseudocode) | `/mnt/PROJECTS/00-AKURI-OMA/oma/system` |
+| `a2` | specifications (declares: `01-methodologies` pointer, `02-technologies`, `03-projects` — RULES/RULESETs + gates) | `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications` |
+| `methodologies` | the general methodologies pack (data plugin) | `/mnt/PROJECTS/00-AKURI-OMA/oma/packs/methodologies` |
 | `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
 | `a3-akurimarket` | real akuri-market code (is-the-truth) | `/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
 
@@ -24,10 +24,10 @@ Override any root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA
 
 ## The new A2 structure (what changed)
 
-A2 is now **`akuri-oma-specifications`**, split into three sections (all **pointers/registries**;
-the content lives in `akuri-packs/` data plugins discovered local-first):
+A2 is now **`oma/specifications`**, split into three sections (all **pointers/registries**;
+the content lives in `oma/packs/` data plugins discovered local-first):
 
-- **`01-methodologies/`** — pointer to the **methodologies pack** (`akuri-packs/methodologies`):
+- **`01-methodologies/`** — pointer to the **methodologies pack** (`oma/packs/methodologies`):
   general, technology-agnostic specifications (cybersecurity, risk, architecture-patterns,
   design-patterns, ux-ui-patterns), each conformed as validatable **RULES/RULESETs** with gates.
 - **`02-technologies/`** — registry: which pack + version standardizes a technology (Angular,
@@ -38,7 +38,7 @@ the content lives in `akuri-packs/` data plugins discovered local-first):
 
 A **RULE** is the pair `declaration + gate` (`check-<rule>.py`, three flavors `--action=create|audit|fix`).
 A **RULESET** is a named selection of rules (not a procedure). The **resolver** composes a context
-and the **engine** (`akuri-pseudocode`) applies it via `INVOKE --rule=…`.
+and the **engine** (`languages/pseudocode`) applies it via `INVOKE --rule=…`.
 
 ## Tools
 
@@ -61,7 +61,7 @@ and the **engine** (`akuri-pseudocode`) applies it via `INVOKE --rule=…`.
 ```
 
 It drives `A2/tools/run-context.py` (resolve → emit self-contained `ctx.pseudo` + `ctx.barrel.yaml`
-→ engine). Engine root via `AKURI_OMA_ENGINE` (default the sibling `akuri-pseudocode`).
+→ engine). Engine root via `AKURI_OMA_ENGINE` (default `$AKURI_ROOT/languages/pseudocode`).
 
 ## The invocation contract (declared, never guessed)
 
@@ -99,7 +99,7 @@ alike.
 ## Run / install
 
 ```bash
-cd /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp
+cd /mnt/PROJECTS/00-AKURI-OMA/oma/mcp
 uv sync                 # create .venv from uv.lock
 uv run python server.py # stdio, blocks (no help; JSON-RPC over stdin/stdout)
 ```
@@ -117,8 +117,8 @@ uv run python probe.py
 All hosts call the server via `command` + `args`. Use the venv python and the server script:
 
 ```
-command: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
-args:    [ "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py" ]
+command: /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python
+args:    [ "/mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py" ]
 ```
 
 ### Hermes — `~/.hermes/config.yaml`
@@ -126,8 +126,8 @@ args:    [ "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py" ]
 ```yaml
 mcp_servers:
   akuri-oma:
-    command: /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python
-    args: [ /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py ]
+    command: /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python
+    args: [ /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py ]
     enabled: true
 ```
 
@@ -137,8 +137,8 @@ Add an MCP server entry named `akuri-oma` with the same `command`/`args`:
 
 ```bash
 # Claude Code
-claude mcp add akuri-oma -- /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/.venv/bin/python \
-  /mnt/PROJECTS/00-AKURI-OMA/akuri-oma-mcp/server.py
+claude mcp add akuri-oma -- /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python \
+  /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py
 
 # opencode / kilocode / mimo — MCP servers config:
 #   "akuri-oma": { "command": ".../.venv/bin/python", "args": [".../server.py"], "type": "stdio" }

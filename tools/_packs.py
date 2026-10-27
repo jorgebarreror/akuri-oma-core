@@ -2,9 +2,9 @@
 
 A technology PACK is a self-contained knowledge artifact holding a domain's
 rules/rulesets/constructors/patterns/design-system + gates, self-described by its
-`pack.yaml`. Packs live under `akuri-packs/` and may be FLAT (`akuri-packs/mariadb/`)
-or GROUPED by domain (`akuri-packs/persistence/mariadb/`). The bundled registry
-(`akuri-packs/packs.yaml`) declares every pack path; the engine also discovers
+`pack.yaml`. Packs live under `oma/packs/` and may be FLAT (`oma/packs/mariadb/`)
+or GROUPED by domain (`oma/packs/persistence/mariadb/`). The bundled registry
+(`oma/packs/packs.yaml`) declares every pack path; the engine also discovers
 `pack.yaml` recursively for external roots. A2 declares WHICH pack + version a
 technology uses (`02-technologies/<tech>/pack.yaml` with a `path`). External pack
 roots can be added via `AKURI_PACKS_PATH` (colon-separated). These helpers locate the
@@ -21,12 +21,12 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 # The A2 registry root: these tools read A2's 03-projects/02-technologies. Env-overridable.
-REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications"))
+REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications"))
 
 # Imported lazily to avoid a cycle: _akuri depends only on Path.
 from _akuri import all_akuri_roots  # noqa: E402
 
-PACKS_REPO = REPO.parent / "akuri-packs"
+PACKS_REPO = Path(os.environ.get("AKURI_PACKS_ROOT", REPO.parent / "packs"))
 
 # Directories that must never be treated as pack sources.
 SKIP_PARTS = {"node_modules", ".git", "examples", "dist", "build", ".venv", "__pycache__"}
@@ -92,7 +92,7 @@ def _pack_path_from_ref(ref: Path):
 
 
 def _pack_roots() -> list[Path]:
-    """Every pack source: the bundled `akuri-packs/` + AKURI_PACKS_PATH external roots."""
+    """Every pack source: the bundled `oma/packs/` + AKURI_PACKS_PATH external roots."""
     roots = [PACKS_REPO]
     env = os.environ.get("AKURI_PACKS_PATH", "")
     for p in env.split(":") if env else []:

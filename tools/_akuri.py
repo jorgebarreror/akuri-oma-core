@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 # The A2 registry root: these tools read A2's 03-projects/02-technologies. Env-overridable.
-REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications"))
+REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications"))
 
 
 def frontmatter_field(text: str, key: str) -> str:

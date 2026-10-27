@@ -5,8 +5,8 @@ One command: from a task context (technology + artifact kind + optional project)
 it resolves the applicable rules, emits the context, runs the akuri-oma engine,
 and returns the engine's verdict.
 
-The engine root is located from AKURI_OMA_ENGINE (default: the sibling
-akuri-pseudocode); node from AKURI_OMA_NODE (default: node).
+The engine root is located from AKURI_OMA_ENGINE (default:
+$AKURI_ROOT/languages/pseudocode); node from AKURI_OMA_NODE (default: node).
 
 Usage:
     python3 tools/run-context.py --technology angular --applies-to page \\
@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 RESOLVE = REPO / "tools" / "resolve-context.py"
-ENGINE = Path(os.environ.get("AKURI_OMA_ENGINE", "/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode"))
+ENGINE = Path(os.environ.get("AKURI_OMA_ENGINE", "/mnt/PROJECTS/00-AKURI-OMA/languages/pseudocode"))
 NODE = os.environ.get("AKURI_OMA_NODE", "node")
 
 
