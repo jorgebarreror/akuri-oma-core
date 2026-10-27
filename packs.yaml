@@ -1,36 +1,21 @@
----
 schemaVersion: 1
 barrel: packs
+generated-by: tools/build-packs-index.py
 packs:
   angular:
     path: frontend/angular
     kind: technology
     technology: angular
     version: 1.3.0
-  nest:
-    path: backend/nest
+  cloudflare:
+    path: infrastructure/cloudflare
     kind: technology
-    technology: nest
+    technology: cloudflare
     version: 1.0.0
   dataconnect:
     path: data/dataconnect
     kind: technology
     technology: dataconnect
-    version: 1.0.0
-  flutter:
-    path: frontend/flutter
-    kind: technology
-    technology: flutter
-    version: 1.0.0
-  next:
-    path: frontend/next
-    kind: technology
-    technology: next
-    version: 1.1.0
-  starlight:
-    path: frontend/starlight
-    kind: technology
-    technology: starlight
     version: 1.0.0
   design:
     path: frontend/design
@@ -42,54 +27,77 @@ packs:
     kind: documentation
     technology: documentation
     version: 0.1.0
-  methodologies-general:
-    path: methodologies/general
-    kind: methodology
-    technology: methodologies
+  flutter:
+    path: frontend/flutter
+    kind: technology
+    technology: flutter
+    version: 1.0.0
+  git:
+    path: vcs/git
+    kind: technology
+    technology: git
     version: 0.1.0
-  neon:
-    path: persistence/neon
-    kind: technology
-    technology: neon
-    version: 1.0.0
-  cloudflare:
-    path: infrastructure/cloudflare
-    kind: technology
-    technology: cloudflare
-    version: 1.0.0
-  prisma:
-    path: orm/prisma
-    kind: technology
-    technology: prisma
-    version: 1.0.0
-  postgres:
-    path: persistence/postgres
-    kind: technology
-    technology: postgres
-    version: 1.1.0
-  supabase:
-    path: data/supabase
-    kind: technology
-    technology: supabase
-    version: 1.0.0
-  mysql:
-    path: persistence/mysql
-    kind: technology
-    technology: mysql
-    version: 1.0.0
+    aliases:
+    - vcs
   mariadb:
     path: persistence/mariadb
     kind: technology
     technology: mariadb
     version: 1.1.0
-  php:
-    path: languages/php
-    kind: language
-    technology: php
+  methodologies-general:
+    path: methodologies/general
+    kind: methodology
+    technology: methodologies
+    version: 0.1.0
+  mysql:
+    path: persistence/mysql
+    kind: technology
+    technology: mysql
+    version: 1.0.0
+  neon:
+    path: persistence/neon
+    kind: technology
+    technology: neon
+    version: 1.0.0
+  nest:
+    path: backend/nest
+    kind: technology
+    technology: nest
+    version: 1.0.0
+    aliases:
+    - nestjs
+  next:
+    path: frontend/next
+    kind: technology
+    technology: next
     version: 1.1.0
   pdo:
     path: data-access/pdo
     kind: technology
     technology: pdo
     version: 1.0.0
----
+  php:
+    path: languages/php
+    kind: language
+    technology: php
+    version: 1.1.0
+  postgres:
+    path: persistence/postgres
+    kind: technology
+    technology: postgres
+    version: 1.1.0
+  prisma:
+    path: orm/prisma
+    kind: technology
+    technology: prisma
+    version: 1.0.0
+  starlight:
+    path: frontend/starlight
+    kind: technology
+    technology: starlight
+    version: 1.0.0
+  supabase:
+    path: data/supabase
+    kind: technology
+    technology: supabase
+    version: 1.0.0

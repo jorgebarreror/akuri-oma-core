@@ -5,6 +5,14 @@ reglas con gate, rulesets, patrones, constructores, troubleshooting. Está dispo
 necesite; no se instala en todos los proyectos. Se juzga por **corrección, encontrabilidad y
 honestidad de sus gates**, nunca por popularidad.
 
+**La biblioteca es congelada.** Un pack no evoluciona por costumbre: se lee tal cual está. Un
+proyecto declara en su `.akuri/01-tech-stack/stack.yaml` los dos o tres packs que necesita
+(`packs: [{id, version}]`); la biblioteca entera no se instala ni se recorre. Un pack sin uso no
+genera deuda: la calidad se mide sobre los packs que un proyecto sí declara.
+
+**`packs.yaml` es generado.** `tools/build-packs-index.py` lo deriva de cada `pack.yaml`; editarlo
+a mano es un fallo. K05 compara catálogo y packs en ambas direcciones.
+
 **Qué es este documento.** El contrato que todo pack cumple. Sin él, cada pack inventa su vocabulario
 y la biblioteca deja de ser una biblioteca: es un archivo con 19 criterios distintos.
 

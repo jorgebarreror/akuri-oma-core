@@ -18,7 +18,7 @@ summary: General, technology-agnostic architecture patterns, organized by domain
 
 WRITE INFO: general architecture patterns — high-level structural decisions at system
 scale. Technology-agnostic: the pattern is the invariant; the technology-specific form
-lives in `02-technologies`.
+lives in the technology pack.
 
 ### SECTION 02-USE-MODES
 

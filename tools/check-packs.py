@@ -305,11 +305,15 @@ def main():
         if isinstance(cdocs, Exception):
             res.add("K05", "packs.yaml", "catalogue is not YAML")
         else:
-            cat = first_doc(cdocs)
+            real = [doc for doc in cdocs if doc is not None]
+            if len(real) != 1:
+                res.add("K05", "packs.yaml", f"catalogue must be a single document (found {len(real)})")
+            cat = real[0] if real else None
             entries = cat.get("packs") if isinstance(cat, dict) else None
             if not isinstance(entries, dict):
                 res.add("K05", "packs.yaml", "catalogue has no packs mapping")
             else:
+                catalog_paths = set()
                 for key, entry in entries.items():
                     if not isinstance(entry, dict):
                         res.add("K05", "packs.yaml", f"entry '{key}' is not a mapping")
@@ -318,6 +322,7 @@ def main():
                     if not isinstance(path, str):
                         res.add("K05", "packs.yaml", f"entry '{key}' has no path")
                         continue
+                    catalog_paths.add(path.rstrip("/"))
                     target = root / path
                     manifest = manifests.get(path.rstrip("/"))
                     if not (target / "pack.yaml").is_file():
@@ -325,6 +330,8 @@ def main():
                         continue
                     if manifest is None:
                         continue
+                    if not str(entry.get("version", "")).strip():
+                        res.add("K05", "packs.yaml", f"entry '{key}' has no version")
                     version = entry.get("version")
                     if version is not None and str(version) != str(manifest.get("version")):
                         res.add("K05", "packs.yaml", f"entry '{key}' version {version} != manifest {manifest.get('version')}")
@@ -335,6 +342,10 @@ def main():
                     names.update(aliases)
                     if key not in names:
                         res.add("K05", "packs.yaml", f"entry '{key}' is neither pack nor alias of {path}")
+                for pack in discover(root):
+                    rel = rel_to(pack, root)
+                    if rel not in catalog_paths:
+                        res.add("K05", "packs.yaml", f"pack '{rel}' is not in the catalogue (run tools/build-packs-index.py)")
     else:
         res.add("K05", "packs.yaml", "catalogue packs.yaml not found")
 

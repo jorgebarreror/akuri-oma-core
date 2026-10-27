@@ -82,5 +82,5 @@ gates; `oma_orchestrators(root="methodologies")` lists the cybersecurity orchest
 
 ### SECTION 02-CLOSING
 
-WRITE INFO: A2's `01-methodologies/` is now a POINTER to this pack; the engine
-discovers it local-first as a data plugin.
+WRITE INFO: A2 keeps no pointer to this pack; the engine discovers it as a data
+plugin (`pack_dir("methodologies")`) and each project declares it when it uses it.

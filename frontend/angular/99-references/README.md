@@ -47,8 +47,8 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 WRITE INFO: > The rule: separate by NATURE, not by technology
 
 **Referenced (agnostic — lives ONCE, centrally):** tokens, design systems, look & feel,
-archetypes. They live in `akuri-design` (`design-systems/*`, `design-templates/*`) and A2
-(`01-methodologies`, `05-solution-templates`). **Every technology references the same
+archetypes. They live in the design library (`design-systems/*`, `design-templates/*`) and the
+methodologies pack (patterns, solution templates). **Every technology references the same
 source** — nothing is duplicated per technology. See `design-inputs.md`.
 
 **Copied (specific to Angular — lives HERE):** the boilerplate, the `ds-*` components, the

@@ -18,7 +18,7 @@ summary: General, technology-agnostic UX/UI design patterns — the recurring so
 
 WRITE INFO: general UX/UI design patterns — familiar, reusable ways of designing an
 interface. Technology-agnostic: the pattern is the invariant; the concrete form lives
-in `02-technologies` (e.g. the Angular design system).
+in the technology pack (e.g. the Angular design system).
 
 ### SECTION 02-USE-MODES
 

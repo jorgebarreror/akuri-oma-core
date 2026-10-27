@@ -1,0 +1,7 @@
+---
+schemaVersion: 1
+barrel: git
+tools:
+  conventional-commit-message:
+    path: rules/commits/conventional-commit-message/deterministic/check-commit-msg.py
+    runtime: python3

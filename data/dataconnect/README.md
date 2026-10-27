@@ -30,7 +30,7 @@ WRITE INFO: TECHNOLOGY=dataconnect.
 
 ### SECTION 02-ARCHITECTURE-PATTERNS
 
-WRITE INFO: ARCH_PATTERN=PACK (self-contained; consumed by A2 via 02-technologies/dataconnect/pack.yaml).
+WRITE INFO: ARCH_PATTERN=PACK (self-contained; declared by each project in its `.akuri/01-tech-stack/stack.yaml`).
 
 ### SECTION 03-DESIGN-PATTERNS
 

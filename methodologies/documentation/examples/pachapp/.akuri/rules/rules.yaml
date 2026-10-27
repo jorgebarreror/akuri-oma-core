@@ -4,7 +4,7 @@
 # colocated with the code. The external pack (akuri-oma-documentation) discovers this
 # file and composes it over the base norms N01..N10. Local rules ADD requirements;
 # they never remove base norms. When a project genuinely diverges from a base norm,
-# record the OVERRIDE in the project manifest (A2 03-projects/<p>), not silently here.
+# record the OVERRIDE in the project's `.akuri/00-manifest/`, not silently here.
 
 project: pachapp
 stack:

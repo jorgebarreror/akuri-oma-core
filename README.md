@@ -22,11 +22,10 @@ access) and ships its deterministic machinery: `pack.yaml` (manifest + version +
 capabilities), `barrel.yaml` (tools by name), rules/rulesets, constructors (how-tos),
 patterns and gates.
 
-WRITE INFO: the engine resolves a pack in this order: A2 pointer
-(`02-technologies/<tech>/pack.yaml`), `packs.yaml` registry entry, recursive
-`pack.yaml` whose `technology` matches, flat fallback. Adding a pack means adding a
-folder AND its `packs.yaml` entry; the A2 pointer is required only when the pack is a
-technology referenced by an instance.
+WRITE INFO: the library is frozen. `packs.yaml` is GENERATED from each pack's
+`pack.yaml` (`tools/build-packs-index.py`) and validated by `check-packs.py` (K05).
+The engine resolves a technology or alias through that catalogue; A2 is not part of
+pack resolution. Adding a pack means adding its folder and regenerating the catalogue.
 
 ### SECTION 02-USE-MODES
 
@@ -66,27 +65,28 @@ WRITE INFO: the bundled packs are grouped as follows:
 | Group | Pack path | Kind | Technology | Version |
 |---|---|---|---|---|
 | frontend | `frontend/angular/` | technology | angular | 1.3.0 |
-| frontend | `frontend/next/` | technology | next | 1.1.0 |
-| frontend | `frontend/flutter/` | technology | flutter | 1.0.0 |
-| frontend | `frontend/starlight/` | technology | starlight | 1.0.0 |
-| frontend | `frontend/design/` | technology | design | 0.1.0 |
-| backend | `backend/nest/` | technology | nest | 1.0.0 |
-| languages | `languages/php/` | language | php | 1.1.0 |
-| methodologies | `methodologies/documentation/` | documentation | documentation | 0.1.0 |
-| methodologies | `methodologies/general/` | methodology | methodologies | 0.1.0 |
-| persistence | `persistence/mariadb/` | technology | mariadb | 1.1.0 |
-| persistence | `persistence/mysql/` | technology | mysql | 1.0.0 |
-| persistence | `persistence/postgres/` | technology | postgres | 1.1.0 |
-| persistence | `persistence/neon/` | technology | neon | 1.0.0 |
-| data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
-| orm | `orm/prisma/` | technology | prisma | 1.0.0 |
-| data | `data/dataconnect/` | technology | dataconnect | 1.0.0 |
-| data | `data/supabase/` | technology | supabase | 1.0.0 |
 | infrastructure | `infrastructure/cloudflare/` | technology | cloudflare | 1.0.0 |
+| data | `data/dataconnect/` | technology | dataconnect | 1.0.0 |
+| frontend | `frontend/design/` | technology | design | 0.1.0 |
+| methodologies | `methodologies/documentation/` | documentation | documentation | 0.1.0 |
+| frontend | `frontend/flutter/` | technology | flutter | 1.0.0 |
+| vcs | `vcs/git/` | technology | git | 0.1.0 |
+| persistence | `persistence/mariadb/` | technology | mariadb | 1.1.0 |
+| methodologies | `methodologies/general/` | methodology | methodologies | 0.1.0 |
+| persistence | `persistence/mysql/` | technology | mysql | 1.0.0 |
+| persistence | `persistence/neon/` | technology | neon | 1.0.0 |
+| backend | `backend/nest/` | technology | nest | 1.0.0 |
+| frontend | `frontend/next/` | technology | next | 1.1.0 |
+| data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
+| languages | `languages/php/` | language | php | 1.1.0 |
+| persistence | `persistence/postgres/` | technology | postgres | 1.1.0 |
+| orm | `orm/prisma/` | technology | prisma | 1.0.0 |
+| frontend | `frontend/starlight/` | technology | starlight | 1.0.0 |
+| data | `data/supabase/` | technology | supabase | 1.0.0 |
 
-WRITE INFO: the version truth is each pack's own `pack.yaml`. `packs.yaml` is the
-bundled index; A2's `02-technologies/<tech>/pack.yaml` declares WHICH pack a
-technology uses and takes precedence.
+WRITE INFO: the version truth is each pack's own `pack.yaml`; `packs.yaml` is the
+generated index. A project declares the packs it needs in
+`.akuri/01-tech-stack/stack.yaml` (`packs: [{id, version}]`); it reads only those.
 
 ### SECTION 02-THE-CONTRACT
 
