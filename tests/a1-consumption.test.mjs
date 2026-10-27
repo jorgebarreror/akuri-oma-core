@@ -11,7 +11,7 @@ const ENGINE_VOCAB_FILE = path.join(ENGINE, '02-language', 'vocab.base.yaml');
 const ENGINE_VOCAB = loadVocab(ENGINE_VOCAB_FILE);
 const GRAMMAR = path.join(ENGINE, '02-language', 'pseudocode-language.md');
 
-const A1 = process.env.AKURI_OMA_A1 ?? '/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-system';
+const A1 = process.env.AKURI_OMA_A1 ?? '/mnt/PROJECTS/00-AKURI-OMA/oma/system';
 const A1_PSEUDOCODE = path.join(A1, '05-pseudocode');
 const SKIP = existsSync(A1) ? false : 'A1 not available (set AKURI_OMA_A1)';
 
