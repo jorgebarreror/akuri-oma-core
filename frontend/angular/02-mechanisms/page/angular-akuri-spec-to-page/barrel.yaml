@@ -10,5 +10,5 @@ tools:
     runtime: node
     args: [run-page-gate]
 catalog:
-  reference: ../../../../../../../languages/pseudocode/04-how-to/create-a-mechanism.md
+  reference: ../../../../../../languages/pseudocode/04-how-to/create-a-mechanism.md
 ---

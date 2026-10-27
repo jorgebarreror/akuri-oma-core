@@ -8,7 +8,7 @@
 //
 //   node tools/adl-to-structure.mjs <page.adl> [--layout <file>] [--data <file>] [--json]
 //
-// Engine root: AKURI_ADL_ROOT, else `$AKURI_ROOT/languages/adl`.
+// Engine root: AKURI_ADL_ROOT, else `$AKURI_ROOT/oma/languages/adl`.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const PACK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = process.env.AKURI_ROOT ?? path.resolve(PACK, '..', '..', '..', '..');
-const ENGINE = process.env.AKURI_ADL_ROOT ?? path.join(ROOT, 'languages', 'adl');
+const ENGINE = process.env.AKURI_ADL_ROOT ?? path.join(ROOT, 'oma', 'languages', 'adl');
 const BIN = path.join(ENGINE, 'bin', 'adl.mjs');
 
 const argv = process.argv.slice(2);

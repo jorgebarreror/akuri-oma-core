@@ -28,8 +28,8 @@ from pydantic import Field
 
 PACK = Path(__file__).resolve().parent.parent
 TOOLS = PACK / "tools"
-ADL_BIN = Path("/mnt/PROJECTS/00-AKURI-OMA/languages/adl/bin/adl.mjs")
-PSEUDO_BIN = Path("/mnt/PROJECTS/00-AKURI-OMA/languages/pseudocode/bin/oma.mjs")
+ADL_BIN = Path("/mnt/PROJECTS/00-AKURI-OMA/oma/languages/adl/bin/adl.mjs")
+PSEUDO_BIN = Path("/mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode/bin/oma.mjs")
 MANIFEST = (PACK / "pack.yaml").read_text(encoding="utf-8") if (PACK / "pack.yaml").exists() else ""
 VERSION = "0.1.0"
 

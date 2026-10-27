@@ -7,7 +7,7 @@
 //   node tools/adl-bridge.mjs check <sketch.adl…> [--data <file>]
 //   node tools/adl-bridge.mjs plan  <page.adl> [--layout <file>] [--data <file>] [--out <file>]
 //
-// Engine root: AKURI_ADL_ROOT, else `$AKURI_ROOT/languages/adl`.
+// Engine root: AKURI_ADL_ROOT, else `$AKURI_ROOT/oma/languages/adl`.
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const PACK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = process.env.AKURI_ROOT ?? path.resolve(PACK, '..', '..', '..', '..');
-const ENGINE = process.env.AKURI_ADL_ROOT ?? path.join(ROOT, 'languages', 'adl');
+const ENGINE = process.env.AKURI_ADL_ROOT ?? path.join(ROOT, 'oma', 'languages', 'adl');
 const BIN = path.join(ENGINE, 'bin', 'adl.mjs');
 
 const [command, ...args] = process.argv.slice(2);
