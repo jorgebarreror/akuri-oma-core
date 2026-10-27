@@ -36,7 +36,7 @@ CHECK_STEPS = TOOLS / "check-steps.py"
 # The pseudocode language is OWNED by the akuri-pseudocode engine. A1 consumes
 # it: the same checker (oma check-syntax) and the same vocabulary, invoked,
 # never copied. No vocab.base.yaml and no check-syntax live in A1.
-ENGINE_ROOT = Path(os.environ.get("AKURI_PSEUDOCODE_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/languages/pseudocode"))
+ENGINE_ROOT = Path(os.environ.get("AKURI_PSEUDOCODE_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode"))
 NODE = os.environ.get("AKURI_OMA_NODE", "node")
 CHECK_SYNTAX = ENGINE_ROOT / "bin" / "oma.mjs"
 VOCAB = ENGINE_ROOT / "02-language" / "vocab.base.yaml"

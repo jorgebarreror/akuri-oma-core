@@ -3,9 +3,9 @@ schemaVersion: 1
 barrel: adl-language
 tools:
   adl-check:
-    path: ../../../languages/adl/bin/adl.mjs
+    path: ../../languages/adl/bin/adl.mjs
     runtime: node
     args: [check]
 catalog:
-  reference: ../../../languages/adl/04-how-to/README.md
+  reference: ../../languages/adl/04-how-to/README.md
 ---

@@ -5,7 +5,7 @@
 barrel: pseudocode-language
 tools:
   check-syntax:
-    path: ../../../../languages/pseudocode/bin/oma.mjs
+    path: ../../../languages/pseudocode/bin/oma.mjs
     runtime: node
     args: [check-syntax]
 ---

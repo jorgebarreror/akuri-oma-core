@@ -201,7 +201,7 @@ component — the packs by globbing `*/pack.yaml`, the rest by declared roots. T
 |---|---|---|
 | `directives` | A1 `oma/system/` | the governance root; normative corpus the engine consumes; governs the engine |
 | `registry` | A2 `oma/specifications/` | the global cross-project index (WHERE everything lives) |
-| `engine` | `languages/adl/` · `languages/pseudocode/` · `oma/mcp/` | executable; owns a language (adl, pseudocode) or the composition access point |
+| `engine` | `oma/languages/adl/` · `oma/languages/pseudocode/` · `oma/mcp/` | executable; owns a language (adl, pseudocode) or the composition access point |
 | `technology` · `documentation` · `design` · `methodologies` | `oma/packs/<slug>/` | knowledge packs: DATA composed by the engine |
 | `project` | `A3/<repo>/.akuri/` | per-project declarations (manifest, tech-stack, instances, rules) |
 

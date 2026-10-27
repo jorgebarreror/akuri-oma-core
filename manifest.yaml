@@ -11,8 +11,8 @@ components:
   directives: 04-directives/
   how-to: 02-how-to/
   definitions: 03-definitions/
-  pseudocode-language: ../../languages/pseudocode
-  adl-language: ../../languages/adl
+  pseudocode-language: ../languages/pseudocode
+  adl-language: ../languages/adl
 capabilities:
   - govern
   - select-context

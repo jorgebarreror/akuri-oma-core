@@ -3,9 +3,9 @@ schemaVersion: 1
 barrel: pseudocode-language
 tools:
   check-syntax:
-    path: ../../../languages/pseudocode/bin/oma.mjs
+    path: ../../languages/pseudocode/bin/oma.mjs
     runtime: node
     args: [check-syntax]
 catalog:
-  reference: ../../../languages/pseudocode/04-how-to/create-a-mechanism.md
+  reference: ../../languages/pseudocode/04-how-to/create-a-mechanism.md
 ---
