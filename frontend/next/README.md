@@ -69,7 +69,7 @@ technology-scoped page-spec (`<page>.spec.yaml`), which adds logic, lifecycle an
 endpoints on top of the design.
 
 WRITE INFO: `tools/adl-bridge.mjs` resolves the engine (`AKURI_ADL_ROOT`, default sibling
-`../akuri-adl`) and exposes `check` and `plan`. `tools/adl-to-structure.mjs` derives the
+`../../../../languages/adl`) and exposes `check` and `plan`. `tools/adl-to-structure.mjs` derives the
 page-spec design half (`structure`, `descriptor.ui`) from a sketch via the Design Plan.
 The barrel declares the tools `adl-check`, `adl-plan`, `adl-structure`.
 

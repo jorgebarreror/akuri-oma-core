@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build-themes.py — generate app "theme" configs from the design-system catalog.
 
-Source : /mnt/PROJECTS/00-AKURI-OMA/akuri-design-data/design-systems/<id>/
+Source : /mnt/PROJECTS/00-AKURI-OMA/sandbox/akuri-design-data/design-systems/<id>/
 Output : <boilerplate>/public/assets/themes/{registry.json,<id>.json}
 
 A theme = the branding data the app loads at runtime to switch design systems WITHOUT
@@ -21,7 +21,7 @@ import math
 import pathlib
 import re
 
-DEFAULT_CATALOG = "/mnt/PROJECTS/00-AKURI-OMA/akuri-design-data/design-systems"
+DEFAULT_CATALOG = "/mnt/PROJECTS/00-AKURI-OMA/sandbox/akuri-design-data/design-systems"
 DEFAULT_OUT = pathlib.Path(__file__).resolve().parent / "files" / "public" / "assets" / "themes"
 
 # Google-Fonts families we can auto-load (normalized). Extend as needed.

@@ -6,7 +6,7 @@ area: A2
 position: 1
 title: 00_SUMMARY
 summary: >-
-  - Entrada: `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
+  - Entrada: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
 category: report-20260922-000549
 scope: the report-20260922-000549 specification
 ---
@@ -17,7 +17,7 @@ scope: the report-20260922-000549 specification
 
 ### SECTION 01-PURPOSE
 
-WRITE INFO: - Entrada: `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
+WRITE INFO: - Entrada: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
 
 ### SECTION 02-USE-MODES
 
@@ -48,8 +48,8 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 WRITE INFO: > report-20260922-000549 · generado por angular-akuri-html-to-page
 
 ## STEP 01 — INGEST
-- Entrada: `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
-- Módulo: `/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/analytics` · layout: `main-layout` · ruta: `/main-layout/analytics/resumen`
+- Entrada: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
+- Módulo: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/analytics` · layout: `main-layout` · ruta: `/main-layout/analytics/resumen`
 
 ## STEP 02 — ANALYZE + PROPOSAL
 - Secciones: barra, kpis, clientes, acciones, pie

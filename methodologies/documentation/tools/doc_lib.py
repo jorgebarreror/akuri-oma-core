@@ -149,7 +149,7 @@ def run_adl_check(sketch: Path) -> tuple[bool, str]:
     engine = shutil.which("adl.mjs")
     if not engine:
         for cand in (
-            Path("/mnt/PROJECTS/00-AKURI-OMA/akuri-adl/bin/adl.mjs"),
+            Path("/mnt/PROJECTS/00-AKURI-OMA/languages/adl/bin/adl.mjs"),
         ):
             if cand.exists():
                 engine = str(cand)
@@ -163,7 +163,7 @@ def run_adl_check(sketch: Path) -> tuple[bool, str]:
 def run_pseudo_check(mechanism: Path) -> tuple[bool, str]:
     engine = shutil.which("oma.mjs")
     if not engine:
-        for cand in (Path("/mnt/PROJECTS/00-AKURI-OMA/akuri-pseudocode/bin/oma.mjs"),):
+        for cand in (Path("/mnt/PROJECTS/00-AKURI-OMA/languages/pseudocode/bin/oma.mjs"),):
             if cand.exists():
                 engine = str(cand)
                 break

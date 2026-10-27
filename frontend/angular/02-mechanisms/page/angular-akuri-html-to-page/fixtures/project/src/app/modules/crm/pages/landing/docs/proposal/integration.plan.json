@@ -2,10 +2,10 @@
   "generatedBy": "angular-akuri-html-to-page",
   "version": "1.0.0",
   "inputs": {
-    "html": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/landing.html",
-    "moduleRoot": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/crm",
-    "designSystem": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/design-system",
-    "apiSdk": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts",
+    "html": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/landing.html",
+    "moduleRoot": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/crm",
+    "designSystem": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system",
+    "apiSdk": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts",
     "page": "landing",
     "layout": "main-layout",
     "route": "/main-layout/crm/landing"
@@ -277,7 +277,7 @@
     }
   },
   "designSystem": {
-    "path": "/mnt/PROJECTS/00-AKURI-OMA/akuri-oma-specifications/02-technologies/angular/design-system",
+    "path": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system",
     "components": [
       "ds-button",
       "ds-container",
