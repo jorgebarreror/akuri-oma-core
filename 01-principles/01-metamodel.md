@@ -134,14 +134,12 @@ WRITE INFO: A1 Directives is the governance layer: what must hold. It holds the
 principles and the support corpus. It governs; it never declares a concrete project
 or builds code.
 
-WRITE INFO: A2 Specifications declares the specifications: the guide of how to do
-things and how to ensure building/auditing/fixing satisfies the rules. Three sections:
-`01-methodologies` (POINTER to the methodologies pack), `02-technologies` (how we use
-a technology; POINTERS to the technology packs), `03-projects` (per-project POINTERS).
-A2 queda **fragmentada**: it no longer holds the general methodologies nor the
-per-project corpora; it only declares WHERE things live (`repo-location` +
-`akuri-root` for projects, `pack` + `path` for packs) and the global spec registry. It
-declares; it never builds code and never invents methodology.
+WRITE INFO: A2 Specifications is the REGISTRY: it declares WHERE a project lives
+(`03-projects/projects.yaml`, `{name: {repo-location, akuri-root}}`) and points to the
+generated pack catalogue (`oma/packs/packs.yaml`). It holds no specifications. All
+technical content lives in each project's `<repo>/<akuri-root>/`, and the packs a
+project uses are declared there (`01-tech-stack/stack.yaml`, `packs: [{id, version}]`).
+It declares; it never builds code and never invents methodology.
 
 WRITE INFO: A3 Execution is one area per real codebase: the built reality. It builds
 and is the source of truth for what actually exists. It hosts the instance's L5 rules
@@ -168,15 +166,13 @@ every other layer and with the external artifacts:
 | `03-real-value/` `04-testing/` | L2 | technical documentation · gates |
 
 WRITE RULE: LOCAL-FIRST — every external artifact (the engine, the packs, the
-documentation gates) MUST discover a project's colocated `.akuri/` before falling back
-to A2-held declarations. The A2 pointer resolves `<repo-location>/<akuri-root>`. A
-project without a declared pointer falls back to A2. — MUST
+documentation gates) MUST read a project's colocated `.akuri/`. The registry resolves
+`<repo-location>/<akuri-root>`; there is no A2 content to fall back to. — MUST
 
-WRITE RULE: A2 ↔ `.akuri` coherence — when a project colocalizes its corpus, A2 keeps
-only the pointer (`repo-location` + `akuri-root`) and the global spec corpus
-(`01-methodologies`, `02-technologies`); the per-project declarations and docs live in
-A3 `.akuri/` and are the source of truth for that project. A stale A2 pointer is
-corrected to match it, never by bending the project. — MUST
+WRITE RULE: A2 ↔ `.akuri` coherence — A2 keeps only the registry entry
+(`repo-location` + `akuri-root`); every declaration and document lives in the
+project's `.akuri/` and is the source of truth for that project. A stale registry
+entry is corrected or removed, never by bending the project. — MUST
 
 WRITE RULE: coherence A2 ↔ A3 — A2's declarations MUST match A3's reality (versions,
 instance locations, module organization). The real application (A3) is the source of

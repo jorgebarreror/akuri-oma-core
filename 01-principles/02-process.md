@@ -76,7 +76,7 @@ WRITE INFO: the pipeline artifacts are COCOLOCABLE. A project MAY author them in
 its own A3 repo under `.akuri/` (same names: `00-manifest/`, `01-tech-stack/`,
 `02-instance-pool/`, `04-rules/`, `05-features/`, plus `rules/`, `rulesets/`, `tools/`
 and `docs/epics/` for the functional documentation). A2 then keeps only the pointer
-(`repo-location` + `akuri-root`) in `03-projects/<p>/`. External artifacts resolve
+(`repo-location` + `akuri-root`) in `03-projects/projects.yaml`. External artifacts resolve
 LOCAL-FIRST (see `01-metamodel.md` SECTION 06).
 
 ### SECTION 02-THE-PROCESS

@@ -343,12 +343,12 @@ WRITE DEF: pack — a self-contained knowledge artifact that standardizes ONE do
 deterministic machinery for it: `pack.yaml` (manifest + version + capabilities),
 `barrel.yaml` (its tools by name), rules/rulesets, constructors (how-tos), patterns
 and gates. A pack is DATA discovered by the engine as a plugin (auto-detected by its
-`pack.yaml`), never a decision-maker and never an MCP server. A2 declares which pack
-+ version a technology uses (`02-technologies/<tech>/pack.yaml`) and points to the
-general methodologies pack (`01-methodologies/pack.yaml`). Concretely packs live at
-`oma/packs/<slug>/` (`angular`, `nest`, `dataconnect`, `flutter`, `next`,
-`starlight`, `design`, `documentation`, `methodologies`). Companion terms: `rule`,
-`ruleset`, `how-to`, `engineering-tool`.
+`pack.yaml`), never a decision-maker and never an MCP server. The library is frozen:
+a project declares the packs it uses in its own `.akuri/01-tech-stack/stack.yaml`
+(`packs: [{id, version}]`) and the engine resolves them through the generated
+catalogue (`oma/packs/packs.yaml`). Packs live at `oma/packs/<group>/<slug>/`
+(`frontend/angular`, `backend/nest`, `persistence/postgres`, `vcs/git`, …). Companion
+terms: `rule`, `ruleset`, `how-to`, `engineering-tool`.
 
 WRITE DEF: rule — an atomic, deterministic invariant: the enforcement of a directive
 (or of a technology requirement), with its gate (create/audit/fix) and MUST wherever
