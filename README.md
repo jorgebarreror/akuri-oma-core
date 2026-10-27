@@ -106,10 +106,10 @@ uv run python server.py # stdio, blocks (no help; JSON-RPC over stdin/stdout)
 
 The entrypoint binary is `.venv/bin/akuri-oma-mcp` (installed via `uv pip install -e .`).
 
-Self-test (launches the server and calls real tools over stdio):
+Smoke test (imports the server and resolves the declared roots/pack):
 
 ```bash
-uv run python probe.py
+uv run python -c "import sys; sys.path.insert(0,'tools'); import server,_packs; r=server._ROOTS; print('root', server.AKURI_ROOT); print('a1', r.a1); print('a2', r.a2); print('pseudocode', r.pseudocode); print('pack', _packs.pack_dir('frontend/angular'))"
 ```
 
 ## Connect from each host
@@ -148,5 +148,5 @@ claude mcp add akuri-oma -- /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python 
 
 Every deterministic script is Python, so a Python server runs them directly (`subprocess.run` on
 the same interpreter, 120s timeout). Uses the official `mcp[cli]>=2.2.0` SDK (`MCPServer`, stdio).
-JSON-serialisable tools return their payload in `structured_content.result`; check `probe.py` for
-the exact client reading shape.
+JSON-serialisable tools return their payload in `structured_content.result`; `server.py` holds the
+exact client reading shape.
