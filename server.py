@@ -59,7 +59,7 @@ A3_AKURIMARKET_DEFAULT = (
 )
 A3_CIFRAFLOW_DEFAULT = "/mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo"
 # The pseudocode engine owns the language (grammar + vocabulary + checker); A1 consumes it.
-PSEUDOCODE_DEFAULT = f"{AKURI_ROOT}/languages/pseudocode"
+PSEUDOCODE_DEFAULT = f"{AKURI_ROOT}/oma/languages/pseudocode"
 # The bundled pack registry (data plugins): technologies, documentation, methodologies...
 PACKS_DEFAULT = f"{AKURI_ROOT}/oma/packs"
 METHODOLOGIES_DEFAULT = f"{PACKS_DEFAULT}/methodologies"

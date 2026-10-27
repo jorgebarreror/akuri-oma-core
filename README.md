@@ -38,7 +38,7 @@ the content lives in `oma/packs/` data plugins discovered local-first):
 
 A **RULE** is the pair `declaration + gate` (`check-<rule>.py`, three flavors `--action=create|audit|fix`).
 A **RULESET** is a named selection of rules (not a procedure). The **resolver** composes a context
-and the **engine** (`languages/pseudocode`) applies it via `INVOKE --rule=…`.
+and the **engine** (`oma/languages/pseudocode`) applies it via `INVOKE --rule=…`.
 
 ## Tools
 
@@ -61,7 +61,7 @@ and the **engine** (`languages/pseudocode`) applies it via `INVOKE --rule=…`.
 ```
 
 It drives `A2/tools/run-context.py` (resolve → emit self-contained `ctx.pseudo` + `ctx.barrel.yaml`
-→ engine). Engine root via `AKURI_OMA_ENGINE` (default `$AKURI_ROOT/languages/pseudocode`).
+→ engine). Engine root via `AKURI_OMA_ENGINE` (default `$AKURI_ROOT/oma/languages/pseudocode`).
 
 ## The invocation contract (declared, never guessed)
 
