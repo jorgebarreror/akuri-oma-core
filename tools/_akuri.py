@@ -7,6 +7,7 @@ instance-pool, rules, rulesets, docs and tools — lives in the project at
 """
 
 import os
+import sys
 from pathlib import Path
 
 try:  # PyYAML is available in the MCP runtime.
@@ -17,6 +18,13 @@ except ImportError:  # pragma: no cover
 # The A2 registry root. Env-overridable.
 REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications"))
 REGISTRY = REPO / "03-projects" / "projects.yaml"
+
+# A2 owns the machine-local resolution (projects_root + overrides).
+sys.path.insert(0, str(REPO / "tools"))
+try:  # pragma: no cover - depends on the workspace layout
+    import _paths  # type: ignore
+except ImportError:
+    _paths = None
 
 
 def projects() -> dict:
@@ -36,10 +44,14 @@ def project_akuri_root(project: str) -> Path | None:
     entry = projects().get(project)
     if not isinstance(entry, dict):
         return None
-    repo = str(entry.get("repo-location", "")).strip()
-    akuri = str(entry.get("akuri-root") or ".akuri").strip()
-    if not repo:
+    if _paths is not None:
+        repo = _paths.resolve_repo(project, entry)
+    else:
+        raw = str(entry.get("repo-location", "")).strip()
+        repo = Path(raw) if raw else None
+    if repo is None:
         return None
+    akuri = str(entry.get("akuri-root") or ".akuri").strip()
     root = Path(repo) / akuri
     return root if root.is_dir() else None
 
