@@ -1,0 +1,9 @@
+{
+  "head": "us-1-x",
+  "ficha_branch": "us-1-x",
+  "scope_paths": ["app/"],
+  "files": [],
+  "untracked": [".akuri/tools/__pycache__/check_scope.cpython-314.pyc"],
+  "verdict": "PASS",
+  "codes": []
+}

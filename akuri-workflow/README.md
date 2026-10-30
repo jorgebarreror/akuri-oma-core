@@ -45,7 +45,7 @@ python3 .akuri/tools/check.py --repo . done     # re-executed evidence + closure
 ```
 
 The capability **points to** these gates; it does not copy them. A project that
-adopts the work layer copies `work/p2-kit/` into `<repo>/.akuri/tools/`.
+adopts the work layer copies `akuri-workflow/p2-kit/` into `<repo>/.akuri/tools/`.
 
 ## Adapting hola-ai to Akuri-OMA
 
@@ -95,7 +95,7 @@ with evidence, protocol and history). The run drove the current design:
 Declare the store (already the case in `~/.config/opencode/opencode.jsonc`):
 
 ```bash
-export AKURI_CAPABILITY_DIRS=/mnt/PROJECTS/00-AKURI-OMA/capabilities
+export AKURI_CAPABILITY_DIRS=<workspace>/capabilities
 ```
 
 Project the skills into OpenCode (it only reads fixed skill directories):

@@ -1,0 +1,9 @@
+{
+  "head": "us-1-x",
+  "ficha_branch": "us-1-x",
+  "scope_paths": ["app/"],
+  "files": [],
+  "untracked": ["app/nested/deep.ts"],
+  "verdict": "PASS",
+  "codes": []
+}

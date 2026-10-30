@@ -1,0 +1,9 @@
+{
+  "head": "us-1-x",
+  "ficha_branch": "us-1-x",
+  "scope_paths": ["app/"],
+  "files": [],
+  "untracked": [".akuri/work/manual/US-1.md"],
+  "verdict": "PASS",
+  "codes": []
+}
