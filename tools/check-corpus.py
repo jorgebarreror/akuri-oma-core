@@ -2,7 +2,8 @@
 """Registry gate for A2 — the thin registry (projects + pack catalogue pointer).
 
 R01  projects.yaml exists and is a YAML mapping with a `projects` mapping
-R02  every project declares repo-location + akuri-root and the repo exists
+R02  every project declares repo-location + akuri-root; a missing local
+     checkout is a WARN unless --strict (the path is machine-local)
 R03  every project's .akuri root exists (WARN: projects may not be adopted yet)
 R04  the pack catalogue (../packs/packs.yaml) exists and lists packs
 
@@ -22,6 +23,8 @@ except ImportError:
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
+
+from _paths import resolve_repo  # noqa: E402  (same directory)
 
 
 def main() -> int:
@@ -53,14 +56,21 @@ def main() -> int:
         if not isinstance(entry, dict):
             fails.append(f"R02 {name}: entry is not a mapping")
             continue
-        repo = str(entry.get("repo-location", "")).strip()
+        location = str(entry.get("repo-location", "")).strip()
         akuri = str(entry.get("akuri-root", "")).strip()
-        if not repo or not akuri:
+        if not location or not akuri:
             fails.append(f"R02 {name}: repo-location and akuri-root are required")
             continue
-        repo_path = Path(repo)
+        repo_path = resolve_repo(name, entry)
+        if repo_path is None:
+            fails.append(f"R02 {name}: cannot resolve repo-location {location!r}")
+            continue
         if not repo_path.is_dir():
-            fails.append(f"R02 {name}: repo does not exist: {repo}")
+            message = f"R02 {name}: repo does not exist locally: {repo_path}"
+            if args.strict:
+                fails.append(message)
+            else:
+                warns.append(message)
             continue
         if not (repo_path / akuri).is_dir():
             warns.append(f"R03 {name}: akuri root missing: {repo_path / akuri}")
