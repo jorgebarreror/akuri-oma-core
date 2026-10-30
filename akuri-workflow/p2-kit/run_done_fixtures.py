@@ -1,18 +1,26 @@
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(ROOT, "fixtures-done")
 
 
 def run_check(repo):
-    proc = subprocess.run(
-        [sys.executable, os.path.join(ROOT, "check_story_done.py"), "--repo", repo],
-        capture_output=True,
-        text=True,
-    )
+    tmp = tempfile.mkdtemp(prefix="p2-done-")
+    try:
+        work = os.path.join(tmp, os.path.basename(repo))
+        shutil.copytree(repo, work)
+        proc = subprocess.run(
+            [sys.executable, os.path.join(ROOT, "check_story_done.py"), "--repo", work],
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     verdict = "PASS" if proc.returncode == 0 else "FAIL"
     return verdict, proc.stdout + proc.stderr
 
