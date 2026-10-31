@@ -25,6 +25,7 @@ for the `astudio skills` catalog.
 |---|---|---|
 | `akuri-quality-skills` | skills | `akuri-verify`, `akuri-security-review`, `akuri-tdd`, `akuri-context-budget` |
 | `akuri-workflow` | skills | `akuri-backlog`, `akuri-ficha`, `akuri-story-verify`, `akuri-manual-protocol` |
+| `akuri-browser-audit` | skills | `akuri-browser-audit` (spec + runner determinista de auditoría de persona) |
 
 ## Add a capability
 

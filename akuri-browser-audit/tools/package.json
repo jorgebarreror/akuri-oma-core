@@ -1,0 +1,10 @@
+{
+  "name": "akuri-browser-audit-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runner determinista de auditoría de persona",
+  "dependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}

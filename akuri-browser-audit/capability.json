@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "akuri-browser-audit",
+  "label": "Akuri Browser Audit",
+  "kind": "skills",
+  "skills": [
+    "akuri-browser-audit"
+  ]
+}
