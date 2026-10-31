@@ -27,6 +27,7 @@ REQUIRED = [
     "protocol/BETA-PROTOCOL.md",
     "tools/run-beta.mjs",
     "tools/check-beta.py",
+    "tools/import-beta.py",
     "fixtures/app/index.html",
 ]
 

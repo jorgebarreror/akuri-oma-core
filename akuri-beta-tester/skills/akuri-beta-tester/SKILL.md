@@ -68,9 +68,15 @@ Protocolo completo: `protocol/BETA-PROTOCOL.md`.
 ```bash
 node tools/run-beta.mjs --plan <plan.json> --repo <repo> [--out <dir>] [--exploratory]
 python3 tools/check-beta.py <run-dir>
+python3 tools/import-beta.py <run-dir> --repo <repo> [--id <RUN>] [--seq 01]
 ```
 
 `--exploratory` solo autoriza árbol sucio; el run queda marcado como no citable.
+
+Si el repositorio es de solo lectura para el agente, ejecuta el arnés con `stateDir`
+en `/tmp`, valida con `check-beta.py` y entrega el `run-dir` al navigator, que lo
+importa con `import-beta.py` (revalida y deja la evidencia en
+`.akuri/work/beta/<RUN>/`). El veredicto no cambia; solo cambia quién escribe.
 
 ## Salida
 

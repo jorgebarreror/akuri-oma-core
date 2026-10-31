@@ -7,6 +7,7 @@ código de salida del arnés, no la lectura del modelo.
 ```
 node tools/run-beta.mjs --plan <plan.json> --repo <repo>  →  0 PASS | 1 FAIL | 2 BLOCKED
 python3 tools/check-beta.py <run-dir>                     →  0 válido | 1 inválido | 2 faltan archivos
+python3 tools/import-beta.py <run-dir> --repo <repo>      →  importa y revalida en .akuri/work/beta
 python3 tools/run_fixtures.py                             →  prueba del mecanismo
 ```
 
@@ -18,6 +19,7 @@ python3 tools/run_fixtures.py                             →  prueba del mecani
 | `skills/akuri-beta-tester/SKILL.md` | el mecanismo que sigue el agente |
 | `tools/run-beta.mjs` | el arnés: valida autorización y hosts, levanta la app, ejecuta specs, limpia y reporta |
 | `tools/check-beta.py` | el gate del informe: hashes, AC, limpieza, veredicto, secretos |
+| `tools/import-beta.py` | mueve un run hecho con repo read-only a `.akuri/work/beta` y lo revalida |
 | `fixtures/` | app estática y casos PASS/FAIL/BLOCKED sin red |
 
 ## Los cinco elementos que autorizan
