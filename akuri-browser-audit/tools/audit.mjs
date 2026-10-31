@@ -145,7 +145,7 @@ async function runStep(raw, idx, kind = 'step') {
   try {
     switch (raw.action) {
       case 'goto': {
-        const url = value || `${base}${raw.path || '/'}`;
+        const url = value || `${base}${interp(raw.path || '/', vars)}`;
         const res = await page.goto(url, {
           waitUntil: raw.waitUntil || 'load',
           timeout: raw.timeout || 30000,
