@@ -1,6 +1,14 @@
 ---
 name: akuri-story-verify
-description: Build and run the verification and validation mechanism for one Akuri-OMA story. Use when a story is built and must be proven, before closing the ficha or the branch, or when the navigator asks whether the acceptance criteria are met. Maps every acceptance criterion to an automated test or a signed manual protocol, checks test integrity (red-first, expected value from the AC), closes the durable history entry (on-course, report with every attempt, protocol and audited manual test), runs check.py scope, history and done, requires a security review for auth, iam, permissions, upload, payments or PII, and reports PASS or FAIL with command and exit code. Blocks done on any FAIL. Never commits. Triggers: verificar historia, story verify, validar cumplimiento, AC compliance, DoD, cerrar historia, check done, evidencia, definition of done.
+description: >-
+  Build and run the verification and validation mechanism for one Akuri-OMA story. Use when a
+  story is built and must be proven, before closing the ficha or the branch, or when the navigator
+  asks whether the acceptance criteria are met. Maps every acceptance criterion to an automated
+  test or a signed manual protocol, checks test integrity (red-first, expected value from the AC),
+  closes the durable history entry (on-course, report with every attempt, protocol and audited
+  manual test), runs check.py scope, history and done, requires a security review for auth, iam,
+  permissions, upload, payments or PII, and reports PASS or FAIL with command and exit code.
+  Blocks done on any FAIL. Never commits.
 triggers:
   - verificar historia
   - story verify

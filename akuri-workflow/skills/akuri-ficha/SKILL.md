@@ -1,6 +1,14 @@
 ---
 name: akuri-ficha
-description: Turn exactly one selected backlog item into the Akuri-OMA on-course ficha and verify its Definition of Ready. Use when the navigator has chosen one item and asks to detail it, when starting a story or task, or when .akuri/on-course.md must be created or repaired. Creates the branch and the durable history entry (history/<epic>/<id>-<slug>/ with on-course, report and attempts), writes the five-part ficha with 2-3 Given/When/Then acceptance criteria, the approved test list, ex-ante manual verification, scope, budget, the eight layers and justified_by, asks open questions instead of inventing, runs check.py start, and waits for human approval before any code. Writes no code and commits nothing. Triggers: ficha, on-course, en curso, detallar historia, story ready, DoR, preparar historia, criterios de aceptación, acceptance criteria.
+description: >-
+  Turn exactly one selected backlog item into the Akuri-OMA on-course ficha and verify its
+  Definition of Ready. Use when the navigator has chosen one item and asks to detail it, when
+  starting a story or task, or when .akuri/on-course.md must be created or repaired. Creates the
+  branch and the durable history entry (history/<epic>/<id>-<slug>/ with on-course, report and
+  attempts), writes the five-part ficha with 2-3 Given/When/Then acceptance criteria, the approved
+  test list, ex-ante manual verification, scope, budget, the eight layers and justified_by, asks
+  open questions instead of inventing, runs check.py start, and waits for human approval before
+  any code. Writes no code and commits nothing.
 triggers:
   - ficha
   - on-course

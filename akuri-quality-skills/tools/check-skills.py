@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Deterministic gate for the skills of akuri-quality-skills.
 
-Validates the Agent Skills contract used by OpenCode and by akuri-studio:
-frontmatter present, name matches the directory and the allowed pattern,
-description present and bounded, capability.json lists exactly the shipped
-skills. Prints PASS/FAIL and exits non-zero on FAIL.
+Validates the Agent Skills contract used by OpenCode, dsh and akuri-studio:
+
+  * the frontmatter is **valid YAML** (a line-based reader is not enough: dsh's
+    provider rejects a plain scalar that contains ": ", e.g. a description with
+    "Triggers: a, b" inside it);
+  * `name` is present, kebab-case and equals the directory;
+  * `description` is present and bounded;
+  * `triggers:` is a non-empty list;
+  * capability.json lists exactly the shipped skills.
 
 Usage: python3 tools/check-skills.py [--json]
+Prints PASS/FAIL and exits non-zero on FAIL.
 """
 from __future__ import annotations
 
@@ -15,6 +21,12 @@ import re
 import sys
 from pathlib import Path
 
+try:
+    import yaml
+except ImportError:  # pragma: no cover - environment guard
+    print("FAIL: [check-skills] PyYAML is required to validate the frontmatter (pip install pyyaml)")
+    raise SystemExit(1)
+
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 CAPABILITY = ROOT / "capability.json"
@@ -22,38 +34,23 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_DESCRIPTION = 1024
 
 
-def frontmatter(text: str) -> dict[str, str]:
+def read_frontmatter(text: str) -> tuple[dict | None, str | None]:
+    """Return (mapping, error). Strict: the block must parse as YAML."""
     match = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
     if not match:
-        return {}
-    out: dict[str, str] = {}
-    for line in match.group(1).splitlines():
-        kv = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
-        if kv:
-            out[kv.group(1)] = kv.group(2).strip().strip("\"'")
-    return out
-
-
-def block_list(text: str, key: str) -> list[str]:
-    """Read a top-level YAML block sequence (`key:` followed by `- item` lines)."""
-    match = re.search(rf"^{re.escape(key)}:\s*$", text, re.M)
-    if not match:
-        return []
-    out: list[str] = []
-    for line in text[match.end() :].splitlines():
-        if not line.strip():
-            continue
-        if not line.startswith((" ", "\t")):
-            break
-        item = re.match(r"^\s*-\s+(.*)$", line)
-        if item:
-            out.append(item.group(1).strip().strip("\"'"))
-    return out
+        return None, "missing frontmatter"
+    try:
+        data = yaml.safe_load(match.group(1))
+    except yaml.YAMLError as exc:
+        return None, f"invalid YAML frontmatter: {exc}"
+    if not isinstance(data, dict):
+        return None, "frontmatter is not a YAML mapping"
+    return data, None
 
 
 def main() -> int:
     errors: list[str] = []
-    skills: list[dict[str, str]] = []
+    skills: list[dict[str, object]] = []
 
     if not CAPABILITY.is_file():
         errors.append("capability.json missing")
@@ -76,11 +73,14 @@ def main() -> int:
         if not file.is_file():
             errors.append(f"{skill_id}: SKILL.md missing")
             continue
-        text = file.read_text()
-        fm = frontmatter(text)
-        name = fm.get("name", "")
-        description = fm.get("description", "")
-        triggers = block_list(text, "triggers")
+        text = file.read_text(encoding="utf-8")
+        data, error = read_frontmatter(text)
+        if error:
+            errors.append(f"{skill_id}: {error}")
+            continue
+        name = str(data.get("name") or "")
+        description = str(data.get("description") or "")
+        triggers = data.get("triggers")
         if not NAME_RE.match(name):
             errors.append(f"{skill_id}: invalid name '{name}'")
         if name != skill_id:
@@ -91,14 +91,14 @@ def main() -> int:
             errors.append(f"{skill_id}: description exceeds {MAX_DESCRIPTION} characters")
         if len(name) > 64:
             errors.append(f"{skill_id}: name exceeds 64 characters")
-        if not triggers:
+        if not isinstance(triggers, list) or not [t for t in triggers if str(t).strip()]:
             errors.append(f"{skill_id}: triggers missing (needs a non-empty `triggers:` list)")
         skills.append(
             {
                 "id": skill_id,
                 "name": name,
                 "description_length": len(description),
-                "triggers": len(triggers),
+                "triggers": len(triggers) if isinstance(triggers, list) else 0,
             }
         )
 
@@ -112,7 +112,10 @@ def main() -> int:
     else:
         print(f"PASS: [check-skills] {len(skills)} skill(s) valid")
         for skill in skills:
-            print(f"  {skill['id']}  ({skill['description_length']} chars, {skill['triggers']} triggers)")
+            print(
+                f"  {skill['id']}  ({skill['description_length']} chars, "
+                f"{skill['triggers']} triggers)"
+            )
     return 0
 
 

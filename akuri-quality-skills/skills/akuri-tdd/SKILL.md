@@ -1,6 +1,11 @@
 ---
 name: akuri-tdd
-description: Test-first implementation against the repository's own runner. Use when implementing a feature or a fix that has a deterministic test runner (Jest, Vitest, Bun test, pytest, go test, PHPUnit, JUnit, cargo test), when the user asks for TDD or test-first, or when a bug needs a reproducing test before the fix. Detects the runner instead of inventing one, writes a red test that fails for the right reason, implements the minimal change, reruns the gate, and reports evidence. Triggers: TDD, test first, test-first, prueba que falla, reproducing test, write tests, agregar pruebas.
+description: >-
+  Test-first implementation against the repository's own runner. Use when implementing a feature
+  or a fix that has a deterministic test runner (Jest, Vitest, Bun test, pytest, go test, PHPUnit,
+  JUnit, cargo test), when the user asks for TDD or test-first, or when a bug needs a reproducing
+  test before the fix. Detects the runner instead of inventing one, writes a red test that fails
+  for the right reason, implements the minimal change, reruns the gate, and reports evidence.
 triggers:
   - TDD
   - test first

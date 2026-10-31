@@ -1,6 +1,13 @@
 ---
 name: akuri-browser-audit
-description: Convert an acceptance criterion into a deterministic browser audit and run it as a persona. Use when a ficha has UI acceptance criteria that can be observed through the DOM, or when a manual protocol is repeatable and should stop being manual. Writes a JSON spec from the ACs, runs it with real Chrome, asserts each step, stops at the first failure, hashes the evidence and returns exit 0 (PASS), 1 (FAIL) or 2 (BLOCKED). The model writes the spec and transcribes the exit code; it never decides the verdict by reading the screen. Requires an ADR because the harness starts and operates the app and the database. Triggers: auditoría de navegador, browser audit, e2e determinista, prueba de persona, spec de auditoría, evidencia re-ejecutable, UI AC.
+description: >-
+  Convert an acceptance criterion into a deterministic browser audit and run it as a persona. Use
+  when a ficha has UI acceptance criteria that can be observed through the DOM, or when a manual
+  protocol is repeatable and should stop being manual. Writes a JSON spec from the ACs, runs it
+  with real Chrome, asserts each step, stops at the first failure, hashes the evidence and returns
+  exit 0 (PASS), 1 (FAIL) or 2 (BLOCKED). The model writes the spec and transcribes the exit code;
+  it never decides the verdict by reading the screen. Requires an ADR because the harness starts
+  and operates the app and the database.
 triggers:
   - auditoría de navegador
   - browser audit

@@ -1,6 +1,11 @@
 ---
 name: akuri-context-budget
-description: Context economy for long Akuri-OMA sessions. Use when a session grows long, crosses task phases, repeats itself, slows down, or approaches the context window, and whenever durable knowledge must survive compaction. Keeps always-loaded instructions lean, loads skills and files on demand, prefers graph and targeted reads over dumping trees, persists decisions and open issues to akuri-brain instead of chat, and compacts at logical boundaries. Triggers: contexto, context window, compactar, compaction, sesion larga, se esta olvidando, resume, handover, memoria, token budget.
+description: >-
+  Context economy for long Akuri-OMA sessions. Use when a session grows long, crosses task phases,
+  repeats itself, slows down, or approaches the context window, and whenever durable knowledge
+  must survive compaction. Keeps always-loaded instructions lean, loads skills and files on
+  demand, prefers graph and targeted reads over dumping trees, persists decisions and open issues
+  to akuri-brain instead of chat, and compacts at logical boundaries.
 triggers:
   - contexto
   - context window

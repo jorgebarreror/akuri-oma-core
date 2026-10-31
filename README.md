@@ -44,3 +44,7 @@ for the `astudio skills` catalog.
 - No secrets, no network calls and no writes outside the capability's own
   declared effects.
 - Adapted third-party content keeps its license and a `PROVENANCE.md`.
+- A `SKILL.md` frontmatter must be **valid YAML**, not merely look like it: a
+  plain `description` containing `: ` (e.g. an inline `Triggers: a, b`) cuts the
+  mapping and dsh's provider silently drops the skill. Use `description: >-`
+  and the `triggers:` list. `tools/check-skills.py` parses YAML for real.

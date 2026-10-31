@@ -1,6 +1,12 @@
 ---
 name: akuri-security-review
-description: Security review of a change, a module or a harness configuration. Use when adding authentication or authorization, handling user input or file uploads, creating or changing API endpoints, touching secrets or credentials, transmitting sensitive data, integrating third parties, or auditing MCP servers, plugins, prompts and permissions. Walks the trust boundaries of the diff, reports findings with file and line evidence and a severity, keeps secrets redacted, and turns recurring findings into a deterministic check where one is possible. Triggers: security review, revision de seguridad, vulnerabilidad, secrets, auth, permissions, MCP audit, prompt injection, OWASP.
+description: >-
+  Security review of a change, a module or a harness configuration. Use when adding authentication
+  or authorization, handling user input or file uploads, creating or changing API endpoints,
+  touching secrets or credentials, transmitting sensitive data, integrating third parties, or
+  auditing MCP servers, plugins, prompts and permissions. Walks the trust boundaries of the diff,
+  reports findings with file and line evidence and a severity, keeps secrets redacted, and turns
+  recurring findings into a deterministic check where one is possible.
 triggers:
   - security review
   - revision de seguridad

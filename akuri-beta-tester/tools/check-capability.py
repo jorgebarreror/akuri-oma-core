@@ -15,6 +15,12 @@ import re
 import sys
 from pathlib import Path
 
+try:
+    import yaml
+except ImportError:  # pragma: no cover - environment guard
+    print("FAIL: [check-capability] PyYAML is required to validate the frontmatter (pip install pyyaml)")
+    raise SystemExit(1)
+
 ROOT = Path(__file__).resolve().parent.parent
 MAX_DESCRIPTION = 1024
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -32,32 +38,18 @@ REQUIRED = [
 ]
 
 
-def frontmatter(text: str) -> dict[str, str]:
+def frontmatter(text: str) -> tuple[dict | None, str | None]:
+    """Return (mapping, error). Strict: the block must parse as YAML."""
     match = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
     if not match:
-        return {}
-    out: dict[str, str] = {}
-    for line in match.group(1).splitlines():
-        kv = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
-        if kv:
-            out[kv.group(1)] = kv.group(2).strip().strip("\"'")
-    return out
-
-
-def block_list(text: str, key: str) -> list[str]:
-    match = re.search(rf"^{re.escape(key)}:\s*$", text, re.M)
-    if not match:
-        return []
-    out: list[str] = []
-    for line in text[match.end():].splitlines():
-        if not line.strip():
-            continue
-        if not line.startswith((" ", "\t")):
-            break
-        item = re.match(r"^\s*-\s+(.*)$", line)
-        if item:
-            out.append(item.group(1).strip().strip("\"'"))
-    return out
+        return None, "missing frontmatter"
+    try:
+        data = yaml.safe_load(match.group(1))
+    except yaml.YAMLError as exc:
+        return None, f"invalid YAML frontmatter: {exc}"
+    if not isinstance(data, dict):
+        return None, "frontmatter is not a YAML mapping"
+    return data, None
 
 
 def main() -> int:
@@ -91,17 +83,21 @@ def main() -> int:
             errors.append(f"{skill_id}: falta SKILL.md")
             continue
         text = file.read_text()
-        meta = frontmatter(text)
+        meta, error = frontmatter(text)
+        if error:
+            errors.append(f"{skill_id}: {error}")
+            continue
         if meta.get("name") != skill_id:
             errors.append(f"{skill_id}: name {meta.get('name')!r} no coincide con la carpeta")
         if not NAME_RE.match(skill_id):
             errors.append(f"{skill_id}: nombre fuera del patrón kebab-case")
-        description = meta.get("description", "")
+        description = str(meta.get("description") or "")
         if not description:
             errors.append(f"{skill_id}: falta description")
         elif len(description) > MAX_DESCRIPTION:
             errors.append(f"{skill_id}: description {len(description)} > {MAX_DESCRIPTION}")
-        if not block_list(text, "triggers"):
+        triggers = meta.get("triggers")
+        if not isinstance(triggers, list) or not [t for t in triggers if str(t).strip()]:
             errors.append(f"{skill_id}: falta lista de triggers")
 
     plugin = (ROOT / "plugin.mjs").read_text() if (ROOT / "plugin.mjs").is_file() else ""

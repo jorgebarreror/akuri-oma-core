@@ -1,6 +1,14 @@
 ---
 name: akuri-beta-tester
-description: Run a beta test pass over a product as an AI agent, inside a declared sandbox, and prove it with a deterministic protocol. Use when the navigator asks for a beta pass, an exploratory QA round, a regression sweep or a public-surface check before release. Reads the authorization (project ADR + signed plan), refuses any non-local host or missing authorization, starts the app in an isolated state dir, executes one spec per acceptance block with real Chrome, stops at the first blocker, always cleans up, and returns exit 0 (PASS), 1 (FAIL) or 2 (BLOCKED) plus BETA-RUN.md and hashed evidence validated by check-beta.py. The model plans and transcribes; the harness decides. Triggers: beta test, beta tester, prueba beta, pasada de beta, QA exploratorio, regresión, humo, smoke test, pre-release, veredicto beta.
+description: >-
+  Run a beta test pass over a product as an AI agent, inside a declared sandbox, and prove it with
+  a deterministic protocol. Use when the navigator asks for a beta pass, an exploratory QA round,
+  a regression sweep or a public-surface check before release. Reads the authorization (project
+  ADR + signed plan), refuses any non-local host or missing authorization, starts the app in an
+  isolated state dir, executes one spec per acceptance block with real Chrome, stops at the first
+  blocker, always cleans up, and returns exit 0 (PASS), 1 (FAIL) or 2 (BLOCKED) plus BETA-RUN.md
+  and hashed evidence validated by check-beta.py. The model plans and transcribes; the harness
+  decides.
 triggers:
   - beta test
   - beta tester

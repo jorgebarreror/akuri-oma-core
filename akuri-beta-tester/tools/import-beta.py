@@ -39,6 +39,11 @@ def main() -> int:
     parser.add_argument("--repo", required=True, help="raíz del repositorio destino")
     parser.add_argument("--id", default=None, help="id del run (por defecto, el de beta-result.json)")
     parser.add_argument("--seq", default="01", help="secuencia del run dentro del proyecto (01, 02, ...)")
+    parser.add_argument(
+        "--allow-stale",
+        action="store_true",
+        help="importa aunque el commit del run no sea el HEAD del repositorio (queda marcado)",
+    )
     args = parser.parse_args()
 
     run_dir = Path(args.run_dir).resolve()
@@ -66,6 +71,25 @@ def main() -> int:
     if evidence.exists():
         print(f"FAIL C03: {evidence} ya existe; usa otra secuencia o borra el run anterior")
         return 1
+
+    head = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True
+    )
+    head_sha = head.stdout.strip() if head.returncode == 0 else ""
+    run_commit = str(result.get("commit") or "")
+    if head_sha and run_commit and not (
+        head_sha.startswith(run_commit[:12]) or run_commit.startswith(head_sha[:12])
+    ):
+        if not args.allow_stale:
+            print(
+                f"FAIL C05: el run se hizo en {run_commit[:12]}, el repositorio está en "
+                f"{head_sha[:12]}; usa --allow-stale si la diferencia es intencional"
+            )
+            return 1
+        print(
+            f"WARN W06: run de {run_commit[:12]} importado sobre {head_sha[:12]} "
+            "(marcado como no vigente)"
+        )
 
     finished = result.get("finishedAt") or dt.date.today().isoformat()
     date = str(finished)[:10]

@@ -1,6 +1,14 @@
 ---
 name: akuri-manual-protocol
-description: Write the manual test protocol and administer it step by step to the navigator. Use when an acceptance criterion cannot be automated, when the ficha declares manual_verification or layers.manual, or when the navigator must verify a story in the running application. Builds a protocol from the acceptance criteria, seed and environment, then walks the navigator one step at a time, records the observed result and evidence, stops on failure, writes the signature back into the ficha, and copies the signed protocol plus the audited manual test into the history entry. The agent builds and never starts or probes the application: agent builds, the human runs. Redacts secrets and PII. Never commits. Triggers: prueba manual, manual test, protocolo de prueba, guion de prueba, verificación manual, paso a paso, navigator, QA manual, manual verification.
+description: >-
+  Write the manual test protocol and administer it step by step to the navigator. Use when an
+  acceptance criterion cannot be automated, when the ficha declares manual_verification or
+  layers.manual, or when the navigator must verify a story in the running application. Builds a
+  protocol from the acceptance criteria, seed and environment, then walks the navigator one step
+  at a time, records the observed result and evidence, stops on failure, writes the signature back
+  into the ficha, and copies the signed protocol plus the audited manual test into the history
+  entry. The agent builds and never starts or probes the application: agent builds, the human
+  runs. Redacts secrets and PII. Never commits.
 triggers:
   - prueba manual
   - manual test

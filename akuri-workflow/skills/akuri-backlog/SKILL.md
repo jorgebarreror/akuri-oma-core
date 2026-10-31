@@ -1,6 +1,16 @@
 ---
 name: akuri-backlog
-description: Turn an idea or a set of epics into an Akuri-OMA backlog of vertical user stories and tasks — one backlog per domain under docs/epics/<domain>/backlog-<domain>.md plus an optional cross-cutting delivery backlog. Use when starting a feature, when the epics exist and the backlog is missing or stale, or when the navigator asks to slice work. Splits only what the navigator states, asks one question at a time with a suggested answer, asks the four expensive-to-change decisions without designing them, enforces a real actor, vertical slices, one walking skeleton, frontend-first stories (persistence, frontend connection, seed, manual protocol), 10-15 items per epic, Prioridad P0-P2, Estado Hecho/Parcial/Pendiente, Criterios/Brecha/Evidencia and depends_on, and writes corpus documents, not a tracker. Runs check.py backlog. Writes no code and commits nothing. Triggers: backlog, crear backlog, historias de usuario, user stories, slice, rebanar, walking skeleton, planificar feature, desglosar.
+description: >-
+  Turn an idea or a set of epics into an Akuri-OMA backlog of vertical user stories and tasks —
+  one backlog per domain under docs/epics/<domain>/backlog-<domain>.md plus an optional cross-
+  cutting delivery backlog. Use when starting a feature, when the epics exist and the backlog is
+  missing or stale, or when the navigator asks to slice work. Splits only what the navigator
+  states, asks one question at a time with a suggested answer, asks the four expensive-to-change
+  decisions without designing them, enforces a real actor, vertical slices, one walking skeleton,
+  frontend-first stories (persistence, frontend connection, seed, manual protocol), 10-15 items
+  per epic, Prioridad P0-P2, Estado Hecho/Parcial/Pendiente, Criterios/Brecha/Evidencia and
+  depends_on, and writes corpus documents, not a tracker. Runs check.py backlog. Writes no code
+  and commits nothing.
 triggers:
   - backlog
   - crear backlog

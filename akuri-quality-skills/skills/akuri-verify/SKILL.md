@@ -1,6 +1,12 @@
 ---
 name: akuri-verify
-description: Gate-first verification for Akuri-OMA work. Use before declaring any change done, after edits, before a commit or pull request, or whenever the work must be proven: run the declared deterministic gate (astudio framework verify for an A3 target, oma_check for A2/A1 artifacts, adl_check or adl_plan for sketches, doc_check for functional documents, or the repository's own build, typecheck, lint and test commands), report PASS or FAIL with the exact command and exit code as evidence, and block "done" on any FAIL. Triggers: verificar, verificacion, gate, quality gate, comprobar que funciona, correr pruebas, run tests, before commit, is it done, no esta listo.
+description: >-
+  Gate-first verification for Akuri-OMA work. Use before declaring any change done, after edits,
+  before a commit or pull request, or whenever the work must be proven: run the declared
+  deterministic gate (astudio framework verify for an A3 target, oma_check for A2/A1 artifacts,
+  adl_check or adl_plan for sketches, doc_check for functional documents, or the repository's own
+  build, typecheck, lint and test commands), report PASS or FAIL with the exact command and exit
+  code as evidence, and block "done" on any FAIL.
 triggers:
   - verificar
   - verificacion
