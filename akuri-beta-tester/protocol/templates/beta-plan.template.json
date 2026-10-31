@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "run": "BETA-001",
+  "target": {
+    "project": "cifraflow",
+    "component": "platform",
+    "baseURL": "http://127.0.0.1:41853"
+  },
+  "authorization": {
+    "adr": ".akuri/docs/adr/ADR-0002-beta-tester.md",
+    "approvedBy": "navigator",
+    "approvedAt": "2026-10-31",
+    "scope": "public-surface",
+    "dataPolicy": "ephemeral",
+    "networkPolicy": "localhost-only"
+  },
+  "sandbox": {
+    "mode": "local-isolated",
+    "stateDir": "/tmp/opencode/akuri-beta/BETA-001",
+    "allowedHosts": ["127.0.0.1", "localhost"],
+    "networkPolicy": "localhost-only",
+    "envPolicy": "minimal",
+    "start": {
+      "cmd": ["python3", "-m", "http.server", "41853", "--bind", "127.0.0.1", "--directory", "dist/browser"],
+      "cwd": "cifraflow-frontends/projects/cifraflow-platform",
+      "readyUrl": "http://127.0.0.1:41853/",
+      "timeoutMs": 30000
+    },
+    "cleanup": []
+  },
+  "specs": [
+    { "id": "public-surface", "file": ".akuri/work/beta/BETA-001/specs/public-surface.json" }
+  ],
+  "policies": {
+    "requireCleanTree": true,
+    "forbidNonLocalHosts": true
+  },
+  "limitations": [
+    "Solo superficie pública: los flujos autenticados dependen de Neon Auth y quedan fuera del sandbox local.",
+    "El veredicto es el código de salida; lo subjetivo (copy, jerarquía) es S4 y va a revisión humana."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "story": "BETA-001",
+  "baseURL": "http://127.0.0.1:41853",
+  "acs": ["AC-1", "AC-2"],
+  "persona": { "id": "beta-public-surface" },
+  "viewport": { "width": 1280, "height": 800 },
+  "policies": {
+    "requireCleanTree": true,
+    "failOnConsoleError": true,
+    "allowedConsoleErrors": [],
+    "failOnFailedRequest": true,
+    "allowedFailedRequests": [],
+    "failOnHttpStatus": 400,
+    "allowedHttpErrors": []
+  },
+  "steps": [
+    { "id": "1", "ac": "AC-1", "title": "abrir la raíz", "action": "goto", "path": "/" },
+    { "id": "2", "ac": "AC-1", "title": "la app responde", "action": "expectVisible", "role": "main" },
+    { "id": "3", "ac": "AC-2", "title": "escribir correo", "action": "fill", "role": "textbox", "name": "Correo electrónico", "value": "beta+{{runId}}@example.test" },
+    { "id": "4", "ac": "AC-2", "title": "enviar", "action": "click", "role": "button", "name": "Entrar" }
+  ],
+  "cleanup": []
+}

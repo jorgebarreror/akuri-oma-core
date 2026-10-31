@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "akuri-beta-tester",
+  "label": "Akuri Beta Tester",
+  "kind": "skills",
+  "skills": [
+    "akuri-beta-tester"
+  ]
+}
