@@ -46,5 +46,6 @@
 - rules/architecture/domain-pure/domain-pure.md
 - rules/drift/modular-layers-required/modular-layers-required.md
 - rules/naming/port-file-suffix/port-file-suffix.md
+- rules/structure/use-case-organization/use-case-organization.md
 - rulesets/module.ruleset.md
 - swagger/README.md

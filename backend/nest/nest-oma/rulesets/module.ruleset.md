@@ -10,7 +10,7 @@ summary: >-
   base, the domain purity, the port naming and the layer drift gate.
 technology: nestjs
 applies-to: module
-rules: [one-class-per-file, domain-pure, controller-file-suffix, module-file-suffix, service-file-suffix, port-file-suffix, modular-layers-required]
+rules: [one-class-per-file, domain-pure, controller-file-suffix, module-file-suffix, service-file-suffix, port-file-suffix, modular-layers-required, use-case-organization]
 ---
 
 # RULESET — nest-oma module

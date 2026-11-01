@@ -11,6 +11,9 @@ tools:
   modular-layers-required:
     path: rules/drift/modular-layers-required/deterministic/check-modular-layers-required.py
     runtime: python3
+  use-case-organization:
+    path: rules/structure/use-case-organization/deterministic/check-use-case-organization.py
+    runtime: python3
 rules:
   domain-pure:
     gate: domain-pure
@@ -20,4 +23,7 @@ rules:
     actions: [create, audit, fix]
   modular-layers-required:
     gate: modular-layers-required
+    actions: [create, audit, fix]
+  use-case-organization:
+    gate: use-case-organization
     actions: [create, audit, fix]
