@@ -62,7 +62,9 @@ WRITE INFO: the norms N06…N10 hold:
   - N06 Persistence is concrete. 03-PERSISTENCIA names the entities of `models`.
   - N07 Backend is concrete. 04-BACKEND names module, use-cases and the routes of `routes`.
   - N08 Visual layer is an ADL sketch. 06-FRONTEND-VISUAL references a sketch that
-    exists and passes `adl check`.
+    exists and passes `adl check`. A transversal with no visual surface (operations,
+    infrastructure, delivery) declares the explicit exemption `sketch: none` and
+    omits `frontend-visual` from `layers`; claiming the layer without a sketch fails.
   - N09 Traceability both ways. 08-TRAZABILIDAD maps functionality to layer elements
     and back; `layers` lists exactly the covered layers.
   - N10 Local conformance. The document also passes the project's local rules

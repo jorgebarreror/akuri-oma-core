@@ -3,7 +3,7 @@ schemaVersion: 1
 pack: documentation
 technology: documentation
 family: documentation
-version: 0.1.1
+version: 0.1.2
 kind: documentation
 description: >-
   Akuri-OMA documentation pack — owns the functional-documentation language

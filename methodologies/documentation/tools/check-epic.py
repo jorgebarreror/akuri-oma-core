@@ -90,8 +90,10 @@ def main() -> int:
             warns.append(f"transversal '{t}' PASS")
 
     # local rules at corpus level
+    local_used = False
     rules_dir = find_local_rules(root)
     if rules_dir and (rules_dir / "rules.yaml").exists():
+        local_used = True
         lr = load_rules_yaml(rules_dir)
         fails.extend(run_local_checks(rules_dir, index))
 
@@ -102,7 +104,8 @@ def main() -> int:
             print(f"FAIL: {f}")
         print(f"RESULT: FAIL ({len(fails)} errors) — epic {args.epic}")
         return 1
-    print(f"PASS: epic {args.epic} conforms (index + {len(transversals)} transversals + local)")
+    suffix = " + local" if local_used else ""
+    print(f"PASS: epic {args.epic} conforms (index + {len(transversals)} transversals{suffix})")
     return 0
 
 

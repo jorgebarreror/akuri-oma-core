@@ -52,7 +52,7 @@ def main() -> int:
     found_routes, found_models = [], []
 
     for route in routes:
-        pat = re.escape(route)
+        pat = _route_regex(route)
         hits = list(_grep(search_root, pat))
         if hits:
             found_routes.append({"route": route, "hits": hits[:3]})
@@ -96,6 +96,21 @@ def main() -> int:
     print("RESULT: PASS — every route/model reference exists in the repo")
     return 0
 
+
+
+def _route_regex(route: str) -> str:
+    """Regex for a route, treating `:param` and `{param}` as the same placeholder.
+
+    NestJS builds the path from `@Controller(prefix)` + `@Get(path)`, so the full route
+    lives in the OpenAPI baseline as `/x/{id}` while the document writes `/x/:id`.
+    """
+    out = []
+    for index, part in enumerate(re.split(r":(\w+)", route)):
+        if index % 2 == 0:
+            out.append(re.escape(part))
+        else:
+            out.append(rf"(?::{re.escape(part)}|\{{[^}}]+\}})")
+    return "".join(out)
 
 def _grep(root: Path, pattern: str):
     """Yield '<relpath>:<line>' for first matches per file, bounded."""

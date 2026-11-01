@@ -57,7 +57,7 @@ packs:
     kind: documentation
     technology: documentation
     family: documentation
-    version: 0.1.1
+    version: 0.1.2
   flutter:
     path: frontend/flutter
     kind: technology

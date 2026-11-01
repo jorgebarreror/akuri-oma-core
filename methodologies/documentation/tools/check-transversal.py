@@ -118,13 +118,25 @@ def main() -> int:
         if not re.search(re.escape(route), backend):
             fails.append(f"N07: route '{route}' declared in frontmatter but absent in 04-BACKEND")
 
-    # N08 ADL sketch (ordinal 5)
+    # N08 ADL sketch (ordinal 5). A transversal with no visual surface declares the
+    # explicit exemption `sketch: none` AND drops `frontend-visual` from `layers`;
+    # declaring the layer while claiming no sketch is a contradiction.
     visual = section_at(present, positions, 5)
+    layers = [x.lower() for x in _fm_list(fm, "layers")]
     m = re.search(r"(?im)^\s*(?:[-*]\s*\**\s*)?sketch:\s*\**\s*(.+)$", visual)
-    if not m:
-        fails.append("N08: 06-FRONTEND-VISUAL must declare 'sketch: <path>'")
+    raw = m.group(1).strip().strip("`*").strip() if m else ""
+    if raw.lower() in ("none", "no-aplica", "no aplica", "n/a", "ninguno"):
+        if "frontend-visual" in layers:
+            fails.append(
+                "N08: 'sketch: none' requires removing 'frontend-visual' from layers "
+                f"(declared layers: {', '.join(layers)})"
+            )
+        else:
+            warns.append("N08: no visual surface declared (sketch: none)")
+    elif not raw:
+        fails.append("N08: 06-FRONTEND-VISUAL must declare 'sketch: <path>' (or 'sketch: none')")
     else:
-        sketch = (path.parent / m.group(1).strip()).resolve()
+        sketch = (path.parent / raw).resolve()
         if not sketch.exists():
             fails.append(f"N08: sketch not found: {sketch}")
         else:
@@ -144,13 +156,15 @@ def main() -> int:
             fails.append(f"N09: declared layer '{layer}' has no corresponding section")
 
     # N10 local conformance
+    local_used = False
     rules_dir = Path(args.rules).resolve() if args.rules else None
     if rules_dir is None:
-        corpus_root = path.parents[2] if path.parent.name == "epics" else path.parent
-        if (path.parent / "..").resolve().name == "epics":
-            corpus_root = path.parent.parent
-        rules_dir = find_local_rules(path.parent.parent)
+        # <corpus>/epics/<epic>/transversal.md -> corpus root is two levels up from the epic.
+        epic_folder = path.parent
+        corpus_root = epic_folder.parent.parent if epic_folder.parent.name == "epics" else epic_folder
+        rules_dir = find_local_rules(corpus_root)
     if rules_dir and (rules_dir / "rules.yaml").exists():
+        local_used = True
         lr = load_rules_yaml(rules_dir)
         for extra in lr.get("required-sections", []):
             if extra not in present:
@@ -169,7 +183,8 @@ def main() -> int:
             print(f"FAIL: {f}")
         print(f"RESULT: FAIL ({len(fails)} errors) — {path}")
         return 1
-    print(f"PASS: transversal conforms (N01..N10 + local) — {path}")
+    suffix = " + local" if local_used else ""
+    print(f"PASS: transversal conforms (N01..N10{suffix}) — {path}")
     return 0
 
 

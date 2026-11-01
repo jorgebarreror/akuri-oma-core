@@ -66,6 +66,8 @@ epic, project, corpus-root, transversals. Slugs are snake_case.
 ### SECTION 04-ENGINES
 
 WRITE INFO: 06-FRONTEND-VISUAL references a `sketch:` (ADL, validated by akuri-adl);
+a transversal with no visual surface declares `sketch: none` and omits
+`frontend-visual` from `layers`.
 02-REGLAS may reference a `mechanism:` (pseudo, validated by akuri-pseudocode).
 
 ## CHAPTER 4: EVALUATION & CLOSING
