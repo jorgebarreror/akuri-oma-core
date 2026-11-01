@@ -12,11 +12,20 @@ from pathlib import Path
 
 CONTROLLER = re.compile(r"@Controller\s*\(")
 
+# A controller is a DECLARATION in application source. Tooling directories hold code
+# generators whose template strings mention `@Controller(`, and a `*.template.ts` file
+# is not a declaration: auditing them produced false positives.
+SKIP_DIRS = (
+    "node_modules", "dist", "build", "coverage", ".git",
+    "tools", "scripts", ".agent", "test-e2e",
+)
+SKIP_SUFFIXES = (".template.ts",)
+
 
 def offenses(root: Path):
     out = []
     for p in root.rglob("*.ts"):
-        if any(s in p.parts for s in ("node_modules", "dist")):
+        if any(s in p.parts for s in SKIP_DIRS) or p.name.endswith(SKIP_SUFFIXES):
             continue
         if CONTROLLER.search(p.read_text(encoding="utf-8", errors="ignore")) and not p.name.endswith(".controller.ts"):
             out.append(p)

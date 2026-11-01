@@ -12,12 +12,17 @@ from pathlib import Path
 
 CLASS = re.compile(r"^\s*(?:export\s+)?(?:default\s+)?(?:abstract\s+)?class\s+\w+", re.MULTILINE)
 SKIP = ("node_modules", ".spec.ts", ".test.ts", ".d.ts", ".dto.ts", "dist")
+# Same scope as its sibling gates: application source, not tooling or templates.
+SKIP_DIRS = (
+    "node_modules", "dist", "build", "coverage", ".git",
+    "tools", "scripts", ".agent", "test-e2e",
+)
 
 
 def offenses(root: Path):
     out = []
     for p in root.rglob("*.ts"):
-        if any(s in p.parts for s in ("node_modules", "dist")) or p.name.endswith(SKIP[1:]):
+        if any(s in p.parts for s in SKIP_DIRS) or p.name.endswith(SKIP[1:]) or p.name.endswith(".template.ts"):
             continue
         if len(CLASS.findall(p.read_text(encoding="utf-8", errors="ignore"))) > 1:
             out.append(p)

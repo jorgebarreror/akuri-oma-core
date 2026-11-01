@@ -12,13 +12,18 @@ from pathlib import Path
 
 SERVICE = re.compile(r"^\s*(?:export\s+)?(?:default\s+)?(?:abstract\s+)?class\s+(\w+Service)\b", re.MULTILINE)
 
+# Same scope as its sibling gates: application source, not tooling or templates.
+SKIP_DIRS = (
+    "node_modules", "dist", "build", "coverage", ".git",
+    "tools", "scripts", ".agent", "test-e2e",
+)
+SKIP_SUFFIXES = (".spec.ts", ".test.ts", ".d.ts", ".template.ts")
+
 
 def offenses(root: Path):
     out = []
     for p in root.rglob("*.ts"):
-        if any(s in p.parts for s in ("node_modules", "dist")):
-            continue
-        if p.name.endswith((".spec.ts", ".test.ts", ".d.ts")):
+        if any(s in p.parts for s in SKIP_DIRS) or p.name.endswith(SKIP_SUFFIXES):
             continue
         if SERVICE.search(p.read_text(encoding="utf-8", errors="ignore")) and not p.name.endswith(".service.ts"):
             out.append(p)

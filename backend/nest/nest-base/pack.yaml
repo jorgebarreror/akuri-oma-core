@@ -4,7 +4,7 @@ pack: nest-base
 technology: nest
 family: nest
 variant: base
-version: 0.1.0
+version: 0.1.1
 kind: technology
 selectable: false
 description: Neutral NestJS conventions shared by every nest variant — file suffixes, one class per file (DTOs may group) and the shared Swagger constructor. Never declared by a project; incorporated through includes.
