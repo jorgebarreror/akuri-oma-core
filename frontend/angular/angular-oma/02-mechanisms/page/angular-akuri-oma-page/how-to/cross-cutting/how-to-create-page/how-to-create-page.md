@@ -6,9 +6,14 @@ area: A2
 position: 1
 title: HOW_TO_CREATE_PAGE
 summary: >-
-  en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
+  en: Recipe for a PAGE inside a module. The declared level decides the anatomy — VL1/FL0 is
+  the simple case and creates no sections, integrators or business layer.
 entry:
   required: [root, page]
+  optional: [view, function]
+  defaults:
+    view: VL1
+    function: FL1
 ---
 
 # How-to: create a page
@@ -45,38 +50,50 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: en: Canonical recipe for a PAGE inside a module, creating the DEEP anatomy that
-`angular-akuri-oma-page` audits (ÅREA A: funcionamiento/arquitectura, ÅREA B:
-diseño/design system). The page is a standalone component owning business +
-state + data over a set of sections, embedded in a LAYOUT (the page itself
-NEVER renders `<router-outlet>`).
+WRITE INFO: en: Recipe for a PAGE inside a module. The page is a standalone component embedded
+in a LAYOUT (it NEVER renders `<router-outlet>`). **The declared level decides what exists**;
+the constructor creates nothing the page did not declare.
 
-| es: Receta canónica de una PÁGINA. La página es standalone con
-business/state/data y secciones, embebida en un LAYOUT (nunca renderiza
-<router-outlet>). Audita contra ÁREA A y ÁREA B de este mecanismo.
+| es: Receta de una PÁGINA. La página es standalone y se embebe en un LAYOUT (nunca renderiza
+`<router-outlet>`). **El nivel declarado decide qué existe**; el constructor no crea nada que la
+página no haya declarado.
 
 ## Context
 
-en: Page canonical anatomy:
+en: Level first, anatomy second. Choose the LOWEST level that is true; the constructor builds
+exactly that. The simple case is the default.
+
+| Level | Creates | Forbids |
+|---|---|---|
+| `VL1` | one `<page>.page.ts` with an inline template, spine `page → area(body)` | `sections/`, `integrators/` |
+| `VL2` | + `sections/<page>-root.section.ts` + barrel; spine `page → area(body) → section` | `integrators/` |
+| `VL3` | + `integrators/<page>.universal.integrator.ts` | — |
+| `VL4` | + sections, config/data-driven composition | — |
+| `FL0` | nothing in `business/` | state/data/models/contracts |
+| `FL1..FL4` | `business/{contracts,state,data,models}` | — |
+
+```
+VL1 + FL0  pages/<page>/<page>.page.ts                    ← minimal, one file
+VL1 + FL1  + business/{contracts,state,data,models}
+VL2 + FL1  + sections/<page>-root.section.ts + index.ts
+VL3 + FL1  + integrators/<page>.universal.integrator.ts
+```
 
 ```
 pages/<page>/
-  <page>.page.ts              orchestrator (standalone, OnPush, pageMetadata.set)
-  business/
-    state/                    <page>.state.service.ts — reactive signals
-    data/                     <page>.data.service.ts — ApiSdk/repository, NO raw HttpClient
-    models/                   <page>.model.ts — typed models (FU-D)
-  sections/                   presentational per section:
-    <page>-<id>.section.ts + <page>-<id>.section.html
-    index.ts (barrel)
-  integrators/                ONE <page>.universal.integrator.ts (pure, @Input/@Output)
+  <page>.page.ts              orchestrator (standalone, OnPush, @akuri-page, pageMetadata.set)
+  business/                   ONLY FL1+: contracts/ · state/ · data/ · models/
+  sections/                   ONLY VL2+: <page>-<id>.section.ts + index.ts (barrel)
+  integrators/                ONLY VL3+: <page>.universal.integrator.ts (@Input/@Output)
   i18n/                       <page>.i18n.json — flat, no keys inlined
   docs/audits/                audit snapshots (bounded, pruned)
 ```
 
-es: Anatomía canónica de página: page.ts + business/{state,data,models} +
-sections/ (barrel index.ts) + integrators/ (un único universal integrator) +
-i18n/ + docs/audits/.
+es: Primero el nivel, después la anatomía. Elige el nivel MÁS BAJO que sea verdad; el constructor
+construye exactamente eso. El caso simple es el default.
+
+> A level that forbids an artifact is enforced by the gate: declaring `VL1` while keeping
+> `sections/` FAILS `page-conformance-declared`. The declaration is a promise in both directions.
 
 ## How
 
@@ -99,15 +116,16 @@ es: Nombre y carpeta de la página; debe estar dentro de un módulo con rutas.
 
 ```
 INVOKE --tool ts-node how-to/cross-cutting/how-to-create-page/tools/build-page.ts
-WRITE INFO:   --root <page-root-parent> --page <page> --action create
+WRITE INFO:   --root <page-root-parent> --page <page> [--view VL1..VL4] [--function FL0..FL4] --action create
 ```
 
-en: The builder writes the orchestrator, business/{state,data,models}, sections
-(root section + barrel), the universal integrator, i18n and docs/audits. It is
-idempotent: `create` writes only what is absent, `audit` verifies, `fix`
-restores canonical content.
+en: The builder writes the orchestrator, then **only the artifacts the declared level requires**.
+The level resolution order is `--view/--function` > the page's own `@akuri-page` block > `VL1/FL1`.
+It is idempotent: `create` writes only what is absent, `audit` verifies, `fix` restores canonical
+content. It never deletes an existing directory.
 
-es: El builder escribe la anatomía completa. Idempotente: create/audit/fix.
+es: El builder escribe el orquestador y **solo lo que el nivel declarado exige**. Resolución:
+flags > bloque `@akuri-page` > `VL1/FL1`. Idempotente y nunca borra directorios existentes.
 
 #### STEP P3 — Run the gate
 

@@ -28,7 +28,7 @@ packs:
     kind: technology
     technology: angular
     family: angular
-    version: 2.0.0
+    version: 2.1.0
     variant: oma
     includes:
     - angular-base
