@@ -18,7 +18,9 @@ import sys
 from pathlib import Path
 
 KINDS = {"display", "page", "area", "row", "block", "section", "subsection", "content"}
-OPEN = re.compile(r"<ds-container\b")
+# The tag is `<ds-container` followed by whitespace or the end of the tag. `\b` also matched
+# `<ds-container-inspector-popup />`, a different component, and reported it as a missing kind.
+OPEN = re.compile(r"<ds-container(?=[\s/>])")
 KIND = re.compile(r"""kind=['"]([a-z]+)['"]""")
 SKIP_DIRS = ("node_modules", "dist", "build", ".git")
 
