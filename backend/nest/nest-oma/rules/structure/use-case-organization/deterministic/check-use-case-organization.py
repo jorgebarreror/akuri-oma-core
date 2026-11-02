@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 
 SKIP = {"node_modules", "dist", "coverage", "build", ".git"}
+# Infrastructure modules (shared/seed, core/shared, common/...) are not feature modules.
+INFRA = {"shared", "core", "common"}
 CASE_SUFFIX = ".use-case.ts"
 
 
@@ -20,6 +22,8 @@ def use_cases_roots(root: Path):
     """Every <module>/application/use-cases directory under the repo."""
     for path in root.rglob("application/use-cases"):
         if any(part in SKIP for part in path.parts):
+            continue
+        if INFRA & set(path.parts):
             continue
         if path.is_dir():
             yield path

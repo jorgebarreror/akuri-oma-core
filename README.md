@@ -66,7 +66,7 @@ WRITE INFO: the bundled packs are grouped as follows:
 |---|---|---|---|---|
 | backend | `backend/nest/nest-base/` | technology | nest | 0.1.1 |
 | backend | `backend/nest/nest-classic/` | technology | nest | 0.2.0 |
-| backend | `backend/nest/nest-oma/` | technology | nest | 1.1.0 |
+| backend | `backend/nest/nest-oma/` | technology | nest | 1.1.1 |
 | data | `data/dataconnect/` | technology | dataconnect | 1.0.0 |
 | data | `data/supabase/` | technology | supabase | 1.0.0 |
 | data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |

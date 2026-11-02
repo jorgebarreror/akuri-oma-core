@@ -7,7 +7,7 @@ variant: oma
 exclusive: true
 drift: [classic, hexagonal-global]
 includes: [nest-base]
-version: 1.1.0
+version: 1.1.1
 kind: technology
 description: >-
   Akuri-OMA NestJS variant — hexagonal per module (the Akuri-OMA style used by

@@ -26,6 +26,8 @@ def main() -> int:
             continue
         if {"common", "core", "shared"} & set(folder.parts):
             continue  # infrastructure modules
+        if "infrastructure" in folder.parts:
+            continue  # adapter/provider registration modules, not feature modules
         if folder.name == "health":
             continue  # infrastructure endpoint, not a feature module
         if not any((folder / layer).is_dir() for layer in LAYERS):
