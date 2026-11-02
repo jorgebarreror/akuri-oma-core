@@ -72,7 +72,7 @@ WRITE INFO: the bundled packs are grouped as follows:
 | data-access | `data-access/pdo/` | technology | pdo | 1.0.0 |
 | frontend | `frontend/angular/angular-base/` | technology | angular | 0.1.0 |
 | frontend | `frontend/angular/angular-classic/` | technology | angular | 0.1.0 |
-| frontend | `frontend/angular/angular-oma/` | technology | angular | 2.1.1 |
+| frontend | `frontend/angular/angular-oma/` | technology | angular | 2.1.2 |
 | frontend | `frontend/design/` | technology | design | 0.1.0 |
 | frontend | `frontend/flutter/` | technology | flutter | 1.0.0 |
 | frontend | `frontend/next/next-base/` | technology | next | 0.1.0 |

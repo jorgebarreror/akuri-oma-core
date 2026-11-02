@@ -4,7 +4,7 @@ pack: angular-oma
 technology: angular
 family: angular
 variant: oma
-version: 2.1.1
+version: 2.1.2
 kind: technology
 exclusive: true
 drift: [classic]

@@ -68,48 +68,73 @@ def has_state(root: Path) -> bool:
     return d.is_dir() and any(d.glob("*.state.service.ts"))
 
 
-def offenses(root: Path):
-    pages = [p for p in root.rglob("*.page.ts") if p.is_file() and not any(s in p.parts for s in SKIP_DIRS)]
+def page_dirs(root: Path) -> list[Path]:
+    """The page directories to audit: the root itself when it is a page, else every page."""
+    if any(root.glob("*.page.ts")):
+        return [root]
+    if not root.is_dir():
+        return []
+    return sorted({
+        p.parent
+        for p in root.rglob("*.page.ts")
+        if p.is_file() and not any(s in p.parts for s in SKIP_DIRS)
+    })
+
+
+def audit_page(page_dir: Path) -> list[tuple[Path, str]]:
+    pages = [
+        p for p in page_dir.glob("*.page.ts")
+        if p.is_file() and not any(s in p.parts for s in SKIP_DIRS)
+    ]
     if not pages:
-        return [(root, "no *.page.ts found")]
-    # use the first page file's declaration for the page
+        return []
     decl = parse_declaration(pages[0].read_text(encoding="utf-8", errors="ignore"))
     if decl is None:
-        return [(pages[0], f"no {MARKER} declaration to audit against")]
+        return [(page_dir, f"no {MARKER} declaration to audit against")]
 
-    out = []
+    out: list[tuple[Path, str]] = []
     vl = level(decl.get("view", ""), "VL")
     fl = level(decl.get("function", ""), "FL")
 
     if vl == 1:
-        if has_sections(root):
-            out.append((root, "VL1 declared (single file) but sections/ exists"))
-        if has_integrators(root):
-            out.append((root, "VL1 declared (single file) but integrators/ exists"))
+        if has_sections(page_dir):
+            out.append((page_dir, "VL1 declared (single file) but sections/ exists"))
+        if has_integrators(page_dir):
+            out.append((page_dir, "VL1 declared (single file) but integrators/ exists"))
     elif vl == 2:
-        if not has_sections(root):
-            out.append((root, "VL2 declared but sections/ has no *.section.ts"))
+        if not has_sections(page_dir):
+            out.append((page_dir, "VL2 declared but sections/ has no *.section.ts"))
     elif vl == 3:
-        if not has_integrators(root):
-            out.append((root, "VL3 declared but integrators/ has no *.integrator.ts"))
+        if not has_integrators(page_dir):
+            out.append((page_dir, "VL3 declared but integrators/ has no *.integrator.ts"))
     elif vl == 4:
-        if not has_sections(root):
-            out.append((root, "VL4 declared but sections/ has no *.section.ts"))
+        if not has_sections(page_dir):
+            out.append((page_dir, "VL4 declared but sections/ has no *.section.ts"))
 
-    if fl == 0 and has_state(root):
-        out.append((root, "FL0 declared (no logic) but business/state/*.state.service.ts exists"))
-    elif fl in (1, 2, 3, 4) and not has_state(root):
-        out.append((root, f"FL{fl} declared but business/state/*.state.service.ts is missing"))
+    if fl == 0 and has_state(page_dir):
+        out.append((page_dir, "FL0 declared (no logic) but business/state/*.state.service.ts exists"))
+    elif fl in (1, 2, 3, 4) and not has_state(page_dir):
+        out.append((page_dir, f"FL{fl} declared but business/state/*.state.service.ts is missing"))
 
     declared = decl.get("sections", "")
     if declared:
-        stems = section_stems(root)
+        stems = section_stems(page_dir)
         for raw in re.split(r"[,\s]+", declared):
             name = raw.strip()
             if not name or "*" in name:
                 continue
             if not any(name in s for s in stems):
-                out.append((root, f"declared section '{name}' has no sections/*.section.ts"))
+                out.append((page_dir, f"declared section '{name}' has no sections/*.section.ts"))
+    return out
+
+
+def offenses(root: Path):
+    dirs = page_dirs(root)
+    if not dirs:
+        return [(root, "no *.page.ts found")]
+    out: list[tuple[Path, str]] = []
+    for page_dir in dirs:
+        out.extend(audit_page(page_dir))
     return out
 
 
