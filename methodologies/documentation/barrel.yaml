@@ -20,10 +20,18 @@ tools:
   doc-audit:
     path: tools/audit-doc.py
     runtime: python3
+  doc-new-evaluation:
+    path: tools/new-evaluation.py
+    runtime: python3
+  doc-check-evaluation:
+    path: tools/check-evaluation.py
+    runtime: python3
 rules:
   doc-epic-membership:
     path: rules/doc-epic-membership/doc-epic-membership.md
   doc-integral-coverage:
     path: rules/doc-integral-coverage/doc-integral-coverage.md
+  doc-evaluation-package:
+    path: rules/doc-evaluation-package/doc-evaluation-package.md
   doc-local-conformance:
     path: rules/doc-local-conformance/doc-local-conformance.md

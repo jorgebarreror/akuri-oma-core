@@ -5,7 +5,7 @@ level: L3
 area: A2
 position: 2
 title: DOC_NORMS
-summary: Hard norms N01…N10 that any functional documentation must hold. The gates
+summary: Hard norms N01…N11 that any functional documentation must hold. The gates
   enforce them (check-epic, check-transversal); a project may add requirements locally
   but never remove a base norm.
 ---
@@ -69,6 +69,20 @@ WRITE INFO: the norms N06…N10 hold:
     and back; `layers` lists exactly the covered layers.
   - N10 Local conformance. The document also passes the project's local rules
     (.akuri/rules/rules.yaml + check-*.py).
+
+### SECTION 03-N11
+
+WRITE INFO: la norma N11 hold:
+  - N11 Evaluación de la historia. Toda historia evaluada MUST tener un paquete en
+    `<corpus>/evaluation/<ID> · <Título>/` con `01-on-course.md`,
+    `02-protocolo-e2e.md`, `03-protocolo-manual.md` y `04-veredicto.md`. El canal
+    automático corre primero y su veredicto es el código de salida de `run.mjs`
+    (`0` PASS · `1` FAIL · `2` BLOCKED). El manual lo dirige un agente y lo ejecuta
+    un humano, con instrucción literal, datos, esperado, qué reportar y decisión por
+    paso. `veredicto: PASS` exige `automatizado: PASS` y `manual: PASS`, y la
+    evidencia que los sostiene. `pending` no es PASS. Un hallazgo fuera de los
+    criterios no bloquea la historia: se registra aparte. Gate:
+    `tools/check-evaluation.py` (E01…E09).
 
 ## CHAPTER 4: EVALUATION & CLOSING
 
