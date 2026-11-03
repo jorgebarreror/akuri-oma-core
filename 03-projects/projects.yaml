@@ -27,4 +27,4 @@ projects:
     akuri-root: .akuri
   sidel-intt:
     repo-location: GOINTERACTION/REGISTRO-DELIVERY/03-REPOS/sidel-intt
-    akuri-root: app/.akuri
+    akuri-root: .akuri
