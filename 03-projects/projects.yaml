@@ -10,6 +10,9 @@ kind: registry
 # `tools/_paths.py`: local/local.yaml (projects_root, per-project overrides),
 # then AKURI_PROJECTS_ROOT, then /mnt/PROJECTS. No absolute path here.
 projects:
+  academia-moodle:
+    repo-location: GOINTERACTION/ACADEMIA/academia-moodle
+    akuri-root: .akuri
   akuri-market:
     repo-location: AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo
     akuri-root: .akuri
