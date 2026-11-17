@@ -28,3 +28,12 @@ projects:
   sidel-intt:
     repo-location: GOINTERACTION/REGISTRO-DELIVERY/03-REPOS/sidel-intt
     akuri-root: .akuri
+  sidel-intt-interoperabilidad:
+    repo-location: GOINTERACTION/REGISTRO-DELIVERY/03-REPOS/sidel-intt
+    akuri-root: interoperabilidad/.akuri
+  sisa:
+    repo-location: JUAN_CARLOS/ingesta
+    akuri-root: .akuri
+  sorteo-vision-cero:
+    repo-location: GOINTERACTION/INTT/ENCUESTA/03-REPO/vision0/sorteo
+    akuri-root: .akuri
