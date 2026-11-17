@@ -36,7 +36,7 @@ export AKURI_CAPABILITY_DIRS=/mnt/PROJECTS/00-AKURI-OMA/capabilities
 Then:
 
 ```bash
-cd /mnt/PROJECTS/00-AKURI-OMA/studio
+cd /mnt/PROJECTS/00-AKURI-EXTRAS/studio
 node bin/astudio.mjs capabilities list          # akuri-quality-skills, enabled
 node bin/astudio.mjs skills show akuri-verify   # the catalog reads SKILL.md
 ```
