@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "akuri-docs",
+  "label": "Akuri Docs",
+  "kind": "skills",
+  "skills": [
+    "akuri-docs"
+  ]
+}

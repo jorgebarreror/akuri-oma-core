@@ -1,0 +1,8 @@
+{
+  "manualEdition": "{{EDITION}}",
+  "appVersion": "{{APP}}",
+  "commit": "{{COMMIT}}",
+  "capturedAt": "{{DATE_ISO}}",
+  "baseUrl": "http://127.0.0.1:4200",
+  "shots": []
+}
