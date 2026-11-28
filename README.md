@@ -27,6 +27,7 @@ for the `astudio skills` catalog.
 | `akuri-workflow` | skills | `akuri-backlog`, `akuri-ficha`, `akuri-story-verify`, `akuri-manual-protocol` |
 | `akuri-browser-audit` | skills | `akuri-browser-audit` (spec + runner determinista de auditoría de persona) |
 | `akuri-beta-tester` | skills | `akuri-beta-tester` (protocolo BETA-TESTING + arnés de beta testing en sandbox local) |
+| `akuri-docs` | skills | `akuri-docs` (contrato + gate D01–D14 + PDF/portal para documentación uniforme) |
 
 ## Add a capability
 
