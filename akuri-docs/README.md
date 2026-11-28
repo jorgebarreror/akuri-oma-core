@@ -24,6 +24,8 @@ sync-opencode-skills.py            → publica el skill en OpenCode
 | `templates/` | configuración, portada, VERSION, CHANGELOG, capítulo y mkdocs |
 | `tools/scaffold.py` | crea la estructura y el contrato en un proyecto |
 | `tools/check-docs.py` | gate D01–D14; el exit code decide |
+| `tools/check-skills.py` | valida el contrato del skill (YAML, name, triggers) |
+| `tools/run_fixtures.py` | prueba PASS y FAIL del gate en un fixture temporal |
 | `tools/build-docs.py` | PDF por manual, portal MkDocs y manifiesto de hashes |
 | `examples/sidel-intt/` | primer caso real (usuario + técnico) |
 
