@@ -150,8 +150,11 @@ closed `RootName` enum, a hardcoded project map, a registered project name, an
 absolute client path, or a literal `a3-<name>`:
 
     python3 tools/check-decoupling.py      # PASS/FAIL, exit 0/1
+    python3 tools/check-decoupling.py --self-test   # prove the matcher
 
-Run it before committing changes to `server.py`.
+Run it before committing changes to `server.py`. The self-test covers short and
+common project names (`web` vs `website`, `data` vs `metadata`) and both
+spellings of a name.
 
 ## Why Python + MCP v2
 
