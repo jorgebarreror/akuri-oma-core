@@ -50,7 +50,9 @@ def a2_tools_dir() -> Path:
 
 
 def project_names(registry_path: Path | None = None) -> list[str]:
-    """Registered project names, from A2's own resolver when available."""
+    """Registered project names, from an explicit registry or A2's own resolver."""
+    if registry_path is not None and registry_path.is_file():
+        return _parse_registry(registry_path)
     tools = a2_tools_dir()
     if tools.is_dir():
         if str(tools) not in sys.path:
@@ -58,13 +60,23 @@ def project_names(registry_path: Path | None = None) -> list[str]:
         try:
             import _paths  # type: ignore
 
-            return sorted(str(n) for n in _paths.load_registry())
+            names = sorted(str(n) for n in _paths.load_registry())
+            if names:
+                return names
         except Exception:
             pass
-    # Fallback: the registry's first level under `projects:` (names only).
-    path = registry_path or (tools.parent / "03-projects" / "projects.yaml")
-    if not path.is_file():
-        return []
+    # The product ships an example, not a deployment registry.
+    for candidate in (
+        tools.parent / "03-projects" / "projects.yaml",
+        tools.parent / "03-projects" / "projects.example.yaml",
+    ):
+        if candidate.is_file():
+            return _parse_registry(candidate)
+    return []
+
+
+def _parse_registry(path: Path) -> list[str]:
+    """The registry's first level under `projects:` (names only)."""
     names, in_projects = [], False
     for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.split("#", 1)[0].rstrip()

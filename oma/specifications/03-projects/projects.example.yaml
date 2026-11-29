@@ -1,0 +1,12 @@
+# Example registry — copy to projects.yaml and declare this deployment's projects.
+#
+# `repo-location` is relative to the machine projects root (resolved by
+# `oma/specifications/tools/_paths.py`: local/local.yaml, AKURI_PROJECTS_ROOT,
+# then /mnt/PROJECTS). `akuri-root` is the project's corpus directory inside its
+# repository.
+schemaVersion: 1
+kind: registry
+projects:
+  example-project:
+    repo-location: path/to/example-project
+    akuri-root: .akuri

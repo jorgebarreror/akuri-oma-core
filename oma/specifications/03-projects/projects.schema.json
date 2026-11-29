@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akuri.dev/schemas/projects.schema.json",
+  "title": "Akuri-OMA project registry",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "projects"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "registry" },
+    "projects": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["repo-location", "akuri-root"],
+        "properties": {
+          "repo-location": { "type": "string", "minLength": 1 },
+          "akuri-root": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
