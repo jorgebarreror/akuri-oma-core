@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akuri.dev/schemas/vocab.schema.json",
+  "title": "akuri pseudocode vocabulary",
+  "type": "object",
+  "required": ["verbs", "types", "markers", "flow"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "barrel": { "type": "string" },
+    "verbs": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z_]*$" } },
+    "types": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z_]*$" } },
+    "markers": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z_]*$" } },
+    "flow": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z_]*$" } }
+  }
+}

@@ -1,0 +1,21 @@
+---
+schemaVersion: 1
+barrel: angular-endpoints
+tools:
+  check-locate-page:
+    path: tools/check-locate-page.mjs
+    runtime: node
+  check-endpoint-contract:
+    path: tools/check-endpoint-contract.mjs
+    runtime: node
+  check-no-double-write:
+    path: tools/check-no-double-write.mjs
+    runtime: node
+  run-endpoints:
+    path: tools/run-endpoints.mjs
+    runtime: node
+  run-endpoints-gate:
+    path: tools/run-endpoints-gate.mjs
+    runtime: node
+catalog:
+  reference: ../../04-how-to/create-a-mechanism.md

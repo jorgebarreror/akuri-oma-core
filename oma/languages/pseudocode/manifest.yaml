@@ -1,0 +1,15 @@
+---
+schemaVersion: 1
+kind: engine
+name: akuri-pseudocode
+version: 0.2.0
+description: The process language engine — owns the grammar, vocabulary and checker of
+  mechanisms (the STEPS of every document). A1 consumes it, never governs it.
+language: pseudocode
+bin: bin/oma.mjs
+capabilities:
+  - check-syntax
+  - parse
+  - run
+  - discover
+  - version

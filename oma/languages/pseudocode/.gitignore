@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+reports/*
+!reports/.gitkeep
+examples/**/docs/reports/*
+!examples/**/docs/reports/.gitkeep
+.DS_Store

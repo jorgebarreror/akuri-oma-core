@@ -1,0 +1,9 @@
+# akuri-oma pseudocode vocabulary — NORMATIVE SOURCE OF TRUTH.
+# Owned by akuri-pseudocode. akuri-oma-system (A1) consumes it; it does not keep
+# a copy. Any other vocab.base.yaml in the ecosystem is drift and a defect.
+schemaVersion: 1
+barrel: pseudocode-language
+verbs: WRITE INVOKE READ IF ELSE LOOP STOP CONTINUE
+types: INFO RULE AGREEMENT DEF EXAMPLE
+markers: CHAPTER SECTION
+flow: END

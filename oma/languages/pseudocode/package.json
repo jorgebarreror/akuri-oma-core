@@ -1,0 +1,32 @@
+{
+  "name": "@akuri/pseudocode",
+  "version": "0.2.0",
+  "description": "Deterministic engine for the akuri-oma pseudocode language: parse, validate and execute mechanisms through a barrel of tools.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "oma": "./bin/oma.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./mcp": "./adapters/mcp/server.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "adapters",
+    "schemas",
+    "03-contracts",
+    "02-language"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/oma.mjs check-syntax --vocab 02-language/vocab.base.yaml --path README.md",
+    "check:self": "node bin/oma.mjs check-self",
+    "mcp": "node bin/oma.mjs mcp",
+    "example": "node bin/oma.mjs run examples/angular-endpoints/mechanism.pseudo --barrel examples/angular-endpoints/barrel.yaml --vocab 02-language/vocab.base.yaml --entry page-root=examples/angular-endpoints/fixtures/modules/orders/pages/orders-list --entry api-base=https://api.example.test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
