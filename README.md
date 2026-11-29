@@ -1,4 +1,4 @@
-# akuri-oma — producto distribuible
+# akuri-oma-core — producto distribuible
 
 El motor de Akuri-OMA con sus directivas (A1), la biblioteca de packs y las
 capabilities. **No contiene ningún proyecto concreto**: la implementación es un

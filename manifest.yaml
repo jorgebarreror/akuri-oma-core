@@ -1,7 +1,7 @@
 ---
 schemaVersion: 1
 kind: product
-name: akuri-oma
+name: akuri-oma-core
 version: 0.3.0
 layer: product
 description: Motor Akuri-OMA + directivas + packs + capabilities. Sin datos de
