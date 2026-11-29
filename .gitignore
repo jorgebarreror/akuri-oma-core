@@ -1,0 +1,9 @@
+# Generated, per-machine or deployment data — never source.
+.venv/
+__pycache__/
+*.pyc
+dist/
+node_modules/
+*.zip
+local/
+oma/specifications/03-projects/projects.yaml

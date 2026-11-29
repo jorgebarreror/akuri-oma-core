@@ -1,0 +1,26 @@
+---
+schemaVersion: 1
+kind: product
+name: akuri-oma
+version: 0.3.0
+layer: product
+description: Motor Akuri-OMA + directivas + packs + capabilities. Sin datos de
+  instancia.
+components:
+  directives: oma/system
+  registry: oma/specifications
+  packs: oma/packs
+  engine: oma/mcp
+  languages:
+    adl: oma/languages/adl
+    pseudocode: oma/languages/pseudocode
+  capabilities: capabilities
+contracts:
+  pack: oma/packs/PACK-CONTRACT.md
+  capability: capabilities/README.md
+  registry: oma/specifications/03-projects/projects.schema.json
+instance_data:
+  excluded:
+    - oma/specifications/03-projects/projects.yaml
+    - local/
+    - work/
