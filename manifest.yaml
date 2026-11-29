@@ -14,10 +14,10 @@ components:
   languages:
     adl: oma/languages/adl
     pseudocode: oma/languages/pseudocode
-  capabilities: capabilities
+  capabilities: oma/capabilities
 contracts:
   pack: oma/packs/PACK-CONTRACT.md
-  capability: capabilities/README.md
+  capability: oma/capabilities/README.md
   registry: oma/specifications/03-projects/projects.schema.json
 instance_data:
   excluded:

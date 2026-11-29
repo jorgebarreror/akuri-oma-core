@@ -53,13 +53,13 @@ manuals/
 ## Cómo se usa en un proyecto
 
 ```bash
-python3 capabilities/akuri-docs/tools/scaffold.py --repo ../proyecto \
+python3 oma/capabilities/akuri-docs/tools/scaffold.py --repo ../proyecto \
   --project PROYECTO --manuals usuario,tecnico
 
 # editar contenido en manuals/latest/<manual>/md/
 
-python3 capabilities/akuri-docs/tools/check-docs.py --repo ../proyecto
-python3 capabilities/akuri-docs/tools/build-docs.py --repo ../proyecto
+python3 oma/capabilities/akuri-docs/tools/check-docs.py --repo ../proyecto
+python3 oma/capabilities/akuri-docs/tools/build-docs.py --repo ../proyecto
 ```
 
 El proyecto solo aporta **contenido y configuración**. Las herramientas y el

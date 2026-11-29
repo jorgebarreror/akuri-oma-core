@@ -95,7 +95,7 @@ with evidence, protocol and history). The run drove the current design:
 Declare the store (already the case in `~/.config/opencode/opencode.jsonc`):
 
 ```bash
-export AKURI_CAPABILITY_DIRS=<workspace>/capabilities
+export AKURI_CAPABILITY_DIRS=<product>/oma/capabilities
 ```
 
 Project the skills into OpenCode (it only reads fixed skill directories):

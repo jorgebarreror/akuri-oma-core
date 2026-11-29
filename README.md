@@ -13,12 +13,12 @@ aspecto separado.
 | Packs | `oma/packs/` | biblioteca de conocimiento + `PACK-CONTRACT.md` |
 | Motor | `oma/mcp/` | punto de acceso MCP; descubre, compone y valida |
 | Lenguajes | `oma/languages/adl`, `oma/languages/pseudocode` | los lenguajes que el motor ejecuta |
-| Capabilities | `capabilities/` | plugins: contratos, `plugin.mjs`, `PROVENANCE.md` |
+| Capabilities | `oma/capabilities/` | plugins: contratos, `plugin.mjs`, `PROVENANCE.md` |
 
 El mecanismo de packs y capabilities va versionado con ellos: el contrato
 (`PACK-CONTRACT.md`), el catálogo generado (`packs.yaml`), los generadores y
 gates (`oma/packs/tools/`), y el contrato de alta de capabilities
-(`capabilities/README.md`).
+(`oma/capabilities/README.md`).
 
 ## Qué NO incluye
 
@@ -41,6 +41,7 @@ el motor arranca con las raíces fijas y ningún A3.
 ## Gates
 
     python3 tooling/check-product.py
+    python3 tooling/check-layout.py
     python3 oma/mcp/tools/check-decoupling.py --self-test
     python3 oma/mcp/tools/check-decoupling.py
     python3 oma/packs/tools/check-packs.py

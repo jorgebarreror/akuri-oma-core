@@ -2,7 +2,7 @@
 
 Capabilities are **plugins, not data**: technology adapters, plugins and skills
 that are installed, enabled and disabled, and that never live in `AKURI_HOME`
-(`akuri-studio/04-plugins/CAPABILITIES.md`, ADR-0004). This repository is a
+(`akuri-studio/04-plugins/CAPABILITIES.md`, ADR-0004). This directory is a
 **declared capability store**: each top-level folder is one capability, its
 folder name is its id, and it is importable through its `plugin.mjs`.
 
@@ -12,7 +12,7 @@ engine; capabilities change what the system can do.
 ## Declare the store
 
 ```bash
-export AKURI_CAPABILITY_DIRS=$AKURI_ROOT/capabilities
+export AKURI_CAPABILITY_DIRS=$AKURI_ROOT/oma/capabilities
 ```
 
 The studio discovers each `<id>/plugin.mjs`, toggles it through

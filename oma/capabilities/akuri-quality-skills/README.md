@@ -30,7 +30,7 @@ The capability store is declared, not copied. Add the store root to the
 environment that runs the studio (MCP `akuri-studio` and the CLI):
 
 ```bash
-export AKURI_CAPABILITY_DIRS=$AKURI_ROOT/capabilities
+export AKURI_CAPABILITY_DIRS=$AKURI_ROOT/oma/capabilities
 ```
 
 The studio is a separate tool; point `AKURI_STUDIO` at its checkout.

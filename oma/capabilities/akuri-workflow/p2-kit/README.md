@@ -8,7 +8,7 @@ wired in. No packages beyond the Python standard library and PyYAML are used.
 ## Run
 
 ```bash
-cd capabilities/akuri-workflow/p2-kit
+cd oma/capabilities/akuri-workflow/p2-kit
 python3 run_fixtures.py
 python3 run_done_fixtures.py
 python3 run_scope_fixtures.py
