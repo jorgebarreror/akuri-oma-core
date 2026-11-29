@@ -43,9 +43,6 @@ except Exception:
 
 server = MCPServer("akuri-oma")
 
-# Root names are the fixed components plus `a3-<project>`, where the project half
-# is resolved from the A2 registry at startup. The engine never names a client.
-RootName = str
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
@@ -84,29 +81,52 @@ def _paths_module():
 
 
 def _env_slug(name: str) -> str:
-    """Registry name -> env suffix for a per-project A3 override."""
+    """Registry name -> canonical env suffix for a per-project A3 override."""
     return re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_").upper()
 
 
-def _resolve_a3_roots() -> dict[str, Path]:
-    """Every registered project resolved on this machine: name -> repo root.
+def _env_overrides(name: str) -> list[str]:
+    """Accepted env suffixes: the canonical slug and the compact historical
+    spelling (a registry name with separators used to be flattened)."""
+    canonical = _env_slug(name)
+    compact = re.sub(r"[^A-Za-z0-9]", "", name).upper()
+    return [canonical] if canonical == compact else [canonical, compact]
 
-    Identity comes only from the registry; the per-project escape hatch stays
-    available as AKURI_OMA_A3_<SLUG>.
+
+def _resolve_a3_roots() -> tuple[dict[str, Path], dict[str, str]]:
+    """Registered projects resolved on this machine, plus the ones that are not.
+
+    Resolution returning no project is not an error: a deployment may mount only
+    some repos. The unresolved map keeps the omission visible in `oma_roots`
+    instead of silently shrinking the registry.
     """
     resolver = _paths_module()
     if resolver is None:
-        return {}
+        return {}, {}
     registry = resolver.load_registry()
     if not isinstance(registry, dict):
-        return {}
+        return {}, {}
     roots: dict[str, Path] = {}
-    for name, entry in registry.items():
-        override = os.environ.get(f"AKURI_OMA_A3_{_env_slug(str(name))}")
-        repo = Path(override).expanduser() if override else resolver.resolve_repo(str(name), entry)
+    unresolved: dict[str, str] = {}
+    for raw_name, entry in registry.items():
+        name = str(raw_name)
+        env_name = next(
+            (
+                f"AKURI_OMA_A3_{suffix}"
+                for suffix in _env_overrides(name)
+                if os.environ.get(f"AKURI_OMA_A3_{suffix}")
+            ),
+            None,
+        )
+        override = os.environ.get(env_name) if env_name else None
+        repo = Path(override).expanduser() if override else resolver.resolve_repo(name, entry)
         if isinstance(repo, Path) and repo.is_dir():
-            roots[str(name)] = repo
-    return roots
+            roots[name] = repo
+        elif repo is None:
+            unresolved[name] = "not resolvable (no repo-location or projects_root)"
+        else:
+            unresolved[name] = f"not a directory on this machine: {repo}"
+    return roots, unresolved
 
 
 @dataclass(frozen=True)
@@ -117,6 +137,7 @@ class Roots:
     methodologies: Path
     packs: Path
     projects: dict[str, Path]
+    unresolved: dict[str, str]
 
     def base(self, root: str) -> Path:
         """The declared base directory for a root name. Fails loud on an unknown root."""
@@ -143,6 +164,11 @@ class Roots:
             ]
             if len(matches) == 1:
                 return matches[0]
+            if project in self.unresolved:
+                raise ValueError(
+                    f"A3 root '{root}' is registered but not resolved on this machine: "
+                    f"{self.unresolved[project]}"
+                )
             known = ", ".join(sorted(self.projects)) or "none (registry unavailable)"
             raise ValueError(
                 f"unknown A3 root '{root}': project '{project}' is not in the A2 registry "
@@ -176,6 +202,7 @@ class Roots:
 
 
 def make_roots() -> Roots:
+    projects, unresolved = _resolve_a3_roots()
     return Roots(
         a1=Path(os.environ.get("AKURI_OMA_A1_ROOT", A1_DEFAULT)),
         a2=Path(os.environ.get("AKURI_OMA_A2_ROOT", A2_DEFAULT)),
@@ -187,11 +214,18 @@ def make_roots() -> Roots:
         ),
         methodologies=Path(os.environ.get("AKURI_OMA_METHODOLOGIES_ROOT", METHODOLOGIES_DEFAULT)),
         packs=Path(os.environ.get("AKURI_PACKS_ROOT", PACKS_DEFAULT)),
-        projects=_resolve_a3_roots(),
+        projects=projects,
+        unresolved=unresolved,
     )
 
 
 _ROOTS = make_roots()
+
+# The tool schema enumerates exactly the roots this deployment resolves: the
+# fixed components plus one `a3-<project>` per registered project. It is still a
+# `str` at runtime, and the list is generated at import, so adding a project
+# widens the schema without touching the engine.
+RootName = Literal[tuple(_ROOTS.names())]
 
 
 # --------------------------------------------------------------------------- runner
@@ -295,6 +329,7 @@ def _oma_roots() -> dict:
         "a1": str(_ROOTS.a1),
         "a2": str(_ROOTS.a2),
         "a3": projects,
+        "a3_unresolved": dict(_ROOTS.unresolved),
         **{f"a3-{name}": path for name, path in projects.items()},
         "pseudocode": str(_ROOTS.pseudocode),
         "methodologies": str(_ROOTS.methodologies),
