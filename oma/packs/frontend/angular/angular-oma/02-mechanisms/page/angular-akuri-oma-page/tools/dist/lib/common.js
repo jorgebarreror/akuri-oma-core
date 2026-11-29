@@ -47,7 +47,7 @@ exports.usage = usage;
 /**
  * lib/common.ts — shared helpers for the deterministic angular-akuri-oma-page tools.
  * Imports ONLY fs/path/regex (no Angular, no HTTP) so it compiles with plain node/tsc.
- * Mirrors the proven invesnetwork 00-audit lib/common.ts.
+ * Mirrors the proven example 00-audit lib/common.ts.
  */
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));

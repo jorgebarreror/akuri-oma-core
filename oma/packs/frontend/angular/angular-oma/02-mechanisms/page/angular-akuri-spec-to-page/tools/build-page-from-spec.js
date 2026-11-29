@@ -25,7 +25,7 @@ const arg = (n, d) => {
 };
 const action = arg('action', 'create');
 const specPath = arg('spec'), adlPath = arg('adl'), layoutAdl = arg('layout-adl'), dataPath = arg('data'),
-  modulesRoot = arg('modules-root'), apiImport = arg('api-import', 'invesnetwork-shared/api-sdk');
+  modulesRoot = arg('modules-root'), apiImport = arg('api-import', 'example-shared/api-sdk');
 if (!specPath || !adlPath || !modulesRoot) { console.error('usage: --spec --adl [--layout-adl] [--data] --modules-root'); process.exit(2); }
 
 const read = (p) => (p && fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');

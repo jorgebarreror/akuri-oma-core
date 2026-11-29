@@ -104,6 +104,11 @@ def main() -> int:
         bucket.append({"rule": kind, "path": path, "detail": detail})
 
     names = registry_names(args.registry)
+    name_res = [
+        re.compile(rf"(?<![A-Za-z0-9]){re.escape(name)}(?![A-Za-z0-9])", re.I)
+        for name in names
+        if len(name) >= 4
+    ]
     name_hits = 0
     for rel in files:
         if rel == "oma/specifications/03-projects/projects.yaml":
@@ -127,10 +132,8 @@ def main() -> int:
                 add(errors, "machine-path", where, "absolute machine home path")
             if PRODUCT_PATH.search(line):
                 add(warnings, "product-root-path", where, "absolute product root default")
-            if names:
-                low = line.lower()
-                if any(n.lower() in low for n in names if len(n) >= 4):
-                    name_hits += 1
+            if name_res and any(rx.search(line) for rx in name_res):
+                name_hits += 1
 
     if name_hits:
         add(
