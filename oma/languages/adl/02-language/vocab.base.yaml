@@ -1,0 +1,11 @@
+# akuri-adl vocabulary — NORMATIVE SOURCE OF TRUTH.
+# Owned by @akuri/adl. akuri-studio and every technology adapter consume it; no
+# consumer keeps a copy. The parent rules (which block lives inside which) are
+# structural and live in src/adl.mjs, never in this file.
+schemaVersion: 1
+roots: LAYOUT PAGE
+blocks: LAYOUT PAGE AREA CONTAINER BLOCK ROW SECTION SUBSECTION
+leaves: CONTENT COMPONENT
+directives: USES THEME DATA REPEAT STATE IF ELSE WRITE
+flow: END
+areas: header aside body footer nav main

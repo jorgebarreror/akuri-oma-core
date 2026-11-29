@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akuri.dev/schemas/adl-plan.schema.json",
+  "title": "akuri Design Plan",
+  "type": "object",
+  "required": ["schemaVersion", "theme", "layout", "page", "meta"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "project": { "type": ["string", "null"] },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "ds": { "type": ["string", "null"] },
+        "mode": { "type": "string" },
+        "complement": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "data": { "type": "object" },
+    "tokens": { "type": ["object", "null"] },
+    "designSystem": { "type": ["object", "null"] },
+    "layout": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "page": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "pageSlug": { "type": ["string", "null"] },
+        "layoutName": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["kind", "name", "address", "children"],
+      "properties": {
+        "kind": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "attrs": { "type": "object" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "directives": { "type": "array", "items": { "type": "object" } },
+        "line": { "type": "integer" }
+      }
+    }
+  }
+}

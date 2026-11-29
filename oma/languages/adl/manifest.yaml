@@ -1,0 +1,17 @@
+---
+schemaVersion: 1
+kind: engine
+name: akuri-adl
+version: 0.1.0
+description: The ADL design language engine — owns the grammar, vocabulary and checker
+  of ADL sketches and the renderer-agnostic Design Plan. A1 consumes it, never governs
+  it.
+language: adl
+bin: bin/adl.mjs
+capabilities:
+  - parse
+  - check
+  - plan
+  - tree
+  - binds
+  - version

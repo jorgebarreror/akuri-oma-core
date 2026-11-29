@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akuri.dev/schemas/adl-ast.schema.json",
+  "title": "akuri adl semantic tree",
+  "type": "object",
+  "required": ["docType", "root"],
+  "properties": {
+    "docType": { "enum": ["layout", "page", "unknown"] },
+    "root": { "$ref": "#/$defs/node" }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["kind", "name", "attrs", "children"],
+      "properties": {
+        "kind": { "type": "string" },
+        "name": { "type": "string" },
+        "attrs": { "type": "object" },
+        "address": { "type": "string" },
+        "directive": { "type": "boolean" },
+        "line": { "type": "integer" },
+        "file": { "type": "string" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+      }
+    }
+  }
+}
