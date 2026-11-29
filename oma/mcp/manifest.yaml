@@ -1,0 +1,17 @@
+---
+schemaVersion: 1
+kind: engine
+name: akuri-oma-mcp
+version: 1.0.0
+description: The Akuri-OMA engine — the single composition access point. Discovers and
+  composes every component (methodology, registry, knowledge packs, project `.akuri/`)
+  and guarantees by running the real deterministic gates (model proposes, tool
+  guarantees).
+runtime: python
+capabilities:
+  - discover-components
+  - compose-context
+  - run-gates
+  - plan
+  - build
+  - audit

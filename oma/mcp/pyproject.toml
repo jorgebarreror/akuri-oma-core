@@ -1,0 +1,20 @@
+[project]
+name = "akuri-oma-mcp"
+version = "0.2.0"
+description = "Akuri-OMA MCP server — exposes the real deterministic OMA machinery (check.py/build.py) as portable stdio MCP tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=2.2.0",
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+akuri-oma-mcp = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
