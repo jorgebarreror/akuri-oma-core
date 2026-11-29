@@ -8,7 +8,7 @@ Single source of truth (the Akuri-OMA trilogy):
   A1 = methodology root   -> .../oma/system                (governs: directives, how-tos, pseudocode)
   A2 = registry            -> .../oma/specifications       (declares WHERE projects live
                              + points to the generated pack catalogue)
-  A3 = code roots         -> .../invesnetwork-monorepo     (is-the-truth)
+  A3 = code roots         -> a registered project's repo    (is-the-truth)
   PACKS = pack registry   -> .../oma/packs (data plugins: technologies, documentation,
                              methodologies; the engine composes them local-first)
 Roots are declared at startup (env or CLI), never invented by the model. The rules:
@@ -43,7 +43,9 @@ except Exception:
 
 server = MCPServer("akuri-oma")
 
-RootName = Literal["a1", "a2", "a3-invesnetwork", "a3-akurimarket", "a3-cifraflow", "pseudocode", "methodologies", "packs"]
+# Root names are the fixed components plus `a3-<project>`, where the project half
+# is resolved from the A2 registry at startup. The engine never names a client.
+RootName = str
 Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
@@ -51,13 +53,6 @@ Kind = Literal["check", "build"]
 AKURI_ROOT = os.environ.get("AKURI_ROOT", "/mnt/PROJECTS/00-AKURI-OMA")
 A1_DEFAULT = f"{AKURI_ROOT}/oma/system"
 A2_DEFAULT = f"{AKURI_ROOT}/oma/specifications"
-A3_INVESNETWORK_DEFAULT = (
-    "/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo"
-)
-A3_AKURIMARKET_DEFAULT = (
-    "/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo"
-)
-A3_CIFRAFLOW_DEFAULT = "/mnt/PROJECTS/AIK/CIFRAFLOW/03-repos/cifraflow-monorepo"
 # The pseudocode engine owns the language (grammar + vocabulary + checker); A1 consumes it.
 PSEUDOCODE_DEFAULT = f"{AKURI_ROOT}/oma/languages/pseudocode"
 # The bundled pack registry (data plugins): technologies, documentation, methodologies...
@@ -66,33 +61,107 @@ METHODOLOGIES_DEFAULT = f"{PACKS_DEFAULT}/methodologies"
 # The engine's deterministic tools live here (moved out of A2 so A2 stays a pure registry).
 ENGINE_TOOLS = Path(__file__).resolve().parent / "tools"
 
+# A3 roots are DATA: the A2 registry (projects.yaml) declares where each project
+# lives, and the machine-local layer (local/local.yaml) resolves it here. Adding a
+# project is one registry entry; the engine needs no new code (A1 SECTION 07 MUST).
+def _a2_tools_dir() -> Path:
+    """The A2 tools directory that owns machine-local project resolution."""
+    return Path(os.environ.get("AKURI_OMA_A2_ROOT", A2_DEFAULT)) / "tools"
+
+
+def _paths_module():
+    """A2's stdlib resolver (projects_root + per-project overrides), or None."""
+    tools = _a2_tools_dir()
+    if not tools.is_dir():
+        return None
+    if str(tools) not in sys.path:
+        sys.path.insert(0, str(tools))
+    try:
+        import _paths  # type: ignore
+    except ImportError:
+        return None
+    return _paths
+
+
+def _env_slug(name: str) -> str:
+    """Registry name -> env suffix for a per-project A3 override."""
+    return re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_").upper()
+
+
+def _resolve_a3_roots() -> dict[str, Path]:
+    """Every registered project resolved on this machine: name -> repo root.
+
+    Identity comes only from the registry; the per-project escape hatch stays
+    available as AKURI_OMA_A3_<SLUG>.
+    """
+    resolver = _paths_module()
+    if resolver is None:
+        return {}
+    registry = resolver.load_registry()
+    if not isinstance(registry, dict):
+        return {}
+    roots: dict[str, Path] = {}
+    for name, entry in registry.items():
+        override = os.environ.get(f"AKURI_OMA_A3_{_env_slug(str(name))}")
+        repo = Path(override).expanduser() if override else resolver.resolve_repo(str(name), entry)
+        if isinstance(repo, Path) and repo.is_dir():
+            roots[str(name)] = repo
+    return roots
+
 
 @dataclass(frozen=True)
 class Roots:
     a1: Path
     a2: Path
-    a3_invesnetwork: Path
-    a3_akurimarket: Path
-    a3_cifraflow: Path
     pseudocode: Path
     methodologies: Path
     packs: Path
+    projects: dict[str, Path]
 
     def base(self, root: str) -> Path:
         """The declared base directory for a root name. Fails loud on an unknown root."""
-        bases = {
+        fixed = {
             "a1": self.a1,
             "a2": self.a2,
-            "a3-invesnetwork": self.a3_invesnetwork,
-            "a3-akurimarket": self.a3_akurimarket,
-            "a3-cifraflow": self.a3_cifraflow,
             "pseudocode": self.pseudocode,
             "methodologies": self.methodologies,
             "packs": self.packs,
         }
-        if root not in bases:
-            raise ValueError(f"unknown root '{root}' (expected one of: {', '.join(bases)})")
-        return bases[root]
+        if root in fixed:
+            return fixed[root]
+        if root.startswith("a3-"):
+            project = root[len("a3-"):]
+            if project in self.projects:
+                return self.projects[project]
+            # Tolerate historical spelling drift: match on a normalized registry key
+            # instead of hardcoding any client alias.
+            wanted = re.sub(r"[^A-Za-z0-9]", "", project).lower()
+            matches = [
+                path
+                for name, path in self.projects.items()
+                if re.sub(r"[^A-Za-z0-9]", "", name).lower() == wanted
+            ]
+            if len(matches) == 1:
+                return matches[0]
+            known = ", ".join(sorted(self.projects)) or "none (registry unavailable)"
+            raise ValueError(
+                f"unknown A3 root '{root}': project '{project}' is not in the A2 registry "
+                f"or does not resolve on this machine (registered: {known})"
+            )
+        raise ValueError(
+            f"unknown root '{root}' (expected one of: {', '.join(self.names())})"
+        )
+
+    def names(self) -> list[str]:
+        """Every root name this deployment resolves, registry included."""
+        return [
+            "a1",
+            "a2",
+            *(f"a3-{name}" for name in sorted(self.projects)),
+            "pseudocode",
+            "methodologies",
+            "packs",
+        ]
 
     def resolve(self, root: str, rel: str) -> Path:
         """Resolve a path against a named root; absolute paths pass through. Fails loud."""
@@ -110,9 +179,6 @@ def make_roots() -> Roots:
     return Roots(
         a1=Path(os.environ.get("AKURI_OMA_A1_ROOT", A1_DEFAULT)),
         a2=Path(os.environ.get("AKURI_OMA_A2_ROOT", A2_DEFAULT)),
-        a3_invesnetwork=Path(os.environ.get("AKURI_OMA_A3_INVESNETWORK", A3_INVESNETWORK_DEFAULT)),
-        a3_akurimarket=Path(os.environ.get("AKURI_OMA_A3_AKURIMARKET", A3_AKURIMARKET_DEFAULT)),
-        a3_cifraflow=Path(os.environ.get("AKURI_OMA_A3_CIFRAFLOW", A3_CIFRAFLOW_DEFAULT)),
         pseudocode=Path(
             os.environ.get(
                 "AKURI_PSEUDOCODE_ROOT",
@@ -121,17 +187,11 @@ def make_roots() -> Roots:
         ),
         methodologies=Path(os.environ.get("AKURI_OMA_METHODOLOGIES_ROOT", METHODOLOGIES_DEFAULT)),
         packs=Path(os.environ.get("AKURI_PACKS_ROOT", PACKS_DEFAULT)),
+        projects=_resolve_a3_roots(),
     )
 
 
 _ROOTS = make_roots()
-
-# project registry entry -> declared A3 root name
-A3_FOR_PROJECT = {
-    "invesnetwork": "a3-invesnetwork",
-    "akuri-market": "a3-akurimarket",
-    "cifraflow": "a3-cifraflow",
-}
 
 
 # --------------------------------------------------------------------------- runner
@@ -230,20 +290,21 @@ def _oma_roots() -> dict:
         c = _component_kind(root)
         if c:
             components[name] = c
+    projects = {name: str(path) for name, path in sorted(_ROOTS.projects.items())}
     return {
         "a1": str(_ROOTS.a1),
         "a2": str(_ROOTS.a2),
-        "a3-invesnetwork": str(_ROOTS.a3_invesnetwork),
-        "a3-akurimarket": str(_ROOTS.a3_akurimarket),
-        "a3-cifraflow": str(_ROOTS.a3_cifraflow),
+        "a3": projects,
+        **{f"a3-{name}": path for name, path in projects.items()},
         "pseudocode": str(_ROOTS.pseudocode),
         "methodologies": str(_ROOTS.methodologies),
         "packs": str(_ROOTS.packs),
         "components": components,
         "note": "A1 governs -> A2 declares -> A3 builds/verifies. Fix A2, never bend A3. "
-        "pseudocode is the engine that owns the language; A1 consumes it. methodologies is "
-        "the general methodologies pack (oma/packs/methodologies); packs is the frozen library "
-        "self-describes with a manifest (component model, A1 metamodel SECTION 07).",
+        "A3 roots are the A2 registry (projects.yaml) resolved on this machine; no client is "
+        "compiled into the engine. pseudocode owns the language; methodologies is the general "
+        "pack (oma/packs/methodologies); packs is the frozen library, each component "
+        "self-described by a manifest (component model, A1 metamodel SECTION 07).",
     }
 
 
@@ -261,9 +322,10 @@ def _oma_discover(
         RootName,
         Field(
             description="Which declared root to scan. Values: a1 (methodology), a2 "
-            "(project registry + the methodologies pack), a3-invesnetwork / a3-akurimarket "
-            "(real codebases), pseudocode (the language engine), methodologies (the pack), "
-            "packs (the frozen library). "
+            "(project registry + the methodologies pack), a3-<project> "
+            "(a registered real codebase), pseudocode (the language engine), methodologies "
+            "(the pack), packs (the frozen library). "
+            "Use oma_roots to see the paths and the registered projects."
             "Use oma_roots to see the paths."
         ),
     ],
@@ -320,8 +382,8 @@ def _oma_check(
         RootName,
         Field(
             description="Root to resolve checker/artifact against. Values: a1 (methodology), a2 "
-            "(specs), a3-invesnetwork / a3-akurimarket (code), pseudocode (the language engine). "
-            "Use oma_roots to see the paths."
+            "(specs), a3-<project> (a registered codebase), pseudocode (the language engine). "
+            "Use oma_roots to see the paths and the registered projects."
         ),
     ],
     checker: Annotated[
@@ -439,9 +501,7 @@ def _oma_context(
         row = next((r for r in rows if (r.get("file") or "").endswith(f"{stem}.md")), None)
         if not row or not row.get("path"):
             raise ValueError(f"instance not found (or no A3 path): {instance}")
-        root_name = A3_FOR_PROJECT.get(project)
-        if not root_name:
-            raise ValueError(f"no A3 root declared for project '{project}'")
+        root_name = f"a3-{project}"
         target = str(_ROOTS.base(root_name) / row["path"].rstrip("/"))
     if not target:
         raise ValueError("target is required (or provide an 'instance' whose A3 path is resolvable)")
@@ -529,7 +589,7 @@ server.add_tool(
 def _oma_instances(
     project: Annotated[
         str,
-        Field(description="Project (registry entry), e.g. 'invesnetwork'. Empty = all projects."),
+        Field(description="Project (registry entry), e.g. an entry from oma_roots. Empty = all projects."),
     ] = "",
     technology: Annotated[
         str,
@@ -562,7 +622,7 @@ def _oma_instances(
 def _oma_stack(
     project: Annotated[
         str,
-        Field(description="Project (registry entry), e.g. 'sidel-intt'."),
+        Field(description="Project (registry entry, from oma_roots)."),
     ],
 ) -> dict:
     """Validate a project's pack declaration: `.akuri/01-tech-stack/stack.yaml` must list
