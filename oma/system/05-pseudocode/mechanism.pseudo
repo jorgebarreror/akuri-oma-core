@@ -1,0 +1,14 @@
+# CHECK_PSEUDOCODE — validate a document against the akuri-oma pseudocode GRAMMAR.
+#
+# Entry: doc, vocab.
+
+## CHAPTER 1: GRAMMAR
+
+### SECTION 01-CHECK-SYNTAX
+
+INVOKE --tool=check-syntax --vocab=${vocab} --path=${doc}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: pseudocode grammar PASS — the document follows the official vocabulary.

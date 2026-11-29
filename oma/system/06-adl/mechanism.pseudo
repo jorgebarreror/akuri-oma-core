@@ -1,0 +1,14 @@
+# CHECK_ADL — validate a document against the Akuri Design Language grammar.
+#
+# Entry: doc.
+
+## CHAPTER 1: GRAMMAR
+
+### SECTION 01-CHECK
+
+INVOKE --tool=adl-check --path=${doc}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: ADL grammar PASS.

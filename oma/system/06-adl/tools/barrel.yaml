@@ -1,0 +1,11 @@
+---
+# A1 CONSUMES the Akuri Design Language. The engine (akuri-adl) owns the grammar,
+# the vocabulary and the checker; this barrel only resolves the tool ID to the
+# engine binary. No vocabulary and no checker live here.
+barrel: adl-language
+tools:
+  adl-check:
+    path: ../../../languages/adl/bin/adl.mjs
+    runtime: node
+    args: [check]
+---

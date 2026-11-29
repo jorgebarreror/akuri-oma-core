@@ -1,0 +1,19 @@
+---
+schemaVersion: 1
+kind: directives
+name: akuri-oma-system
+version: 1.0.0
+description: Akuri-OMA — the L1 governance root (principles, directives,
+  how-tos, lexicon). Consumed by the engine as the normative corpus; governs the engine
+  and is never composed as a knowledge pack.
+components:
+  principles: 01-principles/
+  directives: 04-directives/
+  how-to: 02-how-to/
+  definitions: 03-definitions/
+  pseudocode-language: ../languages/pseudocode
+  adl-language: ../languages/adl
+capabilities:
+  - govern
+  - select-context
+  - document-gate
