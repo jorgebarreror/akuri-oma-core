@@ -1,0 +1,42 @@
+---
+schemaVersion: 1
+kind: registry
+# The project registry. One entry per project that exists; A2 does not hold
+# specifications. Every technical specification lives in the project's own
+# `<repo>/<akuri-root>/` and the packs it needs are declared in
+# `<akuri-root>/01-tech-stack/stack.yaml` (`packs: [{id, version}]`).
+#
+# `repo-location` is RELATIVE to the machine projects root, resolved by
+# `tools/_paths.py`: local/local.yaml (projects_root, per-project overrides),
+# then AKURI_PROJECTS_ROOT, then /mnt/PROJECTS. No absolute path here.
+projects:
+  academia-moodle:
+    repo-location: GOINTERACTION/ACADEMIA/academia-moodle
+    akuri-root: .akuri
+  akuri-market:
+    repo-location: AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo
+    akuri-root: .akuri
+  cifraflow:
+    repo-location: AIK/CIFRAFLOW/03-repos/cifraflow-monorepo
+    akuri-root: .akuri
+  encuesta-platform:
+    repo-location: GOINTERACTION/INTT/ENCUESTA/03-REPO/vision0
+    akuri-root: apps/.akuri
+  encuestaintt:
+    repo-location: GOINTERACTION/INTT/ENCUESTA/03-REPO/vision0
+    akuri-root: .akuri
+  invesnetwork:
+    repo-location: AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo
+    akuri-root: .akuri
+  sidel-intt:
+    repo-location: GOINTERACTION/REGISTRO-DELIVERY/03-REPOS/sidel-intt
+    akuri-root: .akuri
+  sidel-intt-interoperabilidad:
+    repo-location: GOINTERACTION/REGISTRO-DELIVERY/03-REPOS/sidel-intt
+    akuri-root: interoperabilidad/.akuri
+  sisa:
+    repo-location: JUAN_CARLOS/ingesta
+    akuri-root: .akuri
+  sorteo-vision-cero:
+    repo-location: GOINTERACTION/INTT/ENCUESTA/03-REPO/vision0/sorteo
+    akuri-root: .akuri

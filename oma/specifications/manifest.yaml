@@ -1,0 +1,14 @@
+---
+schemaVersion: 1
+kind: registry
+name: akuri-oma-specifications
+version: 2.0.0
+description: The Akuri-OMA registry — it declares WHERE projects live and points to
+  the generated pack catalogue. It holds no specifications: all technical content
+  lives in each project's .akuri and in the pack library.
+sections:
+  projects: 03-projects/
+  packs-catalogue: ../packs/packs.yaml
+capabilities:
+  - resolve-project
+  - list-packs
