@@ -1,0 +1,8 @@
+{
+  "head": "main",
+  "ficha_branch": "us-1-x",
+  "scope_paths": ["app/"],
+  "files": ["app/a.ts"],
+  "verdict": "FAIL",
+  "codes": ["C09"]
+}

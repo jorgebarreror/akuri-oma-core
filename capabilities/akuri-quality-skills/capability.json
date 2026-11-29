@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "akuri-quality-skills",
+  "label": "Akuri Quality Skills",
+  "kind": "skills",
+  "skills": [
+    "akuri-verify",
+    "akuri-security-review",
+    "akuri-tdd",
+    "akuri-context-budget"
+  ]
+}

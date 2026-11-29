@@ -1,0 +1,32 @@
+site_name: {{PROJECT}} — Documentación
+site_url: ""
+docs_dir: manuals
+site_dir: site-docs
+use_directory_urls: true
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+plugins:
+  - search
+
+nav:
+  - Inicio: index.md
+  - Matriz de versiones: VERSIONS.md
+{{NAV}}

@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Fixture de auditoría</title>
+<div id="app"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+let state = JSON.parse(localStorage.getItem('s') || 'null');
+
+function render() {
+  const app = document.getElementById('app');
+  if (!state) {
+    app.innerHTML = `
+      <h1>Entrar</h1>
+      <form id="f">
+        <label>Email <input id="email" placeholder="email"></label>
+        <label>Contraseña <input id="pass" type="password" placeholder="pass"></label>
+        <button id="go">Entrar</button>
+      </form>
+      <p id="err" role="alert"></p>`;
+    $('#f').onsubmit = (e) => {
+      e.preventDefault();
+      if ($('#email').value === 'auditor@demo' && $('#pass').value === 'demo') {
+        state = { email: 'auditor@demo', name: 'Auditor', token: 'tok-demo-123' };
+        localStorage.setItem('s', JSON.stringify(state));
+        render();
+      } else {
+        $('#err').textContent = 'Credenciales inválidas';
+      }
+    };
+    return;
+  }
+  app.innerHTML = `
+    <h1>Panel</h1>
+    <p id="who">${state.name}</p>
+    <p id="tok">${state.token}</p>
+    <label>Nombre <input id="name" value="${state.name}"></label>
+    <button id="save">Guardar</button>
+    <button id="out">Salir</button>`;
+  $('#save').onclick = () => {
+    state.name = $('#name').value;
+    localStorage.setItem('s', JSON.stringify(state));
+    render();
+  };
+  $('#out').onclick = () => {
+    localStorage.removeItem('s');
+    state = null;
+    render();
+  };
+}
+render();
+</script>

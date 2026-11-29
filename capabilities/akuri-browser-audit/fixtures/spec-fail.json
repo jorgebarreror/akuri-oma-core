@@ -1,0 +1,28 @@
+{
+  "story": "FIXTURE-AUDIT-FAIL",
+  "baseURL": "http://127.0.0.1:8899",
+  "acs": ["AC-1", "AC-2", "AC-3"],
+  "persona": { "id": "auditor-demo" },
+  "viewport": { "width": 1280, "height": 800 },
+  "policies": {
+    "requireCleanTree": false,
+    "failOnConsoleError": true,
+    "allowedFailedRequests": [],
+    "failOnHttpStatus": 400
+  },
+  "steps": [
+    { "id": "1", "ac": "AC-1", "title": "abrir login", "action": "goto", "path": "/app.html" },
+    { "id": "2", "ac": "AC-1", "title": "escribir correo", "action": "fill", "selector": "#email", "value": "auditor@demo" },
+    { "id": "3", "ac": "AC-1", "title": "escribir contraseña", "action": "fill", "selector": "#pass", "value": "demo" },
+    { "id": "4", "ac": "AC-1", "title": "entrar", "action": "click", "selector": "#go" },
+    { "id": "5", "ac": "AC-1", "title": "panel visible", "action": "expectText", "selector": "#who", "value": "Auditor" },
+    { "id": "6", "ac": "AC-2", "title": "editar nombre", "action": "fill", "selector": "#name", "value": "Auditor {{runId}}" },
+    { "id": "7", "ac": "AC-2", "title": "guardar", "action": "click", "selector": "#save" },
+    { "id": "8", "ac": "AC-2", "title": "cambio esperado distinto", "action": "expectText", "selector": "#who", "value": "OtroNombre" },
+    { "id": "9", "ac": "AC-3", "title": "recargar", "action": "reload" },
+    { "id": "10", "ac": "AC-3", "title": "persistencia", "action": "expectText", "selector": "#who", "value": "Auditor {{runId}}" }
+  ],
+  "cleanup": [
+    { "id": "c1", "ac": "AC-1", "title": "limpiar sesión", "action": "eval", "value": "localStorage.clear()" }
+  ]
+}

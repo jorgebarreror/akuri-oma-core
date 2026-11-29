@@ -1,0 +1,9 @@
+{
+  "head": "us-1-x",
+  "ficha_branch": "us-1-x",
+  "work_root": "apps",
+  "scope_paths": ["creator/app/"],
+  "files": ["apps/creator/app/a.ts"],
+  "verdict": "PASS",
+  "codes": []
+}

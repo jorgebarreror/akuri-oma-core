@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Beta fixture</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 3rem auto; max-width: 28rem; }
+      label { display: block; margin-top: 1rem; }
+      input, button { font: inherit; padding: 0.4rem 0.6rem; margin-top: 0.3rem; }
+      #welcome[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Beta Fixture</h1>
+      <p>App mínima para probar el arnés: sin red, sin secretos, sin estado.</p>
+
+      <form id="login" novalidate>
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" autocomplete="off" />
+        <button type="submit">Entrar</button>
+      </form>
+
+      <section id="welcome" hidden>
+        <h2>Bienvenido</h2>
+        <p data-testid="beta-status">Sesión de prueba iniciada.</p>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById('login');
+      const welcome = document.getElementById('welcome');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        if (!email.includes('@')) {
+          document.getElementById('email').setAttribute('aria-invalid', 'true');
+          return;
+        }
+        form.hidden = true;
+        welcome.hidden = false;
+      });
+    </script>
+  </body>
+</html>

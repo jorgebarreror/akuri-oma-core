@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "project": "{{PROJECT}}",
+  "appVersion": "app/api/package.json",
+  "manuals": {
+    "usuario": {
+      "title": "Manual del Usuario",
+      "edition": "0.1",
+      "app": "0.1.0",
+      "root": "manuals/latest/usuario",
+      "source": "manuals/latest/usuario/md",
+      "assets": "manuals/latest/usuario/img",
+      "pdf": "manuals/latest/usuario/pdf/Manual-Usuario.pdf",
+      "build": "node manuals/latest/usuario/scripts/generate-pdf.mjs",
+      "captures": "manuals/latest/usuario/capture-report.json"
+    },
+    "tecnico": {
+      "title": "Manual Técnico",
+      "edition": "0.1",
+      "app": "0.1.0",
+      "root": "manuals/latest/tecnico",
+      "source": "manuals/latest/tecnico/md",
+      "pdf": "manuals/latest/tecnico/pdf/Manual-Tecnico.pdf",
+      "build": "node manuals/latest/tecnico/scripts/generate-pdf.mjs"
+    }
+  },
+  "manualsPolicy": "manuals/README.md",
+  "versions": "manuals/VERSIONS.md",
+  "updates": "manuals/updates",
+  "archive": "manuals/archive",
+  "presentation": {
+    "pdf": true,
+    "site": "mkdocs",
+    "siteConfig": "mkdocs.yml",
+    "siteDir": "site-docs",
+    "publicRoute": "/manual",
+    "portalRoute": "/documentacion"
+  },
+  "manifest": "manuals/.docs-manifest.json",
+  "ledger": "manuals/.docs-ledger.json",
+  "assertions": []
+}
