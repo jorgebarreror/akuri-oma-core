@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "akuri-oma-core"
+version = "0.3.0"
+description = "Akuri-OMA universal product: engine, directives, packs and capabilities"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+  "mcp[cli]>=2.2.0",
+  "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+akuri-oma-core = "oma.mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["oma"]

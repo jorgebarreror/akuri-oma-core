@@ -110,6 +110,8 @@ def main() -> int:
             add(errors, "instance-registry", rel, "real project registry in the product")
         if rel.startswith(FORBIDDEN_DIRS):
             add(errors, "generated", rel, "generated or machine-local directory")
+        if any(part in {"node_modules", "__pycache__", ".venv"} for part in Path(rel).parts):
+            add(errors, "generated", rel, "generated or machine-local path segment")
         if rel.endswith(FORBIDDEN_SUFFIXES):
             add(errors, "generated", rel, "generated artifact")
         if rel.startswith(SKIP_PREFIXES) or Path(rel).name in SKIP_NAMES:

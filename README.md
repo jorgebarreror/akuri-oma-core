@@ -30,8 +30,12 @@ gates (`oma/packs/tools/`), y el contrato de alta de capabilities
 
 ## Instalación
 
-    ./install.sh
-    AKURI_ROOT="$PWD" oma/mcp/.venv/bin/python oma/mcp/server.py
+    pip install .        # o: uv pip install .
+    akuri-oma-core
+
+`AKURI_ROOT` se detecta desde el paquete instalado; se puede forzar con la
+variable de entorno. `./install.sh` sigue disponible para un venv local sin
+instalar el paquete.
 
 El registro de proyectos es del despliegue. Copia
 `oma/specifications/03-projects/projects.example.yaml` a

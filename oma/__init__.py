@@ -1,0 +1,1 @@
+"""Akuri-OMA universal product."""
