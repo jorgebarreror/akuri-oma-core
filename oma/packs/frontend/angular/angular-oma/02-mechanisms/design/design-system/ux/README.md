@@ -106,7 +106,7 @@ src/app/shared/ux/
 - Outputs: `output<Event | T>()` con nombres de acción (`save`, `dismiss`, `select`, `search`).
 - Host: `host: { style: 'display: block; width: 100%;' }` salvo justificación.
 
-### 2. Cómo se porta un componente de la plataforma (invesnetwork-shared / apps)
+### 2. Cómo se porta un componente de la plataforma (example-shared / apps)
 El port NO es un copy-paste. Adaptación obligatoria:
 1. **Renombrar**: `oma-<name>` / `ds-<name>` → `ux-<name>`, clase `Ux<Name>Component`.
 2. **Tokens**: sustituir colores Tailwind hardcodeados (`bg-gray-100`, `text-primary-600`,

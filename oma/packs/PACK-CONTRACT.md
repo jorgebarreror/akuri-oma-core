@@ -23,7 +23,7 @@ Proyecto     .akuri/01-tech-stack      → elige UNA variante + reglas locales
 ```
 
 Una misma tecnología admite varias variantes incompatibles: `nest-classic`, `nest-oma`
-(hexagonal por módulo, la forma Akuri-OMA usada por invesnetwork y sidel) y
+(hexagonal por módulo, la forma Akuri-OMA usada por example y example) y
 `nest-hexagonal-global` (hexagonal en todo el backend).
 Son packs distintos, de la misma familia, excluyentes entre sí.
 

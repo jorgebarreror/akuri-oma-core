@@ -12,7 +12,7 @@ context that HEADS the construction, before any code touches A3:
 If the brief is incomplete, it prints the Socratic questions still unanswered and stops.
 
 Usage:
-    python3 tools/plan-context.py --instance invesnetwork/frontend/invesnetwork-platform \
+    python3 tools/plan-context.py --instance example/frontend/example-platform \
         --target-kind page --brief brief.yaml --out /tmp/context
 
 Exit: 0 planned; 2 intake incomplete; 1 unresolved.
@@ -29,7 +29,7 @@ from _akuri import instance_file  # noqa: E402
 from _packs import REPO, PackResolutionError, find_constructor, pack_chain, search_dirs  # noqa: E402
 
 QUESTIONS = {
-    "where": "¿Dónde va? (proyecto/instancia, p. ej. invesnetwork/frontend/invesnetwork-platform)",
+    "where": "¿Dónde va? (proyecto/instancia, p. ej. example/frontend/example-platform)",
     "content": "¿Cuál es su contenido?",
     "examples": "¿Hay elementos similares de ejemplo, o es un elemento diferenciado?",
     "data": "¿Hay endpoints que suministren la información, o se construye con data de prueba?",

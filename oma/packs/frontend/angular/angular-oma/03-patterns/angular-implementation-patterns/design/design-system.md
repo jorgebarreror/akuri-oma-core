@@ -43,7 +43,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/shared/design` · Type: implementation
+WRITE INFO: > Level L4 · Arena A3 · Governs `projects/example/src/app/shared/design` · Type: implementation
 
 ## Problem
 
@@ -65,7 +65,7 @@ all under `shared/design` (the DS is the ONLY owner of look-and-feel; `shared/ux
 modules sit above it — see AI-08).
 
 ```
-projects/invesnetwork/src/app/shared/design/
+projects/example/src/app/shared/design/
   index.ts                  ← barrel
   tokens/                   ← semantic tokens (AI-06): primitives/ + composites/
   components/               ← the ds-* catalog (alert, badge, breadcrumb, button, chart,
@@ -114,7 +114,7 @@ Invariants (MUST):
 
 - `check-component-usage` (ÁREA B) reads `tools/03-audit-design/ds.contract.json`
   (catalog + exclusions); pages/sections only use catalog components.
-- A2 reference: `akuri-market/03-project-specs/frontend/angular/02-design-system/`
+- A2 reference: `example-market/03-project-specs/frontend/angular/02-design-system/`
   (rules `design-system-consumption`, `ds-layout-modular`, `build-on-demand`).
 - **Status:** ✅ in use — full catalog under `shared/design/components/`, runtime under
   `shared/design/system/`.

@@ -8,7 +8,7 @@ title: NEST_OMA
 summary: >-
   Akuri-OMA NestJS variant — hexagonal per module (domain, application,
   infrastructure, interface-http) with module and Swagger constructors, patterns and
-  deterministic gates. Used by invesnetwork and sidel.
+  deterministic gates. Used by projects that adopt this variant.
 ---
 
 # Nest OMA

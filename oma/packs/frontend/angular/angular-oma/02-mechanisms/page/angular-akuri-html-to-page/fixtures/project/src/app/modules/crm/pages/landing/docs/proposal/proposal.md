@@ -45,15 +45,15 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > Generado por `angular-akuri-html-to-page` v1.0.0 · entrada: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/landing.html`
+WRITE INFO: > Generado por `angular-akuri-html-to-page` v1.0.0 · entrada: `oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/landing.html`
 
 ## 1. Resumen
 
 - Página: **Landing** (`app-landing`)
 - Ruta: `/main-layout/crm/landing` · layout: `main-layout`
 - Origen de data: **mock** (mock local conmutable a api-sdk en `business/data`)
-- Design system: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system`
-- api-sdk: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts`
+- Design system: `oma/specifications/02-technologies/angular/design-system`
+- api-sdk: `oma/specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts`
 - Secciones detectadas: 6
 
 ## 2. Mapa HTML → Akuri-OMA

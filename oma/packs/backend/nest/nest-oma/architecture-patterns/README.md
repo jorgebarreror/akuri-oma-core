@@ -43,7 +43,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > **Catalog of architecture patterns for the InvesNetwork NestJS stack** (L4, arena A3).
+WRITE INFO: > **Catalog of architecture patterns for the Example NestJS stack** (L4, arena A3).
 > Each pattern is **clearly specified and documented** in its own file, covering: what it
 > solves, when to use it, how it is implemented in this stack (real A3 paths), its
 > **deterministic gate** (`src/modules/00-audit/tools/05-audit-patterns/check-*.ts`) and its
@@ -66,7 +66,7 @@ a structural rule: an English-only doc is the canonical artifact.
 2. Each catalog entry declares the **deterministic gate** that verifies it. If the gate does
    not exist yet or does not apply, the doc says so explicitly (verification is never assumed).
 3. The source of truth for implementation is the A3 code; this catalog is the specification
-   (A2) that declares how patterns are implemented in InvesNetwork.
+   (A2) that declares how patterns are implemented in Example.
 
 ## Patterns
 

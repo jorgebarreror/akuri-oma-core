@@ -44,7 +44,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/modules/*` · Type: implementation
+WRITE INFO: > Level L4 · Arena A3 · Governs `projects/example/src/app/modules/*` · Type: implementation
 
 ## Problem
 
@@ -52,7 +52,7 @@ In a large single-repo Angular app, "module" is ambiguous: it can mean a lazy-lo
 feature area, a library, a package, or a domain folder. Without a single definition,
 the frontend drifts into a mix of page folders, library code and domain logic placed
 in unpredictable locations, breaking the layout contract of
-`projects/invesnetwork/00-manifest/source-layout.md` (frontend rules).
+`projects/example/00-manifest/source-layout.md` (frontend rules).
 
 ## When to use it
 
@@ -67,7 +67,7 @@ It has NO business logic of its own (pages do), NO design-system code (that live
 `shared/design`), NO backend client (that is the api-sdk). It is the frontend
 equivalent of a route scope, not of a backend NestJS module.
 
-Real A3 structure (`projects/invesnetwork/src/app/modules/`):
+Real A3 structure (`projects/example/src/app/modules/`):
 
 ```
 modules/
@@ -114,7 +114,7 @@ slices grouped by business supradomain (backend) vs feature pages grouped by UI 
 - Layout contract: A2 `source-layout.md` frontend rules (no upward dependency
   `core`/`api-sdk`/`design`/`layouts` → `modules`), enforced by the instance's
   `deterministic/check.py`.
-- **Status:** ✅ in use — 17 modules under `projects/invesnetwork/src/app/modules/`.
+- **Status:** ✅ in use — 17 modules under `projects/example/src/app/modules/`.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

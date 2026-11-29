@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "run": "BETA-001",
   "target": {
-    "project": "cifraflow",
+    "project": "example-flow",
     "component": "platform",
     "baseURL": "http://127.0.0.1:41853"
   },
@@ -22,7 +22,7 @@
     "envPolicy": "minimal",
     "start": {
       "cmd": ["python3", "-m", "http.server", "41853", "--bind", "127.0.0.1", "--directory", "dist/browser"],
-      "cwd": "cifraflow-frontends/projects/cifraflow-platform",
+      "cwd": "example-flow-frontends/projects/example-flow-platform",
       "readyUrl": "http://127.0.0.1:41853/",
       "timeoutMs": 30000
     },

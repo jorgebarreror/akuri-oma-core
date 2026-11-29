@@ -80,7 +80,7 @@ separation of state/presentation) is framework-agnostic; the *official mode*
    not exist yet or does not apply, the doc says so explicitly (verification is never
    assumed).
 3. The source of truth for implementation is the A3 code
-   (`invesnetwork-monorepo/invesnetwork-platform/`); this catalog is the
+   (`example-monorepo/example-platform/`); this catalog is the
    specification (A2) that declares how the standards are implemented in Angular.
 
 ## Patterns
@@ -90,7 +90,7 @@ separation of state/presentation) is framework-agnostic; the *official mode*
 | AI-01 | **Module Philosophy** | `module/module-philosophy.md` | What a module IS in the frontend: a group of feature pages + routes, zero business logic | `check-*` (module structure) | ✅ in use (`modules/inves*`) |
 | AI-02 | **Routing System** | `module/routing-system.md` | Layouts eager + pages lazy; one `<module>.routes.ts` per module | `how-to-create-routes` tools | ✅ in use |
 | AI-03 | **Page Structure** | `page/page-structure.md` | Page = orchestrator (state + data providers, renders no content) | page audit checks (`02-audit-architecture`) | ✅ in use |
-| AI-04 | **api-sdk Only Contact** | `module/api-sdk-only-contact.md` | The ONLY backend contact: orval-generated client + `API_BASE_URL` token; pages never use raw `HttpClient` | `api-sdk-only-contact` (A2 rule), `api-sdk-freshness` | ✅ in use (`invesnetwork-shared/src/lib/api-sdk`) |
+| AI-04 | **api-sdk Only Contact** | `module/api-sdk-only-contact.md` | The ONLY backend contact: orval-generated client + `API_BASE_URL` token; pages never use raw `HttpClient` | `api-sdk-only-contact` (A2 rule), `api-sdk-freshness` | ✅ in use (`example-shared/src/lib/api-sdk`) |
 | AI-05 | **Design System** | `design/design-system.md` | `ds-*` component catalog, build-on-demand, DS over UX over modules | `check-component-usage`, `ds.contract.json` | ✅ in use (`shared/design`) |
 | AI-06 | **Semantic Tokens** | `design/semantic-tokens.md` | Two-tier tokens (primitives → composites), `--ds-*`/`--color-*` only, dark mode hook | `check-semantic-tokens`, `tools/check-colors.mjs` | ✅ in use (`tokens/index.css`) |
 | AI-07 | **Nested Containers & Siblings** | `page/nested-containers-and-siblings.md` | Construction by nested containers (`ds-container` role chain) + dumb sibling sections over shared state | `check-layout-contract` | ✅ in use |
@@ -125,9 +125,9 @@ This is a structural rule: an English-only doc is the canonical artifact.
   (`how-to-create-module`, `how-to-create-routes`, `how-to-create-page`,
   `how-to-create-layout`, `how-to-create-shared`, `how-to-document-module`, `how-to-report-audit`).
 - Design-system conformance: `technologies/angular/angular-akuri-oma-page/how-to/design/how-to-conform-design-system/how-to-conform-design-system.md`.
-- A2 rules of reference: `projects/akuri-market/03-project-specs/frontend/angular/`
+- A2 rules of reference: `projects/example-market/03-project-specs/frontend/angular/`
   (`01-bootstrap`, `02-design-system`, `03-app-elements`, `04-state-and-api-sdk`).
-- A2 source layout (frontend rules): `projects/invesnetwork/00-manifest/source-layout.md`.
+- A2 source layout (frontend rules): `projects/example/00-manifest/source-layout.md`.
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

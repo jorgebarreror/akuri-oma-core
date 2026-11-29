@@ -63,7 +63,7 @@ WRITE INFO: the three operational areas are:
   |------|--------|-----|---------|
   | A1 Directives | governs | the system itself (this repo): principles + support corpus | `akuri-oma-system/` |
   | A2 Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (instances) | `akuri-oma-specifications/` |
-  | A3 Execution | builds / is-the-truth | one area per real codebase: the code + its L5 rules | `invesnetwork-monorepo/` |
+  | A3 Execution | builds / is-the-truth | one area per real codebase: the code + its L5 rules | `example-monorepo/` |
 
 WRITE RULE: chain and coherence — A1 governs → A2 declares → A3 builds/verifies. A2
 MUST match A3's reality ("declared = built"); a mismatch is fixed by correcting A2 to

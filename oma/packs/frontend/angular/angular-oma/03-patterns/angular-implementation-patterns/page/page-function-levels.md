@@ -85,7 +85,7 @@ be a single block. Both axes are **declared** in the descriptor (`logic.function
 
 ## Evidence
 
-`invesnetwork` real pages: read-only dashboards, forms with submit, multi-step workflows —
+`example` real pages: read-only dashboards, forms with submit, multi-step workflows —
 all expressed through `business/{contracts,state,data,models}` (see `logic-layer`).
 
 ## Out of scope / limits

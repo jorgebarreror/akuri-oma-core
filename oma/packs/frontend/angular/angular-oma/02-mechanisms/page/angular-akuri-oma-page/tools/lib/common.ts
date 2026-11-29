@@ -1,7 +1,7 @@
 /**
  * lib/common.ts — shared helpers for the deterministic angular-akuri-oma-page tools.
  * Imports ONLY fs/path/regex (no Angular, no HTTP) so it compiles with plain node/tsc.
- * Mirrors the proven invesnetwork 00-audit lib/common.ts.
+ * Mirrors the proven example 00-audit lib/common.ts.
  */
 import * as fs from 'fs';
 import * as path from 'path';

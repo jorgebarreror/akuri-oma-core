@@ -19,5 +19,5 @@ rules:
     gate: design-standard
     actions: [create, audit, fix]
 catalog:
-  reference: /mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode/04-how-to/create-a-mechanism.md
+  reference: oma/languages/pseudocode/04-how-to/create-a-mechanism.md
 ---

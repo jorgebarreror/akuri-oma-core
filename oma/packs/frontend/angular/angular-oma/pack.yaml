@@ -12,8 +12,8 @@ includes: [angular-base]
 description: >-
   Akuri-OMA Angular — page anatomy (orchestrator, integrators, sections, business
   state/data/models), the page descriptor and @akuri-page contract, spec-first pages,
-  design-system tokens and their deterministic gates. Used by sidel, invesnetwork and
-  vision0.
+  design-system tokens and their deterministic gates. Used by projects that adopt
+  this pack.
 barrel: barrel.yaml
 design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan
 rulesets: rulesets/

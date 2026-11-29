@@ -20,7 +20,7 @@ import lib  # noqa: E402
 FIREBASE_PATTERNS = (
     re.compile(r"firebase-admin"), re.compile(r"^firebase$"), re.compile(r"@firebase/"),
     re.compile(r"google-cloud/"), re.compile(r"@google-cloud/"), re.compile(r"firebase-functions"),
-    re.compile(r"@dataconnect"), re.compile(r"@invesnetwork/dataconnect"),
+    re.compile(r"@dataconnect"), re.compile(r"@[a-z0-9-]+/dataconnect"),
 )
 
 

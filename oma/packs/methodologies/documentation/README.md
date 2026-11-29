@@ -82,7 +82,7 @@ CHAPTER/SECTION structure, grammar). Its corpus documents conform to N01…N10.
 
 ### SECTION 02-CLOSING
 
-WRITE INFO: the seed epic `gestion-autenticacion` (examples/pachapp/.akuri/) is the
+WRITE INFO: the seed epic `gestion-autenticacion` (examples/example-app/.akuri/) is the
 reference: 4 transversals (registro, login, recuperacion, validacion) with integral
 coverage, ADL sketches and local rules.
 
@@ -90,20 +90,20 @@ coverage, ADL sketches and local rules.
 
 ```bash
 # Discover epics and local rules under a corpus root
-python3 tools/discover-corpus.py --root examples/pachapp/.akuri/docs
+python3 tools/discover-corpus.py --root examples/example-app/.akuri/docs
 
 # Gate an epic (index + all transversals + local rules)
-python3 tools/check-epic.py --root examples/pachapp/.akuri/docs --epic gestion-autenticacion
+python3 tools/check-epic.py --root examples/example-app/.akuri/docs --epic gestion-autenticacion
 
 # Gate a single transversal
-python3 tools/check-transversal.py --path examples/pachapp/.akuri/docs/epics/gestion-autenticacion/transversal-login.md
+python3 tools/check-transversal.py --path examples/example-app/.akuri/docs/epics/gestion-autenticacion/transversal-login.md
 
 # Build the construction panorama from a transversal
-python3 tools/plan-transversal.py --path examples/pachapp/.akuri/docs/epics/gestion-autenticacion/transversal-login.md
+python3 tools/plan-transversal.py --path examples/example-app/.akuri/docs/epics/gestion-autenticacion/transversal-login.md
 
 # Audit doc<->code against the A3 repo
-python3 tools/audit-doc.py --path examples/pachapp/.akuri/docs/epics/gestion-autenticacion/transversal-login.md \
-  --repo /path/to/pachapp --src apps/api/src
+python3 tools/audit-doc.py --path examples/example-app/.akuri/docs/epics/gestion-autenticacion/transversal-login.md \
+  --repo /path/to/example-app --src apps/api/src
 
 # MCP (stdio) — mount in any harness
 python3 mcp/server.py
@@ -120,7 +120,7 @@ python3 mcp/server.py
 | `rules/` `rulesets/` | the pack's own RULES + RULESETs (conformed as A2) |
 | `tools/` | deterministic gates and builders |
 | `mcp/` | stdio MCP server |
-| `examples/` | the seed epic `gestion-autenticacion` with local rules (pachapp-style) |
+| `examples/` | the seed epic `gestion-autenticacion` with local rules (example-app-style) |
 
 ## Core principle
 

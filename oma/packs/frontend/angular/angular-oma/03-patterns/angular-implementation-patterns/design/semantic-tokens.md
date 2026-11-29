@@ -114,7 +114,7 @@ Invariants (MUST):
   both read the DS contract; listed in `how-to-conform-design-system` Definition of done
   alongside `check-no-hardcode` and `check-dark-mode`.
 - A2 reference rules: `ds-tokens-only`, `ds-tokens-universal`, `ds-tokens-domain-files`
-  (`akuri-market/…/02-design-system/rules/`).
+  (`example-market/…/02-design-system/rules/`).
 - **Status:** ✅ in use — full two-tier set under `shared/design/tokens/`.
 
 ## CHAPTER 4: EVALUATION & CLOSING

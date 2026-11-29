@@ -333,7 +333,7 @@ ROLE inside L4, not a level.
     severity is `ABORT` (stops the run) · `CRITICAL` (gate FAIL) · `WARNING` (finding)
     · `INFO` (advisory). Reference artifact: `examples/_conforming/orchestrate-audit-module.md`
     and the live orchestrator `src/modules/00-audit/audit.module.orchestrator.md`
-    (invesnetwork-backend).
+    (example-backend).
   - Companion terms: `how-to`, `rule`, `build-pipeline`, `audit-pipeline`. See
     `01-principles/02-process.md` SECTION 04 and `01-principles/03-rules.md`
     SECTION 01.

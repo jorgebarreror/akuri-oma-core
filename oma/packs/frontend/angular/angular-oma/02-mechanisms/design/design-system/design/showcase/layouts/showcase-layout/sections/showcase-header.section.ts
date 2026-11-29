@@ -15,11 +15,11 @@ import { DsContainerComponent } from '../../../../components/layout';
   template: `
     <ds-container kind="section" name="brand" class="showcase__header__brand">
       <img class="showcase__brand-mark"
-           src="/logos/invesnetwork-logo-white-md.png"
-           alt="InvesNetwork logo" />
+           src="/logos/example-logo-white-md.png"
+           alt="Example logo" />
       <div class="showcase__brand-copy">
         <h1 class="showcase__title">Design System · UI Kit</h1>
-        <p class="showcase__subtitle">InvesNetwork · Brand Primary · Brand Accent</p>
+        <p class="showcase__subtitle">Example · Brand Primary · Brand Accent</p>
       </div>
     </ds-container>
     <ds-container kind="section" name="nav" class="showcase__nav">

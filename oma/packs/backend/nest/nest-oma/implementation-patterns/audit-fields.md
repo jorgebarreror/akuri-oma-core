@@ -45,7 +45,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 ### SECTION 01-CONTENT
 
 WRITE INFO: > Level L4 · Arena A3 · Governs every persisted record in this stack ·
-> Type: implementation · Base: A2 `rules/audit-fields` (invesnetwork).
+> Type: implementation · Base: A2 `rules/audit-fields` (example).
 
 ## Problem
 
@@ -57,7 +57,7 @@ reconciliation and legal/compliance traces become impossible to rebuild.
 
 - **Every table/model** persisted by a module (SQLite via Prisma, Data Connect,
   Firestore) carries the audit block.
-- It is a **golden rule** (invesnetwork A2 `rules/audit-fields`, now 12 rules): no
+- It is a **golden rule** (example A2 `rules/audit-fields`, now 12 rules): no
   exception without a justified, documented `05-warnings.md` entry.
 
 ## Solution / implementation in this stack

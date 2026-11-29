@@ -336,7 +336,7 @@ export function buildPlan(o: BuildPlanOpts): IntegrationPlan {
  * (body → BLOCK → ROW → SECTION). Renderer-agnostic; validated by `akuri-adl`.
  */
 export function renderAdl(plan: IntegrationPlan): { layout: string; page: string } {
-  const ds = 'invesnetwork';
+  const ds = 'example';
   const mode = 'light';
   const layoutName = plan.page.layout;
   const layoutSecs = plan.sections.filter((s) => s.layer === 'layout');

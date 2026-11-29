@@ -130,7 +130,7 @@ effect(() => {
     else { this.bannerSvc.addNotification('Changes have been saved successfully and are available to all users.', 'System · Test'); }
   }
 
-  getAvailableThemes(): string[] { return ['invesnetwork']; }
+  getAvailableThemes(): string[] { return ['example']; }
 
   applyFullPalette(slug: string, light: CSSVarMap, dark: CSSVarMap): void {
     if (!this.isBrowser) return;

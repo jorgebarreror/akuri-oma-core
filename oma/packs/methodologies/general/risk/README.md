@@ -139,5 +139,5 @@ WRITE INFO: REPORT verdict = PASS | FAIL.
 ### SECTION 03-REFERENCES
 
 WRITE INFO: cybersecurity counterpart `../cybersecurity/README.md` · per-project
-surfaces to seed the register `../../03-projects/cifraflow/`, `../../03-projects/invesnetwork/`
+surfaces to seed the register `../../03-projects/example-flow/`, `../../03-projects/example/`
 · methodology `akuri-oma-system/01-principles/00-akuri-oma-system.md` rules 8–9.

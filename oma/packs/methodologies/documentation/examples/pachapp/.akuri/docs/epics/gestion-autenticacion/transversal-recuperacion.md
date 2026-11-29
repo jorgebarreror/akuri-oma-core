@@ -9,7 +9,7 @@ summary: Recuperación de cuenta por niveles (ADR-026) — correo verificado, te
   sesión limitada con acceso inmediato, cambio de teléfono a las 24h con alertas.
 epic: gestion-autenticacion
 transversal: recuperacion
-project: pachapp
+project: example-app
 idioma: es
 layers: descripcion reglas persistencia backend frontend-logica frontend-visual experiencias-visuales trazabilidad
 flows: recuperacion-correo recuperacion-telefono sesion-limitada cambio-telefono

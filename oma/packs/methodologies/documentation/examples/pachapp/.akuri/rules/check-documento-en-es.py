@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LOCAL CHECK (Pachapp): every functional document must be authored in Spanish.
+"""LOCAL CHECK (Example-app): every functional document must be authored in Spanish.
 
 Part of the project's local rules (.akuri/rules). Runs against every transversal AND
 the epic index by doc-check-epic/check-transversal (N10). A line FAILs only when it

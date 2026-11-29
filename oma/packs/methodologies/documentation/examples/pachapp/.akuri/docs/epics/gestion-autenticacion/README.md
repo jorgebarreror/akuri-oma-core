@@ -8,7 +8,7 @@ title: Gestión de autenticación
 summary: Épica de autenticación e identidad — registro, login, recuperación y validación,
   documentados como transversales integrales que orientan construcción y auditoría.
 epic: gestion-autenticacion
-project: pachapp
+project: example-app
 corpus-root: .akuri/docs
 transversals: registro login recuperacion validacion
 ---
@@ -19,7 +19,7 @@ Cada transversal es un documento integral que cubre todas las capas: descripció
 (user story / caso de uso / UX-UI), reglas, persistencia, backend, frontend-lógica,
 frontend-visual (sketch ADL) y experiencias visuales, más la trazabilidad doc↔código.
 
-Esta épica modela la autenticación real de Pachapp (lote 412–431, ADR-025/026/027):
+Esta épica modela la autenticación real de Example-app (lote 412–431, ADR-025/026/027):
 teléfono+OTP con alta diferida, Google con vinculación, passkeys en web, JWT RS256
 con refresh rotados y almacén seguro nativo.
 

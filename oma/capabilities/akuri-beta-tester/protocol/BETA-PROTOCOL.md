@@ -58,7 +58,7 @@ El ADR debe declarar, con palabras verificables:
 {
   "schemaVersion": 1,
   "run": "BETA-001",
-  "target": { "project": "cifraflow", "component": "platform", "baseURL": "http://127.0.0.1:41853" },
+  "target": { "project": "example-flow", "component": "platform", "baseURL": "http://127.0.0.1:41853" },
   "authorization": {
     "adr": ".akuri/docs/adr/ADR-0002-beta-tester.md",
     "approvedBy": "navigator",

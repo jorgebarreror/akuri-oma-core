@@ -11,7 +11,7 @@ version: 1.1.1
 kind: technology
 description: >-
   Akuri-OMA NestJS variant — hexagonal per module (the Akuri-OMA style used by
-  invesnetwork and sidel): domain/application/infrastructure/interface inside each
+  projects that adopt it): domain/application/infrastructure/interface inside each
   feature, with the project constructor and drift gates.
 barrel: barrel.yaml
 constructor-module: module

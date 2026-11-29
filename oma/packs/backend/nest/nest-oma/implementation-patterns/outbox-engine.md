@@ -62,7 +62,7 @@ emits events that never happened. The outbox makes event publication
 
 ## Solution / implementation in this stack
 
-Real A3: `invesnetwork-backend/src/modules/engines/outbox-engine/`
+Real A3: `example-backend/src/modules/engines/outbox-engine/`
 
 - **`enqueue(...)`** persists a `PENDING` outbox event **in the same transaction**
   as the domain mutation (single table/transaction with the business write).

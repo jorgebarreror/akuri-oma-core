@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PACK = HERE.parent
 GATE = PACK / "tools/check-transversal.py"
-EXAMPLE = PACK / "examples/pachapp/.akuri/docs/epics/gestion-autenticacion/transversal-login.md"
+EXAMPLE = PACK / "examples/example-app/.akuri/docs/epics/gestion-autenticacion/transversal-login.md"
 
 SKETCH_LINE = re.compile(r"(?im)^\s*-\s*\*\*sketch:\*\*.*$")
 LAYERS_LINE = re.compile(r"(?im)^layers:.*$")

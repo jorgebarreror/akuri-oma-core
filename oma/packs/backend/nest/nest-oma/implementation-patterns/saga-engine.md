@@ -62,7 +62,7 @@ with no way back — the system ends half-executed.
 
 ## Solution / implementation in this stack
 
-Real A3: `invesnetwork-backend/src/modules/engines/saga-engine/saga-engine.service.ts`
+Real A3: `example-backend/src/modules/engines/saga-engine/saga-engine.service.ts`
 
 - **Saga definition**: ordered steps; each step reacts on an `eventType`
   (`reactsOn`) and **MUST declare a `compensate()`** — enforced at registration:

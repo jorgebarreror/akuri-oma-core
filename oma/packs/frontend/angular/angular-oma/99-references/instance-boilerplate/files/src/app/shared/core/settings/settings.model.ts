@@ -56,7 +56,7 @@ export const DEFAULT_DS_INSPECTOR: DsInspectorPrefs = {
 };
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  themeName: 'invesnetwork',
+  themeName: 'example',
   themeMode: 'light',
   language: 'en',
   fabVisible: true,

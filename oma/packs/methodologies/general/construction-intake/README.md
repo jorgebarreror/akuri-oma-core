@@ -52,7 +52,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 WRITE INFO: the intake answers the following, and each MUST be scoped:
   | Key | Question |
   |-----|----------|
-  | `where` | ¿Dónde va? (proyecto/instancia, p. ej. invesnetwork/frontend/invesnetwork-platform) |
+  | `where` | ¿Dónde va? (proyecto/instancia, p. ej. example/frontend/example-platform) |
   | `content` | ¿Cuál es su contenido? |
   | `examples` | ¿Hay páginas similares de ejemplo, o es un elemento diferenciado? |
   | `data` | ¿Hay endpoints que suministren la información, o se construye con data de prueba? |

@@ -44,7 +44,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 ### SECTION 01-CONTENT
 
 WRITE INFO: > Level L4 · Arena A3 · Governs every list endpoint and find-all use case ·
-> Type: implementation · Base: A2 `rules/pagination` (invesnetwork).
+> Type: implementation · Base: A2 `rules/pagination` (example).
 
 ## Problem
 
@@ -55,7 +55,7 @@ client-side work and defeat generated SDKs.
 ## When to use it
 
 - **Every list/find-all endpoint and use case** returns the uniform envelope.
-- Part of the golden rules (invesnetwork A2 `rules/pagination`, 12 rules).
+- Part of the golden rules (example A2 `rules/pagination`, 12 rules).
 
 ## Solution / implementation in this stack
 

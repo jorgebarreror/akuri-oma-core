@@ -59,7 +59,7 @@ module. Each module diverges, guards drift, and the rules are scattered.
 
 ## Solution / implementation in this stack
 
-Real A3: `invesnetwork-backend/src/modules/engines/workflow-engine/`
+Real A3: `example-backend/src/modules/engines/workflow-engine/`
 
 ```
 workflow-config.interface.ts        # WorkflowConfig · WorkflowStateConfig (declarations)

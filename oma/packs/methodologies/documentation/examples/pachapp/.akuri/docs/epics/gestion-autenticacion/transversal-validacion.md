@@ -9,7 +9,7 @@ summary: Validación de la sesión — JWT RS256 con JWKS, revalidación por ref
   identidad para el gasto (readiness) y límites de seguridad de la cuenta.
 epic: gestion-autenticacion
 transversal: validacion
-project: pachapp
+project: example-app
 idioma: es
 layers: descripcion reglas persistencia backend frontend-logica frontend-visual experiencias-visuales trazabilidad
 flows: validacion-jwt revalidacion-sesion readiness-gasto limites-seguridad

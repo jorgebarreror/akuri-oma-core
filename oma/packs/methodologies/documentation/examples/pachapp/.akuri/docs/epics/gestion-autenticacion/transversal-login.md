@@ -9,7 +9,7 @@ summary: Inicio de sesión — teléfono+OTP, Google con vinculación y passkeys
   ciclo de tokens JWT RS256 con refresh rotados en familias de sesión.
 epic: gestion-autenticacion
 transversal: login
-project: pachapp
+project: example-app
 idioma: es
 layers: descripcion reglas persistencia backend frontend-logica frontend-visual experiencias-visuales trazabilidad
 flows: login-telefono login-google login-passkey ciclo-sesion

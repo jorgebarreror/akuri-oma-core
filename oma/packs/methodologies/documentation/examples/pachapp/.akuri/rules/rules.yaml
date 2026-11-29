@@ -1,4 +1,4 @@
-# Local rules — Pachapp (colocated .akuri/rules/rules.yaml)
+# Local rules — Example-app (colocated .akuri/rules/rules.yaml)
 
 # Every project is unique: its stack, organization, style and decisions live HERE,
 # colocated with the code. The external pack (akuri-oma-documentation) discovers this
@@ -6,7 +6,7 @@
 # they never remove base norms. When a project genuinely diverges from a base norm,
 # record the OVERRIDE in the project's `.akuri/00-manifest/`, not silently here.
 
-project: pachapp
+project: example-app
 stack:
   backend: nestjs-hexagonal    # apps/api: NestJS + Prisma + PowerSync, hexagonal/DDD+CQRS
   frontend: nextjs-capacitor   # apps/web: Next.js 16 static export + Capacitor 8

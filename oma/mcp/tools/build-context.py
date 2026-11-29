@@ -8,7 +8,7 @@ same names, with hyphens written as underscores (`module-dir` -> `module_dir`).
 The tool is artifact-agnostic: page, layout, module, and any future kind.
 
 Usage:
-    python3 tools/build-context.py --instance invesnetwork/frontend/invesnetwork-platform \\
+    python3 tools/build-context.py --instance example/frontend/example-platform \\
         --target-kind page --brief brief.yaml [--action create|audit|fix] [--dry-run]
 
 Exit: the constructor's exit (0 PASS / 1 FAIL); 2 intake incomplete; 3 unresolved.

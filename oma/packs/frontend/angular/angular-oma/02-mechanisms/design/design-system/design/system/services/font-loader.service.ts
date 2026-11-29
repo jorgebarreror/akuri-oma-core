@@ -7,7 +7,7 @@ interface ThemeFonts {
 }
 
 const FONT_MAP: Record<string, ThemeFonts> = {
-  invesnetwork: { primary: 'Outfit', secondary: 'Inter' },
+  example: { primary: 'Outfit', secondary: 'Inter' },
 };
 
 const LOADED_FONTS = new Set<string>(['Inter', 'JetBrains Mono']);

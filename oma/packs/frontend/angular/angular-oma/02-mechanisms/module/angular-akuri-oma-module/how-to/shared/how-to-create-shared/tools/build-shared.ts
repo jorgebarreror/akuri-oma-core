@@ -3,7 +3,7 @@
  * Builder: build-module-shared (local how-to-create-shared)
  * en: Deterministic builder. Scaffolds the module shared/ barrel: a shared/
  *     index.ts that re-exports shared elements. Deep structure follows
- *     invesnetwork conventions (shared components are standalone, low-level,
+ *     example conventions (shared components are standalone, low-level,
  *     designed by the design system). Idempotent, non-destructive.
  * es: Builder determinista. Scaffolding del barrel shared/ del módulo.
  * USAGE: ts-node build-shared.ts --module-dir <abs> [--action create|audit|fix]

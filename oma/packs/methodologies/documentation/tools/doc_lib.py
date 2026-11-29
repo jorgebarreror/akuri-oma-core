@@ -13,6 +13,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+OMA = Path(__file__).resolve().parents[4]
+
 BASE_FIELDS = ["file", "doc-type", "level", "area", "position", "title", "summary"]
 TRANSVERSAL_EXTRA = ["epic", "transversal", "project", "layers", "flows", "routes", "models"]
 EPIC_EXTRA = ["epic", "project", "corpus-root", "transversals"]
@@ -149,7 +151,7 @@ def run_adl_check(sketch: Path) -> tuple[bool, str]:
     engine = shutil.which("adl.mjs")
     if not engine:
         for cand in (
-            Path("/mnt/PROJECTS/00-AKURI-OMA/oma/languages/adl/bin/adl.mjs"),
+            OMA / "languages" / "adl" / "bin" / "adl.mjs",
         ):
             if cand.exists():
                 engine = str(cand)
@@ -163,7 +165,7 @@ def run_adl_check(sketch: Path) -> tuple[bool, str]:
 def run_pseudo_check(mechanism: Path) -> tuple[bool, str]:
     engine = shutil.which("oma.mjs")
     if not engine:
-        for cand in (Path("/mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode/bin/oma.mjs"),):
+        for cand in (OMA / "languages" / "pseudocode" / "bin" / "oma.mjs",):
             if cand.exists():
                 engine = str(cand)
                 break

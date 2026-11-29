@@ -67,7 +67,7 @@ united by the descriptor:
 3. **M3 CLOSE** — leave no open processes (idempotent teardown).
 4. **M4 RESUME** — a carried-over view is reconstructed from a snapshot without repeating
    the whole lifecycle: **read the snapshot first; if it is too old or absent, read the
-   backend** (in `invesnetwork` this is `core/services/working-memory.service.ts`).
+   backend** (in `example` this is `core/services/working-memory.service.ts`).
 
 ## 3. The two layers, in practice
 

@@ -10,7 +10,7 @@ Candidate schema:
 {
   "name": "pricing-hero",
   "layout": "public-layout",
-  "ds": "invesnetwork",
+  "ds": "example",
   "mode": "light",
   "tokens": { "brand-primary": "oklch(...)", "brand-accent": "..." },
   "sections": [ { "name": "hero", "title": "...", "body": "..." } ]
@@ -34,7 +34,7 @@ def slug(s: str) -> str:
 def build(c: dict):
     name = slug(c.get("name", "element"))
     layout = c.get("layout", "main-layout")
-    ds = c.get("ds", "invesnetwork")
+    ds = c.get("ds", "example")
     mode = c.get("mode", "light")
     sections = c.get("sections") or [{"name": "main", "title": name, "body": f"{name} content."}]
     lines = [

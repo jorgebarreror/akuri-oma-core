@@ -60,7 +60,7 @@ same business effect happens twice (double charge, double deduction).
 
 ## Solution / implementation in this stack
 
-Real A3: `invesnetwork-backend/src/modules/engines/idempotency-engine/`
+Real A3: `example-backend/src/modules/engines/idempotency-engine/`
 
 ### 1. Decorator — mark the handler
 ```ts

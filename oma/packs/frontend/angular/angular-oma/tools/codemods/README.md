@@ -1,6 +1,6 @@
-# A3 alignment codemods (invesnetwork)
+# A3 alignment codemods (example)
 
-Deterministic Python codemods used to align the real A3 app (`invesnetwork-platform`)
+Deterministic Python codemods used to align the real A3 app (`example-platform`)
 with the Akuri-OMA spec. **A2 governs; A3 is never bent** — each codemod only textually
 rewrites A3 towards the declared anatomy. **`ng build` is the safety net**: after every
 run, build and re-audit.

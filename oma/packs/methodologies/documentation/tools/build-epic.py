@@ -113,7 +113,7 @@ Toda funcionalidad de esta épica se documenta en exactamente un transversal
 TEMPLATE_SKETCH = """# Page: {slug} — placeholder sketch.
 PAGE {slug}
   USES | layout=shell
-  THEME | ds=pachapp | mode=light
+  THEME | ds=example-app | mode=light
   AREA body
     SECTION main
       STATE | name=loading|ready|error

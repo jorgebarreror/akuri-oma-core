@@ -10,7 +10,7 @@ $AKURI_ROOT/oma/languages/pseudocode); node from AKURI_OMA_NODE (default: node).
 
 Usage:
     python3 tools/run-context.py --technology angular --applies-to page \\
-        --target <path> [--project invesnetwork] [--action audit|create|fix]
+        --target <path> [--project example] [--action audit|create|fix]
 
 Exit: the engine's exit (0 PASS / 1 FAIL); 2 invalid entry condition.
 """

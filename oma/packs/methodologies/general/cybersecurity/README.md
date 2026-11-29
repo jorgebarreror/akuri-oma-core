@@ -151,8 +151,8 @@ WRITE INFO: REPORT verdict = PASS | FAIL.
 
 ### SECTION 03-REFERENCES
 
-WRITE INFO: per-project tech-stack `../../03-projects/cifraflow/01-tech-stack/`,
-`../../03-projects/invesnetwork/01-tech-stack/` (persistence: dataconnect, firestore,
+WRITE INFO: per-project tech-stack `../../03-projects/example-flow/01-tech-stack/`,
+`../../03-projects/example/01-tech-stack/` (persistence: dataconnect, firestore,
 filestorage; backend: nestjs) · existing conventions how-to-configure-bootstrap-firebase
 (env-only credentials), Firestore/Storage rules canonical files, Data Connect
 authorization per operation · lexicon `akuri-oma-system/03-definitions` · methodology

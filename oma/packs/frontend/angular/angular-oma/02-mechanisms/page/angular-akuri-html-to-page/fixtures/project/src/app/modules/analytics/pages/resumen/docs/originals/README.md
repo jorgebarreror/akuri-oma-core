@@ -43,7 +43,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 ### SECTION 01-CONTENT
 
 WRITE INFO: > Entrada HTML/CSS/JS original (extensiones `.txt` para no ser auditadas por el gate de diseño).
-> Fuente: `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
+> Fuente: `oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html`
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

@@ -139,7 +139,7 @@ Invariants (MUST):
 - Page anatomy audit: `angular-akuri-oma-module/how-to/pages/how-to-create-page` +
   `angular-akuri-oma-page` tools (`tools/02-audit-architecture`, `tools/01-locate-page`,
   `tools/04-run-gate`).
-- A2 reference: `akuri-market/03-project-specs/frontend/angular/03-app-elements/`
+- A2 reference: `example-market/03-project-specs/frontend/angular/03-app-elements/`
   (`how-to-create-page`, `how-to-populate-page`, rule `skeleton-vs-population`).
 - **Status:** ✅ in use — all `modules/*/pages/*` follow this anatomy.
 

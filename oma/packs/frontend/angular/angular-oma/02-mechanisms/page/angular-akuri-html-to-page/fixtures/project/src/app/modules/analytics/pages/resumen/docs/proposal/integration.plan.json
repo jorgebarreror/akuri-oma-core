@@ -2,10 +2,10 @@
   "generatedBy": "angular-akuri-html-to-page",
   "version": "1.0.0",
   "inputs": {
-    "html": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html",
-    "moduleRoot": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/analytics",
-    "designSystem": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system",
-    "apiSdk": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts",
+    "html": "oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/input/dashboard.html",
+    "moduleRoot": "oma/specifications/02-technologies/angular/angular-akuri-html-to-page/fixtures/project/src/app/modules/analytics",
+    "designSystem": "oma/specifications/02-technologies/angular/design-system",
+    "apiSdk": "oma/specifications/02-technologies/angular/design-system/design/showcase/pages/buttons/business/data/buttons.data.service.ts",
     "page": "resumen",
     "layout": "main-layout",
     "route": "/main-layout/analytics/resumen"
@@ -221,7 +221,7 @@
     }
   },
   "designSystem": {
-    "path": "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications/02-technologies/angular/design-system",
+    "path": "oma/specifications/02-technologies/angular/design-system",
     "components": [
       "ds-button",
       "ds-container",

@@ -43,7 +43,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/shared/ux` · Type: implementation
+WRITE INFO: > Level L4 · Arena A3 · Governs `projects/example/src/app/shared/ux` · Type: implementation
 > Document of record: `shared/ux/README.md` — **DS-UX-STD-001 · Status: ACTIVE · 2026-09-08**
 
 ## Problem
@@ -65,7 +65,7 @@ estate, flows, lists) and has at least one declared consumer. It is the layer
 of the design system, per **DS-UX-STD-001** (8 invariants, canonical in `ux/README.md`):
 
 ```
-projects/invesnetwork/src/app/shared/ux/
+projects/example/src/app/shared/ux/
   index.ts                    ← single barrel
   <name>/
     <name>.component.ts       ← standalone + OnPush, selector ux-<name>

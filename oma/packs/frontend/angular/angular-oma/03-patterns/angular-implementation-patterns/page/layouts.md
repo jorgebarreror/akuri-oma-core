@@ -43,7 +43,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > Level L4 · Arena A3 · Governs `projects/invesnetwork/src/app/shared/layouts` · Type: implementation
+WRITE INFO: > Level L4 · Arena A3 · Governs `projects/example/src/app/shared/layouts` · Type: implementation
 
 ## Problem
 
@@ -64,7 +64,7 @@ legal, public tunnel, sandbox, 404. One layout per shell.
 bind page ↔ layout).
 
 ```
-projects/invesnetwork/src/app/shared/layouts/
+projects/example/src/app/shared/layouts/
   auth-layout/        ← auth area shell
   legal-layout/       ← legal area shell
   sandbox-layout/     ← scratch area shell
@@ -101,13 +101,13 @@ Invariants (MUST):
 - Layout-internal nav menus/widgets come from `shared/ux`/`shared/design` (AI-05/AI-08).
 - Creating a layout is `how-to-create-layout` (A2 `03-app-elements/how-tos`);
   this doc states where shells live and their invariants.
-- Per-app shells of other workspace apps (`invesnetwork-admin`, `-public`, …) follow
+- Per-app shells of other workspace apps (`example-admin`, `-public`, …) follow
   the same pattern in their own `src/app/shared/layouts`.
 
 ## Deterministic gate and status
 
 - `check-layout-contract` (ÁREA B): single-`router-outlet` + container chain.
-- A2 reference: `akuri-market/…/03-app-elements/rules/skeleton-vs-population`,
+- A2 reference: `example-market/…/03-app-elements/rules/skeleton-vs-population`,
   `how-to-create-layout`.
 - **Status:** ✅ in use — five layouts under `shared/layouts/`, wired in `app.routes.ts`.
 

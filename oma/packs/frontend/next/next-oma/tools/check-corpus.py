@@ -12,7 +12,14 @@ import sys
 from pathlib import Path
 
 PACK = Path(__file__).resolve().parent.parent
-A1 = Path(os.environ.get("AKURI_OMA_A1", "/mnt/PROJECTS/00-AKURI-OMA/oma/system"))
+def _default_a1() -> Path:
+    for parent in Path(__file__).resolve().parents:
+        if parent.name == "packs":
+            return parent.parent / "system"
+    return Path.cwd() / "oma" / "system"
+
+
+A1 = Path(os.environ.get("AKURI_OMA_A1", str(_default_a1())))
 GATE = A1 / "02-how-to" / "how-to-write-a-document" / "tools" / "check-corpus.py"
 
 

@@ -28,8 +28,9 @@ from pydantic import Field
 
 PACK = Path(__file__).resolve().parent.parent
 TOOLS = PACK / "tools"
-ADL_BIN = Path("/mnt/PROJECTS/00-AKURI-OMA/oma/languages/adl/bin/adl.mjs")
-PSEUDO_BIN = Path("/mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode/bin/oma.mjs")
+OMA = PACK.parents[2]
+ADL_BIN = OMA / "languages" / "adl" / "bin" / "adl.mjs"
+PSEUDO_BIN = OMA / "languages" / "pseudocode" / "bin" / "oma.mjs"
 MANIFEST = (PACK / "pack.yaml").read_text(encoding="utf-8") if (PACK / "pack.yaml").exists() else ""
 VERSION = "0.1.0"
 
@@ -53,10 +54,10 @@ def doc_version() -> dict:
 
 
 def doc_roots(
-    corpus: Annotated[str, Field(description="Optional corpus root (default: the pack's examples/pachapp/.akuri/docs).")] = "",
+    corpus: Annotated[str, Field(description="Optional corpus root (default: the pack's examples/example-app/.akuri/docs).")] = "",
 ) -> dict:
     """The declared roots: this pack, a default corpus, and the engines it consumes."""
-    default_corpus = str(PACK / "examples" / "pachapp" / ".akuri" / "docs")
+    default_corpus = str(PACK / "examples" / "example-app" / ".akuri" / "docs")
     return {
         "pack": str(PACK),
         "tools": str(TOOLS),

@@ -99,7 +99,7 @@ openapi-ref is where the raw OpenAPI document lives (e.g. <base-url>/explorer-js
 WRITE RULE: the audit RESULT always lands in A3 (implementation), never in A2.
 A2 holds the specification; A3 holds the evidence. <docs> resolves to the
 docs/ folder of the A3 backend project that contains <backend-root>
-(e.g. backend-root=<repo>/invesnetwork-backend/src -> <docs>=<repo>/invesnetwork-backend/docs).
+(e.g. backend-root=<repo>/example-backend/src -> <docs>=<repo>/example-backend/docs).
 All snapshot paths below derive from that <docs>.
 
 INVOKE --tool=check-path-exists --path=<backend-root>

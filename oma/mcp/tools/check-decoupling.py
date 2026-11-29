@@ -18,7 +18,7 @@ This gate fails when `server.py` contains:
 
 Project names are matched on identifiers and whole string/comment tokens, not
 as substrings: `web` does not match `website`, `data` does not match
-`metadata`, and both spellings of a name (`akuri-market`, `akurimarket`) are
+`metadata`, and both spellings of a name (`example-market`, `examplemarket`) are
 recognized. `--self-test` proves those cases without a registry.
 
 Usage:
@@ -174,17 +174,17 @@ def self_test() -> int:
         ("web as an identifier segment", "web_root = path", ["web"], True),
         ("data inside metadata", 'x = "metadata"', ["data"], False),
         ("data as a name", "data = 1", ["data"], True),
-        ("compact historical spelling", "A3_INVESNETWORK_DEFAULT = 1", ["invesnetwork"], True),
-        ("client in a path string", 'p = "/x/INVESNETWORK/repo"', ["invesnetwork"], True),
-        ("decoupled template", 'x = f"a3-{project}"', ["invesnetwork"], False),
-        ("decoupled placeholder", 'x = "a3-<project>"', ["invesnetwork"], False),
+        ("compact historical spelling", "A3_EXAMPLE_DEFAULT = 1", ["example"], True),
+        ("client in a path string", 'p = "/x/EXAMPLE/repo"', ["example"], True),
+        ("decoupled template", 'x = f"a3-{project}"', ["example"], False),
+        ("decoupled placeholder", 'x = "a3-<project>"', ["example"], False),
     ]
     failures = []
     for label, source, names, expected in cases:
         hits = [v for v in find_violations(source, names) if v["rule"] == "client-name"]
         if bool(hits) != expected:
             failures.append(f"{label}: expected client-name={expected}, got {bool(hits)}")
-    literal = find_violations('x = "a3-invesnetwork"', [])
+    literal = find_violations('x = "a3-example"', [])
     if not any(v["rule"] == "literal-a3-root" for v in literal):
         failures.append("literal A3 root was not detected")
     if failures:

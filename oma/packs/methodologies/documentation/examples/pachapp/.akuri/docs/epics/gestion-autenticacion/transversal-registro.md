@@ -9,7 +9,7 @@ summary: Registro de cuenta turista — teléfono+OTP con alta diferida, Google 
   vinculación y finalización de perfil inicial. Cobertura integral por capas.
 epic: gestion-autenticacion
 transversal: registro
-project: pachapp
+project: example-app
 idioma: es
 layers: descripcion reglas persistencia backend frontend-logica frontend-visual experiencias-visuales trazabilidad
 flows: registro-telefono alta-diferida registro-google completar-perfil
@@ -79,7 +79,7 @@ Componentes (shadcn/Tailwind v4): `FormField`, `Input`, `Button`, pantalla de el
 
 - Flujo feliz: elegir método → formulario → OTP → perfil inicial → home por rol.
 - Estados: intentos agotados (anti-abuso), OTP incorrecto, correo ya registrado, documento ya registrado, permiso de Google vencido, validación de formulario (artboards desktop y móvil en `docs/diseno/acceso-web/`).
-- Responsive: registro a 1440px y 390px; feedback local con foco y teclado (reglas del proyecto en `.agents/skills/pachapp-design/`).
+- Responsive: registro a 1440px y 390px; feedback local con foco y teclado (reglas del proyecto en `.agents/skills/example-app-design/`).
 
 ## SECTION 08-TRAZABILIDAD
 

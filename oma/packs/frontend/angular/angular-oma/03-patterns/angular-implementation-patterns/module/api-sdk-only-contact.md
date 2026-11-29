@@ -43,7 +43,7 @@ WRITE INFO: VISUAL_PATTERN=SINGLE_SOURCE_OF_TRUTH; VISUAL_PATTERN=SNAKE_CASE.
 
 ### SECTION 01-CONTENT
 
-WRITE INFO: > Level L4 · Arena A3 · Governs `invesnetwork-shared/src/lib/api-sdk` + `shared/core/api-config.token.ts` · Type: implementation
+WRITE INFO: > Level L4 · Arena A3 · Governs `example-shared/src/lib/api-sdk` + `shared/core/api-config.token.ts` · Type: implementation
 
 ## Problem
 
@@ -64,11 +64,11 @@ HttpClient in pages"* (`source-layout.md` frontend rule 1).
 **One generated, typed client per backend, plus one config token; pages call it
 through their data service (AI-03).**
 
-**1. The generated client** lives in the shared library `invesnetwork-shared/src/lib/api-sdk/`
+**1. The generated client** lives in the shared library `example-shared/src/lib/api-sdk/`
 (orval-generated from the backend OpenAPI — `openapi-baseline.json` at the workspace root):
 
 ```
-projects/invesnetwork-shared/src/lib/api-sdk/
+projects/example-shared/src/lib/api-sdk/
   contract.ts        ← typed DTOs
   endpoints/         ← one <domain>.service.ts per backend controller group
   model/             ← response/request models
@@ -118,11 +118,11 @@ Invariants (MUST):
 
 ## Deterministic gate and status
 
-- `api-sdk-only-contact` (A2 rule, `akuri-market/…/04-state-and-api-sdk/rules/`) +
+- `api-sdk-only-contact` (A2 rule, `example-market/…/04-state-and-api-sdk/rules/`) +
   `api-sdk-freshness` (sdk matches the backend baseline) — verified by the instance
   `deterministic/check.py`.
 - A2 reference how-tos: `how-to-connect-data-service`, `how-to-post-to-backend`.
-- **Status:** ✅ in use — sdk in `invesnetwork-shared/src/lib/api-sdk/`, wired in
+- **Status:** ✅ in use — sdk in `example-shared/src/lib/api-sdk/`, wired in
   `app.config.ts` with the four core interceptors.
 
 ## CHAPTER 4: EVALUATION & CLOSING

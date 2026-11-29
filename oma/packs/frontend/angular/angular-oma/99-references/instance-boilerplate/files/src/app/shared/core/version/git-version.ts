@@ -10,7 +10,7 @@ export const GIT_VERSION = {
   "semver": null,
   "suffix": "14f9c3909-dirty",
   "semverString": null,
-  "name": "invesnetwork-monorepo",
+  "name": "example-monorepo",
   "version": "1.0.202",
   "date": "2026-08-19T20:30:04.311Z",
   "shortdate": "2026-08-19"

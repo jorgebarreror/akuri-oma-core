@@ -62,7 +62,7 @@ are added in `app.routes.ts` with their own layout.
 Two-level routing: **eager layouts + lazy pages** (`app.routes.ts`):
 
 ```
-projects/invesnetwork/src/app/
+projects/example/src/app/
   app.routes.ts                       ← root: layouts eager, module groups lazy
   modules/<module>/<module>.routes.ts ← one lazy Routes array per module (AI-01)
   shared/layouts/*                    ← the eager shells (AI-09)
@@ -112,7 +112,7 @@ Invariants (MUST):
 - Route generation/audit tooling: `angular-akuri-oma-module/how-to/routing/how-to-create-routes`
   (its `tools/` verify the routes file shape and lazy pattern).
 - Lazy-loading discipline is verified by the A2 rules of reference
-  (`akuri-market/03-project-specs/frontend/angular/03-app-elements/`) and the
+  (`example-market/03-project-specs/frontend/angular/03-app-elements/`) and the
   instance `deterministic/check.py`.
 - **Status:** ✅ in use — `app.routes.ts` + per-module routes files across `modules/`.
 

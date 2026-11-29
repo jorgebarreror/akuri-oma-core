@@ -102,7 +102,7 @@ Rules (the engine official mode):
 
 Per-engine gates: `check-idempotency.ts`, `check-outbox.ts`, `check-saga.ts` (+
 workflow specs) via `00-audit/tools/05-audit-patterns/`. **Status: ✅ implemented**
-(`invesnetwork-backend/src/modules/engines/`).
+(`example-backend/src/modules/engines/`).
 
 ## CHAPTER 4: EVALUATION & CLOSING
 

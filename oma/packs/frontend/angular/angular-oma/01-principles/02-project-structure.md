@@ -94,7 +94,7 @@ src/app/
 
 ## Evidence (real A3)
 
-`invesnetwork-platform/projects/invesnetwork/src/app/` has exactly this shape: `core/`
+`example-platform/projects/example/src/app/` has exactly this shape: `core/`
 (error, guards, i18n, icons, interceptors, realtime, services, state), `modules/`
 (auth, invesmarket, invespasstport, …, `main.routes.ts`) and `shared/` (core, design,
 layouts, pages, services, ux, vendor).

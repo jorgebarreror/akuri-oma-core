@@ -56,7 +56,7 @@ without distributed transactions.
 
 - Cross-module processes with external or irreversible steps.
 - Domain processes where individual compensations are known (reverse-order rollback).
-- InvesNetwork examples: the closing saga (`offer.signed → closing.initiated →
+- Example examples: the closing saga (`offer.signed → closing.initiated →
   closing.completed`).
 
 ## Solution / implementation in this stack (2026-09-18)

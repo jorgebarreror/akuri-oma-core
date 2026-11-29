@@ -1386,7 +1386,7 @@
  * NOT re-declared here. */
 
 
-/* ═══ Font Faces — InvesNetwork brand font family (frontend-lient-specification-ui.md §12) ═══
+/* ═══ Font Faces — Example brand font family (frontend-lient-specification-ui.md §12) ═══
  * Montserrat = document/body + display/brand  →  --ds-font-sans  (D1 approved: unify on Montserrat)
  * Self-hosted VARIABLE font (wght 100–900) → a single @font-face covers every weight.
  * Asset: ./assets/Montserrat-Variable.ttf (OFL, sourced from the google/fonts repository).

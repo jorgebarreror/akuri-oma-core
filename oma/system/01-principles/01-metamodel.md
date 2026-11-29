@@ -128,7 +128,7 @@ WRITE INFO: the three operational areas are:
   |------|------|--------|-------------|----------------|
   | A1 | Directives | governs | the immutable L1 principles + support (how-tos, definitions) | `akuri-oma-system/` |
   | A2 | Specifications | declares | the specifications: methodologies (general), technologies (usage), projects (per-project POINTERS) | `akuri-oma-specifications/` |
-  | A3 | Execution | builds / is-the-truth | the real code, its L5 internal rules, the built reality, and its colocated `.akuri/` (project corpus + declarations) | `invesnetwork-monorepo/` |
+  | A3 | Execution | builds / is-the-truth | the real code, its L5 internal rules, the built reality, and its colocated `.akuri/` (project corpus + declarations) | `example-monorepo/` |
 
 WRITE INFO: A1 Directives is the governance layer: what must hold. It holds the
 principles and the support corpus. It governs; it never declares a concrete project
