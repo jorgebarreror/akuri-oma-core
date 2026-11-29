@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "id": "angular-instance",
+  "summary": "Everything an Akuri-OMA Angular instance MUST carry (the mechanisms the boilerplate contemplates). Data-driven: the gate reads THIS manifest; extend it here, not in code.",
+  "requiredFiles": [
+    "postcss.config.json",
+    "eslint.config.mjs",
+    ".prettierrc.json",
+    ".github/workflows/ci.yml",
+    "src/styles.css",
+    "src/environments/environment.ts",
+    "src/app/config.ts",
+    "src/app/app.config.ts",
+    "src/app/app.ts",
+    "src/app/app.routes.ts",
+    "src/app/core/guards/auth.guard.ts",
+    "src/app/core/interceptors/base-url.interceptor.ts",
+    "src/app/core/interceptors/auth.interceptor.ts",
+    "src/app/core/interceptors/network.interceptor.ts",
+    "src/app/core/interceptors/error.interceptor.ts",
+    "src/app/core/i18n/transloco-http.loader.ts",
+    "src/app/core/i18n/language.interceptor.ts",
+    "src/app/core/i18n/language.service.ts",
+    "src/app/core/i18n/language.state.service.ts",
+    "src/app/core/error/global-error.handler.ts",
+    "src/app/core/error/api-error.ts",
+    "src/app/core/notification/notification.service.ts",
+    "src/app/core/notification/notification.model.ts",
+    "src/app/core/observability/logger.service.ts",
+    "src/app/core/auth/auth-state.service.ts",
+    "src/app/core/auth/auth.service.ts",
+    "src/app/core/data/data-source.service.ts",
+    "src/app/core/services/working-memory.service.ts",
+    "src/app/core/services/network-state.service.ts",
+    "src/app/core/icons/icon.provider.ts",
+    "src/app/shared/design/theme.css",
+    "src/app/shared/design/tokens/index.css",
+    "src/app/shared/design/system/index.ts",
+    "src/app/shared/design/components/index.ts",
+    "src/app/shared/api-sdk/index.ts",
+    "src/app/shared/themes/themes.service.ts",
+    "src/app/shared/themes/theme.model.ts",
+    "src/app/shared/ux/feedback/notification-host/notification-host.component.ts",
+    "public/assets/i18n/es.json",
+    "public/assets/i18n/en.json",
+    "public/assets/themes/registry.json",
+    "ngsw-config.json",
+    "public/manifest.webmanifest",
+    "src/app/core/platform/platform.service.ts",
+    "src/app/core/storage/storage.service.ts",
+    "src/app/core/offline/outbox.service.ts",
+    "src/app/core/offline/sync.service.ts",
+    "src/app/shared/ux/feedback/sync-indicator/sync-indicator.component.ts",
+    "src/app/core/connectivity/connectivity-notifier.service.ts"
+  ],
+  "requiredDirs": [
+    "src/app/core/guards",
+    "src/app/core/interceptors",
+    "src/app/core/i18n",
+    "src/app/core/error",
+    "src/app/core/notification",
+    "src/app/core/observability",
+    "src/app/core/auth",
+    "src/app/core/data",
+    "src/app/core/services",
+    "src/app/shared/design",
+    "src/app/shared/design/system",
+    "src/app/shared/design/components",
+    "src/app/shared/api-sdk",
+    "src/app/shared/layouts",
+    "src/app/shared/themes",
+    "src/app/shared/pages",
+    "src/app/modules",
+    "public/assets/i18n",
+    "public/assets/themes"
+  ],
+  "requiredGlobs": [
+    {
+      "glob": "src/app/shared/layouts/*/*.layout.ts",
+      "min": 1,
+      "why": "a shell layout (the only place rendering the page <router-outlet/>)"
+    },
+    {
+      "glob": "src/app/shared/layouts/*/sections/*.section.ts",
+      "min": 1,
+      "why": "the shell's header/nav/footer sections"
+    },
+    {
+      "glob": "src/app/modules/*/*.routes.ts",
+      "min": 1,
+      "why": "each module owns its routes file"
+    },
+    {
+      "glob": "src/app/modules/*/pages/*/*.page.ts",
+      "min": 1,
+      "why": "at least one canonical page (orchestrator)"
+    },
+    {
+      "glob": "src/app/modules/*/pages/*/business/contracts/*.state.contract.ts",
+      "min": 1,
+      "why": "the state contract (the seam)"
+    },
+    {
+      "glob": "src/app/modules/*/pages/*/business/state/*.state.service.ts",
+      "min": 1,
+      "why": "the page state service"
+    },
+    {
+      "glob": "src/app/modules/*/pages/*/sections/*.section.ts",
+      "min": 1,
+      "why": "dumb sections"
+    },
+    {
+      "glob": "src/app/shared/pages/*/*.page.ts",
+      "min": 1,
+      "why": "a shared page (e.g. the 404)"
+    },
+    {
+      "glob": "src/app/shared/design/components/**/*.component.ts",
+      "min": 1,
+      "why": "the real design system's ds-* components"
+    },
+    {
+      "glob": "src/app/shared/ux/**/*.component.ts",
+      "min": 1,
+      "why": "the UX layer the DS depends on"
+    },
+    {
+      "glob": "src/app/shared/api-sdk/*.api.ts",
+      "min": 1,
+      "why": "at least one api-sdk controller"
+    },
+    {
+      "glob": "public/assets/themes/*.json",
+      "min": 2,
+      "why": "the themes registry + at least one theme config"
+    }
+  ],
+  "contentChecks": [
+    {
+      "file": "src/styles.css",
+      "contains": [
+        "tailwindcss",
+        "tokens/index.css",
+        "theme.css",
+        "data-theme"
+      ]
+    },
+    {
+      "file": "src/app/app.config.ts",
+      "contains": [
+        "provideRouter",
+        "provideHttpClient",
+        "withInterceptors",
+        "provideTransloco",
+        "ErrorHandler"
+      ]
+    },
+    {
+      "file": "src/app/app.ts",
+      "contains": [
+        "<router-outlet"
+      ],
+      "absent": [
+        "templateUrl"
+      ]
+    },
+    {
+      "file": "src/app/app.routes.ts",
+      "contains": [
+        "Routes",
+        "children"
+      ]
+    },
+    {
+      "file": "src/app/core/guards/auth.guard.ts",
+      "contains": [
+        "CanActivateFn"
+      ]
+    },
+    {
+      "file": "src/app/core/interceptors/auth.interceptor.ts",
+      "contains": [
+        "HttpInterceptorFn",
+        "Authorization",
+        "Bearer"
+      ]
+    },
+    {
+      "file": "src/app/core/interceptors/error.interceptor.ts",
+      "contains": [
+        "HttpInterceptorFn"
+      ]
+    },
+    {
+      "file": "src/app/core/error/global-error.handler.ts",
+      "contains": [
+        "ErrorHandler"
+      ]
+    },
+    {
+      "file": "src/app/core/services/working-memory.service.ts",
+      "contains": [
+        "version"
+      ]
+    },
+    {
+      "file": "src/app/shared/themes/themes.service.ts",
+      "contains": [
+        "--ds-font",
+        "setProperty"
+      ]
+    }
+  ],
+  "forbiddenGlobs": [
+    {
+      "glob": "src/app/app.html",
+      "why": "components are INLINE (no .html side files)"
+    },
+    {
+      "glob": "src/app/app.css",
+      "why": "components are INLINE (no .css side files)"
+    },
+    {
+      "glob": "**/*.module.ts",
+      "why": "standalone components only"
+    }
+  ],
+  "packageDependencies": [
+    "@angular/core",
+    "@angular/common",
+    "@angular/router",
+    "@jsverse/transloco",
+    "tailwindcss",
+    "@angular/cdk",
+    "lucide-angular"
+  ]
+}

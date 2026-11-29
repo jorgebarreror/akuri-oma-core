@@ -1,0 +1,27 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "mode": "light",
+  "category": "Developer Tools",
+  "fonts": {
+    "primary": {
+      "family": "jjannon",
+      "stack": "\"jjannon\", \"Iowan Old Style\", \"Palatino Linotype\", \"URW Palladio L\", P052, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif"
+    },
+    "display": {
+      "family": "CursorGothic for headings + UI labels * --font-body: jjannon serif for editorial body (literary warmth) * --font-mono: berkeleyMono for code",
+      "stack": "CursorGothic for headings + UI labels * --font-body: jjannon serif for editorial body (literary warmth) * --font-mono: berkeleyMono for code, kbd, terminal text * The three-voice system is the typographic signature"
+    },
+    "mono": {
+      "family": "berkeleyMono",
+      "stack": "\"berkeleyMono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#f54e00",
+    "--ds-color-brand-accent": "#ff7b3d",
+    "--ds-color-brand-contrast": "#26251e",
+    "--ds-color-brand-dark": "#26251e",
+    "--ds-color-design-neutral": "rgba(38, 37, 30, 0.55)"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "tesla",
+  "name": "Tesla",
+  "mode": "light",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "Universal Sans Text",
+      "stack": "\"Universal Sans Text\", -apple-system, Arial, sans-serif"
+    },
+    "display": {
+      "family": "Universal Sans Display",
+      "stack": "\"Universal Sans Display\", -apple-system, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#3e6ae1",
+    "--ds-color-brand-accent": "#7c9aeb",
+    "--ds-color-brand-contrast": "#171a20",
+    "--ds-color-brand-dark": "#171a20",
+    "--ds-color-design-neutral": "#5c5e62"
+  }
+}

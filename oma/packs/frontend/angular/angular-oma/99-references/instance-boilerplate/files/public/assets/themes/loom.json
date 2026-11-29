@@ -1,0 +1,24 @@
+{
+  "id": "loom",
+  "name": "Loom Design System",
+  "mode": "light",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "stack": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#625df5",
+    "--ds-color-brand-accent": "#5048e5",
+    "--ds-color-brand-contrast": "#1f1f23",
+    "--ds-color-brand-dark": "#1f1f23",
+    "--ds-color-design-neutral": "#6b6d76"
+  }
+}

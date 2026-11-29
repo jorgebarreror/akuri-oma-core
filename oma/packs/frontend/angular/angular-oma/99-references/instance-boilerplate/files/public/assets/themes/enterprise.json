@@ -1,0 +1,25 @@
+{
+  "id": "enterprise",
+  "name": "Enterprise",
+  "mode": "light",
+  "category": "Professional & Corporate",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1d4ed8",
+    "--ds-color-brand-accent": "#547be8",
+    "--ds-color-brand-contrast": "#0f172a",
+    "--ds-color-brand-dark": "#0f172a",
+    "--ds-color-design-neutral": "#64748b"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "mintlify",
+  "name": "Mintlify",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", \"Inter Fallback\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", \"Geist Mono Fallback\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#18E299",
+    "--ds-color-brand-accent": "#0fa76e",
+    "--ds-color-brand-contrast": "#0d0d0d",
+    "--ds-color-brand-dark": "#0d0d0d",
+    "--ds-color-design-neutral": "#666666"
+  }
+}

@@ -1,0 +1,14 @@
+---
+barrel: angular-akuri-html-to-page.how-to
+how-to:
+  cross-cutting/how-to-html-to-page:
+    doc: cross-cutting/how-to-html-to-page/how-to-html-to-page.md
+    analyze: cross-cutting/how-to-html-to-page/tools/analyze-html.ts
+    build: cross-cutting/how-to-html-to-page/tools/build-html-page.ts
+  docs/how-to-report-run:
+    doc: docs/how-to-report-run/how-to-report-run.md
+    build: docs/how-to-report-run/tools/build-run-summary.ts
+lib:
+  tsgen: lib/tsgen.ts
+  analyze: lib/analyze.ts
+---

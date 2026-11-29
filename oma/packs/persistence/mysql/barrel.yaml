@@ -1,0 +1,30 @@
+---
+schemaVersion: 1
+barrel: mysql
+tools:
+  mysql-datasource-provider:
+    path: rules/schema/mysql-datasource-provider/deterministic/check-mysql-datasource-provider.py
+    runtime: python3
+  mysql-connection-url:
+    path: rules/connection/mysql-connection-url/deterministic/check-mysql-connection-url.py
+    runtime: python3
+  mysql-utf8mb4-charset:
+    path: rules/schema/mysql-utf8mb4-charset/deterministic/check-mysql-utf8mb4-charset.py
+    runtime: python3
+  mysql-version-pinned:
+    path: rules/engine/mysql-version-pinned/deterministic/check-mysql-version-pinned.py
+    runtime: python3
+rules:
+  mysql-datasource-provider:
+    gate: mysql-datasource-provider
+    actions: [create, audit, fix]
+  mysql-connection-url:
+    gate: mysql-connection-url
+    actions: [create, audit, fix]
+  mysql-utf8mb4-charset:
+    gate: mysql-utf8mb4-charset
+    actions: [create, audit, fix]
+  mysql-version-pinned:
+    gate: mysql-version-pinned
+    actions: [create, audit, fix]
+---

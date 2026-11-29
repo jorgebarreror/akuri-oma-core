@@ -1,0 +1,23 @@
+{
+  "id": "atelier-zero",
+  "name": "Atelier Zero",
+  "mode": "light",
+  "category": "Editorial · Studio",
+  "fonts": {
+    "primary": {
+      "family": "Helvetica Neue",
+      "stack": "\"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#111111",
+    "--ds-color-brand-accent": "#353535",
+    "--ds-color-brand-contrast": "#111111",
+    "--ds-color-brand-dark": "#111111",
+    "--ds-color-design-neutral": "#707070"
+  }
+}

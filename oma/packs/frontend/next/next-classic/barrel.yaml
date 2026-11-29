@@ -1,0 +1,18 @@
+---
+schemaVersion: 1
+barrel: next-classic
+tools:
+  classic-route-layout:
+    path: rules/structure/classic-route-layout/deterministic/check-classic-route-layout.py
+    runtime: python3
+  no-oma-anatomy:
+    path: rules/drift/no-oma-anatomy/deterministic/check-no-oma-anatomy.py
+    runtime: python3
+rules:
+  classic-route-layout:
+    gate: classic-route-layout
+    actions: [create, audit, fix]
+  no-oma-anatomy:
+    gate: no-oma-anatomy
+    actions: [create, audit, fix]
+---

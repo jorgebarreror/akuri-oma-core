@@ -1,0 +1,20 @@
+---
+schemaVersion: 1
+pack: documentation
+technology: documentation
+family: documentation
+version: 0.2.0
+kind: documentation
+description: >-
+  Akuri-OMA documentation pack — owns the functional-documentation language
+  (epics -> transversal docs with integral layer coverage), its hard norms,
+  deterministic gates (check/build/audit) and MCP. It is corpus-agnostic and
+  local-rules-driven: the epic corpus and each project's local
+  rules/guides/patterns live colocated in the project (e.g. .akuri/), and the
+  gates discover and compose them over the base norms.
+barrel: barrel.yaml
+design-language: akuri-adl        # visual layer of a transversal is an ADL sketch
+rules-engine: akuri-pseudocode    # rules/flow of a transversal can be a mechanism.pseudo
+rulesets: rulesets/
+constructor-epic: 02-mechanisms/epic/akuri-documentation-epic
+constructor-transversal: 02-mechanisms/transversal/akuri-documentation-transversal

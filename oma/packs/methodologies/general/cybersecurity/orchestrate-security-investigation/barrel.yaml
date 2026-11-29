@@ -1,0 +1,10 @@
+---
+schemaVersion: 1
+barrel: security-investigation
+tools:
+  run-security:
+    path: deterministic/check.py
+    runtime: python3
+catalog:
+  reference: ../../../../../languages/pseudocode/04-how-to/create-a-mechanism.md
+---

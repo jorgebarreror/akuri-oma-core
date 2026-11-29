@@ -1,0 +1,23 @@
+{
+  "id": "xiaohongshu",
+  "name": "Xiaohongshu",
+  "mode": "light",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "PingFang SC",
+      "stack": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", -apple-system, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff2442",
+    "--ds-color-brand-accent": "#ff2e4d",
+    "--ds-color-brand-contrast": "rgba(0, 0, 0, 0.8)",
+    "--ds-color-brand-dark": "rgba(0, 0, 0, 0.8)",
+    "--ds-color-design-neutral": "rgba(0, 0, 0, 0.45)"
+  }
+}

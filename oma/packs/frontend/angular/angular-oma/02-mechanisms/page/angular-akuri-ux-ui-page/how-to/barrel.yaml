@@ -1,0 +1,7 @@
+---
+barrel: angular-akuri-ux-ui-page.how-to
+how-to:
+  docs/how-to-report:
+    doc: docs/how-to-report/how-to-report.md
+    build: docs/how-to-report/tools/build-uxui-summary.ts
+---

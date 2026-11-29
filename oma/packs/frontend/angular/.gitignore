@@ -1,0 +1,6 @@
+# dependencies — never part of the pack
+node_modules/
+
+# python bytecode
+__pycache__/
+*.pyc

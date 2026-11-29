@@ -1,0 +1,30 @@
+---
+schemaVersion: 1
+barrel: angular-base
+tools:
+  component-filename-kebab-case:
+    path: rules/naming/component-filename-kebab-case/deterministic/check-component-filename-kebab-case.py
+    runtime: python3
+  component-file-suffix:
+    path: rules/naming/component-file-suffix/deterministic/check-component-file-suffix.py
+    runtime: python3
+  folder-feature-not-type:
+    path: rules/naming/folder-feature-not-type/deterministic/check-folder-feature-not-type.py
+    runtime: python3
+  no-raw-img:
+    path: rules/design/no-raw-img/deterministic/check-no-raw-img.py
+    runtime: python3
+rules:
+  component-filename-kebab-case:
+    gate: component-filename-kebab-case
+    actions: [create, audit, fix]
+  component-file-suffix:
+    gate: component-file-suffix
+    actions: [create, audit, fix]
+  folder-feature-not-type:
+    gate: folder-feature-not-type
+    actions: [create, audit, fix]
+  no-raw-img:
+    gate: no-raw-img
+    actions: [create, audit, fix]
+---

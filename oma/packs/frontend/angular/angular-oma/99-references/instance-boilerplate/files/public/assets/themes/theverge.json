@@ -1,0 +1,29 @@
+{
+  "id": "theverge",
+  "name": "The Verge",
+  "mode": "dark",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", \"Helvetica Neue\", Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "PolySans",
+      "stack": "\"PolySans\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff00a8",
+    "--ds-color-brand-accent": "#ff47c0",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#050505",
+    "--ds-color-design-neutral": "#9ca3af"
+  }
+}

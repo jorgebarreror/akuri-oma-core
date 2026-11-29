@@ -1,0 +1,22 @@
+# Page: login — fills layout 'auth'.
+PAGE login
+  USES | layout=auth
+  THEME | ds=pachapp | mode=light
+  AREA body
+    SECTION method-selector
+      COMPONENT phone-option | use=button-secondary | label=Ingresar con teléfono
+      COMPONENT google-option | use=button-google | label=Continuar con Google
+      COMPONENT passkey-option | use=button-secondary | label=Usar passkey
+    END
+    SECTION otp
+      CONTENT phone-display | bind=data.phone | tag=p
+      CONTENT otp-input | bind=data.otp | tag=input
+      COMPONENT verify | use=button-primary | bind=data.actions.verify
+      COMPONENT resend | use=link | bind=data.actions.resend
+      STATE | name=idle|sending|incorrect|exhausted|verified
+    END
+    SECTION session
+      STATE | name=anon|refreshing|authenticated
+    END
+  END
+END

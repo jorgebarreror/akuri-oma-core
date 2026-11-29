@@ -1,0 +1,25 @@
+{
+  "id": "agentic",
+  "name": "Agentic",
+  "mode": "dark",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "stack": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#60a5fa",
+    "--ds-color-brand-accent": "#a5ccfc",
+    "--ds-color-brand-contrast": "#f8fafc",
+    "--ds-color-brand-dark": "#0b1020",
+    "--ds-color-design-neutral": "#8ea0b8"
+  }
+}

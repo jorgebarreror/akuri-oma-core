@@ -1,0 +1,25 @@
+{
+  "id": "mono",
+  "name": "Mono",
+  "mode": "light",
+  "category": "Modern & Minimal",
+  "fonts": {
+    "primary": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#111111",
+    "--ds-color-brand-accent": "#353535",
+    "--ds-color-brand-contrast": "#111111",
+    "--ds-color-brand-dark": "#111111",
+    "--ds-color-design-neutral": "#707070"
+  }
+}

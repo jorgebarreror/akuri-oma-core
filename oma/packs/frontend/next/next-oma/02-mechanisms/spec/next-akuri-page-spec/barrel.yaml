@@ -1,0 +1,8 @@
+---
+schemaVersion: 1
+barrel: next-akuri-page-spec
+tools:
+  check-page-spec:
+    path: tools/check-page-spec.py
+    runtime: python3
+---

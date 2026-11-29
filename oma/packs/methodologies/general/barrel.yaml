@@ -1,0 +1,14 @@
+---
+schemaVersion: 1
+barrel: methodologies
+tools:
+  check-security-investigation:
+    path: cybersecurity/orchestrate-security-investigation/deterministic/check.py
+    runtime: python3
+  check-investigation-summary:
+    path: cybersecurity/orchestrate-security-investigation/tools/11-report/check-investigation-summary.py
+    runtime: python3
+  check-no-secrets-in-repo:
+    path: cybersecurity/rules/secrets/no-secrets-in-repo/deterministic/check-no-secrets-in-repo.py
+    runtime: python3
+---

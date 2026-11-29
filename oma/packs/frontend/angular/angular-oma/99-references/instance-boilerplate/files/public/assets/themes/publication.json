@@ -1,0 +1,28 @@
+{
+  "id": "publication",
+  "name": "Publication",
+  "mode": "light",
+  "category": "Creative & Artistic",
+  "fonts": {
+    "primary": {
+      "family": "Georgia",
+      "stack": "Georgia, \"Times New Roman\", serif"
+    },
+    "display": {
+      "family": "Franklin Gothic",
+      "stack": "\"Franklin Gothic\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#c1121f",
+    "--ds-color-brand-accent": "#ec2f3d",
+    "--ds-color-brand-contrast": "#0b0b0b",
+    "--ds-color-brand-dark": "#0b0b0b",
+    "--ds-color-design-neutral": "#666666"
+  }
+}

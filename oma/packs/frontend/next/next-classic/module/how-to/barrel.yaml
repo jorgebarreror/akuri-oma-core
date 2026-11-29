@@ -1,0 +1,11 @@
+---
+barrel: next-classic-module.how-to
+how-to:
+  cross-cutting/how-to-create-module:
+    doc: cross-cutting/how-to-create-module/how-to-create-module.md
+    build: cross-cutting/how-to-create-module/tools/build-module.ts
+tools:
+  build-module: cross-cutting/how-to-create-module/tools/build-module.ts
+  classic-route-layout: ../../rules/structure/classic-route-layout/deterministic/check-classic-route-layout.py
+  no-oma-anatomy: ../../rules/drift/no-oma-anatomy/deterministic/check-no-oma-anatomy.py
+---

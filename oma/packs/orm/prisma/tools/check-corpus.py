@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Pack gate: runs the A1 document gates (frontmatter/doc-type contract, CHAPTER/SECTION
+structure, GRAMMAR) over THIS pack, so a technology pack keeps the same conformance as A2.
+
+A1 root via AKURI_OMA_A1 (default: the sibling akuri-oma-system).
+Exit: 0 PASS; 1 FAIL; 2 A1 gate not found.
+"""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+PACK = Path(__file__).resolve().parent.parent
+A1 = Path(os.environ.get("AKURI_OMA_A1", "/mnt/PROJECTS/00-AKURI-OMA/oma/system"))
+GATE = A1 / "02-how-to" / "how-to-write-a-document" / "tools" / "check-corpus.py"
+
+
+def main() -> int:
+    if not GATE.exists():
+        print(f"FAIL: A1 gate not found: {GATE}")
+        print("      set AKURI_OMA_A1 to the akuri-oma-system root")
+        return 2
+    return subprocess.run([sys.executable, str(GATE), "--root", str(PACK)]).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

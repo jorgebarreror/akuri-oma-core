@@ -1,0 +1,24 @@
+{
+  "id": "cisco",
+  "name": "Cisco",
+  "mode": "dark",
+  "category": "Backend & Data",
+  "fonts": {
+    "primary": {
+      "family": "CiscoSansTT",
+      "stack": "\"CiscoSansTT\", Inter, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#049fd9",
+    "--ds-color-brand-accent": "#29c2fb",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#0f1720",
+    "--ds-color-design-neutral": "#9e9ea2"
+  }
+}

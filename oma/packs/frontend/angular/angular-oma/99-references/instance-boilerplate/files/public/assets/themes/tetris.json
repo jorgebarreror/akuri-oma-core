@@ -1,0 +1,28 @@
+{
+  "id": "tetris",
+  "name": "Tetris",
+  "mode": "dark",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Press Start 2P",
+      "stack": "\"Press Start 2P\", \"Arial Black\", system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "Press Start 2P",
+      "stack": "\"Press Start 2P\", ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#00f0f0",
+    "--ds-color-brand-accent": "#38ffff",
+    "--ds-color-brand-contrast": "#f8fafc",
+    "--ds-color-brand-dark": "#050816",
+    "--ds-color-design-neutral": "#94a3b8"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ferrari",
+  "name": "Ferrari",
+  "mode": "dark",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "Ferrari Sans",
+      "stack": "\"Ferrari Sans\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#dc0000",
+    "--ds-color-brand-accent": "#ff2424",
+    "--ds-color-brand-contrast": "#fffaf0",
+    "--ds-color-brand-dark": "#0b0b0b",
+    "--ds-color-design-neutral": "#a89f91"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "modern",
+  "name": "Modern",
+  "mode": "light",
+  "category": "Modern & Minimal",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#4f46e5",
+    "--ds-color-brand-accent": "#8b85ee",
+    "--ds-color-brand-contrast": "#111827",
+    "--ds-color-brand-dark": "#111827",
+    "--ds-color-design-neutral": "#6b7280"
+  }
+}

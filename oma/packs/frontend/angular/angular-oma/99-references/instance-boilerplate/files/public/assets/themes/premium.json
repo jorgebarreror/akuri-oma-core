@@ -1,0 +1,29 @@
+{
+  "id": "premium",
+  "name": "Premium",
+  "mode": "light",
+  "category": "Professional & Corporate",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Canela",
+      "stack": "\"Canela\", Georgia, serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#a06a3b",
+    "--ds-color-brand-accent": "#c48e5f",
+    "--ds-color-brand-contrast": "#1c1b19",
+    "--ds-color-brand-dark": "#1c1b19",
+    "--ds-color-design-neutral": "#746d63"
+  }
+}

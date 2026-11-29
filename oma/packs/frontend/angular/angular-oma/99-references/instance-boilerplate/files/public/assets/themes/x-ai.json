@@ -1,0 +1,27 @@
+{
+  "id": "x-ai",
+  "name": "xAI",
+  "mode": "dark",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "universalSans",
+      "stack": "\"universalSans\", \"universalSans Fallback\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "display": {
+      "family": "GeistMono",
+      "stack": "\"GeistMono\", ui-monospace, \"SF Mono\", \"Roboto Mono\", Menlo, Monaco, \"Liberation Mono\", \"DejaVu Sans Mono\", \"Courier New\", monospace"
+    },
+    "mono": {
+      "family": "GeistMono",
+      "stack": "\"GeistMono\", ui-monospace, \"SF Mono\", \"Roboto Mono\", Menlo, Monaco, \"Liberation Mono\", \"DejaVu Sans Mono\", \"Courier New\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ffffff",
+    "--ds-color-brand-accent": "rgba(255, 255, 255, 0.9)",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#1f2228",
+    "--ds-color-design-neutral": "rgba(255, 255, 255, 0.5)"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "zapier",
+  "name": "Zapier",
+  "mode": "light",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Degular",
+      "stack": "\"Degular\", Inter, system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "stack": "\"Roboto Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff4f00",
+    "--ds-color-brand-accent": "#ff8047",
+    "--ds-color-brand-contrast": "#2d2a26",
+    "--ds-color-brand-dark": "#2d2a26",
+    "--ds-color-design-neutral": "#7c6f64"
+  }
+}

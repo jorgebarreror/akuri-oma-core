@@ -1,0 +1,27 @@
+{
+  "id": "minimax",
+  "name": "MiniMax",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "DM Sans + CJK. * - --text-4xl: 80px (display hero",
+      "stack": "DM Sans + CJK. * - --text-4xl: 80px (display hero, Outfit weight 500 per DESIGN.md §3). * - --leading-body: 1.5 (universal MiniMax rhythm)"
+    },
+    "display": {
+      "family": "Outfit + CJK fallbacks",
+      "stack": "Outfit + CJK fallbacks"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1456f0",
+    "--ds-color-brand-accent": "#2563eb",
+    "--ds-color-brand-contrast": "#222222",
+    "--ds-color-brand-dark": "#222222",
+    "--ds-color-design-neutral": "#45515e"
+  }
+}

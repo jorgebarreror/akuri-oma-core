@@ -1,0 +1,11 @@
+---
+schemaVersion: 1
+pack: neon
+technology: neon
+family: neon
+version: 1.0.0
+kind: technology
+description: Akuri-OMA technology pack (neon) — rules, rulesets and gates for Neon Lakebase Postgres persistence via Prisma. Covers schema (models, primary keys, snake_case mapping), migrations and environment-aware connection.
+barrel: barrel.yaml
+rulesets: rulesets/
+includes: [prisma]

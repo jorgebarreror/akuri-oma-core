@@ -1,0 +1,1599 @@
+/* Akuri-OMA Angular DS base — self-contained (zero external dependencies).
+ * Generated from design/tokens by tools/build.mjs. Tokens + canonical contract + a
+ * standard utility layer. Source of truth for colors: design/tokens/primitives/colors.css. */
+/* ═══ Tokens barrel — two tiers, one file per domain ═══
+ *
+ * 1) PRIMITIVES (./primitives) — fundamental vocabulary.
+ *    Define WHAT exists. Only self- or colors.css-referenced.
+ *      colors.css     → single source of truth for every color (anchors + 50–950 scales)
+ *      gradients.css  → color-to-color transitions (across / same-family tonalities)
+ *      typography.css → fonts, sizes, weights, text roles
+ *      effects.css    → motion (durations, easing)
+ *      shadows.css    → elevation, brand-tinted shadows, z-index
+ *      spacing.css    → spacing scale, gaps, containers, grid constants
+ *
+* 2) COMPOSITES (./composites) — semantic implementations.
+ *    Define HOW the UI uses the primitives. May reference primitives + other composites.
+ *      surfaces.css     → UI surfaces, borders, radii
+ *      status.css       → state roles (success/danger/info/warning surfaces)
+ *      forms.css        → form controls
+ *      components/      → per-component slot tokens, ONE FILE PER ELEMENT
+ *      data-viz.css     → chart/series roles
+ *      design-mode.css  → design-system inspector/tooling
+ *
+ * Layer rule (enforced by tools/check-colors.mjs): a primitive NEVER references a
+ * composite; composites reference downward only.
+ */
+
+/* colors.css MUST stay first: single source of truth for every color. */
+/* ═══ COLORS — SINGLE SOURCE OF TRUTH for every color in the system ═══════
+ * The ONLY file allowed to contain literal color values (hex / named / rgb).
+ * Every other file must reference var(--ds-color-*) and derive from here.
+ *
+ * ── Naming: use, never hue ─────────────────────────────────────────────
+ *   --ds-color-<category>-<role>[-<step>]
+ *   category: brand · design · state · tooling
+ *   role:     what the color IS FOR (primary, accent, danger, page, ...)
+ *   step:     optional tonality 50→950 (derived — do not edit)
+ *
+ *   You never write --ds-color-teal-*; you write --ds-color-brand-primary.
+ *   The hue is an implementation detail. Change an anchor (the <role>
+ *   token) and the whole scale + every semantic token + every Tailwind
+ *   utility re-derives at runtime.
+ *
+ * ── How it works ────────────────────────────────────────────────────────
+ * 1. ANCHORS: one hex per role (the <role> token, e.g. --ds-color-brand-primary).
+ * 2. SCALES: steps 50→950 derive from the anchor with color-mix(in oklab).
+ *    Each <role>-500 is an alias of the anchor; 50..950 derive from it.
+ * 3. TAILWIND: theme.css maps these roles into @theme, so every utility
+ *    (bg-primary-500, text-danger-700, border-neutral-300, bg-page, ...)
+ *    inherits from this single file.
+ *
+ * ── Neutral ramp ────────────────────────────────────────────────────────
+ * Hand-tuned warm gray (the one curated exception): its anchor still drives
+ * every reference to design-neutral-500, and any step can be tuned here.
+ */
+
+:root {
+  /* ── SPECIAL ──────────────────────────────────────────────────────── */
+  --ds-color-white: #ffffff;
+  --ds-color-black: #000000;
+
+  /* ── BRAND ────────────────────────────────────────────────────────── */
+  /* primary — master monogram + primary surfaces (teal) */
+  --ds-color-brand-primary: #084c61;
+  /* accent — monogram traces, highlights, CTA accents (gold) */
+  --ds-color-brand-accent: #c9a050;
+  /* contrast — premium text over light fields (deep forest) */
+  --ds-color-brand-contrast: #38563c;
+  /* secondary — supporting brand tone (same tone as contrast) */
+  --ds-color-brand-secondary: var(--ds-color-brand-contrast);
+  /* dark — dark brand surfaces & text-on-gold (deep navy) */
+  --ds-color-brand-dark: #0f2a43;
+
+  /* ── DESIGN ───────────────────────────────────────────────────────── */
+  /* neutral — supporting gray / premium surfaces (warm gray) */
+  --ds-color-design-neutral: #6b7280;
+
+  /* ── STATE ────────────────────────────────────────────────────────── */
+  --ds-color-state-danger: #dc2626;
+  --ds-color-state-success: #16a34a;
+  --ds-color-state-warning: #d97706;
+  --ds-color-state-info: #2563eb;
+  /* neutral — immutable / disabled / readonly (grey, same tone as design-neutral) */
+  --ds-color-state-neutral: var(--ds-color-design-neutral);
+  /* operational states (§13) — locked / awaiting / blocked / offline */
+  --ds-color-state-locked: #8b5cf6;
+  --ds-color-state-awaiting: #38bdf8;
+  --ds-color-state-blocked: #ec4899;
+  --ds-color-state-offline: #64748b;
+
+  /* ── TOOLING (design-mode authoring layer only) ───────────────────── */
+  /* Each level defines an INDEPENDENT brand tone (hex) + its -surface tonal (the
+     tone mixed 200-style — the author may edit hue/surface from this ONE block). */
+  /* page — violet (page chrome / envelope) */
+  --ds-color-tooling-page: #7c3aed;
+  --ds-color-tooling-page-200: color-mix(in oklab, var(--ds-color-tooling-page) 25%, white);
+  /* container — blue */
+  --ds-color-tooling-display: #eab308;
+  --ds-color-tooling-display-200: color-mix(in oklab, var(--ds-color-tooling-display) 25%, white);
+
+  --ds-color-tooling-area: #2563eb;
+  --ds-color-tooling-area-200: color-mix(in oklab, var(--ds-color-tooling-area) 25%, white);
+  /* row — green (independent, NOT state-success) */
+  --ds-color-tooling-row: #3fb950;
+  --ds-color-tooling-row-200: color-mix(in oklab, var(--ds-color-tooling-row) 25%, white);
+  /* section — orange */
+  --ds-color-tooling-section: #f97316;
+  --ds-color-tooling-section-200: color-mix(in oklab, var(--ds-color-tooling-section) 25%, white);
+  /* subsection — dark blue */
+  --ds-color-tooling-subsection: #1e40af;
+  --ds-color-tooling-subsection-200: color-mix(in oklab, var(--ds-color-tooling-subsection) 25%, white);
+  /* card — pink/magenta (grouper box, sibling of row) */
+  --ds-color-tooling-block: #db2777;
+  --ds-color-tooling-block-200: color-mix(in oklab, var(--ds-color-tooling-block) 25%, white);
+  /* content — teal (innermost block level) */
+  --ds-color-tooling-content: #0d9488;
+  --ds-color-tooling-content-200: color-mix(in oklab, var(--ds-color-tooling-content) 25%, white);
+
+  /* ═════════════════════ DERIVED SCALES ═════════════════════════════
+     Do NOT edit below this line. Each step derives from its <role> anchor
+     via color-mix. Change the anchor → everything re-derives.           */
+
+  /* ── DESIGN: neutral (curated warm-gray ramp — exception, editable) ── */
+  --ds-color-design-neutral-50:  #f9fafb;
+  --ds-color-design-neutral-100: #f3f4f6;
+  --ds-color-design-neutral-200: #e5e7eb;
+  --ds-color-design-neutral-300: #d1d5db;
+  --ds-color-design-neutral-400: #9ca3af;
+  --ds-color-design-neutral-500: var(--ds-color-design-neutral);
+  --ds-color-design-neutral-600: #4b5563;
+  --ds-color-design-neutral-700: #374151;
+  --ds-color-design-neutral-800: #1f2937;
+  --ds-color-design-neutral-900: #111827;
+  --ds-color-design-neutral-950: #030712;
+
+  /* ── BRAND: primary ── */
+  --ds-color-brand-primary-50:  color-mix(in oklab, var(--ds-color-brand-primary) 3%, white);
+  --ds-color-brand-primary-100: color-mix(in oklab, var(--ds-color-brand-primary) 12%, white);
+  --ds-color-brand-primary-200: color-mix(in oklab, var(--ds-color-brand-primary) 25%, white);
+  --ds-color-brand-primary-300: color-mix(in oklab, var(--ds-color-brand-primary) 45%, white);
+  --ds-color-brand-primary-400: color-mix(in oklab, var(--ds-color-brand-primary) 65%, white);
+  --ds-color-brand-primary-500: var(--ds-color-brand-primary);
+  --ds-color-brand-primary-600: color-mix(in oklab, var(--ds-color-brand-primary) 80%, black);
+  --ds-color-brand-primary-700: color-mix(in oklab, var(--ds-color-brand-primary) 62%, black);
+  --ds-color-brand-primary-800: color-mix(in oklab, var(--ds-color-brand-primary) 45%, black);
+  --ds-color-brand-primary-900: color-mix(in oklab, var(--ds-color-brand-primary) 30%, black);
+  --ds-color-brand-primary-950: color-mix(in oklab, var(--ds-color-brand-primary) 18%, black);
+
+  /* ── BRAND: accent ── */
+  --ds-color-brand-accent-50:  color-mix(in oklab, var(--ds-color-brand-accent) 3%, white);
+  --ds-color-brand-accent-100: color-mix(in oklab, var(--ds-color-brand-accent) 12%, white);
+  --ds-color-brand-accent-200: color-mix(in oklab, var(--ds-color-brand-accent) 25%, white);
+  --ds-color-brand-accent-300: color-mix(in oklab, var(--ds-color-brand-accent) 45%, white);
+  --ds-color-brand-accent-400: color-mix(in oklab, var(--ds-color-brand-accent) 65%, white);
+  --ds-color-brand-accent-500: var(--ds-color-brand-accent);
+  --ds-color-brand-accent-600: color-mix(in oklab, var(--ds-color-brand-accent) 80%, black);
+  --ds-color-brand-accent-700: color-mix(in oklab, var(--ds-color-brand-accent) 62%, black);
+  --ds-color-brand-accent-800: color-mix(in oklab, var(--ds-color-brand-accent) 45%, black);
+  --ds-color-brand-accent-900: color-mix(in oklab, var(--ds-color-brand-accent) 30%, black);
+  --ds-color-brand-accent-950: color-mix(in oklab, var(--ds-color-brand-accent) 18%, black);
+
+  /* ── BRAND: contrast ── */
+  --ds-color-brand-contrast-50:  color-mix(in oklab, var(--ds-color-brand-contrast) 3%, white);
+  --ds-color-brand-contrast-100: color-mix(in oklab, var(--ds-color-brand-contrast) 12%, white);
+  --ds-color-brand-contrast-200: color-mix(in oklab, var(--ds-color-brand-contrast) 25%, white);
+  --ds-color-brand-contrast-300: color-mix(in oklab, var(--ds-color-brand-contrast) 45%, white);
+  --ds-color-brand-contrast-400: color-mix(in oklab, var(--ds-color-brand-contrast) 65%, white);
+  --ds-color-brand-contrast-500: var(--ds-color-brand-contrast);
+  --ds-color-brand-contrast-600: color-mix(in oklab, var(--ds-color-brand-contrast) 80%, black);
+  --ds-color-brand-contrast-700: color-mix(in oklab, var(--ds-color-brand-contrast) 62%, black);
+  --ds-color-brand-contrast-800: color-mix(in oklab, var(--ds-color-brand-contrast) 45%, black);
+  --ds-color-brand-contrast-900: color-mix(in oklab, var(--ds-color-brand-contrast) 30%, black);
+  --ds-color-brand-contrast-950: color-mix(in oklab, var(--ds-color-brand-contrast) 18%, black);
+
+  /* ── BRAND: secondary (alias — same tone as contrast) ── */
+  --ds-color-brand-secondary-50:  var(--ds-color-brand-contrast-50);
+  --ds-color-brand-secondary-100: var(--ds-color-brand-contrast-100);
+  --ds-color-brand-secondary-200: var(--ds-color-brand-contrast-200);
+  --ds-color-brand-secondary-300: var(--ds-color-brand-contrast-300);
+  --ds-color-brand-secondary-400: var(--ds-color-brand-contrast-400);
+  --ds-color-brand-secondary-500: var(--ds-color-brand-contrast-500);
+  --ds-color-brand-secondary-600: var(--ds-color-brand-contrast-600);
+  --ds-color-brand-secondary-700: var(--ds-color-brand-contrast-700);
+  --ds-color-brand-secondary-800: var(--ds-color-brand-contrast-800);
+  --ds-color-brand-secondary-900: var(--ds-color-brand-contrast-900);
+  --ds-color-brand-secondary-950: var(--ds-color-brand-contrast-950);
+
+  /* ── BRAND: dark ── */
+  --ds-color-brand-dark-50:  color-mix(in oklab, var(--ds-color-brand-dark) 3%, white);
+  --ds-color-brand-dark-100: color-mix(in oklab, var(--ds-color-brand-dark) 12%, white);
+  --ds-color-brand-dark-200: color-mix(in oklab, var(--ds-color-brand-dark) 25%, white);
+  --ds-color-brand-dark-300: color-mix(in oklab, var(--ds-color-brand-dark) 45%, white);
+  --ds-color-brand-dark-400: color-mix(in oklab, var(--ds-color-brand-dark) 65%, white);
+  --ds-color-brand-dark-500: var(--ds-color-brand-dark);
+  --ds-color-brand-dark-600: color-mix(in oklab, var(--ds-color-brand-dark) 80%, black);
+  --ds-color-brand-dark-700: color-mix(in oklab, var(--ds-color-brand-dark) 62%, black);
+  --ds-color-brand-dark-800: color-mix(in oklab, var(--ds-color-brand-dark) 45%, black);
+  --ds-color-brand-dark-900: color-mix(in oklab, var(--ds-color-brand-dark) 30%, black);
+  --ds-color-brand-dark-950: color-mix(in oklab, var(--ds-color-brand-dark) 18%, black);
+
+  /* ── STATE: danger (destructive / errors) ── */
+  --ds-color-state-danger-50:  color-mix(in oklab, var(--ds-color-state-danger) 3%, white);
+  --ds-color-state-danger-100: color-mix(in oklab, var(--ds-color-state-danger) 12%, white);
+  --ds-color-state-danger-200: color-mix(in oklab, var(--ds-color-state-danger) 25%, white);
+  --ds-color-state-danger-300: color-mix(in oklab, var(--ds-color-state-danger) 45%, white);
+  --ds-color-state-danger-400: color-mix(in oklab, var(--ds-color-state-danger) 65%, white);
+  --ds-color-state-danger-500: var(--ds-color-state-danger);
+  --ds-color-state-danger-600: color-mix(in oklab, var(--ds-color-state-danger) 80%, black);
+  --ds-color-state-danger-700: color-mix(in oklab, var(--ds-color-state-danger) 62%, black);
+  --ds-color-state-danger-800: color-mix(in oklab, var(--ds-color-state-danger) 45%, black);
+  --ds-color-state-danger-900: color-mix(in oklab, var(--ds-color-state-danger) 30%, black);
+  --ds-color-state-danger-950: color-mix(in oklab, var(--ds-color-state-danger) 18%, black);
+
+  /* ── STATE: success ── */
+  --ds-color-state-success-50:  color-mix(in oklab, var(--ds-color-state-success) 3%, white);
+  --ds-color-state-success-100: color-mix(in oklab, var(--ds-color-state-success) 12%, white);
+  --ds-color-state-success-200: color-mix(in oklab, var(--ds-color-state-success) 25%, white);
+  --ds-color-state-success-300: color-mix(in oklab, var(--ds-color-state-success) 45%, white);
+  --ds-color-state-success-400: color-mix(in oklab, var(--ds-color-state-success) 65%, white);
+  --ds-color-state-success-500: var(--ds-color-state-success);
+  --ds-color-state-success-600: color-mix(in oklab, var(--ds-color-state-success) 80%, black);
+  --ds-color-state-success-700: color-mix(in oklab, var(--ds-color-state-success) 62%, black);
+  --ds-color-state-success-800: color-mix(in oklab, var(--ds-color-state-success) 45%, black);
+  --ds-color-state-success-900: color-mix(in oklab, var(--ds-color-state-success) 30%, black);
+  --ds-color-state-success-950: color-mix(in oklab, var(--ds-color-state-success) 18%, black);
+
+  /* ── STATE: warning ── */
+  --ds-color-state-warning-50:  color-mix(in oklab, var(--ds-color-state-warning) 3%, white);
+  --ds-color-state-warning-100: color-mix(in oklab, var(--ds-color-state-warning) 12%, white);
+  --ds-color-state-warning-200: color-mix(in oklab, var(--ds-color-state-warning) 25%, white);
+  --ds-color-state-warning-300: color-mix(in oklab, var(--ds-color-state-warning) 45%, white);
+  --ds-color-state-warning-400: color-mix(in oklab, var(--ds-color-state-warning) 65%, white);
+  --ds-color-state-warning-500: var(--ds-color-state-warning);
+  --ds-color-state-warning-600: color-mix(in oklab, var(--ds-color-state-warning) 80%, black);
+  --ds-color-state-warning-700: color-mix(in oklab, var(--ds-color-state-warning) 62%, black);
+  --ds-color-state-warning-800: color-mix(in oklab, var(--ds-color-state-warning) 45%, black);
+  --ds-color-state-warning-900: color-mix(in oklab, var(--ds-color-state-warning) 30%, black);
+  --ds-color-state-warning-950: color-mix(in oklab, var(--ds-color-state-warning) 18%, black);
+
+  /* ── STATE: info ── */
+  --ds-color-state-info-50:  color-mix(in oklab, var(--ds-color-state-info) 3%, white);
+  --ds-color-state-info-100: color-mix(in oklab, var(--ds-color-state-info) 12%, white);
+  --ds-color-state-info-200: color-mix(in oklab, var(--ds-color-state-info) 25%, white);
+  --ds-color-state-info-300: color-mix(in oklab, var(--ds-color-state-info) 45%, white);
+  --ds-color-state-info-400: color-mix(in oklab, var(--ds-color-state-info) 65%, white);
+  --ds-color-state-info-500: var(--ds-color-state-info);
+  --ds-color-state-info-600: color-mix(in oklab, var(--ds-color-state-info) 80%, black);
+  --ds-color-state-info-700: color-mix(in oklab, var(--ds-color-state-info) 62%, black);
+  --ds-color-state-info-800: color-mix(in oklab, var(--ds-color-state-info) 45%, black);
+  --ds-color-state-info-900: color-mix(in oklab, var(--ds-color-state-info) 30%, black);
+  --ds-color-state-info-950: color-mix(in oklab, var(--ds-color-state-info) 18%, black);
+
+  /* ── STATE: locked (permission-restricted) ── */
+  --ds-color-state-locked-50:  color-mix(in oklab, var(--ds-color-state-locked) 3%, white);
+  --ds-color-state-locked-100: color-mix(in oklab, var(--ds-color-state-locked) 12%, white);
+  --ds-color-state-locked-200: color-mix(in oklab, var(--ds-color-state-locked) 25%, white);
+  --ds-color-state-locked-300: color-mix(in oklab, var(--ds-color-state-locked) 45%, white);
+  --ds-color-state-locked-400: color-mix(in oklab, var(--ds-color-state-locked) 65%, white);
+  --ds-color-state-locked-500: var(--ds-color-state-locked);
+  --ds-color-state-locked-600: color-mix(in oklab, var(--ds-color-state-locked) 80%, black);
+  --ds-color-state-locked-700: color-mix(in oklab, var(--ds-color-state-locked) 62%, black);
+  --ds-color-state-locked-800: color-mix(in oklab, var(--ds-color-state-locked) 45%, black);
+  --ds-color-state-locked-900: color-mix(in oklab, var(--ds-color-state-locked) 30%, black);
+  --ds-color-state-locked-950: color-mix(in oklab, var(--ds-color-state-locked) 18%, black);
+  /* ── STATE: awaiting (pending decision) ── */
+  --ds-color-state-awaiting-50:  color-mix(in oklab, var(--ds-color-state-awaiting) 3%, white);
+  --ds-color-state-awaiting-100: color-mix(in oklab, var(--ds-color-state-awaiting) 12%, white);
+  --ds-color-state-awaiting-200: color-mix(in oklab, var(--ds-color-state-awaiting) 25%, white);
+  --ds-color-state-awaiting-300: color-mix(in oklab, var(--ds-color-state-awaiting) 45%, white);
+  --ds-color-state-awaiting-400: color-mix(in oklab, var(--ds-color-state-awaiting) 65%, white);
+  --ds-color-state-awaiting-500: var(--ds-color-state-awaiting);
+  --ds-color-state-awaiting-600: color-mix(in oklab, var(--ds-color-state-awaiting) 80%, black);
+  --ds-color-state-awaiting-700: color-mix(in oklab, var(--ds-color-state-awaiting) 62%, black);
+  --ds-color-state-awaiting-800: color-mix(in oklab, var(--ds-color-state-awaiting) 45%, black);
+  --ds-color-state-awaiting-900: color-mix(in oklab, var(--ds-color-state-awaiting) 30%, black);
+  --ds-color-state-awaiting-950: color-mix(in oklab, var(--ds-color-state-awaiting) 18%, black);
+  /* ── STATE: blocked (halted / cannot proceed) ── */
+  --ds-color-state-blocked-50:  color-mix(in oklab, var(--ds-color-state-blocked) 3%, white);
+  --ds-color-state-blocked-100: color-mix(in oklab, var(--ds-color-state-blocked) 12%, white);
+  --ds-color-state-blocked-200: color-mix(in oklab, var(--ds-color-state-blocked) 25%, white);
+  --ds-color-state-blocked-300: color-mix(in oklab, var(--ds-color-state-blocked) 45%, white);
+  --ds-color-state-blocked-400: color-mix(in oklab, var(--ds-color-state-blocked) 65%, white);
+  --ds-color-state-blocked-500: var(--ds-color-state-blocked);
+  --ds-color-state-blocked-600: color-mix(in oklab, var(--ds-color-state-blocked) 80%, black);
+  --ds-color-state-blocked-700: color-mix(in oklab, var(--ds-color-state-blocked) 62%, black);
+  --ds-color-state-blocked-800: color-mix(in oklab, var(--ds-color-state-blocked) 45%, black);
+  --ds-color-state-blocked-900: color-mix(in oklab, var(--ds-color-state-blocked) 30%, black);
+  --ds-color-state-blocked-950: color-mix(in oklab, var(--ds-color-state-blocked) 18%, black);
+  /* ── STATE: offline (disconnected / unavailable) ── */
+  --ds-color-state-offline-50:  color-mix(in oklab, var(--ds-color-state-offline) 3%, white);
+  --ds-color-state-offline-100: color-mix(in oklab, var(--ds-color-state-offline) 12%, white);
+  --ds-color-state-offline-200: color-mix(in oklab, var(--ds-color-state-offline) 25%, white);
+  --ds-color-state-offline-300: color-mix(in oklab, var(--ds-color-state-offline) 45%, white);
+  --ds-color-state-offline-400: color-mix(in oklab, var(--ds-color-state-offline) 65%, white);
+  --ds-color-state-offline-500: var(--ds-color-state-offline);
+  --ds-color-state-offline-600: color-mix(in oklab, var(--ds-color-state-offline) 80%, black);
+  --ds-color-state-offline-700: color-mix(in oklab, var(--ds-color-state-offline) 62%, black);
+  --ds-color-state-offline-800: color-mix(in oklab, var(--ds-color-state-offline) 45%, black);
+  --ds-color-state-offline-900: color-mix(in oklab, var(--ds-color-state-offline) 30%, black);
+  --ds-color-state-offline-950: color-mix(in oklab, var(--ds-color-state-offline) 18%, black);
+
+  /* ── STATE: neutral (immutable / readonly / disabled) ── */
+  --ds-color-state-neutral-50:  color-mix(in oklab, var(--ds-color-state-neutral) 3%, white);
+  --ds-color-state-neutral-100: color-mix(in oklab, var(--ds-color-state-neutral) 12%, white);
+  --ds-color-state-neutral-200: color-mix(in oklab, var(--ds-color-state-neutral) 25%, white);
+  --ds-color-state-neutral-300: color-mix(in oklab, var(--ds-color-state-neutral) 45%, white);
+  --ds-color-state-neutral-400: color-mix(in oklab, var(--ds-color-state-neutral) 65%, white);
+  --ds-color-state-neutral-500: var(--ds-color-state-neutral);
+  --ds-color-state-neutral-600: color-mix(in oklab, var(--ds-color-state-neutral) 80%, black);
+  --ds-color-state-neutral-700: color-mix(in oklab, var(--ds-color-state-neutral) 62%, black);
+  --ds-color-state-neutral-800: color-mix(in oklab, var(--ds-color-state-neutral) 45%, black);
+  --ds-color-state-neutral-900: color-mix(in oklab, var(--ds-color-state-neutral) 30%, black);
+  --ds-color-state-neutral-950: color-mix(in oklab, var(--ds-color-state-neutral) 18%, black);
+}
+
+/* ── DARK — re-derive the LIGHT accent steps as dark gold ─────────
+ * The derived scale above mixes -50..-400 with white (light tints). In dark
+ * mode those tints become blinding, so "light gold" surfaces (auth cards on
+ * gradient accent-200 → accent-50) must re-derive as "dark gold". Mixing
+ * against black mirrors the existing -600..-950 behaviour. `-contrast` was
+ * "deep forest" text over light fields; over dark gold it flips to white. */
+[data-theme="dark"] {
+  --ds-color-brand-accent-50:  color-mix(in oklab, var(--ds-color-brand-accent) 30%, black);
+  --ds-color-brand-accent-100: color-mix(in oklab, var(--ds-color-brand-accent) 40%, black);
+  --ds-color-brand-accent-200: color-mix(in oklab, var(--ds-color-brand-accent) 52%, black);
+  --ds-color-brand-accent-300: color-mix(in oklab, var(--ds-color-brand-accent) 65%, black);
+  --ds-color-brand-accent-400: color-mix(in oklab, var(--ds-color-brand-accent) 78%, black);
+  --ds-color-brand-contrast: var(--ds-color-white);
+}
+/* ═══ Gradients Domain — color‑to‑color transitions (ds-tokens-domain-files) ═══
+ * Semantic roles; every stop is a var(--ds-color-*) reference from ./colors.css
+ * (single source of truth — NO literals here). Two shapes under one naming rule
+ * `--ds-gradient-<from>-to-<to>`:
+ *
+ *   1. Across colors   — primary → accent, danger → warning …
+ *   2. Same family     — primary-700 → 400 (tonality → tonality)
+ *
+ * `<from>`/`<to>` use the color vocabulary (primary, accent, dark, contrast,
+ * danger, success, info, neutral-200, transparent, …). Direction defaults to
+ * `to right`; suffix `-v` makes it vertical (`to bottom`) for tall shells
+ * (asides, cards, hero stacks).
+ *
+ * Naming by USE, never by hue: change an anchor in colors.css and every
+ * gradient re-derives at runtime. Consumed by composites (surfaces, …) and
+ * directly by markup through `background: var(--ds-gradient-*)`.
+ */
+
+:root {
+  /* ─── ACROSS COLORS ────────────────────────────────────────────────────── */
+  /* CTA / hero: teal → gold */
+  --ds-gradient-primary-to-accent: linear-gradient(to right, var(--ds-color-brand-primary), var(--ds-color-brand-accent));
+  /* Deep hero: teal → navy */
+  --ds-gradient-primary-to-dark: linear-gradient(to right, var(--ds-color-brand-primary), var(--ds-color-brand-dark));
+  /* Premium deep: navy → gold */
+  --ds-gradient-dark-to-accent: linear-gradient(to right, var(--ds-color-brand-dark), var(--ds-color-brand-accent));
+  /* Focus glow: navy → teal (headers over dark) */
+  --ds-gradient-dark-to-primary: linear-gradient(to right, var(--ds-color-brand-dark), var(--ds-color-brand-primary));
+  /* State alert ramp: danger → warning */
+  --ds-gradient-danger-to-warning: linear-gradient(to right, var(--ds-color-state-danger), var(--ds-color-state-warning));
+  /* Success → info (healthy flow) */
+  --ds-gradient-success-to-info: linear-gradient(to right, var(--ds-color-state-success), var(--ds-color-state-info));
+  /* Fade-outs — ambient section backgrounds */
+  --ds-gradient-primary-to-transparent: linear-gradient(to right, var(--ds-color-brand-primary), transparent);
+  --ds-gradient-neutral-to-transparent: linear-gradient(to right, var(--ds-color-design-neutral-200), transparent);
+  --ds-gradient-dark-to-transparent: linear-gradient(to right, var(--ds-color-brand-dark), transparent);
+
+  /* ─── SAME FAMILY, tonality → tonality ─── */
+  /* Header shell: primary 700 → 400 (light) */
+  --ds-gradient-primary-700-to-400: linear-gradient(to right, var(--ds-color-brand-primary-700), var(--ds-color-brand-primary-400));
+  /* Header shell vertical (asides) */
+  --ds-gradient-primary-700-to-400-v: linear-gradient(to bottom, var(--ds-color-brand-primary-700), var(--ds-color-brand-primary-400));
+  /* Header shell dark: primary 950 → 500 */
+  --ds-gradient-primary-950-to-500: linear-gradient(to right, var(--ds-color-brand-primary-950), var(--ds-color-brand-primary-500));
+  /* Header shell dark vertical (asides) */
+  --ds-gradient-primary-950-to-500-v: linear-gradient(to bottom, var(--ds-color-brand-primary-950), var(--ds-color-brand-primary-500));
+  /* Subtle primary lift for hover bulbs / active tiles */
+  --ds-gradient-primary-600-to-400: linear-gradient(to right, var(--ds-color-brand-primary-600), var(--ds-color-brand-primary-400));
+  /* Gold shine for badges / premium accents */
+  --ds-gradient-accent-300-to-500: linear-gradient(to right, var(--ds-color-brand-accent-300), var(--ds-color-brand-accent-500));
+  /* Forest tint (premium text surfaces) */
+  --ds-gradient-contrast-200-to-400: linear-gradient(to right, var(--ds-color-brand-contrast-200), var(--ds-color-brand-contrast-400));
+  /* Silver surface lift */
+  --ds-gradient-neutral-100-to-300: linear-gradient(to right, var(--ds-color-design-neutral-100), var(--ds-color-design-neutral-300));
+  /* State depth ramps */
+  --ds-gradient-danger-700-to-400: linear-gradient(to right, var(--ds-color-state-danger-700), var(--ds-color-state-danger-400));
+  --ds-gradient-success-600-to-400: linear-gradient(to right, var(--ds-color-state-success-600), var(--ds-color-state-success-400));
+  --ds-gradient-info-600-to-400: linear-gradient(to right, var(--ds-color-state-info-600), var(--ds-color-state-info-400));
+}
+/* ═══ Typography Domain — font families, sizes, weights, line-heights (ds-tokens-domain-files) ═══
+ * Semantic roles. No literal styles (never --font-size-16); roles only.
+ */
+
+:root {
+  /* Families — self-hosted brand font (see fonts/font-faces.css):
+     Montserrat = document/body + display/brand (variable, wght 100–900).
+     Custom families reserved for code (mono) only. */
+  --ds-font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-brand: "Montserrat", system-ui, sans-serif;
+  --ds-font-serif: Georgia, "Times New Roman", serif;
+  --ds-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Weights */
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+}
+
+/* ── Text scale (roles, not pixel sizes) ───────────────────────────
+ * CANONICAL (AM-001, approved 2026-09-08): the compact scale is the system
+ * standard — body 12px, caption/small/button/label 10px (desktop); 10/9px on
+ * mobile. Supersedes spec-frontend §12 "body ≥16px / captions ≥14px" per client
+ * directive 2026-09-05 (compact first layout impressions).
+ * See design/docs/amendments/AM-001-compact-type-scale.md. */
+
+:root {
+  --ds-text-caption: 0.625rem;
+  --ds-text-caption-line: 1.25;
+  --ds-text-small: 0.625rem;
+  --ds-text-small-line: 1.4;
+  --ds-text-body: 0.75rem;
+  --ds-text-body-line: 1.5;
+  --ds-text-large: 0.75rem;
+  --ds-text-large-line: 1.5;
+
+  --ds-text-label: 0.625rem;
+  --ds-text-label-line: 1.25;
+  --ds-text-button: 0.625rem;
+  --ds-text-button-line: 1.4;
+  --ds-text-input: 0.75rem;
+  --ds-text-input-line: 1.5;
+
+  /* Semantic text colors — roles by USE, values from colors.css */
+  --ds-text-muted: var(--ds-color-design-neutral);
+  --ds-text-on-primary: var(--ds-color-white);
+  --ds-text-on-accent: var(--ds-color-brand-dark);
+  --ds-text-primary: var(--ds-color-brand-contrast);
+  --ds-text-primary-on: var(--ds-color-white);
+  --ds-text-muted-on: var(--ds-color-white);
+}
+
+/* ── Mobile (≤640px) — 10 / 9px ─────────────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --ds-text-body: 0.625rem;
+    --ds-text-body-line: 1.5;
+    --ds-text-caption: 0.5625rem;
+    --ds-text-small: 0.5625rem;
+    --ds-text-large: 0.625rem;
+    --ds-text-label: 0.5625rem;
+    --ds-text-button: 0.5625rem;
+    --ds-text-input: 0.625rem;
+  }
+}
+
+/* ── Display scale (auxiliary LARGE family, used sparingly) ────────
+ * Reserved for hero / marketing / large contexts. NOT for standard
+ * document hierarchy (headings below). display-1 starts at 32px and
+ * steps down 4px to 20px. */
+
+:root {
+  --ds-text-display-1: 2rem;
+  --ds-text-display-1-line: 1.1;
+  --ds-text-display-2: 1.75rem;
+  --ds-text-display-2-line: 1.15;
+  --ds-text-display-3: 1.5rem;
+  --ds-text-display-3-line: 1.2;
+  --ds-text-display-4: 1.25rem;
+  --ds-text-display-4-line: 1.25;
+}
+
+/* ── Heading scale (compact, follows the dense client directive) ─── */
+:root {
+  --ds-text-heading-1: 1.125rem;
+  --ds-text-heading-1-line: 1.2;
+  --ds-text-heading-2: 1rem;
+  --ds-text-heading-2-line: 1.25;
+  --ds-text-heading-3: 0.9375rem;
+  --ds-text-heading-3-line: 1.3;
+  --ds-text-heading-4: 0.875rem;
+  --ds-text-heading-4-line: 1.4;
+  --ds-text-heading-5: 0.8125rem;
+  --ds-text-heading-5-line: 1.4;
+  --ds-text-heading-6: 0.75rem;
+  --ds-text-heading-6-line: 1.4;
+}
+
+/* ── Letter spacing ─────────────────────────────────────────────── */
+:root {
+  --ds-letter-spacing-tight: -0.025em;
+  --ds-letter-spacing-normal: 0em;
+  --ds-letter-spacing-wide: 0.05em;
+  --ds-letter-spacing-caps: 0.075em;
+}
+
+/* ── DARK typography (slightly relaxed for contrast on dark bg) ─── */
+[data-theme="dark"] {
+  --ds-text-body-line: 1.55;
+  --ds-text-small-line: 1.45;
+  --ds-text-large-line: 1.55;
+  --ds-text-heading-1-line: 1.25;
+  --ds-text-heading-2-line: 1.3;
+  --ds-text-heading-3-line: 1.35;
+}
+/* ═══ Effects Domain — durations, easing, transitions (ds-tokens-domain-files) ═══
+ * Semantic roles. Motion only. Depth (shadows / z-index) lives in shadows.css.
+ * No raw transition values (no `transition: all 300ms`) — use these tokens.
+ */
+
+:root {
+  /* Durations */
+  --ds-duration-instant: 50ms;
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 240ms;
+  --ds-duration-slow: 400ms;
+  --ds-duration-slower: 600ms;
+
+  /* Easing */
+  --ds-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ds-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ds-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ds-ease-linear: linear;
+  --ds-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* ═══ Shadows Domain — elevation, depth, z-index (ds-tokens-domain-files) ═══
+ * Semantic roles; shadow colors inherit from ./colors.css.
+ * Brand-tinted elevation lives here too (no separate "brand" domain —
+ * a shadow is a shadow regardless of which surface it elevates).
+ */
+
+:root {
+  /* Elevation / depth */
+  --ds-shadow-xs: 0 1px 2px color-mix(in oklab, var(--ds-color-black) 5%, transparent);
+  --ds-shadow-sm: 0 1px 3px color-mix(in oklab, var(--ds-color-black) 10%, transparent);
+  --ds-shadow-md: 0 4px 6px color-mix(in oklab, var(--ds-color-black) 7%, transparent), 0 1px 3px color-mix(in oklab, var(--ds-color-black) 6%, transparent);
+  --ds-shadow-lg: 0 10px 15px color-mix(in oklab, var(--ds-color-black) 10%, transparent), 0 4px 6px color-mix(in oklab, var(--ds-color-black) 5%, transparent);
+  --ds-shadow-xl: 0 20px 25px color-mix(in oklab, var(--ds-color-black) 10%, transparent), 0 10px 10px color-mix(in oklab, var(--ds-color-black) 4%, transparent);
+  --ds-shadow-focus: 0 0 0 3px color-mix(in oklab, var(--ds-color-state-info) 40%, transparent);
+  --ds-shadow-inset: inset 0 2px 4px color-mix(in oklab, var(--ds-color-black) 6%, transparent);
+
+  /* Brand-tinted elevation — warm, on-brand card/panel shadows */
+  --ds-shadow-brand-sm: 0 1px 2px color-mix(in oklab, var(--ds-color-brand-primary) 12%, transparent);
+  --ds-shadow-brand-md: 0 4px 12px color-mix(in oklab, var(--ds-color-brand-primary) 18%, transparent);
+  --ds-shadow-brand-lg: 0 10px 30px color-mix(in oklab, var(--ds-color-brand-primary) 24%, transparent);
+  --ds-shadow-brand-glow: 0 0 8px color-mix(in oklab, var(--ds-color-brand-accent) 35%, transparent);
+}
+
+/* ── DARK shadows (deeper — dark surfaces need stronger elevation) ─ */
+[data-theme="dark"] {
+  --ds-shadow-xs: 0 1px 2px color-mix(in oklab, var(--ds-color-black) 20%, transparent);
+  --ds-shadow-sm: 0 1px 3px color-mix(in oklab, var(--ds-color-black) 30%, transparent);
+  --ds-shadow-md: 0 4px 6px color-mix(in oklab, var(--ds-color-black) 25%, transparent), 0 1px 3px color-mix(in oklab, var(--ds-color-black) 20%, transparent);
+  --ds-shadow-lg: 0 10px 15px color-mix(in oklab, var(--ds-color-black) 30%, transparent), 0 4px 6px color-mix(in oklab, var(--ds-color-black) 15%, transparent);
+  --ds-shadow-xl: 0 20px 25px color-mix(in oklab, var(--ds-color-black) 30%, transparent), 0 10px 10px color-mix(in oklab, var(--ds-color-black) 12%, transparent);
+  --ds-shadow-focus: 0 0 0 3px color-mix(in oklab, var(--ds-color-state-info) 50%, transparent);
+  --ds-shadow-inset: inset 0 2px 4px color-mix(in oklab, var(--ds-color-black) 20%, transparent);
+
+  --ds-shadow-brand-sm: 0 1px 2px color-mix(in oklab, var(--ds-color-black) 30%, transparent);
+  --ds-shadow-brand-md: 0 4px 12px color-mix(in oklab, var(--ds-color-black) 35%, transparent);
+  --ds-shadow-brand-lg: 0 10px 30px color-mix(in oklab, var(--ds-color-black) 40%, transparent);
+  --ds-shadow-brand-glow: 0 0 8px color-mix(in oklab, var(--ds-color-brand-accent) 35%, transparent);
+}
+
+/* ── Z-index scale ──────────────────────────────────────────────── */
+:root {
+  --ds-z-base: 0;
+  --ds-z-sticky: 100;
+  --ds-z-overlay: 1000;
+  --ds-z-modal: 2000;
+  --ds-z-toast: 3000;
+  --ds-z-tooltip: 4000;
+}
+/* ═══ Layout Domain — spacing, sizing, gaps (ds-tokens-domain-files) ═══
+ * Semantic roles; no magic numbers.
+ */
+
+:root {
+  /* Spacing scale — 8-point base (§12); half-steps at 4px (½ unit) are valid.
+     Micro-steps 2px/6px (--ds-space-0-5 / --ds-space-1-5) removed: unused and
+     not multiples of the 8-point system. */
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+  --ds-space-20: 5rem;
+  --ds-space-24: 6rem;
+  --ds-space-32: 8rem;
+}
+
+/* ── Sizing ──────────────────────────────────────────────────────── */
+:root {
+  --ds-size-1: 0.25rem;
+  --ds-size-1-5: 0.375rem;
+  --ds-size-2: 0.5rem;
+  --ds-size-3: 0.75rem;
+  --ds-size-4: 1rem;
+  --ds-size-5: 1.25rem;
+  --ds-size-6: 1.5rem;
+  --ds-size-7: 1.75rem;
+  --ds-size-8: 2rem;
+  --ds-size-9: 2.25rem;
+  --ds-size-10: 2.5rem;
+  --ds-size-11: 2.75rem;
+  --ds-size-12: 3rem;
+  --ds-size-14: 3.5rem;
+  --ds-size-16: 4rem;
+  --ds-size-20: 5rem;
+  --ds-size-24: 6rem;
+  --ds-size-32: 8rem;
+  --ds-size-40: 10rem;
+  --ds-size-48: 12rem;
+  --ds-size-64: 16rem;
+}
+
+/* ── Gutters / gaps ──────────────────────────────────────────────── */
+:root {
+  --ds-gap-xs: 0.25rem;
+  --ds-gap-sm: 0.5rem;
+  --ds-gap-md: 0.75rem;
+  --ds-gap-lg: 1rem;
+  --ds-gap-xl: 1.5rem;
+  --ds-gap-2xl: 2rem;
+  --ds-gap-3xl: 3rem;
+}
+
+/* ── Grid (desktop 12-column system, frontend-lient-specification-ui.md §12) ── */
+:root {
+  --ds-grid-columns: 12;
+  --ds-grid-gutter: var(--ds-space-6);
+  --ds-grid-margin: var(--ds-space-6);
+  --ds-grid-container-max: var(--ds-container-xl);
+}
+
+/* ── Container widths ────────────────────────────────────────────── */
+:root {
+  --ds-container-sm: 40rem;
+  --ds-container-md: 48rem;
+  --ds-container-lg: 64rem;
+  --ds-container-xl: 80rem;
+  --ds-container-2xl: 96rem;
+  --ds-container-full: 100%;
+}
+
+/* ═══ Surface Domain — non-brand UI surfaces, borders, radii (ds-tokens-domain-files) ═══
+ * Semantic roles; every surface is contrast-paired (-on): no light-on-light,
+ * no dark-on-dark. Theme-aware: LIGHT = :root, DARK = [data-theme="dark"].
+ * Every color value inherits from ./colors.css (single source of truth).
+ */
+
+/* ── LIGHT ──────────────────────────────────────────────────────── */
+:root {
+  --ds-surface-body: var(--ds-color-white);
+  --ds-surface-body-on: var(--ds-color-design-neutral-800);
+
+  /* PAGE — the default canvas surface of the whole layout and every page it
+     renders. The page-container sets it once; pages inherit it and only
+     override when they need a distinct surface. Contrast-paired. */
+  --ds-surface-page: var(--ds-color-white);
+  --ds-surface-page-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-elevated: var(--ds-color-white);
+  --ds-surface-elevated-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-muted: var(--ds-color-design-neutral-100);
+  --ds-surface-muted-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-overlay: var(--ds-color-design-neutral-900);
+  --ds-surface-overlay-on: var(--ds-color-design-neutral-50);
+
+  /* Surface media overlays (ds-surface) — legibility layers over image/video
+     backgrounds, by intensity. Token-driven, never hardcoded rgba. */
+  --ds-surface-overlay-soft: rgba(0, 0, 0, 0.25);
+  --ds-surface-overlay-medium: rgba(0, 0, 0, 0.45);
+  --ds-surface-overlay-strong: rgba(0, 0, 0, 0.65);
+
+  /* Header / aside — brand green (tree) with gradient: dark → 20% lighter.
+     Client directive 2026-09-05 (first layout impressions): green gradient
+     shells. Flat token keeps non-gradient consumers working on the base tone.
+     The gradient itself is a PRIMITIVE (./primitives/gradients.css); the
+     surface only picks the gradient by USE. */
+  --ds-surface-header: var(--ds-color-brand-primary);
+  --ds-surface-header-bg: var(--ds-gradient-primary-700-to-400);
+  --ds-surface-header-on: var(--ds-color-white);
+  --ds-surface-header-on-muted: color-mix(in oklab, var(--ds-color-white) 70%, transparent);
+  --ds-surface-header-border: var(--ds-color-design-neutral-200);
+
+  --ds-surface-footer: var(--ds-color-design-neutral-50);
+  --ds-surface-footer-on: var(--ds-color-design-neutral-700);
+
+  --ds-surface-aside: var(--ds-color-brand-primary);
+  --ds-surface-aside-bg: var(--ds-gradient-primary-700-to-400-v);
+  --ds-surface-aside-on: var(--ds-color-white);
+  --ds-surface-aside-on-muted: color-mix(in oklab, var(--ds-color-white) 70%, transparent);
+
+  --ds-surface-card: var(--ds-color-white);
+  --ds-surface-card-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-modal: var(--ds-color-white);
+  --ds-surface-modal-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-hover: var(--ds-color-design-neutral-100);
+  --ds-surface-hover-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-active: var(--ds-color-design-neutral-200);
+  --ds-surface-active-on: var(--ds-color-design-neutral-800);
+
+  --ds-surface-disabled: var(--ds-color-design-neutral-50);
+  --ds-surface-disabled-on: var(--ds-color-design-neutral-400);
+
+  /* Field (generic input surface) — orphan tokens formalized */
+  --ds-surface-field: var(--ds-color-white);
+  --ds-surface-field-on: var(--ds-color-design-neutral-800);
+}
+
+/* ── DARK ───────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --ds-surface-body: var(--ds-color-design-neutral-900);
+  --ds-surface-body-on: var(--ds-color-design-neutral-50);
+
+  /* PAGE — default canvas surface in dark mode */
+  --ds-surface-page: var(--ds-color-design-neutral-900);
+  --ds-surface-page-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-elevated: var(--ds-color-design-neutral-800);
+  --ds-surface-elevated-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-muted: var(--ds-color-design-neutral-800);
+  --ds-surface-muted-on: var(--ds-color-design-neutral-200);
+
+  --ds-surface-overlay: var(--ds-color-design-neutral-950);
+  --ds-surface-overlay-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-header: var(--ds-color-brand-dark);
+  --ds-surface-header-bg: var(--ds-gradient-primary-950-to-500);
+  --ds-surface-header-on: var(--ds-color-white);
+  --ds-surface-header-on-muted: color-mix(in oklab, var(--ds-color-white) 70%, transparent);
+  --ds-surface-header-border: var(--ds-color-design-neutral-700);
+
+  --ds-surface-footer: var(--ds-color-design-neutral-950);
+  --ds-surface-footer-on: var(--ds-color-design-neutral-200);
+
+  --ds-surface-aside: var(--ds-color-brand-primary-900);
+  --ds-surface-aside-bg: var(--ds-gradient-primary-950-to-500-v);
+  --ds-surface-aside-on: var(--ds-color-white);
+  --ds-surface-aside-on-muted: color-mix(in oklab, var(--ds-color-white) 70%, transparent);
+
+  --ds-surface-card: var(--ds-color-design-neutral-800);
+  --ds-surface-card-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-modal: var(--ds-color-design-neutral-800);
+  --ds-surface-modal-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-hover: var(--ds-color-design-neutral-700);
+  --ds-surface-hover-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-active: var(--ds-color-design-neutral-600);
+  --ds-surface-active-on: var(--ds-color-design-neutral-50);
+
+  --ds-surface-disabled: var(--ds-color-design-neutral-800);
+  --ds-surface-disabled-on: var(--ds-color-design-neutral);
+
+  --ds-surface-field: var(--ds-color-design-neutral-800);
+  --ds-surface-field-on: var(--ds-color-design-neutral-50);
+}
+
+/* ── Borders (theme-aware) ──────────────────────────────────────── */
+:root {
+  --ds-border-default: var(--ds-color-design-neutral-300);
+  --ds-border-strong: var(--ds-color-design-neutral-400);
+  --ds-border-subtle: var(--ds-color-design-neutral-200);
+  --ds-border-input: var(--ds-color-design-neutral-300);
+  --ds-border-divider: var(--ds-color-design-neutral-200);
+}
+
+[data-theme="dark"] {
+  --ds-border-default: var(--ds-color-design-neutral-700);
+  --ds-border-strong: var(--ds-color-design-neutral-600);
+  --ds-border-subtle: var(--ds-color-design-neutral-800);
+  --ds-border-input: var(--ds-color-design-neutral-700);
+  --ds-border-divider: var(--ds-color-design-neutral-800);
+}
+
+/* ── Radii (theme-invariant — same in both modes) ───────────────── */
+:root {
+  --ds-radius-none: 0;
+  --ds-radius-xs: 0.125rem;
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-standard: 0.625rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 0.75rem;
+  --ds-radius-xl: 1rem;
+  --ds-radius-full: 9999px;
+}
+/* ═══ Status Domain — feedback/operation tokens (ds-tokens-domain-files) ═══
+ * Semantic roles; each is contrast-paired (-on). Status/operation tokens are
+ * NEVER mixed with brand or surfaces (no domain mixing).
+ * Every color value inherits from ./colors.css (single source of truth).
+ * Note: a status tone is ONE color family expressed in several tonalities —
+ * base = -500, surface = -100 (light) / -800..-900 (dark), text = -700/-200.
+ */
+
+:root {
+  --ds-status-success: var(--ds-color-state-success);
+  --ds-status-success-on: var(--ds-color-white);
+
+  --ds-status-warning: var(--ds-color-state-warning);
+  --ds-status-warning-on: var(--ds-color-white);
+
+  --ds-status-danger: var(--ds-color-state-danger);
+  --ds-status-danger-on: var(--ds-color-white);
+
+  --ds-status-error: var(--ds-color-state-danger);
+  --ds-status-error-on: var(--ds-color-white);
+
+  --ds-status-info: var(--ds-color-state-info);
+  --ds-status-info-on: var(--ds-color-white);
+
+  --ds-status-neutral: var(--ds-color-state-neutral);
+  --ds-status-neutral-on: var(--ds-color-white);
+
+  /* R3 (2026-09-08): operational states §13 — locked / awaiting / blocked / offline. */
+  --ds-status-locked: var(--ds-color-state-locked);
+  --ds-status-locked-on: var(--ds-color-white);
+
+  --ds-status-awaiting: var(--ds-color-state-awaiting);
+  --ds-status-awaiting-on: var(--ds-color-white);
+
+  --ds-status-blocked: var(--ds-color-state-blocked);
+  --ds-status-blocked-on: var(--ds-color-white);
+
+  --ds-status-offline: var(--ds-color-state-offline);
+  --ds-status-offline-on: var(--ds-color-white);
+}
+
+/* ── Status surfaces (soft backgrounds for banners/alerts) ────────── */
+:root {
+  --ds-status-surface-success: var(--ds-color-state-success-100);
+  --ds-status-surface-success-on: var(--ds-color-state-success-700);
+
+  --ds-status-surface-warning: var(--ds-color-state-warning-100);
+  --ds-status-surface-warning-on: var(--ds-color-state-warning-700);
+
+  --ds-status-surface-danger: var(--ds-color-state-danger-100);
+  --ds-status-surface-danger-on: var(--ds-color-state-danger-700);
+
+  --ds-status-surface-error: var(--ds-color-state-danger-100);
+  --ds-status-surface-error-on: var(--ds-color-state-danger-700);
+
+  --ds-status-surface-info: var(--ds-color-state-info-100);
+  --ds-status-surface-info-on: var(--ds-color-state-info-700);
+
+  --ds-status-surface-neutral: var(--ds-color-state-neutral-100);
+  --ds-status-surface-neutral-on: var(--ds-color-state-neutral-700);
+
+  --ds-status-surface-locked: var(--ds-color-state-locked-100);
+  --ds-status-surface-locked-on: var(--ds-color-state-locked-700);
+
+  --ds-status-surface-awaiting: var(--ds-color-state-awaiting-100);
+  --ds-status-surface-awaiting-on: var(--ds-color-state-awaiting-700);
+
+  --ds-status-surface-blocked: var(--ds-color-state-blocked-100);
+  --ds-status-surface-blocked-on: var(--ds-color-state-blocked-700);
+
+  --ds-status-surface-offline: var(--ds-color-state-offline-100);
+  --ds-status-surface-offline-on: var(--ds-color-state-offline-700);
+}
+
+/* ── DARK status surfaces (low-emphasis dark tints) ─────────────── */
+[data-theme="dark"] {
+  --ds-status-surface-success: var(--ds-color-state-success-800);
+  --ds-status-surface-success-on: var(--ds-color-state-success-300);
+
+  --ds-status-surface-warning: var(--ds-color-state-warning-900);
+  --ds-status-surface-warning-on: var(--ds-color-state-warning-400);
+
+  --ds-status-surface-danger: var(--ds-color-state-danger-900);
+  --ds-status-surface-danger-on: var(--ds-color-state-danger-200);
+
+  --ds-status-surface-error: var(--ds-color-state-danger-900);
+  --ds-status-surface-error-on: var(--ds-color-state-danger-200);
+
+  --ds-status-surface-info: var(--ds-color-state-info-900);
+  --ds-status-surface-info-on: var(--ds-color-state-info-200);
+
+  --ds-status-surface-neutral: var(--ds-color-state-neutral-800);
+  --ds-status-surface-neutral-on: var(--ds-color-state-neutral-200);
+
+  --ds-status-surface-locked: var(--ds-color-state-locked-900);
+  --ds-status-surface-locked-on: var(--ds-color-state-locked-300);
+
+  --ds-status-surface-awaiting: var(--ds-color-state-awaiting-900);
+  --ds-status-surface-awaiting-on: var(--ds-color-state-awaiting-300);
+
+  --ds-status-surface-blocked: var(--ds-color-state-blocked-900);
+  --ds-status-surface-blocked-on: var(--ds-color-state-blocked-300);
+
+  --ds-status-surface-offline: var(--ds-color-state-offline-900);
+  --ds-status-surface-offline-on: var(--ds-color-state-offline-300);
+}
+/* ═══ Forms Domain — inputs, labels, focus states (ds-tokens-domain-files) ═══
+ * Semantic roles; contrast-paired. No literal colors — inherit from ./colors.css.
+ */
+
+:root {
+  /* Input surfaces */
+  --ds-form-input-bg: var(--ds-color-white);
+  --ds-form-input-bg-on: var(--ds-color-design-neutral-800);
+  --ds-form-input-bg-disabled: var(--ds-color-design-neutral-50);
+  --ds-form-input-bg-disabled-on: var(--ds-color-design-neutral-400);
+  --ds-form-input-bg-readonly: var(--ds-color-design-neutral-50);
+  --ds-form-input-bg-readonly-on: var(--ds-color-design-neutral-800);
+
+  /* Input borders */
+  --ds-form-input-border: var(--ds-color-design-neutral-300);
+  --ds-form-input-border-hover: var(--ds-color-design-neutral-400);
+  --ds-form-input-border-focus: var(--ds-status-info);
+  --ds-form-input-border-invalid: var(--ds-status-danger);
+  --ds-form-input-border-success: var(--ds-status-success);
+  --ds-form-input-border-warning: var(--ds-status-warning);
+  --ds-form-input-border-neutral: var(--ds-color-design-neutral-400);
+
+  /* Labels & help */
+  --ds-form-label: var(--ds-color-design-neutral-800);
+  --ds-form-label-on: var(--ds-color-white);
+  --ds-form-help: var(--ds-color-design-neutral);
+  --ds-form-placeholder: var(--ds-color-design-neutral-400);
+
+  /* Focus ring */
+  --ds-form-focus-ring: var(--ds-status-info);
+  --ds-form-focus-ring-error: var(--ds-status-danger);
+
+  /* Radii — inputs follow the 10px standard (§12) */
+  --ds-form-radius-sm: 0.25rem;
+  --ds-form-radius-standard: var(--ds-radius-standard);
+  --ds-form-radius-md: var(--ds-radius-standard);
+}
+
+/* ── DARK forms ────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --ds-form-input-bg: var(--ds-color-design-neutral-800);
+  --ds-form-input-bg-on: var(--ds-color-design-neutral-50);
+  --ds-form-input-bg-disabled: var(--ds-color-design-neutral-900);
+  --ds-form-input-bg-disabled-on: var(--ds-color-design-neutral);
+  --ds-form-input-bg-readonly: var(--ds-color-design-neutral-800);
+  --ds-form-input-bg-readonly-on: var(--ds-color-design-neutral-50);
+
+  --ds-form-input-border: var(--ds-color-design-neutral-700);
+  --ds-form-input-border-hover: var(--ds-color-design-neutral-600);
+  --ds-form-input-border-focus: var(--ds-color-state-info-400);
+  --ds-form-input-border-invalid: var(--ds-color-state-danger-400);
+  --ds-form-input-border-success: var(--ds-color-state-success-400);
+  --ds-form-input-border-warning: var(--ds-color-state-warning-400);
+  --ds-form-input-border-neutral: var(--ds-color-design-neutral-600);
+
+  --ds-form-label: var(--ds-color-design-neutral-200);
+  --ds-form-label-on: var(--ds-color-design-neutral-900);
+  --ds-form-help: var(--ds-color-design-neutral-400);
+  --ds-form-placeholder: var(--ds-color-design-neutral);
+
+  --ds-form-focus-ring: var(--ds-color-state-info-400);
+  --ds-form-focus-ring-error: var(--ds-color-state-danger-400);
+}
+/* ═══ Components Domain — per-component token slots (ds-tokens-domain-files) ═══
+ * One file per element. Each consumes its slot tokens here; the slots reference
+ * the source domain tokens (colors/surfaces/status/shadows) so a component is
+ * themed by re-parameterizing those domains. No hardcoded values in components.
+ */
+
+/* ═══ Component Token Slots: Button (ds-tokens-domain-files) ═══
+ * Per-component tokens; slots reference the source domain tokens
+ * (colors/surfaces/status/shadows) so a component is themed by
+ * re-parameterizing those domains. No hardcoded values in components.
+ */
+
+/* ── Button ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-button-primary-bg: var(--ds-color-brand-primary);
+  --ds-component-button-primary-on: var(--ds-color-white);
+  --ds-component-button-primary-border: var(--ds-color-brand-primary);
+  --ds-component-button-primary-hover: var(--ds-surface-hover);
+  --ds-component-button-primary-hover-on: var(--ds-color-brand-primary);
+
+  --ds-component-button-secondary-bg: var(--ds-surface-elevated);
+  --ds-component-button-secondary-on: var(--ds-surface-elevated-on);
+  /* D2 (2026-09-05): brand border — teal. Gold is reserved for Premium/intelligence. */
+  --ds-component-button-secondary-border: var(--ds-color-brand-primary);
+  --ds-component-button-secondary-hover: var(--ds-surface-hover);
+
+  --ds-component-button-accent-bg: var(--ds-color-brand-accent);
+  --ds-component-button-accent-on: var(--ds-color-brand-dark);
+
+  --ds-component-button-premium-bg: var(--ds-color-brand-accent);
+  --ds-component-button-premium-on: var(--ds-color-brand-dark);
+  --ds-component-button-premium-border: var(--ds-color-brand-accent);
+  --ds-component-button-premium-hover: var(--ds-color-brand-accent-600);
+  --ds-component-button-premium-hover-on: var(--ds-color-brand-dark);
+
+  --ds-component-button-outline-on: var(--ds-surface-body-on);
+
+  --ds-component-button-danger-bg: var(--ds-status-danger);
+  --ds-component-button-danger-on: var(--ds-status-danger-on);
+
+  /* destructive — canonical destructive action (visual alias of danger). */
+  --ds-component-button-destructive-bg: var(--ds-status-danger);
+  --ds-component-button-destructive-on: var(--ds-status-danger-on);
+  --ds-component-button-destructive-border: var(--ds-status-danger);
+
+  --ds-component-button-success-bg: var(--ds-color-state-success-600);
+  --ds-component-button-success-on: var(--ds-status-success-on);
+  --ds-component-button-success-hover: var(--ds-color-state-success-700);
+
+  --ds-component-button-warning-bg: var(--ds-status-warning);
+  --ds-component-button-warning-on: var(--ds-status-warning-on);
+  --ds-component-button-warning-hover: var(--ds-color-state-warning-600);
+
+  --ds-component-button-info-bg: var(--ds-status-info);
+  --ds-component-button-info-on: var(--ds-status-info-on);
+  --ds-component-button-info-hover: var(--ds-color-state-info-600);
+
+  --ds-component-button-radius: var(--ds-radius-standard);
+  --ds-component-button-font: var(--ds-font-sans);
+  --ds-component-button-size: var(--ds-text-button);
+  --ds-component-button-gap: var(--ds-gap-sm);
+  --ds-component-button-padding-x: var(--ds-space-4);
+  --ds-component-button-padding-y: var(--ds-space-2);
+
+  /* R2 (2026-09-08): a11y + multipurpose — targets ≥32px, focus ring, icon, loading. */
+  --ds-component-button-min-height-sm: 2rem;
+  --ds-component-button-min-height-md: 2.5rem;
+  --ds-component-button-min-height-lg: 3rem;
+  --ds-component-button-focus-ring: var(--ds-shadow-focus);
+  --ds-component-button-icon-gap: var(--ds-gap-sm);
+  --ds-component-button-loading-size: var(--ds-size-3);
+}
+/* ═══ Component Token Slots: Card (ds-tokens-domain-files) ═══ */
+
+/* ── Card ───────────────────────────────────────────────────────── */
+:root {
+  --ds-component-card-bg: var(--ds-surface-card);
+  --ds-component-card-on: var(--ds-surface-card-on);
+  --ds-component-card-border: var(--ds-border-subtle);
+  --ds-component-card-radius: var(--ds-radius-standard);
+  --ds-component-card-padding: var(--ds-space-6);
+  --ds-component-card-shadow: var(--ds-shadow-sm);
+}
+/* ═══ Component Token Slots: Input (ds-tokens-domain-files) ═══ */
+
+/* ── Input ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-input-bg: var(--ds-form-input-bg);
+  --ds-component-input-on: var(--ds-form-input-bg-on);
+  --ds-component-input-border: var(--ds-form-input-border);
+  --ds-component-input-focus: var(--ds-form-focus-ring);
+  --ds-component-input-radius: var(--ds-form-radius-md);
+  --ds-component-input-padding-x: var(--ds-space-3);
+  --ds-component-input-padding-y: var(--ds-space-2);
+  --ds-component-input-font: var(--ds-font-sans);
+  --ds-component-input-size: var(--ds-text-input);
+}
+/* ═══ Component Token Slots: Badge (ds-tokens-domain-files) ═══ */
+
+/* ── Badge ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-badge-bg: var(--ds-status-surface-neutral);
+  --ds-component-badge-on: var(--ds-status-surface-neutral-on);
+  --ds-component-badge-border: transparent;
+  --ds-component-badge-radius: var(--ds-radius-full);
+  --ds-component-badge-size: var(--ds-text-caption);
+  --ds-component-badge-padding-x: var(--ds-space-2);
+  --ds-component-badge-padding-y: var(--ds-space-1);
+}
+/* ═══ Component Token Slots: Alert (ds-tokens-domain-files) ═══ */
+
+/* ── Alert ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-alert-bg: var(--ds-status-surface-info);
+  --ds-component-alert-on: var(--ds-status-surface-info-on);
+  --ds-component-alert-border: transparent;
+  --ds-component-alert-radius: var(--ds-radius-standard);
+  --ds-component-alert-padding: var(--ds-space-4);
+}
+/* ═══ Component Token Slots: Empty state (ds-tokens-domain-files) ═══ */
+
+/* ── Empty state ────────────────────────────────────────────────── */
+:root {
+  --ds-component-empty-icon-bg: var(--ds-surface-muted);
+  --ds-component-empty-icon-on: var(--ds-surface-muted-on);
+  --ds-component-empty-radius: var(--ds-radius-standard);
+  --ds-component-empty-padding-x: var(--ds-space-6);
+  --ds-component-empty-padding-y: var(--ds-space-16);
+}
+/* ═══ Component Token Slots: Icon (ds-tokens-domain-files) ═══
+ * Icon SIZES are owned by icon.component.ts (DS_ICON_SIZE_PX) — pixel
+ * values are needed at runtime for the Lucide renderer, so the TS map is
+ * the single source of truth. This file intentionally defines no slots. */
+/* ═══ Component Token Slots: Table (ds-tokens-domain-files) ═══ */
+
+/* ── Table ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-table-border: var(--ds-border-default);
+  --ds-component-table-header-bg: var(--ds-surface-muted);
+  --ds-component-table-header-on: var(--ds-surface-muted-on);
+  --ds-component-table-row-hover-bg: var(--ds-surface-hover);
+  --ds-component-table-radius: var(--ds-radius-standard);
+  --ds-component-table-padding-x: var(--ds-space-4);
+  --ds-component-table-padding-y: var(--ds-space-3);
+}
+/* ═══ Component Token Slots: Modal (ds-tokens-domain-files) ═══ */
+
+/* ── Modal ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-modal-bg: var(--ds-surface-elevated);
+  --ds-component-modal-on: var(--ds-surface-elevated-on);
+  --ds-component-modal-border: var(--ds-border-default);
+  --ds-component-modal-radius: var(--ds-radius-lg);
+  --ds-component-modal-shadow: var(--ds-shadow-xl);
+  --ds-component-modal-overlay-bg: color-mix(in oklab, var(--ds-color-black) 50%, transparent);
+  --ds-component-modal-padding: var(--ds-space-6);
+  --ds-component-modal-gap: var(--ds-space-4);
+}
+/* ═══ Component Token Slots: Toast (ds-tokens-domain-files) ═══ */
+
+/* ── Toast ──────────────────────────────────────────────────────── */
+:root {
+  --ds-component-toast-bg: var(--ds-surface-elevated);
+  --ds-component-toast-on: var(--ds-surface-elevated-on);
+  --ds-component-toast-border: var(--ds-border-default);
+  --ds-component-toast-radius: var(--ds-radius-standard);
+  --ds-component-toast-padding-x: var(--ds-space-4);
+  --ds-component-toast-padding-y: var(--ds-space-3);
+  --ds-component-toast-shadow: var(--ds-shadow-lg);
+  --ds-component-toast-success-bg: var(--ds-status-surface-success);
+  --ds-component-toast-success-on: var(--ds-status-surface-success-on);
+  --ds-component-toast-warning-bg: var(--ds-status-surface-warning);
+  --ds-component-toast-warning-on: var(--ds-status-surface-warning-on);
+  --ds-component-toast-danger-bg: var(--ds-status-surface-danger);
+  --ds-component-toast-danger-on: var(--ds-status-surface-danger-on);
+  --ds-component-toast-info-bg: var(--ds-status-surface-info);
+  --ds-component-toast-info-on: var(--ds-status-surface-info-on);
+}
+/* ═══ Component Token Slots: Notification (ds-tokens-domain-files) ═══
+ * Persistent notification — stays visible until explicitly replaced or
+ * dismissed (NO auto-dismiss, unlike the transient alert/toast). */
+
+/* ── Notification ───────────────────────────────────────────────── */
+:root {
+  --ds-component-notification-bg: var(--ds-surface-elevated);
+  --ds-component-notification-on: var(--ds-surface-elevated-on);
+  --ds-component-notification-border: var(--ds-border-default);
+  --ds-component-notification-radius: var(--ds-radius-standard);
+  --ds-component-notification-padding-x: var(--ds-space-4);
+  --ds-component-notification-padding-y: var(--ds-space-2);
+
+  /* tone surfaces */
+  --ds-component-notification-info-bg: var(--ds-status-surface-info);
+  --ds-component-notification-info-on: var(--ds-status-surface-info-on);
+  --ds-component-notification-success-bg: var(--ds-status-surface-success);
+  --ds-component-notification-success-on: var(--ds-status-surface-success-on);
+  --ds-component-notification-warning-bg: var(--ds-status-surface-warning);
+  --ds-component-notification-warning-on: var(--ds-status-surface-warning-on);
+  --ds-component-notification-danger-bg: var(--ds-status-surface-danger);
+  --ds-component-notification-danger-on: var(--ds-status-surface-danger-on);
+}
+
+/* ═══ Component Token Slots: KPI card (ds-tokens-domain-files) ═══ */
+
+/* ── KPI card ───────────────────────────────────────────────────── */
+:root {
+  --ds-component-kpi-bg: var(--ds-surface-card);
+  --ds-component-kpi-on: var(--ds-surface-card-on);
+  --ds-component-kpi-border: var(--ds-border-subtle);
+  --ds-component-kpi-radius: var(--ds-radius-standard);
+  --ds-component-kpi-value-size: var(--ds-text-heading-2);
+  --ds-component-kpi-label-size: var(--ds-text-caption);
+  --ds-component-kpi-padding: var(--ds-space-5);
+}
+/* ═══ Data-Viz Domain — charts, plots tokens (ds-tokens-domain-files) ═══
+ * Semantic roles. Only if the project uses data-viz. No literal colors —
+ * every series is a step (tonality) of a color family from ./colors.css.
+ */
+
+:root {
+  /* Chart series palette (semantic roles → color-family steps) */
+  --ds-viz-series-1: var(--ds-color-brand-primary);
+  --ds-viz-series-2: var(--ds-color-brand-accent);
+  --ds-viz-series-3: var(--ds-color-state-info);
+  --ds-viz-series-4: var(--ds-color-state-success);
+  --ds-viz-series-5: var(--ds-color-state-warning);
+  --ds-viz-series-6: var(--ds-color-state-danger);
+
+  /* Axis, grid, labels */
+  --ds-viz-axis-line: var(--ds-border-default);
+  --ds-viz-grid-line: var(--ds-border-subtle);
+  --ds-viz-label: var(--ds-surface-muted-on);
+  --ds-viz-tick: var(--ds-surface-muted-on);
+
+  /* Value states */
+  --ds-viz-positive: var(--ds-color-state-success);
+  --ds-viz-positive-on: var(--ds-color-white);
+  --ds-viz-negative: var(--ds-color-state-danger);
+  --ds-viz-negative-on: var(--ds-color-white);
+  --ds-viz-neutral: var(--ds-color-design-neutral);
+  --ds-viz-neutral-on: var(--ds-color-white);
+}
+/* ═══ Design-Mode Domain — design-tooling tokens (ds-tokens-domain-files) ═══
+ * Authoring tool layer (FAB, inspector, overlays) — SEPARATE from the product
+ * look & feel. Never mixed with brand/status/surfaces. Contrast-paired.
+ * Every color value inherits from ./colors.css (single source of truth),
+ * referenced by USE (brand-primary, tooling-page, state-danger, ...).
+ */
+
+:root {
+  /* FAB (floating action button — design mode entry) */
+  --ds-designmode-fab-bg: var(--ds-color-brand-primary);
+  --ds-designmode-fab-on: var(--ds-color-white);
+  --ds-designmode-fab-border: var(--ds-color-brand-primary-600);
+  --ds-designmode-fab-hover: var(--ds-color-brand-primary-600);
+  --ds-designmode-fab-hover-on: var(--ds-color-white);
+  --ds-designmode-fab-active: var(--ds-color-brand-accent);
+  --ds-designmode-fab-active-on: var(--ds-color-brand-dark);
+  --ds-designmode-fab-radius: var(--ds-radius-full);
+  --ds-designmode-fab-shadow: var(--ds-shadow-lg);
+  --ds-designmode-fab-z: 9998;
+  --ds-z-fab: var(--ds-designmode-fab-z);
+}
+
+/* ── Inspector ──────────────────────────────────────────────────── */
+:root {
+  --ds-designmode-inspector-bg: var(--ds-color-design-neutral-900);
+  --ds-designmode-inspector-on: var(--ds-color-design-neutral-50);
+  --ds-designmode-inspector-border: var(--ds-color-design-neutral-700);
+  --ds-designmode-inspector-stroke: var(--ds-color-brand-accent);
+  --ds-designmode-inspector-width: 1px;
+  --ds-designmode-inspector-radius: var(--ds-radius-md);
+  /* FAB control surfaces — theme-agnostic (always-dark tooling layer) */
+  --ds-designmode-control-bg: var(--ds-color-design-neutral-800);
+  --ds-designmode-control-on: var(--ds-color-design-neutral-50);
+  --ds-designmode-control-border: var(--ds-color-design-neutral-700);
+}
+
+/* ── Overlays / outlines ────────────────────────────────────────── */
+:root {
+  --ds-designmode-overlay: color-mix(in oklab, var(--ds-color-brand-primary) 12%, transparent);
+  --ds-designmode-overlay-strong: color-mix(in oklab, var(--ds-color-brand-primary) 25%, transparent);
+  --ds-designmode-outline: var(--ds-color-brand-accent);
+  --ds-designmode-outline-selected: var(--ds-color-brand-primary);
+  --ds-designmode-outline-hover: var(--ds-color-state-success);
+  --ds-designmode-guideline: color-mix(in oklab, var(--ds-color-brand-accent) 40%, transparent);
+  --ds-designmode-page-border: var(--ds-color-tooling-page);
+  --ds-designmode-page-surface: var(--ds-color-tooling-page-200);
+  --ds-designmode-page-tag-bg: var(--ds-color-tooling-page);
+  --ds-designmode-page-tag-on: var(--ds-color-design-neutral-900);
+}
+
+/* ── Inspector levels ─────────────────────────────────────────────
+   Semantic roles (use, not color) from colors.css: each level is an
+   intent (page / container / row / section / subsection); the hue is
+   an implementation detail re-themed from ONE place. */
+:root {
+  --ds-designmode-level-display: var(--ds-color-tooling-display);
+  --ds-designmode-level-display-surface: var(--ds-color-tooling-display-200);
+  --ds-designmode-level-area: var(--ds-color-tooling-area);
+  --ds-designmode-level-area-surface: var(--ds-color-tooling-area-200);
+  --ds-designmode-level-row: var(--ds-color-tooling-row);
+  --ds-designmode-level-row-surface: var(--ds-color-tooling-row-200);
+  --ds-designmode-level-section: var(--ds-color-tooling-section);
+  --ds-designmode-level-section-surface: var(--ds-color-tooling-section-200);
+  --ds-designmode-level-subsection: var(--ds-color-tooling-subsection);
+  --ds-designmode-level-subsection-surface: var(--ds-color-tooling-subsection-200);
+  --ds-designmode-level-block: var(--ds-color-tooling-block);
+  --ds-designmode-level-block-surface: var(--ds-color-tooling-block-200);
+  --ds-designmode-level-content: var(--ds-color-tooling-content);
+  --ds-designmode-level-content-surface: var(--ds-color-tooling-content-200);
+  --ds-designmode-tag-on: var(--ds-color-white);
+  --ds-designmode-error: var(--ds-color-state-danger);
+  --ds-designmode-error-surface: color-mix(in oklab, var(--ds-color-state-danger-400) 10%, transparent);
+  --ds-designmode-muted: var(--ds-color-design-neutral-400);
+}
+
+/* ── DARK design-mode (deeper tooling surfaces) ─────────────────── */
+[data-theme="dark"] {
+  --ds-designmode-inspector-bg: var(--ds-color-design-neutral-950);
+  --ds-designmode-inspector-on: var(--ds-color-design-neutral-50);
+  --ds-designmode-inspector-border: var(--ds-color-design-neutral-800);
+  --ds-designmode-overlay: color-mix(in oklab, var(--ds-color-brand-accent) 12%, transparent);
+  --ds-designmode-overlay-strong: color-mix(in oklab, var(--ds-color-brand-accent) 25%, transparent);
+  --ds-designmode-guideline: color-mix(in oklab, var(--ds-color-brand-accent) 55%, transparent);
+}
+/* ═══ CANONICAL CONTRACT (portable) — Akuri-OMA standard vocabulary ═══════
+ * Maps the open standard names (--bg, --surface, --fg, --accent, --success,
+ * --warn, --danger, --font-*, --text-*, --space-*, --radius-*, --elev-*,
+ * --focus-ring, --motion-*, --ease-*) onto THIS design system's --ds-* roles.
+ *
+ * Two vocabularies, one artifact:
+ *   • CANONICAL (this file)    — the PORTABLE contract every Akuri-OMA package declares.
+ *   • --ds-* (tokens/*)        — the FULL Akuri system (single source: primitives/colors.css).
+ *
+ * A consumer may use either. Generic components SHOULD use the canonical names; brand
+ * specifics (FAB, operational states, gradients) use --ds-*. The Tailwind base
+ * (styles.tailwind.css) exposes both as utilities (bg-bg, text-fg, bg-accent, …).
+ *
+ * Layer rule: this file is a BRIDGE (composite) — it references primitives/composites
+ * downward only, never the reverse. No literal color lives here.
+ * ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* surface */
+  --bg: var(--ds-surface-page);
+  --surface: var(--ds-surface-card);
+  --surface-warm: var(--ds-surface-muted);
+
+  /* foreground */
+  --fg: var(--ds-surface-page-on);
+  --fg-2: var(--ds-color-design-neutral-700);
+  --muted: var(--ds-text-muted);
+  --meta: var(--ds-text-muted);
+
+  /* border */
+  --border: var(--ds-border-default);
+  --border-soft: var(--ds-border-subtle);
+
+  /* accent (primary teal) + value accent stays --ds-color-brand-accent (gold) */
+  --accent: var(--ds-color-brand-primary);
+  --accent-on: var(--ds-color-white);
+  --accent-hover: var(--ds-color-brand-primary-600);
+  --accent-active: var(--ds-color-brand-primary-700);
+
+  /* state */
+  --success: var(--ds-color-state-success);
+  --warn: var(--ds-color-state-warning);
+  --danger: var(--ds-color-state-danger);
+
+  /* typography */
+  --font-display: var(--ds-font-brand);
+  --font-body: var(--ds-font-sans);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --text-xs: var(--ds-text-caption);
+  --text-sm: var(--ds-text-body);
+  --text-base: var(--ds-text-body);
+  --text-lg: var(--ds-text-heading-3);
+  --text-xl: var(--ds-text-heading-2);
+  --text-2xl: var(--ds-text-heading-1);
+  --text-3xl: var(--ds-text-display-4);
+  --text-4xl: var(--ds-text-display-3);
+  --leading-body: var(--ds-text-body-line);
+  --leading-tight: var(--ds-text-heading-1-line);
+  --tracking-display: var(--ds-letter-spacing-tight);
+
+  /* space */
+  --space-1: var(--ds-space-1);
+  --space-2: var(--ds-space-2);
+  --space-3: var(--ds-space-3);
+  --space-4: var(--ds-space-4);
+  --space-5: var(--ds-space-5);
+  --space-6: var(--ds-space-6);
+  --space-8: var(--ds-space-8);
+  --space-12: var(--ds-space-12);
+
+  /* radius, elevation, motion */
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-standard: var(--ds-radius-standard);
+  --elev-sm: var(--ds-shadow-sm);
+  --elev-md: var(--ds-shadow-md);
+  --elev-lg: var(--ds-shadow-lg);
+  --focus-ring: var(--ds-shadow-focus);
+  --motion-fast: var(--ds-duration-fast);
+  --motion-normal: var(--ds-duration-normal);
+  --motion-slow: var(--ds-duration-slow);
+  --ease-standard: var(--ds-ease-standard);
+}
+
+/* ── Canonical utilities — expose the standard names to Tailwind 4 ──────────
+ * These map the portable contract (defined above) into @theme so ANY consumer
+ * writes standard utilities: bg-bg, bg-surface, text-fg, text-muted, border-border,
+ * bg-accent, text-accent, bg-success/warn/danger, font-display/body/mono, text-xs…4xl.
+ * Names already declared in theme.css (surface, border, fg, font-sans, radius…) are
+ * NOT re-declared here. */
+
+
+/* ═══ Font Faces — InvesNetwork brand font family (frontend-lient-specification-ui.md §12) ═══
+ * Montserrat = document/body + display/brand  →  --ds-font-sans  (D1 approved: unify on Montserrat)
+ * Self-hosted VARIABLE font (wght 100–900) → a single @font-face covers every weight.
+ * Asset: ./assets/Montserrat-Variable.ttf (OFL, sourced from the google/fonts repository).
+ * Consumido por typography.css (--ds-font-sans, --ds-font-brand).
+ */
+
+/* ── Montserrat — body/sans + display/brand (variable) ───────────── */
+@font-face {
+  font-family: "Montserrat";
+  src: url("./assets/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* ── utilities ── */
+.bg-bg{background-color:var(--bg)}
+.bg-surface{background-color:var(--surface)}
+.bg-surface-warm{background-color:var(--surface-warm)}
+.bg-fg{background-color:var(--fg)}
+.bg-fg-2{background-color:var(--fg-2)}
+.bg-muted{background-color:var(--muted)}
+.bg-meta{background-color:var(--meta)}
+.bg-border{background-color:var(--border)}
+.bg-border-soft{background-color:var(--border-soft)}
+.bg-accent{background-color:var(--accent)}
+.bg-accent-on{background-color:var(--accent-on)}
+.bg-accent-hover{background-color:var(--accent-hover)}
+.bg-accent-active{background-color:var(--accent-active)}
+.bg-success{background-color:var(--success)}
+.bg-warn{background-color:var(--warn)}
+.bg-danger{background-color:var(--danger)}
+.text-fg{color:var(--fg)}
+.text-fg-2{color:var(--fg-2)}
+.text-muted{color:var(--muted)}
+.text-meta{color:var(--meta)}
+.text-accent{color:var(--accent)}
+.text-accent-on{color:var(--accent-on)}
+.text-success{color:var(--success)}
+.text-warn{color:var(--warn)}
+.text-danger{color:var(--danger)}
+.border-border{border-color:var(--border)}
+.border-border-soft{border-color:var(--border-soft)}
+.border-accent{border-color:var(--accent)}
+.border-success{border-color:var(--success)}
+.border-warn{border-color:var(--warn)}
+.border-danger{border-color:var(--danger)}
+.rounded-none{border-radius:var(--radius-none)}
+.rounded-xs{border-radius:var(--radius-xs)}
+.rounded-sm{border-radius:var(--radius-sm)}
+.rounded-md{border-radius:var(--radius-md)}
+.rounded-standard{border-radius:var(--radius-standard)}
+.rounded-lg{border-radius:var(--radius-lg)}
+.rounded-xl{border-radius:var(--radius-xl)}
+.rounded-full{border-radius:var(--radius-full)}
+.font-display{font-family:var(--font-display)}
+.font-body{font-family:var(--font-body)}
+.font-sans{font-family:var(--font-sans)}
+.font-mono{font-family:var(--font-mono)}
+.text-xs{font-size:var(--text-xs)}
+.text-sm{font-size:var(--text-sm)}
+.text-base{font-size:var(--text-base)}
+.text-lg{font-size:var(--text-lg)}
+.text-xl{font-size:var(--text-xl)}
+.text-2xl{font-size:var(--text-2xl)}
+.text-3xl{font-size:var(--text-3xl)}
+.text-4xl{font-size:var(--text-4xl)}
+.leading-body{line-height:var(--leading-body)}
+.leading-tight{line-height:var(--leading-tight)}
+.tracking-display{letter-spacing:var(--tracking-display)}
+.text-white{color:var(--ds-color-white)}
+.text-black{color:var(--ds-color-black)}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.row{flex-direction:row}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.grid{display:grid}
+.block{display:block}
+.inline-block{display:inline-block}
+.p-0{padding:var(--ds-space-0)}
+.px-0{padding-left:var(--ds-space-0);padding-right:var(--ds-space-0)}
+.py-0{padding-top:var(--ds-space-0);padding-bottom:var(--ds-space-0)}
+.pt-0{padding-top:var(--ds-space-0)}
+.pb-0{padding-bottom:var(--ds-space-0)}
+.m-0{margin:var(--ds-space-0)}
+.mt-0{margin-top:var(--ds-space-0)}
+.mb-0{margin-bottom:var(--ds-space-0)}
+.gap-0{gap:var(--ds-space-0)}
+.p-1{padding:var(--ds-space-1)}
+.px-1{padding-left:var(--ds-space-1);padding-right:var(--ds-space-1)}
+.py-1{padding-top:var(--ds-space-1);padding-bottom:var(--ds-space-1)}
+.pt-1{padding-top:var(--ds-space-1)}
+.pb-1{padding-bottom:var(--ds-space-1)}
+.m-1{margin:var(--ds-space-1)}
+.mt-1{margin-top:var(--ds-space-1)}
+.mb-1{margin-bottom:var(--ds-space-1)}
+.gap-1{gap:var(--ds-space-1)}
+.p-2{padding:var(--ds-space-2)}
+.px-2{padding-left:var(--ds-space-2);padding-right:var(--ds-space-2)}
+.py-2{padding-top:var(--ds-space-2);padding-bottom:var(--ds-space-2)}
+.pt-2{padding-top:var(--ds-space-2)}
+.pb-2{padding-bottom:var(--ds-space-2)}
+.m-2{margin:var(--ds-space-2)}
+.mt-2{margin-top:var(--ds-space-2)}
+.mb-2{margin-bottom:var(--ds-space-2)}
+.gap-2{gap:var(--ds-space-2)}
+.p-3{padding:var(--ds-space-3)}
+.px-3{padding-left:var(--ds-space-3);padding-right:var(--ds-space-3)}
+.py-3{padding-top:var(--ds-space-3);padding-bottom:var(--ds-space-3)}
+.pt-3{padding-top:var(--ds-space-3)}
+.pb-3{padding-bottom:var(--ds-space-3)}
+.m-3{margin:var(--ds-space-3)}
+.mt-3{margin-top:var(--ds-space-3)}
+.mb-3{margin-bottom:var(--ds-space-3)}
+.gap-3{gap:var(--ds-space-3)}
+.p-4{padding:var(--ds-space-4)}
+.px-4{padding-left:var(--ds-space-4);padding-right:var(--ds-space-4)}
+.py-4{padding-top:var(--ds-space-4);padding-bottom:var(--ds-space-4)}
+.pt-4{padding-top:var(--ds-space-4)}
+.pb-4{padding-bottom:var(--ds-space-4)}
+.m-4{margin:var(--ds-space-4)}
+.mt-4{margin-top:var(--ds-space-4)}
+.mb-4{margin-bottom:var(--ds-space-4)}
+.gap-4{gap:var(--ds-space-4)}
+.p-5{padding:var(--ds-space-5)}
+.px-5{padding-left:var(--ds-space-5);padding-right:var(--ds-space-5)}
+.py-5{padding-top:var(--ds-space-5);padding-bottom:var(--ds-space-5)}
+.pt-5{padding-top:var(--ds-space-5)}
+.pb-5{padding-bottom:var(--ds-space-5)}
+.m-5{margin:var(--ds-space-5)}
+.mt-5{margin-top:var(--ds-space-5)}
+.mb-5{margin-bottom:var(--ds-space-5)}
+.gap-5{gap:var(--ds-space-5)}
+.p-6{padding:var(--ds-space-6)}
+.px-6{padding-left:var(--ds-space-6);padding-right:var(--ds-space-6)}
+.py-6{padding-top:var(--ds-space-6);padding-bottom:var(--ds-space-6)}
+.pt-6{padding-top:var(--ds-space-6)}
+.pb-6{padding-bottom:var(--ds-space-6)}
+.m-6{margin:var(--ds-space-6)}
+.mt-6{margin-top:var(--ds-space-6)}
+.mb-6{margin-bottom:var(--ds-space-6)}
+.gap-6{gap:var(--ds-space-6)}
+.p-8{padding:var(--ds-space-8)}
+.px-8{padding-left:var(--ds-space-8);padding-right:var(--ds-space-8)}
+.py-8{padding-top:var(--ds-space-8);padding-bottom:var(--ds-space-8)}
+.pt-8{padding-top:var(--ds-space-8)}
+.pb-8{padding-bottom:var(--ds-space-8)}
+.m-8{margin:var(--ds-space-8)}
+.mt-8{margin-top:var(--ds-space-8)}
+.mb-8{margin-bottom:var(--ds-space-8)}
+.gap-8{gap:var(--ds-space-8)}
+.p-10{padding:var(--ds-space-10)}
+.px-10{padding-left:var(--ds-space-10);padding-right:var(--ds-space-10)}
+.py-10{padding-top:var(--ds-space-10);padding-bottom:var(--ds-space-10)}
+.pt-10{padding-top:var(--ds-space-10)}
+.pb-10{padding-bottom:var(--ds-space-10)}
+.m-10{margin:var(--ds-space-10)}
+.mt-10{margin-top:var(--ds-space-10)}
+.mb-10{margin-bottom:var(--ds-space-10)}
+.gap-10{gap:var(--ds-space-10)}
+.p-12{padding:var(--ds-space-12)}
+.px-12{padding-left:var(--ds-space-12);padding-right:var(--ds-space-12)}
+.py-12{padding-top:var(--ds-space-12);padding-bottom:var(--ds-space-12)}
+.pt-12{padding-top:var(--ds-space-12)}
+.pb-12{padding-bottom:var(--ds-space-12)}
+.m-12{margin:var(--ds-space-12)}
+.mt-12{margin-top:var(--ds-space-12)}
+.mb-12{margin-bottom:var(--ds-space-12)}
+.gap-12{gap:var(--ds-space-12)}
+.p-16{padding:var(--ds-space-16)}
+.px-16{padding-left:var(--ds-space-16);padding-right:var(--ds-space-16)}
+.py-16{padding-top:var(--ds-space-16);padding-bottom:var(--ds-space-16)}
+.pt-16{padding-top:var(--ds-space-16)}
+.pb-16{padding-bottom:var(--ds-space-16)}
+.m-16{margin:var(--ds-space-16)}
+.mt-16{margin-top:var(--ds-space-16)}
+.mb-16{margin-bottom:var(--ds-space-16)}
+.gap-16{gap:var(--ds-space-16)}
+.p-20{padding:var(--ds-space-20)}
+.px-20{padding-left:var(--ds-space-20);padding-right:var(--ds-space-20)}
+.py-20{padding-top:var(--ds-space-20);padding-bottom:var(--ds-space-20)}
+.pt-20{padding-top:var(--ds-space-20)}
+.pb-20{padding-bottom:var(--ds-space-20)}
+.m-20{margin:var(--ds-space-20)}
+.mt-20{margin-top:var(--ds-space-20)}
+.mb-20{margin-bottom:var(--ds-space-20)}
+.gap-20{gap:var(--ds-space-20)}
+.p-24{padding:var(--ds-space-24)}
+.px-24{padding-left:var(--ds-space-24);padding-right:var(--ds-space-24)}
+.py-24{padding-top:var(--ds-space-24);padding-bottom:var(--ds-space-24)}
+.pt-24{padding-top:var(--ds-space-24)}
+.pb-24{padding-bottom:var(--ds-space-24)}
+.m-24{margin:var(--ds-space-24)}
+.mt-24{margin-top:var(--ds-space-24)}
+.mb-24{margin-bottom:var(--ds-space-24)}
+.gap-24{gap:var(--ds-space-24)}
+.p-32{padding:var(--ds-space-32)}
+.px-32{padding-left:var(--ds-space-32);padding-right:var(--ds-space-32)}
+.py-32{padding-top:var(--ds-space-32);padding-bottom:var(--ds-space-32)}
+.pt-32{padding-top:var(--ds-space-32)}
+.pb-32{padding-bottom:var(--ds-space-32)}
+.m-32{margin:var(--ds-space-32)}
+.mt-32{margin-top:var(--ds-space-32)}
+.mb-32{margin-bottom:var(--ds-space-32)}
+.gap-32{gap:var(--ds-space-32)}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:var(--ds-font-sans);font-size:var(--ds-text-body);line-height:var(--ds-text-body-line);color:var(--ds-surface-body-on);background:var(--ds-surface-body)}

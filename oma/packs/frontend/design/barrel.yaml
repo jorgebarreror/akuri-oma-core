@@ -1,0 +1,23 @@
+---
+schemaVersion: 1
+barrel: akuri-oma-design
+tools:
+  design-detect:
+    path: rules/design/design-quality/deterministic/check-design-quality.py
+    runtime: python3
+  design-standard:
+    path: rules/design/design-standard/deterministic/check-design-standard.py
+    runtime: python3
+  design-to-adl:
+    path: tools/design-to-adl.py
+    runtime: python3
+rules:
+  design-quality:
+    gate: design-detect
+    actions: [create, audit, fix]
+  design-standard:
+    gate: design-standard
+    actions: [create, audit, fix]
+catalog:
+  reference: /mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode/04-how-to/create-a-mechanism.md
+---

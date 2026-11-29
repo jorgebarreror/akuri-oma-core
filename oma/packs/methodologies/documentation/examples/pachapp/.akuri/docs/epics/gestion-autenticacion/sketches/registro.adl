@@ -1,0 +1,24 @@
+# Page: registro — fills layout 'auth'.
+PAGE registro
+  USES | layout=auth
+  THEME | ds=pachapp | mode=light
+  AREA body
+    SECTION method-choice
+      CONTENT headline | bind=data.intro.title | tag=h1
+      COMPONENT phone-signup | use=button-secondary | label=Registrarme con teléfono
+      COMPONENT google-signup | use=button-google | label=Registrarme con Google
+    END
+    SECTION phone-form
+      CONTENT name | bind=data.form.firstName | tag=input
+      CONTENT lastname | bind=data.form.lastName | tag=input
+      CONTENT email | bind=data.form.email | tag=input
+      CONTENT document | bind=data.form.document | tag=input
+      CONTENT phone | bind=data.form.phone | tag=input
+      COMPONENT submit | use=button-primary | bind=data.actions.submit
+      STATE | name=editing|submitting|duplicate|otp-required
+    END
+    SECTION complete-profile
+      STATE | name=pending|complete|google-prefill
+    END
+  END
+END

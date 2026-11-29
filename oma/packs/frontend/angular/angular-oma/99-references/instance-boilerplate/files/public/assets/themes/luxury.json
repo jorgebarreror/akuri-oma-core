@@ -1,0 +1,27 @@
+{
+  "id": "luxury",
+  "name": "Luxury",
+  "mode": "dark",
+  "category": "Professional & Corporate",
+  "fonts": {
+    "primary": {
+      "family": "Avenir Next",
+      "stack": "\"Avenir Next\", Inter, sans-serif"
+    },
+    "display": {
+      "family": "Didot",
+      "stack": "\"Didot\", \"Bodoni 72\", Georgia, serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#c6a15b",
+    "--ds-color-brand-accent": "#d8bf90",
+    "--ds-color-brand-contrast": "#fff8ea",
+    "--ds-color-brand-dark": "#080706",
+    "--ds-color-design-neutral": "#9f927c"
+  }
+}

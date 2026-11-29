@@ -1,0 +1,24 @@
+{
+  "id": "miro",
+  "name": "Miro",
+  "mode": "light",
+  "category": "Design & Creative",
+  "fonts": {
+    "primary": {
+      "family": "Formular",
+      "stack": "\"Formular\", Inter, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ffd02f",
+    "--ds-color-brand-accent": "#ffe076",
+    "--ds-color-brand-contrast": "#050038",
+    "--ds-color-brand-dark": "#050038",
+    "--ds-color-design-neutral": "#605a8a"
+  }
+}

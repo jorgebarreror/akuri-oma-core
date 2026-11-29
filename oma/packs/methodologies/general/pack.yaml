@@ -1,0 +1,11 @@
+---
+schemaVersion: 1
+pack: methodologies-general
+technology: methodologies
+family: methodologies
+kind: methodology
+version: 0.1.1
+description: Akuri-OMA methodology pack — tech-neutral methodologies, pattern catalogs
+  (architecture, design, ux-ui), strategies and conventions, with their orchestrators,
+  mechanisms, rules/rulesets and deterministic gates.
+barrel: barrel.yaml

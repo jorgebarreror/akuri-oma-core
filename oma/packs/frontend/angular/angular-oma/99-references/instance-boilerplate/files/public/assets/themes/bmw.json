@@ -1,0 +1,27 @@
+{
+  "id": "bmw",
+  "name": "BMW",
+  "mode": "light",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "BMWTypeNextLatin",
+      "stack": "BMWTypeNextLatin, Helvetica, Arial, \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", Meiryo, sans-serif"
+    },
+    "display": {
+      "family": "BMWTypeNextLatin Light",
+      "stack": "\"BMWTypeNextLatin Light\", Helvetica, Arial, \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", Meiryo, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1c69d4",
+    "--ds-color-brand-accent": "#0653b6",
+    "--ds-color-brand-contrast": "#262626",
+    "--ds-color-brand-dark": "#262626",
+    "--ds-color-design-neutral": "#757575"
+  }
+}

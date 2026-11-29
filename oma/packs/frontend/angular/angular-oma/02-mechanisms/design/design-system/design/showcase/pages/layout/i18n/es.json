@@ -1,0 +1,29 @@
+{
+  "SHOWCASE_LAYOUT": {
+    "TITLE": "Primitivas de layout",
+    "SUBTITLE": "De afuera hacia adentro: container → row → section → subsection",
+    "ROWS_TITLE": "Filas",
+    "ROWS_HINT": "ds-row envuelve varias ds-section lado a lado (flex, gap token).",
+    "COL_LEFT": "Section · izquierda",
+    "COL_MID": "Section · centro",
+    "COL_RIGHT": "Section · derecha",
+    "LEFT_BODY": "Cada columna es una ds-section dentro de una ds-row compartida.",
+    "MID_BODY": "Las sections mantienen el mismo ritmo vertical vía el token de gap.",
+    "RIGHT_BODY": "Las rows son franjas — las páginas las componen, nunca las re-estilizan.",
+    "SUBS_TITLE": "Subsecciones",
+    "SUBS_HINT": "ds-subsection divide una ds-section en grupos hoja opcionales.",
+    "SUBS_PROFILE": "Perfil",
+    "SUBS_IDENTITY": "Identidad",
+    "IDENTITY_BODY": "Una subsection solo se usa cuando la section tiene grupos distintos.",
+    "SUBS_CONTACT": "Contacto",
+    "CONTACT_BODY": "Las sections con pocos elementos NO se dividen en subsecciones.",
+    "SUBS_ACTIVITY": "Actividad",
+    "SUBS_RECENT": "Recientes",
+    "RECENT_BODY": "Los grupos hoja solo renderizan contenido — sin lógica de layout.",
+    "HIER_TITLE": "Jerarquía completa",
+    "HIER_HINT": "ds-container (role=body) → ds-row → ds-section → ds-subsection.",
+    "CANVAS_SECTION": "Section del lienzo",
+    "CANVAS_SUB": "Subsection del lienzo",
+    "CANVAS_BODY": "Las cuatro primitivas componen la página completa — inspecciónalas con Design Tools."
+  }
+}

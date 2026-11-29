@@ -1,0 +1,11 @@
+{
+  "name": "@akuri-oma/design-angular",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Akuri-OMA Angular design system — self-contained, ZERO-DEPENDENCY base (Node stdlib build). Tailwind-4-compatible; optional Tailwind integration under integrations/tailwind.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs && node tools/check.mjs"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "totality-festival",
+  "name": "Totality Festival",
+  "mode": "dark",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#c084fc",
+    "--ds-color-brand-accent": "#e4cafe",
+    "--ds-color-brand-contrast": "#f8f7ff",
+    "--ds-color-brand-dark": "#070711",
+    "--ds-color-design-neutral": "#9d8ad4"
+  }
+}

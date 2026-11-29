@@ -1,0 +1,34 @@
+/* Akuri-OMA instance — the single global CSS entry (Tailwind 4, CSS-first). */
+@import "tailwindcss";
+@import "./app/shared/design/theme.css";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--ds-surface-page);
+  color: var(--ds-surface-page-on);
+  font-family: var(--ds-font-sans);
+}
+
+/* Base shell + container styles (token-driven). */
+.ds-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.ds-shell__header {
+  padding: var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-surface-header-border);
+}
+.ds-shell__brand {
+  font-size: var(--ds-text-large);
+  font-weight: var(--ds-font-weight-bold);
+}
+.ds-shell__body {
+  padding: var(--ds-space-4);
+}
+.ds-container[data-ds="section"] {
+  padding: var(--ds-space-2) 0;
+}

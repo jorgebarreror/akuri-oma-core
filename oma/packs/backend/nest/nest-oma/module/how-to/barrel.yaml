@@ -1,0 +1,23 @@
+---
+barrel: how-to
+how-to:
+  cross-cutting/how-to-create-module:
+    doc: cross-cutting/how-to-create-module/how-to-create-module.md
+    build: cross-cutting/how-to-create-module/tools/build-module.ts
+tools:
+  build-enums: domain/how-to-create-enums/tools/build-enums.ts
+  build-entity: domain/how-to-create-entity/tools/build-entity.ts
+  build-domain-errors: domain/how-to-create-domain-errors/tools/build-domain-errors.ts
+  build-contracts: domain/how-to-create-contracts/tools/build-contracts.ts
+  build-events: domain/how-to-create-events/tools/build-events.ts
+  build-use-case-crud: application/how-to-create-use-cases/tools/build-use-case-crud.ts
+  build-use-case-lifecycle: application/how-to-create-use-cases/tools/build-use-case-lifecycle.ts
+  build-listener: application/how-to-create-listener/tools/build-listener.ts
+  build-service: application/how-to-create-service/tools/build-service.ts
+  build-test: application/how-to-create-test/tools/build-test.ts
+  build-endpoint: interface-http/how-to-create-endpoint/tools/build-endpoint.ts
+  build-repository-adapter: interface-http/how-to-create-ports-adapters/tools/build-repository-adapter.ts
+  build-module-docs: docs/how-to-document-module/tools/build-module-docs.ts
+  build-module: cross-cutting/how-to-create-module/tools/build-module.ts
+  build-audit-summary: docs/how-to-report-audit/tools/build-audit-summary.ts
+---

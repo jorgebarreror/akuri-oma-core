@@ -1,0 +1,28 @@
+{
+  "id": "wired",
+  "name": "WIRED",
+  "mode": "light",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "Exchange",
+      "stack": "\"Exchange\", Georgia, serif"
+    },
+    "display": {
+      "family": "Druk Wide",
+      "stack": "\"Druk Wide\", \"Arial Black\", Impact, sans-serif"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#e10600",
+    "--ds-color-brand-accent": "#ff2f29",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#666666"
+  }
+}

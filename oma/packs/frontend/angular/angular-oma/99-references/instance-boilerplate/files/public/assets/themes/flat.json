@@ -1,0 +1,24 @@
+{
+  "id": "flat",
+  "name": "Flat",
+  "mode": "light",
+  "category": "Modern & Minimal",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#2563eb",
+    "--ds-color-brand-accent": "#6692f1",
+    "--ds-color-brand-contrast": "#101828",
+    "--ds-color-brand-dark": "#101828",
+    "--ds-color-design-neutral": "#667085"
+  }
+}

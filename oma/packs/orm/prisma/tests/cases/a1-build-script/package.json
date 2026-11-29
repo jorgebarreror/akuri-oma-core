@@ -1,0 +1,7 @@
+{
+  "name": "a1-build-script",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build"
+  }
+}

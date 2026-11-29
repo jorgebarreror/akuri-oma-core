@@ -1,0 +1,21 @@
+---
+barrel: nest-base-swagger
+tools:
+  check-openapi-serves: tools/01-audit-openapi/check-openapi-serves.ts
+  check-openapi-valid: tools/01-audit-openapi/check-openapi-valid.ts
+  check-endpoints-smoke: tools/02-audit-runtime/check-endpoints-smoke.ts
+  check-route-vs-contract: tools/02-audit-runtime/check-route-vs-contract.ts
+  check-consistency: tools/03-audit-gate/check-consistency.ts
+  check-swagger-gate: tools/03-audit-gate/check-swagger-gate.ts
+  build-audit-summary: tools/04-audit-report/build-audit-summary.ts
+  # Reused from the oma-module (annotations audit — static source decorators).
+  # The swagger mechanism re-registers them; they are NOT re-implemented here.
+  check-swagger-completeness: tools/shared/04-audit-infrastructure/check-swagger-completeness.ts
+  # Reused support tools from the oma-module (entry gate, fs guards, snapshots).
+  check-entry-args: tools/shared/01-audit-support/check-entry-args.ts
+  check-path-exists: tools/shared/01-audit-support/check-path-exists.ts
+  check-not-empty: tools/shared/01-audit-support/check-not-empty.ts
+  make-dir: tools/shared/01-audit-support/make-dir.ts
+  check-audits-dated: tools/shared/05-audit-docs/check-audits-dated.ts
+  check-audits-max: tools/shared/05-audit-docs/check-audits-max.ts
+  prune-old-runs: tools/shared/01-audit-support/prune-old-runs.ts

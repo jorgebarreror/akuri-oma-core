@@ -1,0 +1,25 @@
+{
+  "id": "hud",
+  "name": "HUD Design System",
+  "mode": "dark",
+  "category": "Themed & Unique",
+  "fonts": {
+    "primary": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "stack": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#60a5fa",
+    "--ds-color-brand-accent": "#a5ccfc",
+    "--ds-color-brand-contrast": "#f8fafc",
+    "--ds-color-brand-dark": "#090b12",
+    "--ds-color-design-neutral": "#94a3b8"
+  }
+}

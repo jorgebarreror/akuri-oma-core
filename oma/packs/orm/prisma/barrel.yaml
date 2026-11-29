@@ -1,0 +1,78 @@
+---
+schemaVersion: 1
+barrel: prisma
+tools:
+  single-schema-of-record:
+    path: rules/schema/single-schema-of-record/deterministic/check-single-schema-of-record.py
+    runtime: python3
+  model-has-id:
+    path: rules/schema/model-has-id/deterministic/check-model-has-id.py
+    runtime: python3
+  snake-case-map:
+    path: rules/schema/snake-case-map/deterministic/check-snake-case-map.py
+    runtime: python3
+  datasource-url-from-env:
+    path: rules/connection/datasource-url-from-env/deterministic/check-datasource-url-from-env.py
+    runtime: python3
+  generator-pinned-output:
+    path: rules/client/generator-pinned-output/deterministic/check-generator-pinned-output.py
+    runtime: python3
+  client-generated-at-build:
+    path: rules/client/client-generated-at-build/deterministic/check-client-generated-at-build.py
+    runtime: python3
+  client-binary-shipped:
+    path: rules/client/client-binary-shipped/deterministic/check-client-binary-shipped.py
+    runtime: python3
+  migrations-exist:
+    path: rules/migration/migrations-exist/deterministic/check-migrations-exist.py
+    runtime: python3
+  migration-naming:
+    path: rules/migration/migration-naming/deterministic/check-migration-naming.py
+    runtime: python3
+  no-db-push-in-deploy:
+    path: rules/migration/no-db-push-in-deploy/deterministic/check-no-db-push-in-deploy.py
+    runtime: python3
+  pgbouncer-transaction-pooler:
+    path: rules/connection/pgbouncer-transaction-pooler/deterministic/check-pgbouncer-transaction-pooler.py
+    runtime: python3
+  bounded-queries:
+    path: rules/runtime/bounded-queries/deterministic/check-bounded-queries.py
+    runtime: python3
+rules:
+  single-schema-of-record:
+    gate: single-schema-of-record
+    actions: [create, audit, fix]
+  model-has-id:
+    gate: model-has-id
+    actions: [create, audit, fix]
+  snake-case-map:
+    gate: snake-case-map
+    actions: [create, audit, fix]
+  datasource-url-from-env:
+    gate: datasource-url-from-env
+    actions: [create, audit, fix]
+  generator-pinned-output:
+    gate: generator-pinned-output
+    actions: [create, audit, fix]
+  client-generated-at-build:
+    gate: client-generated-at-build
+    actions: [create, audit, fix]
+  client-binary-shipped:
+    gate: client-binary-shipped
+    actions: [create, audit, fix]
+  migrations-exist:
+    gate: migrations-exist
+    actions: [create, audit, fix]
+  migration-naming:
+    gate: migration-naming
+    actions: [create, audit, fix]
+  no-db-push-in-deploy:
+    gate: no-db-push-in-deploy
+    actions: [create, audit, fix]
+  pgbouncer-transaction-pooler:
+    gate: pgbouncer-transaction-pooler
+    actions: [create, audit, fix]
+  bounded-queries:
+    gate: bounded-queries
+    actions: [create, audit, fix]
+---

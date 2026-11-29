@@ -1,0 +1,27 @@
+{
+  "id": "brutalism",
+  "name": "Brutalism",
+  "mode": "light",
+  "category": "Bold & Expressive",
+  "fonts": {
+    "primary": {
+      "family": "Arial",
+      "stack": "Arial, Helvetica, sans-serif"
+    },
+    "display": {
+      "family": "Arial Black",
+      "stack": "Arial Black, Impact, sans-serif"
+    },
+    "mono": {
+      "family": "Courier New",
+      "stack": "\"Courier New\", ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ffef5a",
+    "--ds-color-brand-accent": "#fff6a1",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#555555"
+  }
+}

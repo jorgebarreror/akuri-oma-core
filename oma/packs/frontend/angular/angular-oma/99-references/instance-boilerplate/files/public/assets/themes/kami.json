@@ -1,0 +1,24 @@
+{
+  "id": "kami",
+  "name": "kami (紙 / 纸)",
+  "mode": "light",
+  "category": "Editorial & Print",
+  "fonts": {
+    "primary": {
+      "family": "Charter",
+      "stack": "Charter, Georgia, Palatino, \"Times New Roman\", serif"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "stack": "\"JetBrains Mono\", \"SF Mono\", \"Fira Code\", Consolas, Monaco, \"TsangerJinKai02\", \"Source Han Serif SC\", monospace",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1b365d",
+    "--ds-color-brand-accent": "#2b5694",
+    "--ds-color-brand-contrast": "#141413",
+    "--ds-color-brand-dark": "#141413",
+    "--ds-color-design-neutral": "#504e49"
+  }
+}

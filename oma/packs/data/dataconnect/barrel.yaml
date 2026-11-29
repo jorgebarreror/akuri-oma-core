@@ -1,0 +1,36 @@
+---
+schemaVersion: 1
+barrel: dataconnect
+tools:
+  schema-unique-type-names:
+    path: rules/schema/schema-unique-type-names/deterministic/check-schema-unique-type-names.py
+    runtime: python3
+  schema-table-has-key:
+    path: rules/schema/schema-table-has-key/deterministic/check-schema-table-has-key.py
+    runtime: python3
+  connector-declares-manifest:
+    path: rules/connector/connector-declares-manifest/deterministic/check-connector-declares-manifest.py
+    runtime: python3
+  operation-declares-auth:
+    path: rules/connector/operation-declares-auth/deterministic/check-operation-declares-auth.py
+    runtime: python3
+  connector-has-operations:
+    path: rules/connector/connector-has-operations/deterministic/check-connector-has-operations.py
+    runtime: python3
+rules:
+  schema-unique-type-names:
+    gate: schema-unique-type-names
+    actions: [create, audit, fix]
+  schema-table-has-key:
+    gate: schema-table-has-key
+    actions: [create, audit, fix]
+  connector-declares-manifest:
+    gate: connector-declares-manifest
+    actions: [create, audit, fix]
+  operation-declares-auth:
+    gate: operation-declares-auth
+    actions: [create, audit, fix]
+  connector-has-operations:
+    gate: connector-has-operations
+    actions: [create, audit, fix]
+---

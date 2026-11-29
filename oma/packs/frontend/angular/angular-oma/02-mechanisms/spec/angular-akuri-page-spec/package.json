@@ -1,0 +1,9 @@
+{
+  "name": "@akuri-oma/angular-akuri-page-spec",
+  "version": "1.0.0",
+  "private": true,
+  "description": "deterministic PAGE-SPECIFICATION mechanism for Akuri-OMA Angular: write the complete page contract (descriptor + @akuri-page + business layer + lifecycle + endpoints + errors) before building, validated by a deterministic gate",
+  "scripts": {
+    "check": "python3 tools/check-page-spec.py"
+  }
+}

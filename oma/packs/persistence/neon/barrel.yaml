@@ -1,0 +1,24 @@
+---
+schemaVersion: 1
+barrel: neon
+tools:
+  prisma-migrations:
+    path: rules/migration/prisma-migrations/deterministic/check-prisma-migrations.py
+    runtime: python3
+  env-database-url:
+    path: rules/connection/env-database-url/deterministic/check-env-database-url.py
+    runtime: python3
+rules:
+  model-has-id:
+    gate: model-has-id
+    actions: [create, audit, fix]
+  snake-case-map:
+    gate: snake-case-map
+    actions: [create, audit, fix]
+  prisma-migrations:
+    gate: prisma-migrations
+    actions: [create, audit, fix]
+  env-database-url:
+    gate: env-database-url
+    actions: [create, audit, fix]
+---

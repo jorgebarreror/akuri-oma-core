@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "note": "DOC-TYPE CONTRACT REGISTRY of the documentation pack. Extends the A1 base contract (file, doc-type, level, area, position, title, summary) with the two doc-types this pack owns. A project may extend further via its local .akuri/rules/rules.yaml (extra frontmatter fields, extra sections) without touching this registry.",
+  "base": ["file", "doc-type", "level", "area", "position", "title", "summary"],
+  "types": {
+    "EPIC": {
+      "extra": ["epic", "project", "corpus-root", "transversals"],
+      "checker": "check-epic",
+      "note": "the index document of an epic: lists its transversal documents and the coverage contract"
+    },
+    "TRANSVERSAL": {
+      "extra": ["epic", "transversal", "project", "layers", "flows", "routes", "models"],
+      "checker": "check-transversal",
+      "note": "one integral document describing a functionality across all layers (description, rules, persistence, backend, frontend-logic, frontend-visual, visual experiences, traceability)"
+    },
+    "LOCAL_RULES": {
+      "extra": ["project", "stack", "extends"],
+      "checker": null,
+      "note": "a project's local rules declaration (.akuri/rules/rules.yaml or .md): required sections/frontmatter, local checks, style/pattern guides"
+    }
+  }
+}

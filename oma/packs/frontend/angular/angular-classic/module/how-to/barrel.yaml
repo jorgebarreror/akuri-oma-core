@@ -1,0 +1,12 @@
+---
+barrel: angular-classic-module.how-to
+how-to:
+  cross-cutting/how-to-create-module:
+    doc: cross-cutting/how-to-create-module/how-to-create-module.md
+    build: cross-cutting/how-to-create-module/tools/build-module.ts
+tools:
+  build-module: cross-cutting/how-to-create-module/tools/build-module.ts
+  classic-feature-layout: ../../rules/structure/classic-feature-layout/deterministic/check-classic-feature-layout.py
+  classic-service-owns-http: ../../rules/architecture/classic-service-owns-http/deterministic/check-classic-service-owns-http.py
+  no-oma-anatomy: ../../rules/drift/no-oma-anatomy/deterministic/check-no-oma-anatomy.py
+---

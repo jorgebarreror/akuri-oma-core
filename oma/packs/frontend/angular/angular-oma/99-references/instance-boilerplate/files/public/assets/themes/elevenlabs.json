@@ -1,0 +1,28 @@
+{
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", \"Inter Fallback\", system-ui, -apple-system, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Waldenburg",
+      "stack": "\"Waldenburg\", \"Waldenburg Fallback\", system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#000000",
+    "--ds-color-brand-accent": "#1a1a1a",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#777169"
+  }
+}

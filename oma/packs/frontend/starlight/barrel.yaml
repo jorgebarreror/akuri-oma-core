@@ -1,0 +1,24 @@
+---
+schemaVersion: 1
+barrel: starlight
+tools:
+  content-page-frontmatter:
+    path: rules/content/content-page-frontmatter/deterministic/check-content-page-frontmatter.py
+    runtime: python3
+  content-filename-kebab-case:
+    path: rules/naming/content-filename-kebab-case/deterministic/check-content-filename-kebab-case.py
+    runtime: python3
+  docs-extractable:
+    path: rules/structure/docs-extractable/deterministic/check-docs-extractable.py
+    runtime: python3
+rules:
+  content-page-frontmatter:
+    gate: content-page-frontmatter
+    actions: [create, audit, fix]
+  content-filename-kebab-case:
+    gate: content-filename-kebab-case
+    actions: [create, audit, fix]
+  docs-extractable:
+    gate: docs-extractable
+    actions: [create, audit, fix]
+---

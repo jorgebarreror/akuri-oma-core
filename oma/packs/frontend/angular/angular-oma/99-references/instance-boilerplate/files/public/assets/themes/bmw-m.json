@@ -1,0 +1,23 @@
+{
+  "id": "bmw-m",
+  "name": "BMW M",
+  "mode": "light",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "BMWTypeNext",
+      "stack": "\"BMWTypeNext\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0066b1",
+    "--ds-color-brand-accent": "#008ff8",
+    "--ds-color-brand-contrast": "#111827",
+    "--ds-color-brand-dark": "#111827",
+    "--ds-color-design-neutral": "#64748b"
+  }
+}

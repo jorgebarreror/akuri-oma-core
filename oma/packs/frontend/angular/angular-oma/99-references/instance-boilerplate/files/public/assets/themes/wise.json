@@ -1,0 +1,28 @@
+{
+  "id": "wise",
+  "name": "Wise",
+  "mode": "light",
+  "category": "Fintech & Crypto",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, Helvetica, Arial, ui-sans-serif, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Wise Sans",
+      "stack": "\"Wise Sans\", Inter, ui-sans-serif, system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#9fe870",
+    "--ds-color-brand-accent": "#cdffad",
+    "--ds-color-brand-contrast": "#0e0f0c",
+    "--ds-color-brand-dark": "#0e0f0c",
+    "--ds-color-design-neutral": "#868685"
+  }
+}

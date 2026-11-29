@@ -1,0 +1,27 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Apple Color Emoji",
+      "stack": "ui-sans-serif, system-ui, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    },
+    "display": {
+      "family": "SF Pro Rounded",
+      "stack": "\"SF Pro Rounded\", system-ui, -apple-system, system-ui"
+    },
+    "mono": {
+      "family": "SFMono-Regular",
+      "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#000000",
+    "--ds-color-brand-accent": "#262626",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#737373"
+  }
+}

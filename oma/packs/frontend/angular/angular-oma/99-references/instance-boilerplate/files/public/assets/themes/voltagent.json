@@ -1,0 +1,25 @@
+{
+  "id": "voltagent",
+  "name": "VoltAgent",
+  "mode": "dark",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "stack": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
+      "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#7cff6b",
+    "--ds-color-brand-accent": "#bbffb2",
+    "--ds-color-brand-contrast": "#f4fff8",
+    "--ds-color-brand-dark": "#07110c",
+    "--ds-color-design-neutral": "#8ba493"
+  }
+}

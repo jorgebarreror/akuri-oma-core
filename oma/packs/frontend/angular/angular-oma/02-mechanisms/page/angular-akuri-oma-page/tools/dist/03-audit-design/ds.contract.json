@@ -1,0 +1,149 @@
+{
+  "designSystemName": "Akuri-OMA Design System",
+  "version": "1.2.0",
+  "tokens": {
+    "namespaceAllowed": [
+      "--ds-",
+      "--color-"
+    ],
+    "namespaceLegacy": [
+      "--oma-"
+    ],
+    "colorLiteralForbidden": true,
+    "hexPatternForbidden": "#[0-9a-fA-F]{3,8}",
+    "colorLiteralPatternsForbidden": [
+      "rgb(",
+      "rgba(",
+      "hsl(",
+      "oklch("
+    ],
+    "colorExemptions": [
+      "#FFFFFF",
+      "#000000",
+      "transparent",
+      "currentColor",
+      "inherit"
+    ]
+  },
+  "components": {
+    "container": {
+      "tag": "ds-container",
+      "kinds": [
+        "page",
+        "container",
+        "row",
+        "card",
+        "section",
+        "subsection",
+        "content"
+      ],
+      "pagePerPage": 1,
+      "containerMinPerPage": 1,
+      "sectionMinPerContainer": 1,
+      "grouperKinds": [
+        "row",
+        "card"
+      ],
+      "subsectionMaxDepth": 4
+    },
+    "requiredChain": [
+      "ds-container[kind=page]",
+      "ds-container[kind=container]",
+      "ds-container[kind=section]"
+    ],
+    "requiredChainForLayout": [
+      "ds-container[kind=page]",
+      "ds-container[kind=container]"
+    ],
+    "componentCatalogue": [
+      "ds-container",
+      "ds-row",
+      "ds-surface",
+      "ds-card",
+      "ds-button",
+      "ds-button-icon",
+      "ds-icon",
+      "ds-fab",
+      "ds-input",
+      "ds-select",
+      "ds-textarea",
+      "ds-checkbox",
+      "ds-radio",
+      "ds-switch",
+      "ds-form",
+      "ds-form-field",
+      "ds-form-actions",
+      "ds-form-error",
+      "ds-error-banner",
+      "ds-notification-banner",
+      "ds-table",
+      "ds-tabs",
+      "ds-tab",
+      "ds-accordion",
+      "ds-badge",
+      "ds-tooltip",
+      "ds-modal",
+      "ds-dialog",
+      "ds-dropdown",
+      "ds-header",
+      "ds-footer",
+      "ds-nav",
+      "ds-page-title",
+      "ds-section-title",
+      "ds-spinner",
+      "ds-skeleton",
+      "ds-empty-state",
+      "ds-avatar",
+      "ds-feedback",
+      "ds-divider",
+      "ds-breadcrumb",
+      "ds-pagination"
+    ],
+    "forbiddenManualLayout": [
+      "<main",
+      "<section",
+      "<aside",
+      "<article"
+    ]
+  },
+  "icons": {
+    "allowedSystem": [
+      "OmaIcon",
+      "lucide",
+      "icon-registry",
+      "ds-icon"
+    ],
+    "forbiddenLegacy": [
+      "InvIconComponent",
+      "<inv-icon>",
+      "import { IconComponent }"
+    ]
+  },
+  "darkMode": {
+    "themeHook": ":host-context([data-theme-mode=\"dark\"])",
+    "requiredColorMix": "color-mix("
+  },
+  "layoutContract": {
+    "areaContainerRequired": [
+      "ds-container",
+      "kind=\"container\""
+    ],
+    "headerIfPresentMustHave": {
+      "left": [
+        "page-title",
+        "title"
+      ],
+      "right": [
+        "actions",
+        "ds-button"
+      ]
+    }
+  },
+  "feedbackBanners": {
+    "tags": [
+      "ds-error-banner",
+      "ds-notification-banner"
+    ],
+    "requiredOnFormPages": true
+  }
+}

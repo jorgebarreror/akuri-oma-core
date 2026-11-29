@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-akuri-oma-module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic mechanism to audit a Next.js feature module (route segment).",
+  "type": "module"
+}

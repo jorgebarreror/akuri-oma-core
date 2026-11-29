@@ -1,0 +1,23 @@
+{
+  "id": "together-ai",
+  "name": "Together AI",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "The Future",
+      "stack": "\"The Future\", Arial, ui-sans-serif, sans-serif"
+    },
+    "mono": {
+      "family": "PP Neue Montreal Mono",
+      "stack": "\"PP Neue Montreal Mono\", Georgia, ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#010120",
+    "--ds-color-brand-accent": "#030365",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#666666"
+  }
+}

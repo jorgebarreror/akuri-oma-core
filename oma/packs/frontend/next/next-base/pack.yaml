@@ -1,0 +1,13 @@
+---
+schemaVersion: 1
+pack: next-base
+technology: next
+family: next
+variant: base
+version: 0.1.0
+kind: technology
+selectable: false
+aliases: [next]
+description: Neutral Next.js conventions shared by every next variant — App Router shape, PascalCase components, kebab-case modules, feature-not-type folders, route-file suffix, the "use client" directive, no browser APIs in server components, optimized images and no native dialogs. Never declared by a project; incorporated through includes.
+barrel: barrel.yaml
+rulesets: rulesets/

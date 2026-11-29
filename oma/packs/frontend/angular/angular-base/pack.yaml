@@ -1,0 +1,13 @@
+---
+schemaVersion: 1
+pack: angular-base
+technology: angular
+family: angular
+variant: base
+version: 0.1.0
+kind: technology
+selectable: false
+aliases: [angular]
+description: Neutral Angular conventions shared by every angular variant — kebab-case file names, type suffixes on components, feature-not-type folders and optimized/accessible images. Never declared by a project; incorporated through includes.
+barrel: barrel.yaml
+rulesets: rulesets/

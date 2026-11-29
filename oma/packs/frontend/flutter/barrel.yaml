@@ -1,0 +1,24 @@
+---
+schemaVersion: 1
+barrel: flutter
+tools:
+  dart-filename-snake-case:
+    path: rules/naming/dart-filename-snake-case/deterministic/check-dart-filename-snake-case.py
+    runtime: python3
+  page-file-suffix:
+    path: rules/naming/page-file-suffix/deterministic/check-page-file-suffix.py
+    runtime: python3
+  no-http-in-page:
+    path: rules/architecture/no-http-in-page/deterministic/check-no-http-in-page.py
+    runtime: python3
+rules:
+  dart-filename-snake-case:
+    gate: dart-filename-snake-case
+    actions: [create, audit, fix]
+  page-file-suffix:
+    gate: page-file-suffix
+    actions: [create, audit, fix]
+  no-http-in-page:
+    gate: no-http-in-page
+    actions: [create, audit, fix]
+---

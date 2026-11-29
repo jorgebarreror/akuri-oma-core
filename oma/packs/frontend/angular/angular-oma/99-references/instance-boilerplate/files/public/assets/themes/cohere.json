@@ -1,0 +1,27 @@
+{
+  "id": "cohere",
+  "name": "Cohere",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Unica77 Cohere Web",
+      "stack": "\"Unica77 Cohere Web\", Inter, Arial, ui-sans-serif, sans-serif"
+    },
+    "display": {
+      "family": "CohereText",
+      "stack": "\"CohereText\", \"Space Grotesk\", Inter, ui-sans-serif, sans-serif"
+    },
+    "mono": {
+      "family": "CohereMono",
+      "stack": "\"CohereMono\", \"JetBrains Mono\", ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1863dc",
+    "--ds-color-brand-accent": "#508bec",
+    "--ds-color-brand-contrast": "#000000",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#93939f"
+  }
+}

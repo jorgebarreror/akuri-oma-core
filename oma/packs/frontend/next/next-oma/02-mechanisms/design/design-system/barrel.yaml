@@ -1,0 +1,8 @@
+---
+schemaVersion: 1
+barrel: next-design-system
+tools:
+  check-design-system:
+    path: tools/check-design-system.py
+    runtime: python3
+---

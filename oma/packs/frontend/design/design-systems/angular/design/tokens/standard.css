@@ -1,0 +1,123 @@
+/* ═══ CANONICAL CONTRACT (portable) — Akuri-OMA standard vocabulary ═══════
+ * Maps the open standard names (--bg, --surface, --fg, --accent, --success,
+ * --warn, --danger, --font-*, --text-*, --space-*, --radius-*, --elev-*,
+ * --focus-ring, --motion-*, --ease-*) onto THIS design system's --ds-* roles.
+ *
+ * Two vocabularies, one artifact:
+ *   • CANONICAL (this file)    — the PORTABLE contract every Akuri-OMA package declares.
+ *   • --ds-* (tokens/*)        — the FULL Akuri system (single source: primitives/colors.css).
+ *
+ * A consumer may use either. Generic components SHOULD use the canonical names; brand
+ * specifics (FAB, operational states, gradients) use --ds-*. The Tailwind base
+ * (styles.tailwind.css) exposes both as utilities (bg-bg, text-fg, bg-accent, …).
+ *
+ * Layer rule: this file is a BRIDGE (composite) — it references primitives/composites
+ * downward only, never the reverse. No literal color lives here.
+ * ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* surface */
+  --bg: var(--ds-surface-page);
+  --surface: var(--ds-surface-card);
+  --surface-warm: var(--ds-surface-muted);
+
+  /* foreground */
+  --fg: var(--ds-surface-page-on);
+  --fg-2: var(--ds-color-design-neutral-700);
+  --muted: var(--ds-text-muted);
+  --meta: var(--ds-text-muted);
+
+  /* border */
+  --border: var(--ds-border-default);
+  --border-soft: var(--ds-border-subtle);
+
+  /* accent (primary teal) + value accent stays --ds-color-brand-accent (gold) */
+  --accent: var(--ds-color-brand-primary);
+  --accent-on: var(--ds-color-white);
+  --accent-hover: var(--ds-color-brand-primary-600);
+  --accent-active: var(--ds-color-brand-primary-700);
+
+  /* state */
+  --success: var(--ds-color-state-success);
+  --warn: var(--ds-color-state-warning);
+  --danger: var(--ds-color-state-danger);
+
+  /* typography */
+  --font-display: var(--ds-font-brand);
+  --font-body: var(--ds-font-sans);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --text-xs: var(--ds-text-caption);
+  --text-sm: var(--ds-text-body);
+  --text-base: var(--ds-text-body);
+  --text-lg: var(--ds-text-heading-3);
+  --text-xl: var(--ds-text-heading-2);
+  --text-2xl: var(--ds-text-heading-1);
+  --text-3xl: var(--ds-text-display-4);
+  --text-4xl: var(--ds-text-display-3);
+  --leading-body: var(--ds-text-body-line);
+  --leading-tight: var(--ds-text-heading-1-line);
+  --tracking-display: var(--ds-letter-spacing-tight);
+
+  /* space */
+  --space-1: var(--ds-space-1);
+  --space-2: var(--ds-space-2);
+  --space-3: var(--ds-space-3);
+  --space-4: var(--ds-space-4);
+  --space-5: var(--ds-space-5);
+  --space-6: var(--ds-space-6);
+  --space-8: var(--ds-space-8);
+  --space-12: var(--ds-space-12);
+
+  /* radius, elevation, motion */
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-standard: var(--ds-radius-standard);
+  --elev-sm: var(--ds-shadow-sm);
+  --elev-md: var(--ds-shadow-md);
+  --elev-lg: var(--ds-shadow-lg);
+  --focus-ring: var(--ds-shadow-focus);
+  --motion-fast: var(--ds-duration-fast);
+  --motion-normal: var(--ds-duration-normal);
+  --motion-slow: var(--ds-duration-slow);
+  --ease-standard: var(--ds-ease-standard);
+}
+
+/* ── Canonical utilities — expose the standard names to Tailwind 4 ──────────
+ * These map the portable contract (defined above) into @theme so ANY consumer
+ * writes standard utilities: bg-bg, bg-surface, text-fg, text-muted, border-border,
+ * bg-accent, text-accent, bg-success/warn/danger, font-display/body/mono, text-xs…4xl.
+ * Names already declared in theme.css (surface, border, fg, font-sans, radius…) are
+ * NOT re-declared here. */
+@theme {
+  --color-bg: var(--bg);
+  --color-surface-warm: var(--surface-warm);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-meta: var(--meta);
+  --color-border-soft: var(--border-soft);
+  --color-accent: var(--accent);
+  --color-accent-on: var(--accent-on);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+  --text-4xl: var(--text-4xl);
+  --leading-body: var(--leading-body);
+  --leading-tight: var(--leading-tight);
+  --tracking-display: var(--tracking-display);
+
+  --radius-standard: var(--radius-standard);
+}

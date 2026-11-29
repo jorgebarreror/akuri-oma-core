@@ -1,0 +1,23 @@
+---
+schemaVersion: 1
+pack: next-oma
+technology: next
+family: next
+variant: oma
+version: 2.0.0
+kind: technology
+exclusive: true
+drift: [classic]
+includes: [next-base]
+description: >-
+  Akuri-OMA Next.js — App Router segments with page anatomy (data/contract/mock,
+  state hook, sections), the @akuri-page declaration, spec-first pages, design-system
+  tokens and their deterministic gates. Never mixed with next-classic.
+barrel: barrel.yaml
+design-language: akuri-adl   # owns ADL; this pack consumes its Design Plan
+rulesets: rulesets/
+patterns: "*pattern*"
+constructor-page: 02-mechanisms/page/next-akuri-oma-page
+constructor-page-spec: 02-mechanisms/spec/next-akuri-page-spec
+constructor-layout: 02-mechanisms/page/next-akuri-oma-page
+constructor-module: 02-mechanisms/module/next-akuri-oma-module

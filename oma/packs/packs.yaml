@@ -1,0 +1,202 @@
+schemaVersion: 1
+barrel: packs
+generated-by: tools/build-packs-index.py
+packs:
+  angular-base:
+    path: frontend/angular/angular-base
+    kind: technology
+    technology: angular
+    family: angular
+    version: 0.1.0
+    variant: base
+    selectable: false
+    aliases:
+    - angular
+  angular-classic:
+    path: frontend/angular/angular-classic
+    kind: technology
+    technology: angular
+    family: angular
+    version: 0.1.0
+    variant: classic
+    includes:
+    - angular-base
+    drift:
+    - oma
+  angular-oma:
+    path: frontend/angular/angular-oma
+    kind: technology
+    technology: angular
+    family: angular
+    version: 2.1.2
+    variant: oma
+    includes:
+    - angular-base
+    drift:
+    - classic
+  cloudflare:
+    path: infrastructure/cloudflare
+    kind: technology
+    technology: cloudflare
+    family: cloudflare
+    version: 1.0.0
+  dataconnect:
+    path: data/dataconnect
+    kind: technology
+    technology: dataconnect
+    family: dataconnect
+    version: 1.0.0
+  design:
+    path: frontend/design
+    kind: technology
+    technology: design
+    family: design
+    version: 0.1.0
+  documentation:
+    path: methodologies/documentation
+    kind: documentation
+    technology: documentation
+    family: documentation
+    version: 0.2.0
+  flutter:
+    path: frontend/flutter
+    kind: technology
+    technology: flutter
+    family: flutter
+    version: 1.0.0
+  git:
+    path: vcs/git
+    kind: technology
+    technology: git
+    family: git
+    version: 0.1.0
+    aliases:
+    - vcs
+  mariadb:
+    path: persistence/mariadb
+    kind: technology
+    technology: mariadb
+    family: mariadb
+    version: 1.1.0
+  methodologies-general:
+    path: methodologies/general
+    kind: methodology
+    technology: methodologies
+    family: methodologies
+    version: 0.1.1
+  mysql:
+    path: persistence/mysql
+    kind: technology
+    technology: mysql
+    family: mysql
+    version: 1.0.0
+  neon:
+    path: persistence/neon
+    kind: technology
+    technology: neon
+    family: neon
+    version: 1.0.0
+    includes:
+    - prisma
+  nest-base:
+    path: backend/nest/nest-base
+    kind: technology
+    technology: nest
+    family: nest
+    version: 0.1.1
+    variant: base
+    selectable: false
+    aliases:
+    - nestjs
+  nest-classic:
+    path: backend/nest/nest-classic
+    kind: technology
+    technology: nest
+    family: nest
+    version: 0.2.0
+    variant: classic
+    includes:
+    - nest-base
+    drift:
+    - oma
+    - hexagonal-global
+  nest-oma:
+    path: backend/nest/nest-oma
+    kind: technology
+    technology: nest
+    family: nest
+    version: 1.1.1
+    variant: oma
+    includes:
+    - nest-base
+    drift:
+    - classic
+    - hexagonal-global
+  next-base:
+    path: frontend/next/next-base
+    kind: technology
+    technology: next
+    family: next
+    version: 0.1.0
+    variant: base
+    selectable: false
+    aliases:
+    - next
+  next-classic:
+    path: frontend/next/next-classic
+    kind: technology
+    technology: next
+    family: next
+    version: 0.1.0
+    variant: classic
+    includes:
+    - next-base
+    drift:
+    - oma
+  next-oma:
+    path: frontend/next/next-oma
+    kind: technology
+    technology: next
+    family: next
+    version: 2.0.0
+    variant: oma
+    includes:
+    - next-base
+    drift:
+    - classic
+  pdo:
+    path: data-access/pdo
+    kind: technology
+    technology: pdo
+    family: pdo
+    version: 1.0.0
+  php:
+    path: languages/php
+    kind: language
+    technology: php
+    family: php
+    version: 1.1.0
+  postgres:
+    path: persistence/postgres
+    kind: technology
+    technology: postgres
+    family: postgres
+    version: 1.1.0
+  prisma:
+    path: orm/prisma
+    kind: technology
+    technology: prisma
+    family: prisma
+    version: 1.0.0
+  starlight:
+    path: frontend/starlight
+    kind: technology
+    technology: starlight
+    family: starlight
+    version: 1.0.0
+  supabase:
+    path: data/supabase
+    kind: technology
+    technology: supabase
+    family: supabase
+    version: 1.0.0

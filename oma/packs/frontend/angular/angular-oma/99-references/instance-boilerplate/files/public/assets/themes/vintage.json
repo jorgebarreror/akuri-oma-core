@@ -1,0 +1,28 @@
+{
+  "id": "vintage",
+  "name": "Vintage",
+  "mode": "light",
+  "category": "Retro & Nostalgic",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Georgia",
+      "stack": "Georgia, \"Times New Roman\", serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#8f5d24",
+    "--ds-color-brand-accent": "#c88232",
+    "--ds-color-brand-contrast": "#211b12",
+    "--ds-color-brand-dark": "#211b12",
+    "--ds-color-design-neutral": "#7c7160"
+  }
+}

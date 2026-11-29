@@ -1,0 +1,24 @@
+{
+  "id": "revolut",
+  "name": "Revolut",
+  "mode": "light",
+  "category": "Fintech & Crypto",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#0666eb",
+    "--ds-color-brand-accent": "#3e8dfa",
+    "--ds-color-brand-contrast": "#111827",
+    "--ds-color-brand-dark": "#111827",
+    "--ds-color-design-neutral": "#64748b"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@akuri/next-akuri-page-spec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic mechanism to SPECIFY a Next.js page before it is built: the page-spec contract consumed by the constructor and audited by the ruleset.",
+  "type": "module"
+}

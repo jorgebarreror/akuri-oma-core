@@ -1,0 +1,96 @@
+/* DS INSPECTOR — structural overlays + element labels (design-mode).
+ *
+ * FabProvider toggles classes on <html>: `ds-inspector-<plane>-<level>` (plane = layout|page)
+ * and the dims. Containers carry data-ds="<kind>" + data-name="<name>". Selecting a level
+ * outlines the matching elements with the level's tooling color AND labels them.
+ */
+html.design-mode [data-ds] {
+  position: relative;
+}
+
+/* Dim the plane that is NOT active. */
+html.ds-inspector-dim-layout .ds-shell {
+  opacity: 0.35;
+}
+html.ds-inspector-dim-page [data-ds="page"] {
+  opacity: 0.35;
+}
+
+/* ── PAGE plane — outline per level ─────────────────────────────── */
+html.ds-inspector-page-area [data-ds="page"] [data-ds="area"] {
+  outline: 2px solid var(--ds-designmode-level-area);
+  outline-offset: 1px;
+  background: var(--ds-designmode-level-area-surface);
+}
+html.ds-inspector-page-container [data-ds="page"] [data-ds="container"] {
+  outline: 2px solid var(--ds-designmode-level-row);
+  outline-offset: 1px;
+  background: var(--ds-designmode-level-row-surface);
+}
+html.ds-inspector-page-row [data-ds="page"] [data-ds="row"] {
+  outline: 2px solid var(--ds-designmode-level-row);
+  outline-offset: 1px;
+  background: var(--ds-designmode-level-row-surface);
+}
+html.ds-inspector-page-card [data-ds="page"] [data-ds="card"] {
+  outline: 2px solid var(--ds-designmode-level-block);
+  outline-offset: 1px;
+  background: var(--ds-designmode-level-block-surface);
+}
+html.ds-inspector-page-section [data-ds="page"] [data-ds="section"] {
+  outline: 2px solid var(--ds-designmode-level-section);
+  outline-offset: 1px;
+  background: var(--ds-designmode-level-section-surface);
+}
+html.ds-inspector-page-subsection [data-ds="page"] [data-ds="subsection"] {
+  outline: 2px solid var(--ds-designmode-level-subsection);
+  outline-offset: 1px;
+  background: var(--ds-designmode-level-subsection-surface);
+}
+html.ds-inspector-page-content [data-ds="page"] [data-ds="content"] {
+  outline: 1px dashed var(--ds-designmode-level-content);
+  outline-offset: 1px;
+}
+
+/* ── PAGE plane — the LABEL (name · kind) per selected level ─────── */
+html.ds-inspector-page-area [data-ds="page"] [data-ds="area"]::before,
+html.ds-inspector-page-container [data-ds="page"] [data-ds="container"]::before,
+html.ds-inspector-page-row [data-ds="page"] [data-ds="row"]::before,
+html.ds-inspector-page-card [data-ds="page"] [data-ds="card"]::before,
+html.ds-inspector-page-section [data-ds="page"] [data-ds="section"]::before,
+html.ds-inspector-page-subsection [data-ds="page"] [data-ds="subsection"]::before,
+html.ds-inspector-page-content [data-ds="page"] [data-ds="content"]::before {
+  content: attr(data-name) " · " attr(data-ds);
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 9px/1 var(--ds-font-mono);
+  color: var(--ds-designmode-tag-on);
+  padding: 2px 6px;
+  border-radius: 0 0 var(--ds-radius-md) 0;
+  z-index: 10000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+html.ds-inspector-page-area [data-ds="page"] [data-ds="area"]::before {
+  background: var(--ds-designmode-level-area);
+}
+html.ds-inspector-page-container [data-ds="page"] [data-ds="container"]::before {
+  background: var(--ds-designmode-level-row);
+}
+html.ds-inspector-page-row [data-ds="page"] [data-ds="row"]::before {
+  background: var(--ds-designmode-level-row);
+}
+html.ds-inspector-page-card [data-ds="page"] [data-ds="card"]::before {
+  background: var(--ds-designmode-level-block);
+}
+html.ds-inspector-page-section [data-ds="page"] [data-ds="section"]::before {
+  background: var(--ds-designmode-level-section);
+}
+html.ds-inspector-page-subsection [data-ds="page"] [data-ds="subsection"]::before {
+  background: var(--ds-designmode-level-subsection);
+}
+html.ds-inspector-page-content [data-ds="page"] [data-ds="content"]::before {
+  background: var(--ds-designmode-level-content);
+}

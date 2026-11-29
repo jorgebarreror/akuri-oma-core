@@ -1,0 +1,28 @@
+{
+  "id": "artistic",
+  "name": "Artistic",
+  "mode": "light",
+  "category": "Creative & Artistic",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Georgia",
+      "stack": "Georgia, \"Times New Roman\", serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#9b5b32",
+    "--ds-color-brand-accent": "#c67d4e",
+    "--ds-color-brand-contrast": "#201914",
+    "--ds-color-brand-dark": "#201914",
+    "--ds-color-design-neutral": "#7a6d63"
+  }
+}

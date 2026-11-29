@@ -1,0 +1,24 @@
+{
+  "id": "gradient",
+  "name": "Gradient",
+  "mode": "light",
+  "category": "Morphism & Effects",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#7c3aed",
+    "--ds-color-brand-accent": "#a87bf3",
+    "--ds-color-brand-contrast": "#191225",
+    "--ds-color-brand-dark": "#191225",
+    "--ds-color-design-neutral": "#746985"
+  }
+}

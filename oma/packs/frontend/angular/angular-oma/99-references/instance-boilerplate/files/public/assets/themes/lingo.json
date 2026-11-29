@@ -1,0 +1,24 @@
+{
+  "id": "lingo",
+  "name": "Lingo",
+  "mode": "light",
+  "category": "Creative & Artistic",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "stack": "\"Roboto Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#6d4aff",
+    "--ds-color-brand-accent": "#a791ff",
+    "--ds-color-brand-contrast": "#1d1b2a",
+    "--ds-color-brand-dark": "#1d1b2a",
+    "--ds-color-design-neutral": "#786f8f"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "dithered",
+  "name": "Dithered",
+  "mode": "light",
+  "category": "Retro & Nostalgic",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Courier New",
+      "stack": "\"Courier New\", ui-monospace, monospace"
+    },
+    "mono": {
+      "family": "Courier New",
+      "stack": "\"Courier New\", ui-monospace, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#d24b1f",
+    "--ds-color-brand-accent": "#e67753",
+    "--ds-color-brand-contrast": "#2a1810",
+    "--ds-color-brand-dark": "#2a1810",
+    "--ds-color-design-neutral": "#8a6652"
+  }
+}

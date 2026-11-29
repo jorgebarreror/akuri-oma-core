@@ -1,0 +1,36 @@
+# Local rules — Pachapp (colocated .akuri/rules/rules.yaml)
+
+# Every project is unique: its stack, organization, style and decisions live HERE,
+# colocated with the code. The external pack (akuri-oma-documentation) discovers this
+# file and composes it over the base norms N01..N10. Local rules ADD requirements;
+# they never remove base norms. When a project genuinely diverges from a base norm,
+# record the OVERRIDE in the project's `.akuri/00-manifest/`, not silently here.
+
+project: pachapp
+stack:
+  backend: nestjs-hexagonal    # apps/api: NestJS + Prisma + PowerSync, hexagonal/DDD+CQRS
+  frontend: nextjs-capacitor   # apps/web: Next.js 16 static export + Capacitor 8
+  auth: phone-otp-google-passkey  # JWT RS256, refresh hashed en DB; web=localStorage, nativo=keystore
+  i18n: es-en                  # next-intl, rutas /es /en; documentos en español
+  data: postgres-prisma        # modelos por contexto en apps/api/prisma/models/
+  organization: monorepo-pnpm  # apps/ + packages/, turbo tasks
+
+# Extra sections a transversal must include beyond the base 01..08.
+required-sections: []
+#   e.g. [ "09-ACCESIBILIDAD" ] if the project mandates an accessibility section.
+
+# Extra frontmatter fields a transversal must declare.
+required-frontmatter: [ idioma ]
+
+# Local deterministic checks that run against every transversal (colocated here).
+checks: [ check-documento-en-es.py ]
+
+# Conventions the local check enforces (documented, not magic).
+conventions:
+  idioma: es
+  slug-epicas: snake_case          # gestion-autenticacion, no GestionAutenticacion
+  slug-transversales: snake_case   # login, recuperacion, ...
+  rutas-backend: bajo /api/v1      # prefijo global (apps/api/src/main.ts)
+  endpoints-auth: rutas /auth/*    # ver docs/tecnico/06-autenticacion.md
+  frontend-routes: route groups por rol  # apps/web/app/[locale]/(consumer|admin|merchant|mobile)
+  reglas: rule-id <epic>.<transversal>.R<NN>

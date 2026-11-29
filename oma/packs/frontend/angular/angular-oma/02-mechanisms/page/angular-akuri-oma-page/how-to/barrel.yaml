@@ -1,0 +1,17 @@
+---
+barrel: angular-akuri-oma-page.how-to
+how-to:
+  cross-cutting/how-to-create-page:
+    doc: cross-cutting/how-to-create-page/how-to-create-page.md
+    build: cross-cutting/how-to-create-page/tools/build-page.ts
+  cross-cutting/how-to-create-layout:
+    doc: cross-cutting/how-to-create-layout/how-to-create-layout.md
+    build: cross-cutting/how-to-create-layout/tools/build-layout.ts
+  design/how-to-conform-design-system:
+    doc: design/how-to-conform-design-system/how-to-conform-design-system.md
+  docs/how-to-report-audit:
+    doc: docs/how-to-report-audit/how-to-report-audit.md
+    build: docs/how-to-report-audit/tools/build-audit-summary.ts
+lib:
+  tsgen: lib/tsgen.ts
+---

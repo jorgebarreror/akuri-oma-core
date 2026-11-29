@@ -1,0 +1,19 @@
+---
+schemaVersion: 1
+pack: next-classic
+technology: next
+family: next
+variant: classic
+version: 0.1.0
+kind: technology
+exclusive: true
+drift: [oma]
+includes: [next-base]
+description: >-
+  Classic Next.js App Router — route folders with page.tsx/layout.tsx, server
+  components by default, client components behind "use client", data in services or
+  the server component, and no OMA page anatomy (business/, data/contract/mock layer,
+  @akuri-page) or ADL mandate.
+barrel: barrel.yaml
+constructor-module: module
+rulesets: rulesets/

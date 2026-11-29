@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akuri-OMA Angular DS — base</title>
+  <link rel="stylesheet" href="../dist/design.css">
+</head>
+<body class="bg-bg text-fg font-body">
+  <header class="bg-surface border-b border-border p-4">
+    <h1 class="font-display text-xl tracking-display">Akuri-OMA Angular DS — base</h1>
+    <p class="text-muted text-sm">Tailwind 4 CSS-first · canonical vocabulary + full --ds-* system</p>
+  </header>
+
+  <main class="p-6 flex flex-col gap-4">
+    <section class="bg-surface border border-border-soft rounded-standard p-4">
+      <h2 class="font-display text-lg">Standard utilities</h2>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="bg-accent text-accent-on px-3 py-1 rounded-sm text-sm">accent</span>
+        <span class="bg-success text-white px-3 py-1 rounded-sm text-sm">success</span>
+        <span class="bg-warn text-white px-3 py-1 rounded-sm text-sm">warn</span>
+        <span class="bg-danger text-white px-3 py-1 rounded-sm text-sm">danger</span>
+        <span class="bg-surface-warm text-meta px-3 py-1 rounded-sm text-sm">surface-warm / meta</span>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-border-soft rounded-standard p-4">
+      <h2 class="font-display text-lg">--ds-* tokens (brand)</h2>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="px-3 py-1 rounded-sm text-sm" style="background: var(--ds-color-brand-primary); color: var(--ds-color-white)">brand-primary</span>
+        <span class="px-3 py-1 rounded-sm text-sm" style="background: var(--ds-color-brand-accent); color: var(--ds-color-brand-dark)">brand-accent</span>
+        <span class="px-3 py-1 rounded-sm text-sm" style="background: var(--ds-color-brand-contrast); color: var(--ds-color-white)">brand-contrast</span>
+        <span class="px-3 py-1 rounded-sm text-sm" style="background: var(--ds-color-brand-dark); color: var(--ds-color-white)">brand-dark</span>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-border-soft rounded-standard p-4">
+      <h2 class="font-display text-lg">Typography (compact scale)</h2>
+      <p class="text-xs">text-xs — caption</p>
+      <p class="text-sm">text-sm</p>
+      <p class="text-base">text-base — body</p>
+      <p class="text-lg font-display">text-lg — heading</p>
+      <p class="text-2xl font-display">text-2xl — display</p>
+    </section>
+
+    <section class="bg-surface border border-border-soft rounded-standard p-4">
+      <h2 class="font-display text-lg">OMA structure (ds-container vocabulary)</h2>
+      <div data-container="area" data-name="demo-body" class="p-3 rounded-standard" style="background: var(--ds-surface-muted)">
+        <div data-container="section" data-name="demo-section" class="p-3 rounded-standard" style="background: var(--ds-surface-card)">
+          <span class="text-muted text-sm">area → section</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

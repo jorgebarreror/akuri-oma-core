@@ -1,0 +1,23 @@
+{
+  "id": "airbnb",
+  "name": "Airbnb",
+  "mode": "light",
+  "category": "E-Commerce & Retail",
+  "fonts": {
+    "primary": {
+      "family": "Airbnb Cereal VF",
+      "stack": "\"Airbnb Cereal VF\", \"Airbnb Cereal App\", Circular, -apple-system, system-ui, \"Helvetica Neue\", Roboto, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff385c",
+    "--ds-color-brand-accent": "#e31c5f",
+    "--ds-color-brand-contrast": "#222222",
+    "--ds-color-brand-dark": "#222222",
+    "--ds-color-design-neutral": "#6a6a6a"
+  }
+}

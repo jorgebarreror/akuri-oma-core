@@ -1,0 +1,23 @@
+{
+  "id": "mistral-ai",
+  "name": "Mistral AI",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Arial",
+      "stack": "Arial, ui-sans-serif, system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#fa520f",
+    "--ds-color-brand-accent": "#fb6424",
+    "--ds-color-brand-contrast": "#1f1f1f",
+    "--ds-color-brand-dark": "#1f1f1f",
+    "--ds-color-design-neutral": "#3d3d3d"
+  }
+}

@@ -1,0 +1,14 @@
+# GATE_NEXT_AKURI_ENDPOINTS_PAGE — deterministic gate for a page's endpoints.
+#
+# Entry: page-root (the page dir).
+
+## CHAPTER 1: GATE THE ENDPOINTS
+
+### SECTION 01-ENDPOINT-CONTRACT
+
+INVOKE --tool=run-endpoints --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: endpoint gate PASS — declared requests reach the data layer.

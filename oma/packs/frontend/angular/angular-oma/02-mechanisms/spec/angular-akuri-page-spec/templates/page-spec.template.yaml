@@ -1,0 +1,171 @@
+# page-spec.template.yaml — the COMPLETE page specification (Akuri-OMA Angular)
+# Copy, fill every field, then validate: python3 tools/check-page-spec.py --path <this>.spec.yaml
+# A page-spec is technology-scoped and project-independent: it names ports (api-sdk), never
+# a project-internal path. TODO(source) = the analysis does not state it yet (never invent).
+schemaVersion: 1
+kind: page-spec
+
+identity:
+  id: PG-0000            # stable page id
+  screen_code: FE-000   # source screen code (or NEW)
+  name: <Page name>
+  slug: <page-name>
+  surface: AUTH          # PUBLIC | AUTH | APP | ORG | PLATFORM | OPS | MOBILE
+  product: <Product>     # owning product/dta
+  module: <module>       # Angular feature module (modules/<module>/)
+  route: /<path>
+  layout: none           # layout that renders <router-outlet>, or "none"
+  page_type: auth        # auth|list|detail|form|wizard|dashboard|queue|editor|viewer|settings|public|report
+  phase: P1
+  mvp: true
+  source: <doc:line or analysis reference>
+
+classification:          # DECLARE, don't infer
+  viewLevel: VL1         # VL1 single file | VL2 sections | VL3 per-size integrators | VL4 config-driven
+  functionLevel: FL0     # FL0 none | FL1 read | FL2 local interaction | FL3 backend actions | FL4 processes
+  rationale: <why these levels>
+
+access:
+  roles: []              # actor families/roles that reach the page
+  guard: anonymous       # anonymous | session | membership | role | privileged | entitlement
+  entitlement: none      # feature/plan/limit gate, or none
+  tenant_scope: none     # none | tenant | organization | workspace | record
+
+structure:              # the ui half of the descriptor
+  spine: "page → area(body) → section*"
+  containers: [page, area]
+  rows: []
+  sections: []           # VL2+: one dumb section per id (data in via @Input, out via @Output)
+  fields: []             # form/display fields
+  integrators: []        # VL3 only: <page>-<size>.integrator.ts
+
+logic:                  # the business/ half (required by FL)
+  contract: <page>.state.contract.ts   # the seam (signals + actions)
+  state: <page>.state.service.ts
+  data: <page>.data.service.ts         # sole backend contact (api-sdk); mock switch lives here
+  mock: null                            # <page>.mock.data.ts when applicable
+  models: []                            # models/<page>.model.ts DTOs
+  services: []                          # core/services used
+  components: []
+  formValidation: []                    # validators/rules
+  signals: []                            # state signals (isLoading,error,isEmpty,data,...)
+  actions: []                            # state actions (load, submit, ...)
+
+lifecycle:              # M1–M4 (see page-model / logic-layer)
+  load: none            # none | primary
+  moments:
+    M1_open: <initial render / primary load; read the snapshot first if RESUME>
+    M2_interact: <actions update state>
+    M3_close: teardown
+    M4_resume: null      # snapshot reconstruction, or null
+  snapshot: []          # [{ key, ttlMs, restore }]
+  onExit: teardown
+
+requests:               # one row per call; endpoints + shapes + errors
+  - id: R1
+    purpose: <what it does>
+    method: GET
+    endpoint: /v1/<resource>
+    body: null
+    response: <DtoName>
+    errors: [400, 401, 403, 404, 409, 422, 429, 5xx]
+    idempotency: none   # key | none
+    cache: no-store
+
+models:                 # DTOs used
+  - name: <DtoName>
+    source: <api-sdk | kernel | product>
+    fields: []
+    notes: ""
+
+errors:                 # error-management scenarios (enumerate at least these)
+  - scenario: unauthenticated
+    trigger: no session
+    code: 401
+    ui: <message + action>
+    recovery: <path>
+  - scenario: forbidden
+    trigger: role/ABAC denied
+    code: 403
+    ui: <message>
+    recovery: <path>
+  - scenario: not_found
+    trigger: missing/out-of-scope
+    code: 404
+    ui: <message>
+    recovery: <path>
+  - scenario: validation
+    trigger: invalid input
+    code: 422
+    ui: <field errors>
+    recovery: fix input
+  - scenario: conflict
+    trigger: stale version
+    code: 409
+    ui: <message>
+    recovery: reload/merge
+  - scenario: offline
+    trigger: no connectivity
+    code: 0
+    ui: <message>
+    recovery: retry
+  - scenario: dependency_failure
+    trigger: provider/backend down
+    code: 5xx
+    ui: <message>
+    recovery: retry later
+
+states: [loading, empty, ready, error, permission_denied, offline]  # which apply
+
+behavior:
+  on_load: <step-by-step of M1>
+  on_operation: <main interactions of M2>
+  on_success: <exact navigation / end destination>
+  on_cancel: <destination + discarded state>
+
+architectural_block:    # the @akuri-page comment (required keys: page,route,view,function,spine)
+  page: <slug>
+  route: /<path>
+  layout: none
+  view: "VL1 — <how it composes>"
+  function: "FL0 — <what it does>"
+  spine: "page → area(body) → section*"
+  sections: []
+  logic: <business/ + core refs>
+  lifecycle: "OPEN <...> · RESUME <...>"
+
+descriptor:             # pageMetadata.set({...})
+  page: <slug>
+  route: /<path>
+  layout: none
+  module: <module>
+  ui: { containers: [page, area], rows: [], sections: [], fields: [] }
+  logic: { dataModels: [], services: [], components: [], formValidation: [] }
+  seo: { title: "", description: "", canonical: "/<path>", robots: "noindex,nofollow", openGraph: {} }
+  ai: { summary: "", entities: [], capabilities: [], actions: [], sources: [] }
+  lifecycle: { load: none, snapshot: [], onExit: teardown }
+
+i18n_keys: []
+seo: { title: "", description: "", canonical: "/<path>", robots: "noindex,nofollow", openGraph: {} }
+
+gates:                  # the ruleset that must pass once built
+  - page-descriptor-declared
+  - page-architecture-declared
+  - page-conformance-declared
+  - page-container-single
+  - container-kind-declared
+  - area-role-named
+  - business-layer-structure
+  - state-contract-required
+  - mock-switch-isolated
+  - logic-no-design-import
+  - no-http-client-in-page
+  - component-file-suffix
+  - component-filename-kebab-case
+  - ds-tokens-only
+  - no-raw-img
+
+acceptance:             # Gherkin: load, operation, success, and each error
+  - "Given <context>, When <action>, Then <observable result>"
+
+open_questions: []

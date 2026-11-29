@@ -1,0 +1,23 @@
+{
+  "id": "binance",
+  "name": "Binance.US",
+  "mode": "light",
+  "category": "Fintech & Crypto",
+  "fonts": {
+    "primary": {
+      "family": "BinancePlex",
+      "stack": "BinancePlex, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#f0b90b",
+    "--ds-color-brand-accent": "#1eaedb",
+    "--ds-color-brand-contrast": "#1e2026",
+    "--ds-color-brand-dark": "#1e2026",
+    "--ds-color-design-neutral": "#848e9c"
+  }
+}

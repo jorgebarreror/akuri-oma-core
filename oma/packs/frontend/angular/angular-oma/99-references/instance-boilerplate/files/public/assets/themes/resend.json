@@ -1,0 +1,28 @@
+{
+  "id": "resend",
+  "name": "Resend",
+  "mode": "dark",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "\"Inter\", -apple-system, system-ui, \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "ABC Favorit",
+      "stack": "\"ABC Favorit\", \"Inter\", -apple-system, system-ui, \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "mono": {
+      "family": "Commit Mono",
+      "stack": "\"Commit Mono\", \"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff801f",
+    "--ds-color-brand-accent": "#ffa866",
+    "--ds-color-brand-contrast": "#f0f0f0",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#5c5c5c"
+  }
+}

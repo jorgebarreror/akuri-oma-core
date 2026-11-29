@@ -1,0 +1,29 @@
+# GATE_ANGULAR_AKURI_OMA_PAGE — deterministic gate for a canonical Akuri-OMA page.
+#
+# Entry: page-root (absolute page dir), modules-root, page (stem), platform, project.
+# ÁREA A (structure) and ÁREA B (design) never merge: run-page gates both.
+
+## CHAPTER 1: LOCATE, GATE, BUILD
+
+### SECTION 01-LOCATE
+
+INVOKE --tool=check-locate-page --page-root=${page-root} --kind=page
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 02-GATE-STRUCTURE-AND-DESIGN
+
+INVOKE --tool=run-page-gate --modules-root=${modules-root} --page=${page} --domain=both
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+### SECTION 03-BUILD
+
+INVOKE --tool=run-ng-build --platform=${platform} --project=${project}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: page gate PASS — ÁREA A + ÁREA B + ng build compliant.

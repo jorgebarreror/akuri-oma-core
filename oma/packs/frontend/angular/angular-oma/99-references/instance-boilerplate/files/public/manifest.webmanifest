@@ -1,0 +1,15 @@
+{
+  "name": "Akuri-OMA",
+  "short_name": "Akuri",
+  "description": "Akuri-OMA instance",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#084c61",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "logos/akuri-logo-small.png", "sizes": "200x200", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

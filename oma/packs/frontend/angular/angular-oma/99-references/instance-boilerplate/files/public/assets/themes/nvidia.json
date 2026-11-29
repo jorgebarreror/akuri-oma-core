@@ -1,0 +1,23 @@
+{
+  "id": "nvidia",
+  "name": "NVIDIA",
+  "mode": "dark",
+  "category": "Media & Consumer",
+  "fonts": {
+    "primary": {
+      "family": "NVIDIA-EMEA",
+      "stack": "\"NVIDIA-EMEA\", Arial, Helvetica, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#76b900",
+    "--ds-color-brand-accent": "#1eaedb",
+    "--ds-color-brand-contrast": "#ffffff",
+    "--ds-color-brand-dark": "#000000",
+    "--ds-color-design-neutral": "#757575"
+  }
+}

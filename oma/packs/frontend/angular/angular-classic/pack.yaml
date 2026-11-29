@@ -1,0 +1,18 @@
+---
+schemaVersion: 1
+pack: angular-classic
+technology: angular
+family: angular
+variant: classic
+version: 0.1.0
+kind: technology
+exclusive: true
+drift: [oma]
+includes: [angular-base]
+description: >-
+  Classic Angular — feature folders with standalone components, a routes file and
+  services; HttpClient only in services; no OMA page anatomy (business/state,
+  sections, integrators, @akuri-page, page descriptor) and no ADL mandate.
+barrel: barrel.yaml
+constructor-module: module
+rulesets: rulesets/

@@ -1,0 +1,24 @@
+{
+  "id": "linear-app",
+  "name": "Linear",
+  "mode": "dark",
+  "category": "Productivity & SaaS",
+  "fonts": {
+    "primary": {
+      "family": "Inter Variable",
+      "stack": "\"Inter Variable\", \"Inter\", \"SF Pro Display\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "mono": {
+      "family": "Berkeley Mono",
+      "stack": "\"Berkeley Mono\", ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#5e6ad2",
+    "--ds-color-brand-accent": "#828fff",
+    "--ds-color-brand-contrast": "#f7f8f8",
+    "--ds-color-brand-dark": "#08090a",
+    "--ds-color-design-neutral": "#8a8f98"
+  }
+}

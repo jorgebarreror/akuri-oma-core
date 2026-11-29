@@ -1,0 +1,15 @@
+---
+schemaVersion: 1
+pack: mariadb
+technology: mariadb
+family: mariadb
+version: 1.1.0
+product-version: "10"
+kind: technology
+description: Akuri-OMA technology pack (mariadb) — the MariaDB database PRODUCT rules,
+  rulesets and gates. Covers utf8mb4 charset, InnoDB tables, snake_case identifiers,
+  the Prisma provider mapping (mysql), env-driven connection and a pinned engine
+  version. Access is composed by reference with the `prisma` ORM pack or the `pdo`
+  data-access pack; this pack does not own the access technology.
+barrel: barrel.yaml
+rulesets: rulesets/

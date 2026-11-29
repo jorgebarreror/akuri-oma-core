@@ -1,0 +1,27 @@
+{
+  "id": "bugatti",
+  "name": "Bugatti",
+  "mode": "dark",
+  "category": "Automotive",
+  "fonts": {
+    "primary": {
+      "family": "Avenir Next",
+      "stack": "\"Avenir Next\", Inter, Arial, sans-serif"
+    },
+    "display": {
+      "family": "Bugatti Display",
+      "stack": "\"Bugatti Display\", \"Didot\", Georgia, serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1b4d8f",
+    "--ds-color-brand-accent": "#266dcb",
+    "--ds-color-brand-contrast": "#f7fbff",
+    "--ds-color-brand-dark": "#07111f",
+    "--ds-color-design-neutral": "#8fa1b7"
+  }
+}

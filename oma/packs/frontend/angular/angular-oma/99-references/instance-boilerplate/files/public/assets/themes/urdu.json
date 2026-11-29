@@ -1,0 +1,28 @@
+{
+  "id": "urdu",
+  "name": "Urdu Modern (Indus Script System)",
+  "mode": "light",
+  "category": "Editorial / Personal / Publication",
+  "fonts": {
+    "primary": {
+      "family": "Inter",
+      "stack": "Inter, system-ui, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "display": {
+      "family": "Georgia",
+      "stack": "Georgia, \"Times New Roman\", serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#1f8f46",
+    "--ds-color-brand-accent": "#2cca63",
+    "--ds-color-brand-contrast": "#15261a",
+    "--ds-color-brand-dark": "#15261a",
+    "--ds-color-design-neutral": "#6b7d70"
+  }
+}

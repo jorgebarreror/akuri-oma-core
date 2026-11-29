@@ -1,0 +1,40 @@
+---
+barrel: next-akuri-oma-page.tools
+tools:
+  check-locate-page:
+    path: 01-locate-page/check-locate-page.py
+    runtime: python3
+  check-page-shape:
+    path: 02-audit-architecture/check-page-shape.py
+    runtime: python3
+  check-no-client-fetch-in-page:
+    path: 02-audit-architecture/check-no-client-fetch-in-page.py
+    runtime: python3
+  check-section-architecture:
+    path: 02-audit-architecture/check-section-architecture.py
+    runtime: python3
+  check-state-business:
+    path: 02-audit-architecture/check-state-business.py
+    runtime: python3
+  check-functional-states:
+    path: 02-audit-architecture/check-functional-states.py
+    runtime: python3
+  check-spec-drift:
+    path: 02-audit-architecture/check-spec-drift.py
+    runtime: python3
+  check-semantic-tokens:
+    path: 03-audit-design/check-semantic-tokens.py
+    runtime: python3
+  check-no-raw-img:
+    path: 03-audit-design/check-no-raw-img.py
+    runtime: python3
+  check-component-usage:
+    path: 03-audit-design/check-component-usage.py
+    runtime: python3
+  check-no-hardcode:
+    path: 03-audit-design/check-no-hardcode.py
+    runtime: python3
+  run-page-gate:
+    path: 04-run-gate/run-page.py
+    runtime: python3
+---

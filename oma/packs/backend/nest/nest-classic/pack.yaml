@@ -1,0 +1,15 @@
+---
+schemaVersion: 1
+pack: nest-classic
+technology: nest
+family: nest
+variant: classic
+version: 0.2.0
+kind: technology
+exclusive: true
+drift: [oma, hexagonal-global]
+includes: [nest-base]
+description: Classic NestJS modules — controller + service + module per feature, services own data access, no layer folders; an optional port/adapter seam is allowed as files, not as layers.
+barrel: barrel.yaml
+constructor-module: module
+rulesets: rulesets/

@@ -1,0 +1,23 @@
+{
+  "id": "wechat",
+  "name": "WeChat Design System",
+  "mode": "light",
+  "category": "Social & Messaging",
+  "fonts": {
+    "primary": {
+      "family": "PingFang SC",
+      "stack": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#07c160",
+    "--ds-color-brand-accent": "#10b160",
+    "--ds-color-brand-contrast": "#1a1a1a",
+    "--ds-color-brand-dark": "#1a1a1a",
+    "--ds-color-design-neutral": "#888888"
+  }
+}

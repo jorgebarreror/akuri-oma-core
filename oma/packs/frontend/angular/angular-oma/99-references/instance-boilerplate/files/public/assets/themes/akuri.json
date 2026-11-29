@@ -1,0 +1,19 @@
+{
+  "id": "akuri",
+  "name": "Akuri (InvesNetwork)",
+  "mode": "light",
+  "category": "Brand",
+  "fonts": {
+    "primary": {
+      "family": "Montserrat",
+      "stack": "\"Montserrat\", system-ui, sans-serif"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#084c61",
+    "--ds-color-brand-accent": "#c9a050",
+    "--ds-color-brand-contrast": "#38563c",
+    "--ds-color-brand-dark": "#0f2a43",
+    "--ds-color-design-neutral": "#6b7280"
+  }
+}

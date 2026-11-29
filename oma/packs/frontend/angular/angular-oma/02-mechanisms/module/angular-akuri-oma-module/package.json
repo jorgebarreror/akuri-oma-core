@@ -1,0 +1,14 @@
+{
+  "name": "angular-akuri-oma-module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Akuri-OMA toolset: orchestrated audit/create/fix of Angular modules (routes + pages).",
+  "scripts": {
+    "barrel:list": "ts-node tools/list-tools.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

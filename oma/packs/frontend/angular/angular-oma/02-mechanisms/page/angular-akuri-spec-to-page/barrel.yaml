@@ -1,0 +1,14 @@
+---
+schemaVersion: 1
+barrel: angular-akuri-spec-to-page
+tools:
+  build-page-from-spec:
+    path: tools/build-page-from-spec.js
+    runtime: node
+  run-page-gate:
+    path: ../angular-akuri-oma-page/tools/engine-adapter.mjs
+    runtime: node
+    args: [run-page-gate]
+catalog:
+  reference: ../../../../../../languages/pseudocode/04-how-to/create-a-mechanism.md
+---

@@ -1,0 +1,23 @@
+{
+  "id": "lovable",
+  "name": "Lovable",
+  "mode": "light",
+  "category": "Developer Tools",
+  "fonts": {
+    "primary": {
+      "family": "Camera Plain Variable",
+      "stack": "\"Camera Plain Variable\", \"Camera Plain\", ui-sans-serif, system-ui, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#ff4d8d",
+    "--ds-color-brand-accent": "#ff94bb",
+    "--ds-color-brand-contrast": "#1c1c1c",
+    "--ds-color-brand-dark": "#1c1c1c",
+    "--ds-color-design-neutral": "#5f5f5d"
+  }
+}

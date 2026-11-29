@@ -1,0 +1,27 @@
+{
+  "id": "claude",
+  "name": "Claude (Anthropic)",
+  "mode": "light",
+  "category": "AI & LLM",
+  "fonts": {
+    "primary": {
+      "family": "Anthropic Sans",
+      "stack": "\"Anthropic Sans\", \"Arial\", system-ui, -apple-system, sans-serif"
+    },
+    "display": {
+      "family": "Anthropic Serif",
+      "stack": "\"Anthropic Serif\", Georgia, \"Times New Roman\", serif"
+    },
+    "mono": {
+      "family": "Anthropic Mono",
+      "stack": "\"Anthropic Mono\", ui-monospace, \"JetBrains Mono\", Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#c96442",
+    "--ds-color-brand-accent": "#d9927a",
+    "--ds-color-brand-contrast": "#141413",
+    "--ds-color-brand-dark": "#141413",
+    "--ds-color-design-neutral": "#5e5d59"
+  }
+}

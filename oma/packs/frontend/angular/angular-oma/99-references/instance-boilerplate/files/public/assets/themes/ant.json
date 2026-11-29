@@ -1,0 +1,23 @@
+{
+  "id": "ant",
+  "name": "Ant",
+  "mode": "light",
+  "category": "Professional & Corporate",
+  "fonts": {
+    "primary": {
+      "family": "Ant Sans",
+      "stack": "\"Ant Sans\", \"Alibaba PuHuiTi\", Inter, Arial, sans-serif"
+    },
+    "mono": {
+      "family": "SF Mono",
+      "stack": "\"SF Mono\", ui-monospace, Menlo, monospace"
+    }
+  },
+  "tokens": {
+    "--ds-color-brand-primary": "#d32029",
+    "--ds-color-brand-accent": "#e5555c",
+    "--ds-color-brand-contrast": "#1f1f1f",
+    "--ds-color-brand-dark": "#1f1f1f",
+    "--ds-color-design-neutral": "#697386"
+  }
+}

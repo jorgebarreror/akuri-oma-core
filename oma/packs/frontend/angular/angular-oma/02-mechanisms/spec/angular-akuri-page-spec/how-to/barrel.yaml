@@ -1,0 +1,7 @@
+---
+barrel: angular-akuri-page-spec.how-to
+how-to:
+  how-to-specify-page:
+    doc: how-to-specify-page/how-to-specify-page.md
+    build: how-to-specify-page/tools/build-page-spec.py
+---

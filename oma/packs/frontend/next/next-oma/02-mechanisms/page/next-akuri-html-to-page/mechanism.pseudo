@@ -1,0 +1,14 @@
+# CONVERT_NEXT_AKURI_HTML_TO_PAGE — deterministic HTML → Next.js page conversion.
+#
+# Entry: page-root (the page dir), input (optional origin HTML).
+
+## CHAPTER 1: INGEST, ANALYZE, PROPOSAL, BUILD, GATE
+
+### SECTION 01-CONVERSION-GATE
+
+INVOKE --tool=run-html-to-page --page-root=${page-root}
+
+IF result != PASS THEN STOP with REPORT=FAIL
+ELSE CONTINUE
+
+WRITE INFO: HTML→page PASS — origin located and the integration plan declares sections.
