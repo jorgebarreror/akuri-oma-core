@@ -30,13 +30,15 @@ The capability store is declared, not copied. Add the store root to the
 environment that runs the studio (MCP `akuri-studio` and the CLI):
 
 ```bash
-export AKURI_CAPABILITY_DIRS=/mnt/PROJECTS/00-AKURI-OMA/capabilities
+export AKURI_CAPABILITY_DIRS=$AKURI_ROOT/capabilities
 ```
+
+The studio is a separate tool; point `AKURI_STUDIO` at its checkout.
 
 Then:
 
 ```bash
-cd /mnt/PROJECTS/00-AKURI-EXTRAS/studio
+cd "$AKURI_STUDIO"
 node bin/astudio.mjs capabilities list          # akuri-quality-skills, enabled
 node bin/astudio.mjs skills show akuri-verify   # the catalog reads SKILL.md
 ```

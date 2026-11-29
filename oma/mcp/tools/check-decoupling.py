@@ -44,7 +44,7 @@ DEFAULT_TARGET = HERE.parent / "server.py"
 
 
 def a2_tools_dir() -> Path:
-    root = os.environ.get("AKURI_ROOT", "/mnt/PROJECTS/00-AKURI-OMA")
+    root = os.environ.get("AKURI_ROOT", str(HERE.parents[2]))
     a2 = Path(os.environ.get("AKURI_OMA_A2_ROOT", f"{root}/oma/specifications"))
     return a2 / "tools"
 

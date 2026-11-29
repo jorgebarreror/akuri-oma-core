@@ -12,7 +12,7 @@ engine; capabilities change what the system can do.
 ## Declare the store
 
 ```bash
-export AKURI_CAPABILITY_DIRS=/mnt/PROJECTS/00-AKURI-OMA/capabilities
+export AKURI_CAPABILITY_DIRS=$AKURI_ROOT/capabilities
 ```
 
 The studio discovers each `<id>/plugin.mjs`, toggles it through

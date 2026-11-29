@@ -23,7 +23,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 RESOLVE = REPO / "tools" / "resolve-context.py"
-ENGINE = Path(os.environ.get("AKURI_OMA_ENGINE", "/mnt/PROJECTS/00-AKURI-OMA/oma/languages/pseudocode"))
+ENGINE = Path(os.environ.get(
+    "AKURI_OMA_ENGINE",
+    str(Path(__file__).resolve().parents[3] / "oma" / "languages" / "pseudocode"),
+))
 NODE = os.environ.get("AKURI_OMA_NODE", "node")
 
 

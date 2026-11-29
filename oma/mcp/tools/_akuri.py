@@ -16,7 +16,10 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 # The A2 registry root. Env-overridable.
-REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications"))
+REPO = Path(os.environ.get(
+    "AKURI_OMA_A2_ROOT",
+    str(Path(__file__).resolve().parents[3] / "oma" / "specifications"),
+))
 REGISTRY = REPO / "03-projects" / "projects.yaml"
 
 # A2 owns the machine-local resolution (projects_root + overrides).

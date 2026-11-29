@@ -49,7 +49,7 @@ El runner reutiliza `akuri-browser-audit` (`playwright-core` + Chrome del sistem
 No duplica el navegador:
 
 ```bash
-export BROWSER_AUDIT_RUNNER=/mnt/PROJECTS/00-AKURI-OMA/capabilities/akuri-browser-audit/tools/audit.mjs
+export BROWSER_AUDIT_RUNNER=$AKURI_ROOT/capabilities/akuri-browser-audit/tools/audit.mjs
 ```
 
 Para que OpenCode descubra el skill:

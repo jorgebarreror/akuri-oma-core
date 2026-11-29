@@ -12,16 +12,15 @@ guarantees).
 
 | Root | Meaning | Default |
 |---|---|---|
-| `a1` | methodology (governs: directives, how-tos, pseudocode) | `/mnt/PROJECTS/00-AKURI-OMA/oma/system` |
-| `a2` | registry (projects + pointer to the generated pack catalogue; no specifications) | `/mnt/PROJECTS/00-AKURI-OMA/oma/specifications` |
-| `packs` | the frozen pack library (self-described by `pack.yaml`, indexed by the generated `packs.yaml`) | `/mnt/PROJECTS/00-AKURI-OMA/oma/packs` |
-| `methodologies` | the general methodologies pack (data plugin) | `/mnt/PROJECTS/00-AKURI-OMA/oma/packs/methodologies` |
-| `a3-invesnetwork` | real invesnetwork code (is-the-truth) | `/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo` |
-| `a3-akurimarket` | real akuri-market code (is-the-truth) | `/mnt/PROJECTS/AKURI/AKURI-MARKET/03-REPOS/akuri-market-monorepo` |
+| `a1` | methodology (governs: directives, how-tos, pseudocode) | `$AKURI_ROOT/oma/system` |
+| `a2` | registry (projects + pointer to the generated pack catalogue; no specifications) | `$AKURI_ROOT/oma/specifications` |
+| `packs` | the frozen pack library (self-described by `pack.yaml`, indexed by the generated `packs.yaml`) | `$AKURI_ROOT/oma/packs` |
+| `methodologies` | the general methodologies pack (data plugin) | `$AKURI_ROOT/oma/packs/methodologies` |
+| `a3-<project>` | a registered project's repo (is-the-truth) | resolved from `projects.yaml` |
 
 Chain: **A1 governs → A2 declares → A3 builds/verifies.** On mismatch fix A2, never bend A3.
-Override any root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A3_INVESNETWORK`,
-`AKURI_OMA_A3_AKURIMARKET`, `AKURI_OMA_METHODOLOGIES_ROOT` (loaded from `.env` beside `server.py`).
+Override any root with env: `AKURI_OMA_A1_ROOT`, `AKURI_OMA_A2_ROOT`, `AKURI_OMA_A3_<SLUG>`,
+`AKURI_OMA_METHODOLOGIES_ROOT` (loaded from `.env` beside `server.py`).
 
 ## The new A2 structure (what changed)
 
@@ -54,7 +53,7 @@ and the **engine** (`oma/languages/pseudocode`) applies it via `INVOKE --rule=�
 
 ```jsonc
 // compose the angular pack rulesets + the project's local rules, run them
-{"technology":"angular","applies_to":"page","project":"invesnetwork","target":"/path/to/page","action":"audit"}
+{"technology":"angular","applies_to":"page","project":"<project>","target":"/path/to/page","action":"audit"}
 // -> {"pass":false,"exit_code":1,"output":"… rule no-http-client-in-page FAIL (exit=1) …"}
 ```
 
@@ -97,7 +96,7 @@ alike.
 ## Run / install
 
 ```bash
-cd /mnt/PROJECTS/00-AKURI-OMA/oma/mcp
+cd "$AKURI_ROOT/oma/mcp"
 uv sync                 # create .venv from uv.lock
 uv run python server.py # stdio, blocks (no help; JSON-RPC over stdin/stdout)
 ```
@@ -115,8 +114,8 @@ uv run python -c "import sys; sys.path.insert(0,'tools'); import server,_packs; 
 All hosts call the server via `command` + `args`. Use the venv python and the server script:
 
 ```
-command: /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python
-args:    [ "/mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py" ]
+command: $AKURI_ROOT/oma/mcp/.venv/bin/python
+args:    [ "$AKURI_ROOT/oma/mcp/server.py" ]
 ```
 
 ### Hermes — `~/.hermes/config.yaml`
@@ -124,8 +123,8 @@ args:    [ "/mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py" ]
 ```yaml
 mcp_servers:
   akuri-oma:
-    command: /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python
-    args: [ /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py ]
+    command: ${AKURI_ROOT}/oma/mcp/.venv/bin/python
+    args: [ "${AKURI_ROOT}/oma/mcp/server.py" ]
     enabled: true
 ```
 
@@ -135,8 +134,8 @@ Add an MCP server entry named `akuri-oma` with the same `command`/`args`:
 
 ```bash
 # Claude Code
-claude mcp add akuri-oma -- /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python \
-  /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/server.py
+claude mcp add akuri-oma -- "$AKURI_ROOT/oma/mcp/.venv/bin/python" \
+  "$AKURI_ROOT/oma/mcp/server.py"
 
 # opencode / kilocode / mimo — MCP servers config:
 #   "akuri-oma": { "command": ".../.venv/bin/python", "args": [".../server.py"], "type": "stdio" }

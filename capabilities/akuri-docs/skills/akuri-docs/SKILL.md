@@ -22,7 +22,7 @@ triggers:
 license: MIT
 metadata:
   origin: akuri-oma
-  adapted-from: manuals/latest de SIDEL-INTT
+  adapted-from: manuals/latest de un proyecto real
   opencode/autoinvoke: "false"
 ---
 

@@ -4,13 +4,11 @@
 For each legal page it writes: pages/<name>/<name>.page.ts + business/{models,data,contracts,state},
 updates legal.routes.ts and removes the flat page. Tokens only (no `var(..., #hex)` fallbacks).
 """
+import os
 import pathlib
 import re
 
-LEGAL = pathlib.Path(
-    "/mnt/PROJECTS/AVATAR/INVESNETWORK/03-REPOS/invesnetwork-monorepo/invesnetwork-platform"
-    "/projects/invesnetwork/src/app/modules/legal"
-)
+LEGAL = pathlib.Path(os.environ.get("AKURI_LEGAL_DIR", "src/app/modules/legal"))
 
 STYLES = """    :host { display: block; }
     .doc-header { margin-bottom: 2.5rem; }

@@ -18,7 +18,10 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 # The A2 registry root, used only to derive the sibling pack library. Env-overridable.
-REPO = Path(os.environ.get("AKURI_OMA_A2_ROOT", "/mnt/PROJECTS/00-AKURI-OMA/oma/specifications"))
+REPO = Path(os.environ.get(
+    "AKURI_OMA_A2_ROOT",
+    str(Path(__file__).resolve().parents[3] / "oma" / "specifications"),
+))
 
 # Imported lazily to avoid a cycle: _akuri depends only on Path.
 from _akuri import all_akuri_roots, project_akuri_root  # noqa: E402

@@ -27,7 +27,7 @@ sync-opencode-skills.py            → publica el skill en OpenCode
 | `tools/check-skills.py` | valida el contrato del skill (YAML, name, triggers) |
 | `tools/run_fixtures.py` | prueba PASS y FAIL del gate en un fixture temporal |
 | `tools/build-docs.py` | PDF por manual, portal MkDocs y manifiesto de hashes |
-| `examples/sidel-intt/` | primer caso real (usuario + técnico) |
+| `examples/example-project/` | caso genérico (usuario + técnico) |
 
 ## Estructura que impone
 

@@ -103,7 +103,7 @@ python3 tools/plan-transversal.py --path examples/pachapp/.akuri/docs/epics/gest
 
 # Audit doc<->code against the A3 repo
 python3 tools/audit-doc.py --path examples/pachapp/.akuri/docs/epics/gestion-autenticacion/transversal-login.md \
-  --repo /mnt/PROJECTS/AKURI/PACHAPP/03-REPOS/pachapp --src apps/api/src
+  --repo /path/to/pachapp --src apps/api/src
 
 # MCP (stdio) — mount in any harness
 python3 mcp/server.py

@@ -47,7 +47,7 @@ Kind = Literal["check", "build"]
 
 # --------------------------------------------------------------------------- roots
 # One workshop root, declared once; every component path derives from it.
-AKURI_ROOT = os.environ.get("AKURI_ROOT", "/mnt/PROJECTS/00-AKURI-OMA")
+AKURI_ROOT = os.environ.get("AKURI_ROOT", str(Path(__file__).resolve().parents[2]))
 A1_DEFAULT = f"{AKURI_ROOT}/oma/system"
 A2_DEFAULT = f"{AKURI_ROOT}/oma/specifications"
 # The pseudocode engine owns the language (grammar + vocabulary + checker); A1 consumes it.
