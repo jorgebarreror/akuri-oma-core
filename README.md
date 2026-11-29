@@ -142,6 +142,17 @@ claude mcp add akuri-oma -- /mnt/PROJECTS/00-AKURI-OMA/oma/mcp/.venv/bin/python 
 #   "akuri-oma": { "command": ".../.venv/bin/python", "args": [".../server.py"], "type": "stdio" }
 ```
 
+## Engine decoupling gate
+
+The engine must not name a client: A3 roots come from the A2 registry
+(`projects.yaml`). `tools/check-decoupling.py` fails when `server.py` contains a
+closed `RootName` enum, a hardcoded project map, a registered project name, an
+absolute client path, or a literal `a3-<name>`:
+
+    python3 tools/check-decoupling.py      # PASS/FAIL, exit 0/1
+
+Run it before committing changes to `server.py`.
+
 ## Why Python + MCP v2
 
 Every deterministic script is Python, so a Python server runs them directly (`subprocess.run` on
