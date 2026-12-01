@@ -89,7 +89,7 @@ def main() -> int:
     args = ap.parse_args()
 
     root = args.root.resolve()
-    if not (root / ".git").is_dir():
+    if not (root / ".git").exists():
         print(f"FAIL check-product: not a repository: {root}", file=sys.stderr)
         return 2
     files = tracked(root)
